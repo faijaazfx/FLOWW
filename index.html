@@ -66,6 +66,12 @@ h2{font-size:15px;margin:0}
 .seg button.on{border-color:var(--acc);color:var(--acc);background:var(--accbg);font-weight:600}
 .list a.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line2);text-decoration:none;color:inherit;min-height:56px}
 .list a.item:first-child{border-top:0}
+.trow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line2)}
+.trow a.item{flex:1;min-width:0;border-top:0!important}
+.take{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;min-width:44px;padding:0 10px;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer;white-space:nowrap}
+.take.yes{background:var(--buybg);color:var(--buy);border-color:transparent}
+.take.no{background:var(--neutral);color:var(--mute);border-color:transparent}
+.rescol{text-align:right;min-width:64px;flex:none}
 .side{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
 .grow{flex:1;min-width:0}
 .big{font-size:26px;font-weight:700}
@@ -162,14 +168,14 @@ details.fold[open] summary:after{content:"–"}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "4.2";
+const APP_VERSION = "4.3";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
 const TZ = "Europe/Amsterdam";
 
 // ============ STATE ============
-const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, src: "live", period: "alles", user: null, updated: null, calc: { side: "BUY", mini: false } };
+const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, src: "live", period: "alles", takenFilter: "alle", user: null, updated: null, calc: { side: "BUY", mini: false } };
 const MODES = { manual: "Kopiëren", auto: "Automatisch", off: "Uit" };
 const COLORS = ["#5B4BDB", "#C4A45C", "#17835A", "#C62F3A", "#2F80ED", "#E07A1F", "#8E44AD", "#11A3A3"];
 const DEFAULT_STRATS = [
@@ -291,6 +297,7 @@ function stats(list) {
   R.forEach(r => { cum += r; peak = Math.max(peak, cum); dd = Math.max(dd, peak - cum); curve.push(cum); streak = r < 0 ? streak + 1 : 0; maxLoseStreak = Math.max(maxLoseStreak, streak); });
   const ptsList = list.filter(t => t.status === "closed" && n(t.result_r) === null && n(t.result_pts) !== null).map(t => Number(t.result_pts));
   const ptsWins = ptsList.filter(x => x > 0).length, netPts = ptsList.reduce((a, b) => a + b, 0);
+  const pipsArr = list.map(pipsOf).filter(v => v !== null), netPips = pipsArr.reduce((a, b) => a + b, 0);
   const times = list.map(t => new Date(t.opened_at || t.updated_at).getTime()).filter(x => !isNaN(x));
   const first = times.length ? Math.min(...times) : null;
   const months = first ? Math.max((Date.now() - first) / (30.44 * 864e5), 1) : 1;
@@ -298,7 +305,7 @@ function stats(list) {
     win: R.length ? 100 * wins.length / R.length : null, pf: gl > 0 ? gw / gl : (gw > 0 ? Infinity : null),
     net: cum, avg: R.length ? cum / R.length : null, avgWin: wins.length ? gw / wins.length : null, avgLoss: losses.length ? -gl / losses.length : null,
     dd, curve, maxLoseStreak, perMonth: list.length / months, open: list.filter(t => t.status !== "closed").length, closed,
-    nPts: ptsList.length, netPts, winPts: ptsList.length ? 100 * ptsWins / ptsList.length : null };
+    nPts: ptsList.length, netPts, winPts: ptsList.length ? 100 * ptsWins / ptsList.length : null, nPips: pipsArr.length, netPips };
 }
 
 // ============ MARKT & NIEUWS ============
@@ -361,6 +368,21 @@ function btData() {
   return BT_CACHE;
 }
 const tradesNow = () => S.src === "bt" ? btData() : S.trades;
+// ---------- pips en genomen/niet genomen ----------
+function pipSize() { try { const v = Number(localStorage.getItem("floww-pip")); return v > 0 ? v : 0.1; } catch { return 0.1; } }
+function setPipSize(v) { try { localStorage.setItem("floww-pip", String(v)); } catch {} }
+const pipsOf = (t) => { const e = n(t.entry), x = n(t.exit_price); return t.status === "closed" && e !== null && x !== null ? (x - e) * dir(t) / pipSize() : null; };
+const fmtPips = (v) => v === null || v === undefined ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v)).toLocaleString("nl-NL") + " pips";
+let BT_TAKEN = null;
+function btTakenMap() { if (BT_TAKEN) return BT_TAKEN; try { BT_TAKEN = JSON.parse(localStorage.getItem("floww-bt-taken") || "{}") || {}; } catch { BT_TAKEN = {}; } return BT_TAKEN; }
+const takenOf = (t) => t.bt ? (btTakenMap()[t.trade_id] ?? null) : (t.taken ?? null);
+async function setTaken(t, v) {
+  if (t.bt) { const m = btTakenMap(); if (v === null) delete m[t.trade_id]; else m[t.trade_id] = v; try { localStorage.setItem("floww-bt-taken", JSON.stringify(m)); } catch {} return true; }
+  return saveTrade(t.trade_id, { taken: v });
+}
+const applyTaken = (list) => S.takenFilter === "genomen" ? list.filter(t => takenOf(t) === true) : S.takenFilter === "niet" ? list.filter(t => takenOf(t) !== true) : list;
+const takenSeg = () => `<div class="seg" style="margin-bottom:12px">${[["alle", "Alle trades"], ["genomen", "✓ Alleen genomen"], ["niet", "Niet genomen"]].map(([k, l]) => `<button data-takenf="${k}" class="${S.takenFilter === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+const takeBtn = (t) => { const v = takenOf(t); return `<button type="button" class="take ${v === true ? "yes" : v === false ? "no" : ""}" data-take="${esc(t.trade_id)}" aria-label="Genomen of niet genomen">${v === true ? "✓ Genomen" : v === false ? "✕ Niet" : "Genomen?"}</button>`; };
 const PERIODS = [["week", "7 dagen", 7], ["maand", "30 dagen", 30], ["3m", "3 maanden", 91], ["jaar", "12 maanden", 365], ["alles", "Alles", null]];
 const periodDays = () => (PERIODS.find(p => p[0] === S.period) || PERIODS[4])[2];
 const inDays = (t, days) => !days || new Date(t.closed_at || t.opened_at || 0).getTime() >= Date.now() - days * 864e5;
@@ -370,12 +392,14 @@ const periodSeg = () => `<div class="seg" style="margin-bottom:12px">${PERIODS.m
 function wlCard(list) {
   const row = (label, days) => { const s = stats(list.filter(t => t.status === "closed" && inDays(t, days)));
     return `<div class="row" style="padding:10px 0;border-top:1px solid var(--line2)"><div><b>${label}</b><div class="small muted">${s.n ? s.n + " gesloten · win rate " + nl(s.win, 0) + "%" : "geen gesloten trades"}</div></div>
-      <div style="text-align:right"><div><b class="num" style="color:var(--buy)">${s.wins} W</b> · <b class="num" style="color:var(--sell)">${s.losses} L</b>${s.be ? ` · <b class="num muted">${s.be} BE</b>` : ""}</div><div class="num small" style="color:${rColor(s.net)};font-weight:700">${s.n ? fmtR(s.net) : "—"}</div></div></div>`; };
-  return `<div class="card" style="padding-bottom:6px"><h2 style="margin-bottom:6px">Winst en verlies</h2>${row("Afgelopen 7 dagen", 7)}${row("Afgelopen 30 dagen", 30)}${row("Afgelopen 3 maanden", 91)}</div>`;
+      <div style="text-align:right"><div><b class="num" style="color:var(--buy)">${s.wins} W</b> · <b class="num" style="color:var(--sell)">${s.losses} L</b>${s.be ? ` · <b class="num muted">${s.be} BE</b>` : ""}</div><div class="num small" style="color:${rColor(s.net)};font-weight:700">${s.n ? fmtR(s.net) + " · " + fmtPips(s.netPips) : "—"}</div></div></div>`; };
+  return `<div class="card" style="padding-bottom:6px"><h2 style="margin-bottom:6px">Winst en verlies${S.takenFilter === "genomen" ? " · alleen genomen" : S.takenFilter === "niet" ? " · niet genomen" : ""}</h2>${row("Afgelopen 7 dagen", 7)}${row("Afgelopen 30 dagen", 30)}${row("Afgelopen 3 maanden", 91)}</div>`;
 }
 function glossary() {
   const g = [["R", "Risico-eenheid. 1R is wat je verliest als de stop loss geraakt wordt. +2R = twee keer je risico gewonnen."],
     ["W / L / BE", "Win (winst), Loss (verlies), Break-even (quitte)."],
+    ["Pips", "Prijsverschil tussen entry en exit. Standaard 1 pip = $0,10 bij goud (aan te passen bij Instellingen)."],
+    ["Genomen", "Trades die jij echt hebt geplaatst. Met \"Alleen genomen\" zie je jouw eigen resultaat."],
     ["Win rate", "Hoeveel procent van de trades met winst sloot."],
     ["PF (profit factor)", "Alle winst gedeeld door alle verlies. Boven 1 = winstgevend, 1,5 is goed, 2 is sterk."],
     ["Max drawdown", "De grootste daling van top tot dal, in R. Zoveel had je achter elkaar kunnen verliezen."],
@@ -467,12 +491,13 @@ const resultTxt = (t, style = "") => n(t.result_r) !== null
 const miniBadge = (t) => t.is_mini ? ` <span class="badge b-mini">MINI</span>` : "";
 const copyLvl = (k, v, raw, extra = "") => `<div class="lvl"><div><div class="k">${k}</div><div class="v num" ${extra}>${v}</div></div>${raw ? `<button class="copy" data-copy="${esc(raw)}">Kopieer</button>` : ""}</div>`;
 function tradeRow(t) {
-  return `<a class="item" href="#/trade/${encodeURIComponent(t.trade_id)}">
+  const pp = pipsOf(t);
+  return `<div class="trow"><a class="item" href="#/trade/${encodeURIComponent(t.trade_id)}">
     <span class="side ${t.side === "SELL" ? "b-sell" : "b-buy"}">${esc(t.side || "?")}</span>
     <span class="grow"><span class="row"><b class="num">${px(t.entry)}</b>${statusBadge(t)}</span>
-      <span class="small muted"><span style="color:${esc(stratById(stratOf(t)).color)};font-weight:600">${esc(stratById(stratOf(t)).name)}</span>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${dt(signalTime(t))}${t.taken === true ? " · genomen" : t.taken === false ? " · overgeslagen" : ""}</span></span>
-    ${t.status === "closed" ? resultTxt(t, "min-width:62px;text-align:right") : ""}
-  </a>`;
+      <span class="small muted"><span style="color:${esc(stratById(stratOf(t)).color)};font-weight:600">${esc(stratById(stratOf(t)).name)}</span>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${dt(signalTime(t))}</span></span>
+    ${t.status === "closed" ? `<span class="rescol">${resultTxt(t)}<div class="small num" style="color:${rColor(pp)}">${fmtPips(pp)}</div></span>` : ""}
+  </a>${takeBtn(t)}</div>`;
 }
 
 // ============ VIEWS ============
@@ -544,16 +569,18 @@ function viewVandaag() {
 
 function viewTrades() {
   const f = S.filter, sf = S.stratFilter, all = tradesNow(), days = periodDays();
-  const byStrat = all.filter(t => sf === "alle" ? true : stratOf(t) === sf);
+  const byStrat = applyTaken(all.filter(t => sf === "alle" ? true : stratOf(t) === sf));
   const list = byStrat.filter(t => (f === "alle" ? true : f === "actief" ? t.status !== "closed" : t.status === "closed") && inDays(t, days));
   const ps = stats(list);
   return `<h1>Trades</h1><p class="sub">${S.src === "bt" ? "Backtest-historie" : "Je live trades"} · ${list.length} van ${all.length} getoond</p>
   ${srcSeg()}${liveEmpty()}
   <div class="seg" style="margin-bottom:8px">${[["alle", "Alle strategieën"], ...S.strategies.map(x => [x.id, x.name])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   ${periodSeg()}
+  ${takenSeg()}
   ${wlCard(byStrat)}
   <div class="seg" style="margin-bottom:8px">${[["alle", "Alle"], ["actief", "Actief"], ["gesloten", "Gesloten"]].map(([k, l]) => `<button data-filter="${k}" class="${f === k ? "on" : ""}">${l}</button>`).join("")}</div>
-  ${ps.n ? `<div class="small muted" style="margin:0 2px 8px">Selectie: <b style="color:var(--buy)">${ps.wins} W</b> · <b style="color:var(--sell)">${ps.losses} L</b> · netto <b style="color:${rColor(ps.net)}">${fmtR(ps.net)}</b></div>` : ""}
+  ${ps.n ? `<div class="small muted" style="margin:0 2px 8px">Selectie: <b style="color:var(--buy)">${ps.wins} W</b> · <b style="color:var(--sell)">${ps.losses} L</b> · netto <b style="color:${rColor(ps.net)}">${fmtR(ps.net)}</b> · <b style="color:${rColor(ps.netPips)}">${fmtPips(ps.netPips)}</b></div>` : ""}
+  <div class="small muted" style="margin:0 2px 8px">Tik rechts op <b>Genomen?</b> om aan te geven of je een trade echt hebt genomen.</div>
   <div class="card list">${list.length ? list.map(tradeRow).join("") : `<div class="empty">Geen trades in deze selectie.${S.src === "live" ? "<br>Nieuwe signalen verschijnen hier automatisch." : ""}</div>`}</div>
   ${glossary()}`;
 }
@@ -602,7 +629,8 @@ function viewTrade(id) {
     <div class="step" style="margin-bottom:10px"><span class="stepn ${t.taken != null ? "ok" : ""}">3</span><div class="grow"><h2>Bevestigen</h2><div class="small muted">${t.taken === true ? "Geplaatst ✓" : t.taken === false ? "Overgeslagen" : "Heb je de trade geplaatst?"}</div></div></div>
     <div class="grid2"><button class="btn good" id="btnTaken">Ik heb hem geplaatst</button><button class="btn" id="btnSkip">Overgeslagen</button></div>
   </div>` : `
-  <div class="warn ${(n(t.result_r) ?? n(t.result_pts)) > 0 ? "green" : (n(t.result_r) ?? n(t.result_pts)) < 0 ? "red" : "gold"}" style="margin-bottom:12px">Gesloten op <b class="num">${px(t.exit_price)}</b> · ${esc({ TP2: "TP2 geraakt", PROTECTED: "beschermd gesloten", SL: "stop loss", WIN: "winst", LOSS: "verlies" }[t.result] || t.result || "")} · ${resultTxt(t)}<br><span class="small">${dt(t.closed_at)}</span></div>`}
+  <div class="warn ${(n(t.result_r) ?? n(t.result_pts)) > 0 ? "green" : (n(t.result_r) ?? n(t.result_pts)) < 0 ? "red" : "gold"}" style="margin-bottom:12px">Gesloten op <b class="num">${px(t.exit_price)}</b> · ${esc({ TP2: "TP2 geraakt", PROTECTED: "beschermd gesloten", SL: "stop loss", WIN: "winst", LOSS: "verlies" }[t.result] || t.result || "")} · ${resultTxt(t)} · <b class="num">${fmtPips(pipsOf(t))}</b><br><span class="small">${dt(t.closed_at)}</span></div>
+  <div class="card"><div class="row"><div><h2>Heb je deze trade genomen?</h2><div class="small muted">Telt mee bij "Alleen genomen"${t.bt ? " (bewaard op dit toestel)" : ""}</div></div>${takeBtn(t)}</div></div>`}
 
   <div class="card">
     <h2 style="margin-bottom:10px">Levels</h2>
@@ -692,7 +720,7 @@ function calendar(list) {
 
 function viewDashboard() {
   const f = S.dashFilter, days = periodDays();
-  const stratList = tradesNow().filter(t => f === "alle" ? true : stratOf(t) === f);
+  const stratList = applyTaken(tradesNow().filter(t => f === "alle" ? true : stratOf(t) === f));
   const list = stratList.filter(t => inDays(t, days));
   const s = stats(list);
   const kpi = (k, v, color = "") => `<div class="kpi"><div class="k">${k}</div><div class="v num" style="${color ? "color:" + color : ""}">${v}</div></div>`;
@@ -705,13 +733,14 @@ function viewDashboard() {
   ${srcSeg()}${liveEmpty()}
   <div class="seg" style="margin-bottom:8px">${[["alle", "Alle strategieën"], ...S.strategies.map(x => [x.id, x.name])].map(([k, l]) => `<button data-dash="${esc(k)}" class="${f === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   ${periodSeg()}
+  ${takenSeg()}
   ${wlCard(stratList)}
   <div class="grid2" style="margin-bottom:12px">
     ${kpi("Netto resultaat", s.n ? fmtR(s.net) : "—", rColor(s.net))}
     ${kpi("Win rate (winst %)", s.win === null ? "—" : nl(s.win, 1) + "%")}
     ${kpi("Profit factor (PF)", s.pf === null ? "—" : s.pf === Infinity ? "∞" : nl(s.pf))}
     ${kpi("Max drawdown", s.n ? nl(s.dd) + "R" : "—", s.dd > 0 ? "var(--sell)" : "")}
-    ${kpi("Gem. per trade", s.avg === null ? "—" : fmtR(s.avg), rColor(s.avg))}
+    ${kpi("Netto pips", s.nPips ? fmtPips(s.netPips) : "—", rColor(s.netPips))}
     ${kpi("Signalen / maand", nl(s.perMonth, 2))}
   </div>
   <div class="card"><div class="row" style="margin-bottom:8px"><h2>Equitycurve (R)</h2><span class="small muted">${s.n} gesloten · ${s.wins}W/${s.losses}L${s.be ? "/" + s.be + "BE" : ""}</span></div>${equitySvg(s.curve)}
@@ -875,6 +904,9 @@ function viewMeer() {
       <div class="grid2">${fld("eurusd", "EUR/USD-koers", st.eurusd)}${fld("max_deviation_pct", "Max. afwijking (% risico)", st.max_deviation_pct)}</div>
       <button class="btn primary block" type="submit">Opslaan</button>
     </form></div>
+  <div class="card"><h2 style="margin-bottom:6px">Pips bij goud</h2>
+    <p class="small muted" style="margin:0 0 10px;line-height:1.5">Hoeveel prijsbeweging is 1 pip? Bij de meeste brokers is dat bij XAU/USD $0,10 (3760,00 → 3761,00 = 10 pips). Sommige brokers rekenen $0,01 of $1,00. Kijk wat jouw MetaTrader toont.</p>
+    <div class="seg">${[[0.01, "$0,01"], [0.1, "$0,10 (meestal)"], [1, "$1,00"]].map(([v, l]) => `<button data-pip="${v}" class="${pipSize() === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
   <div class="card"><h2 style="margin-bottom:6px">Koersdata voor de grafiek</h2>
     <p class="small muted" style="margin:0 0 10px">Gratis Twelve Data API key. Wordt alleen op dit toestel bewaard.</p>
     <form id="tdSet" class="grid2" style="align-items:end"><label class="f">API key<input class="in" name="key" value="${esc(tdKey())}" placeholder="niet ingesteld" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" type="submit">Opslaan</button></form></div>
@@ -1232,6 +1264,14 @@ function bind(page, arg) {
   $$("[data-copy]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); copyText(b.dataset.copy, b); }));
   $$("[data-filter]").forEach(b => b.addEventListener("click", () => { S.filter = b.dataset.filter; rerender(); }));
   $$("[data-src]").forEach(b => b.addEventListener("click", () => { S.src = b.dataset.src; S.calMonth = null; S.calDay = null; try { localStorage.setItem("floww-src", S.src); } catch {} rerender(); }));
+  $$("[data-takenf]").forEach(b => b.addEventListener("click", () => { S.takenFilter = b.dataset.takenf; rerender(); }));
+  $$("[data-pip]").forEach(b => b.addEventListener("click", () => { setPipSize(Number(b.dataset.pip)); toast("1 pip = $" + nl(Number(b.dataset.pip))); rerender(); }));
+  $$("[data-take]").forEach(b => b.addEventListener("click", async (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const id = b.dataset.take, t = S.trades.find(x => x.trade_id === id) || btData().find(x => x.trade_id === id); if (!t) return;
+    const cur = takenOf(t), next = cur === true ? false : true;
+    if (await setTaken(t, next)) { toast(next ? "Gemarkeerd als genomen" : "Gemarkeerd als niet genomen"); rerender(); }
+  }));
   $$("[data-period]").forEach(b => b.addEventListener("click", () => { S.period = b.dataset.period; rerender(); }));
   $$("[data-sfgo]").forEach(b => b.addEventListener("click", () => { S.stratFilter = b.dataset.sfgo; S.filter = "alle"; }));
   $$("[data-sf]").forEach(b => b.addEventListener("click", () => { S.stratFilter = b.dataset.sf; rerender(); }));
@@ -1330,9 +1370,9 @@ function bind(page, arg) {
     $$("[data-theme-set]").forEach(b => b.addEventListener("click", () => { setTheme(b.dataset.themeSet); rerender(); }));
     const td = $("#tdSet"); if (td) td.addEventListener("submit", (e) => { e.preventDefault(); setTdKey(String(new FormData(td).get("key") || "").trim()); CH.cache = {}; toast("Datasleutel opgeslagen"); });
     $("#exportCsv").addEventListener("click", () => {
-      const cols = ["trade_id", "strategy", "path", "is_mini", "side", "status", "entry", "sl_initial", "sl_current", "tp1", "tp2", "rr", "opened_at", "tp1_at", "closed_at", "exit_price", "result", "result_r", "result_pts", "taken", "lots", "fill_price", "emotion", "notes"];
+      const cols = ["trade_id", "strategy", "path", "is_mini", "side", "status", "entry", "sl_initial", "sl_current", "tp1", "tp2", "rr", "opened_at", "tp1_at", "closed_at", "exit_price", "result", "result_r", "result_pts", "pips", "taken", "lots", "fill_price", "emotion", "notes"];
       const q = v => { const s = String(v ?? ""); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-      const csv = [cols.join(",")].concat(S.trades.map(t => cols.map(c => q(t[c])).join(","))).join("\n");
+      const csv = [cols.join(",")].concat(S.trades.map(t => cols.map(c => q(c === "pips" ? (pipsOf(t) === null ? "" : Math.round(pipsOf(t))) : t[c])).join(","))).join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "FLOWW_trades.csv"; document.body.appendChild(a); a.click(); a.remove();
     });
     const lo = $("#logout"); if (lo) lo.addEventListener("click", async () => { await sb.auth.signOut(); S.user = null; S.trades = []; location.hash = "#/vandaag"; route(); });
