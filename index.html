@@ -162,14 +162,14 @@ details.fold[open] summary:after{content:"–"}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "4.0";
+const APP_VERSION = "4.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
 const TZ = "Europe/Amsterdam";
 
 // ============ STATE ============
-const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, user: null, updated: null, calc: { side: "BUY", mini: false } };
+const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, src: "live", period: "alles", user: null, updated: null, calc: { side: "BUY", mini: false } };
 const MODES = { manual: "Kopiëren", auto: "Automatisch", off: "Uit" };
 const COLORS = ["#5B4BDB", "#C4A45C", "#17835A", "#C62F3A", "#2F80ED", "#E07A1F", "#8E44AD", "#11A3A3"];
 const DEFAULT_STRATS = [
@@ -225,6 +225,7 @@ const DEFAULT_SETTINGS = { id: 1, account_equity: 10000, account_ccy: "USD", eur
 function getTheme() { try { return localStorage.getItem("floww-theme") || "auto"; } catch { return "auto"; } }
 function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem("floww-theme", t); } catch {} }
 setTheme(getTheme());
+try { const v = localStorage.getItem("floww-src"); if (v === "bt" || v === "live") S.src = v; } catch {}
 
 // ============ HELPERS ============
 const $ = (s, el = document) => el.querySelector(s);
@@ -346,6 +347,52 @@ function demoData() {
   ];
   return [...active, ...DEMO_TRADES.map((t, i) => ({ ...t, strategy: t.is_mini ? "floww-mini" : "floww-main", taken: i % 3 !== 2, emotion: i % 3 === 2 ? "Gemist" : (i % 4 === 1 ? "Twijfel" : "Volgens plan"), fill_price: i % 3 !== 2 ? t.entry + (i % 2 ? 0.3 : -0.2) * dir(t) : null })), ...sr]
     .sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at));
+}
+
+// ---------- Backtest-historie (Python-replica van de TradingView-regels, t/m 7 dec 2026) ----------
+let BT_CACHE = null;
+function btData() {
+  if (BT_CACHE) return BT_CACHE;
+  const SRN = ["sr-omkering", "sr-vlag"], CODE = { "sr-omkering": "OMK", "sr-vlag": "VLAG" }, TFM = { H4: "240", H1: "60", M30: "30" }, RES = { T: "TP2", P: "PROTECTED", S: "SL" };
+  const sr = DEMO_SR.map(([si, tf, d, e, sl, tp1, tp2, x, R, res, o, c], i) => ({ trade_id: "sr_" + i, strategy: SRN[si], path: tf + "_" + CODE[SRN[si]], tf: TFM[tf], is_mini: false, side: d === 1 ? "BUY" : "SELL", status: "closed",
+    entry: e, sl_initial: sl, sl_current: sl, tp1, tp2, rr: Math.round(100 * Math.abs(tp2 - e) / Math.abs(e - sl)) / 100, opened_at: new Date(o * 1000).toISOString(), closed_at: new Date(c * 1000).toISOString(), exit_price: x, result: RES[res], result_r: R }));
+  const fl = DEMO_TRADES.map(t => ({ ...t, strategy: t.is_mini ? "floww-mini" : "floww-main" }));
+  BT_CACHE = [...fl, ...sr].map(t => ({ ...t, trade_id: "bt:" + t.trade_id, bt: true })).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at));
+  return BT_CACHE;
+}
+const tradesNow = () => S.src === "bt" ? btData() : S.trades;
+const PERIODS = [["week", "7 dagen", 7], ["maand", "30 dagen", 30], ["3m", "3 maanden", 91], ["jaar", "12 maanden", 365], ["alles", "Alles", null]];
+const periodDays = () => (PERIODS.find(p => p[0] === S.period) || PERIODS[4])[2];
+const inDays = (t, days) => !days || new Date(t.closed_at || t.opened_at || 0).getTime() >= Date.now() - days * 864e5;
+const srcSeg = () => `<div class="seg" role="group" aria-label="Bron" style="margin-bottom:10px"><button data-src="live" class="${S.src === "live" ? "on" : ""}">Live trades</button><button data-src="bt" class="${S.src === "bt" ? "on" : ""}">Backtest-historie</button></div>
+  ${S.src === "bt" ? `<div class="warn blue small" style="margin-bottom:12px">Backtest-historie: zo zouden de scanners gehandeld hebben op echte XAU/USD-koersen, t/m 7 dec 2026. Dit zijn geen echte trades. Kleine verschillen met de TradingView Strategy Tester zijn mogelijk.</div>` : ""}`;
+const periodSeg = () => `<div class="seg" style="margin-bottom:12px">${PERIODS.map(([k, l]) => `<button data-period="${k}" class="${S.period === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+function wlCard(list) {
+  const row = (label, days) => { const s = stats(list.filter(t => t.status === "closed" && inDays(t, days)));
+    return `<div class="row" style="padding:10px 0;border-top:1px solid var(--line2)"><div><b>${label}</b><div class="small muted">${s.n ? s.n + " gesloten · win rate " + nl(s.win, 0) + "%" : "geen gesloten trades"}</div></div>
+      <div style="text-align:right"><div><b class="num" style="color:var(--buy)">${s.wins} W</b> · <b class="num" style="color:var(--sell)">${s.losses} L</b>${s.be ? ` · <b class="num muted">${s.be} BE</b>` : ""}</div><div class="num small" style="color:${rColor(s.net)};font-weight:700">${s.n ? fmtR(s.net) : "—"}</div></div></div>`; };
+  return `<div class="card" style="padding-bottom:6px"><h2 style="margin-bottom:6px">Winst en verlies</h2>${row("Afgelopen 7 dagen", 7)}${row("Afgelopen 30 dagen", 30)}${row("Afgelopen 3 maanden", 91)}</div>`;
+}
+function glossary() {
+  const g = [["R", "Risico-eenheid. 1R is wat je verliest als de stop loss geraakt wordt. +2R = twee keer je risico gewonnen."],
+    ["W / L / BE", "Win (winst), Loss (verlies), Break-even (quitte)."],
+    ["Win rate", "Hoeveel procent van de trades met winst sloot."],
+    ["PF (profit factor)", "Alle winst gedeeld door alle verlies. Boven 1 = winstgevend, 1,5 is goed, 2 is sterk."],
+    ["Max drawdown", "De grootste daling van top tot dal, in R. Zoveel had je achter elkaar kunnen verliezen."],
+    ["Max verliesreeks", "Het grootste aantal verliezende trades op rij."],
+    ["RR", "Risk/reward: hoeveel R je kunt winnen tot TP2. 1 : 2 = twee keer je risico."],
+    ["TP1 / TP2", "Take profit 1 (halverwege) en 2 (eindpunt). Sluit een candle voorbij TP1, dan gaat de SL naar TP1."],
+    ["SL", "Stop loss: hier stopt de trade met verlies."],
+    ["Beschermd", "De trade sloot via de opgeschoven SL op TP1: winst, maar TP2 niet gehaald."],
+    ["4H / 1H / 30m / 1D", "Timeframe: één candle = 4 uur, 1 uur, 30 minuten of 1 dag."],
+    ["Omkering", "SR Omkering: double top/bottom of head & shoulders. Instap als de prijs door de neklijn breekt."],
+    ["Vlag", "SR Vlag: na een sterke beweging (mast) een rustige pauze (vlag), dan de uitbraak."],
+    ["Golden Zone", "Het FLOWW-instapgebied: 55,9–70,2% terugval van de laatste beweging. Voorbij 78,6% vervalt de setup."]];
+  return `<details class="card" style="padding-top:12px;padding-bottom:12px"><summary style="cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center">Wat betekenen de afkortingen?</summary>
+    <div class="stack small" style="margin-top:10px;line-height:1.45">${g.map(([k, v]) => `<div><b>${k}</b><br><span class="muted">${v}</span></div>`).join("")}</div></details>`;
+}
+function liveEmpty() {
+  return S.src === "live" && !S.trades.some(t => t.status === "closed") ? `<div class="warn gold small" style="margin-bottom:12px">Live trades verschijnen pas vanaf het moment dat je alerts actief zijn. TradingView stuurt geen oude trades. Wil je de geschiedenis zien? <button class="copy" data-src="bt" style="min-height:34px;margin-top:8px;display:block">Bekijk de backtest-historie</button></div>` : "";
 }
 
 async function loadAll() {
@@ -496,16 +543,23 @@ function viewVandaag() {
 }
 
 function viewTrades() {
-  const f = S.filter, sf = S.stratFilter;
-  const list = S.trades.filter(t => (f === "alle" ? true : f === "actief" ? t.status !== "closed" : t.status === "closed") && (sf === "alle" ? true : stratOf(t) === sf));
-  return `<h1>Trades</h1><p class="sub">${S.trades.length} signalen in totaal</p>
+  const f = S.filter, sf = S.stratFilter, all = tradesNow(), days = periodDays();
+  const byStrat = all.filter(t => sf === "alle" ? true : stratOf(t) === sf);
+  const list = byStrat.filter(t => (f === "alle" ? true : f === "actief" ? t.status !== "closed" : t.status === "closed") && inDays(t, days));
+  const ps = stats(list);
+  return `<h1>Trades</h1><p class="sub">${S.src === "bt" ? "Backtest-historie" : "Je live trades"} · ${list.length} van ${all.length} getoond</p>
+  ${srcSeg()}${liveEmpty()}
+  <div class="seg" style="margin-bottom:8px">${[["alle", "Alle strategieën"], ...S.strategies.map(x => [x.id, x.name])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+  ${periodSeg()}
+  ${wlCard(byStrat)}
   <div class="seg" style="margin-bottom:8px">${[["alle", "Alle"], ["actief", "Actief"], ["gesloten", "Gesloten"]].map(([k, l]) => `<button data-filter="${k}" class="${f === k ? "on" : ""}">${l}</button>`).join("")}</div>
-  <div class="seg" style="margin-bottom:12px">${[["alle", "Alle strategieën"], ...S.strategies.map(s => [s.id, s.name])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
-  <div class="card list">${list.length ? list.map(tradeRow).join("") : `<div class="empty">Geen trades in deze selectie.<br>Zodra TradingView een FLOWW-alert stuurt, verschijnt hij hier automatisch.</div>`}</div>`;
+  ${ps.n ? `<div class="small muted" style="margin:0 2px 8px">Selectie: <b style="color:var(--buy)">${ps.wins} W</b> · <b style="color:var(--sell)">${ps.losses} L</b> · netto <b style="color:${rColor(ps.net)}">${fmtR(ps.net)}</b></div>` : ""}
+  <div class="card list">${list.length ? list.map(tradeRow).join("") : `<div class="empty">Geen trades in deze selectie.${S.src === "live" ? "<br>Nieuwe signalen verschijnen hier automatisch." : ""}</div>`}</div>
+  ${glossary()}`;
 }
 
 function viewTrade(id) {
-  const t = S.trades.find(x => x.trade_id === id);
+  const t = S.trades.find(x => x.trade_id === id) || btData().find(x => x.trade_id === id);
   if (!t) return `<a class="back" href="#/trades">‹ Trades</a><div class="empty">Trade niet gevonden.</div>`;
   const closed = t.status === "closed", L = lotsFor(t), slNow = n(t.sl_current) ?? n(t.sl_initial), sig = signalTime(t);
   const stale = !closed && sig && (Date.now() - sig.getTime()) > tfMin(t) * 60000;
@@ -571,7 +625,7 @@ function viewTrade(id) {
     </div>
   </div>
 
-  <div class="card">
+  ${t.bt ? `<div class="warn blue small">Backtest-trade: zo zou de scanner gehandeld hebben. Dit was geen echte trade, dus er is geen journaal.</div>` : `<div class="card">
     <h2 style="margin-bottom:12px">Journaal</h2>
     <form id="journalForm" data-id="${esc(t.trade_id)}" class="stack">
       <div class="grid2">
@@ -583,7 +637,7 @@ function viewTrade(id) {
       <label class="f">Notities<textarea class="in" name="notes" placeholder="Wat zag je, wat voelde je, wat leer je ervan?">${esc(t.notes ?? "")}</textarea></label>
       <button class="btn primary block" type="submit">Journaal opslaan</button>
     </form>
-  </div>`;
+  </div>`}`;
 }
 
 function equitySvg(curve) {
@@ -637,8 +691,9 @@ function calendar(list) {
 }
 
 function viewDashboard() {
-  const f = S.dashFilter;
-  const list = S.trades.filter(t => f === "alle" ? true : stratOf(t) === f);
+  const f = S.dashFilter, days = periodDays();
+  const stratList = tradesNow().filter(t => f === "alle" ? true : stratOf(t) === f);
+  const list = stratList.filter(t => inDays(t, days));
   const s = stats(list);
   const kpi = (k, v, color = "") => `<div class="kpi"><div class="k">${k}</div><div class="v num" style="${color ? "color:" + color : ""}">${v}</div></div>`;
   const byPath = Object.keys(PATHS).map(p => ({ p, s: stats(list.filter(t => t.path === p)) })).filter(x => x.s.n || list.some(t => t.path === x.p));
@@ -647,11 +702,14 @@ function viewDashboard() {
   const avgSlip = slip.length ? slip.reduce((a, b) => a + b, 0) / slip.length : null;
   const emo = closed.filter(t => t.emotion), plan = emo.filter(t => t.emotion === "Volgens plan").length;
   return `<h1>Dashboard</h1><p class="sub">Resultaten van alle signalen, in R (1R = het risico tot de stop loss)</p>
-  <div class="seg" style="margin-bottom:12px">${[["alle", "Alles"], ...S.strategies.map(x => [x.id, x.name])].map(([k, l]) => `<button data-dash="${esc(k)}" class="${f === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+  ${srcSeg()}${liveEmpty()}
+  <div class="seg" style="margin-bottom:8px">${[["alle", "Alle strategieën"], ...S.strategies.map(x => [x.id, x.name])].map(([k, l]) => `<button data-dash="${esc(k)}" class="${f === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+  ${periodSeg()}
+  ${wlCard(stratList)}
   <div class="grid2" style="margin-bottom:12px">
     ${kpi("Netto resultaat", s.n ? fmtR(s.net) : "—", rColor(s.net))}
-    ${kpi("Win rate", s.win === null ? "—" : nl(s.win, 1) + "%")}
-    ${kpi("Profit factor", s.pf === null ? "—" : s.pf === Infinity ? "∞" : nl(s.pf))}
+    ${kpi("Win rate (winst %)", s.win === null ? "—" : nl(s.win, 1) + "%")}
+    ${kpi("Profit factor (PF)", s.pf === null ? "—" : s.pf === Infinity ? "∞" : nl(s.pf))}
     ${kpi("Max drawdown", s.n ? nl(s.dd) + "R" : "—", s.dd > 0 ? "var(--sell)" : "")}
     ${kpi("Gem. per trade", s.avg === null ? "—" : fmtR(s.avg), rColor(s.avg))}
     ${kpi("Signalen / maand", nl(s.perMonth, 2))}
@@ -659,28 +717,29 @@ function viewDashboard() {
   <div class="card"><div class="row" style="margin-bottom:8px"><h2>Equitycurve (R)</h2><span class="small muted">${s.n} gesloten · ${s.wins}W/${s.losses}L${s.be ? "/" + s.be + "BE" : ""}</span></div>${equitySvg(s.curve)}
     <div class="grid3 small" style="margin-top:10px"><div><span class="muted">Gem. winst</span><br><b class="num" style="color:var(--buy)">${s.avgWin === null ? "—" : fmtR(s.avgWin)}</b></div><div><span class="muted">Gem. verlies</span><br><b class="num" style="color:var(--sell)">${s.avgLoss === null ? "—" : fmtR(s.avgLoss)}</b></div><div><span class="muted">Max verliesreeks</span><br><b class="num">${s.maxLoseStreak}</b></div></div>
   </div>
-  <div class="card">${calendar(list)}</div>
+  <div class="card">${calendar(stratList)}</div>
   ${f === "alle" ? compareTable() : ""}
   <div class="card"><h2 style="margin-bottom:6px">Per timeframe</h2>
-    <table class="t"><thead><tr><th>Pad</th><th class="r">Trades</th><th class="r">Win</th><th class="r">PF</th><th class="r">Netto</th></tr></thead><tbody>
+    <table class="t"><thead><tr><th>Pad</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">PF</th><th class="r">Netto</th></tr></thead><tbody>
     ${byPath.length ? byPath.map(({ p, s }) => `<tr><td>${pathName(p)}</td><td class="r">${s.n}</td><td class="r">${s.win === null ? "—" : nl(s.win, 0) + "%"}</td><td class="r">${s.pf === null ? "—" : s.pf === Infinity ? "∞" : nl(s.pf)}</td><td class="r" style="color:${rColor(s.net)}">${s.n ? fmtR(s.net) : "—"}</td></tr>`).join("") : `<tr><td colspan="5" class="muted">Nog geen data</td></tr>`}
     </tbody></table></div>
-  <div class="card"><h2 style="margin-bottom:10px">Plan vs. uitvoering</h2>
+  ${S.src === "bt" ? "" : `<div class="card"><h2 style="margin-bottom:10px">Plan vs. uitvoering</h2>
     <div class="grid3">
       <div><div class="small muted">Genomen</div><b class="num" style="font-size:20px">${decided.length ? taken.length + "/" + decided.length : "—"}</b></div>
       <div><div class="small muted">Gem. slippage</div><b class="num" style="font-size:20px;color:${avgSlip === null ? "var(--mute)" : avgSlip > 0 ? "var(--sell)" : "var(--buy)"}">${avgSlip === null ? "—" : "$" + nl(avgSlip)}</b></div>
       <div><div class="small muted">Volgens plan</div><b class="num" style="font-size:20px">${emo.length ? nl(100 * plan / emo.length, 0) + "%" : "—"}</b></div>
     </div>
-    <p class="small muted" style="margin:10px 0 0">Vul bij elke trade het journaal in (geplaatst, instapprijs, gevoel), dan zie je hier of je de strategie goed uitvoert.</p></div>`;
+    <p class="small muted" style="margin:10px 0 0">Vul bij elke trade het journaal in (geplaatst, instapprijs, gevoel), dan zie je hier of je de strategie goed uitvoert.</p></div>`}
+  ${glossary()}`;
 }
 
 // ---------- Strategieën ----------
-function stratStats(id) { return stats(S.trades.filter(t => stratOf(t) === id)); }
+function stratStats(id) { return stats(tradesNow().filter(t => stratOf(t) === id)); }
 const netTxt = (s) => s.n ? `<span style="color:${rColor(s.net)}">${fmtR(s.net)}</span>` : s.nPts ? `<span style="color:${rColor(s.netPts)}">${s.netPts > 0 ? "+" : ""}${nl(s.netPts)} pt</span>` : `<span class="muted">—</span>`;
 const winTxt = (s) => s.win !== null ? nl(s.win, 0) + "%" : s.winPts !== null ? nl(s.winPts, 0) + "%" : "—";
 function compareTable() {
   return `<div class="card"><h2 style="margin-bottom:6px">Strategieën vergelijken</h2>
-  <div style="overflow-x:auto"><table class="t"><thead><tr><th>Strategie</th><th>Modus</th><th class="r">Trades</th><th class="r">Win</th><th class="r">PF</th><th class="r">Netto</th></tr></thead><tbody>
+  <div style="overflow-x:auto"><table class="t"><thead><tr><th>Strategie</th><th>Modus</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">PF</th><th class="r">Netto</th></tr></thead><tbody>
   ${S.strategies.map(x => { const s = stratStats(x.id); return `<tr><td><a href="#/strategie/${encodeURIComponent(x.id)}" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px"><span class="sdot" style="background:${esc(x.color)}"></span>${esc(x.name)}</a></td><td class="small">${MODES[x.mode] || x.mode}</td><td class="r">${s.n + s.nPts}</td><td class="r">${winTxt(s)}</td><td class="r">${s.pf === null ? "—" : s.pf === Infinity ? "∞" : nl(s.pf)}</td><td class="r">${netTxt(s)}</td></tr>`; }).join("")}
   </tbody></table></div></div>`;
 }
@@ -694,18 +753,18 @@ const modeSeg = (x) => `<div class="seg" role="group" aria-label="Modus ${esc(x.
 const MODE_HELP = { manual: "Je krijgt een melding en zet de trade zelf in MetaTrader (lots, SL en TP kopiëren).", auto: "De app zet de order klaar voor de FLOWW EA in MetaTrader 5. De EA is nog in ontwikkeling: test eerst op demo.", off: "Deze scanner wordt genegeerd: geen meldingen en geen trades." };
 
 const pfTxt = (v) => v === null ? "—" : v === Infinity ? "∞" : nl(v);
-const lastSignal = (id) => S.trades.filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
+const lastSignal = (id) => tradesNow().filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
 const btShort = (info) => info?.bt ? info.bt.map(b => `${b.tf}: PF ${nl(b.pf)} · ${nl(b.pm, 1)}/mnd`).join("  |  ") : "";
 
 function stratCard(x) {
-  const s = stratStats(x.id), info = STRAT_INFO[x.id], act = S.trades.filter(t => stratOf(t) === x.id && t.status !== "closed").length, last = lastSignal(x.id);
+  const s = stratStats(x.id), info = STRAT_INFO[x.id], act = S.trades.filter(t => stratOf(t) === x.id && t.status !== "closed").length, last = S.trades.filter(t => stratOf(t) === x.id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
   return `<div class="card" style="border-left:4px solid ${esc(x.color)}">
     <a href="#/strategie/${encodeURIComponent(x.id)}" style="text-decoration:none;color:inherit;display:block">
       <div class="row"><div class="grow"><b style="font-size:16px">${esc(x.name)}</b>${act ? ` <span class="badge b-open">${act} actief</span>` : ""}${x.mode === "off" ? ` <span class="badge b-closed">Uit</span>` : ""}
         <div class="small muted" style="margin-top:2px">${esc(info ? info.short : (x.description || x.id))}</div></div>${sparkline(s.curve, x.color)}</div>
       ${info ? `<div class="small" style="margin-top:8px"><span class="badge b-closed">${esc(info.tfs)}</span></div>
       <div class="small muted" style="margin-top:6px">Backtest · ${esc(btShort(info))}</div>` : ""}
-      <div class="grid3 small" style="margin:12px 0 8px"><div><span class="muted">Live trades</span><br><b class="num">${s.n + s.nPts}</b></div><div><span class="muted">Win rate</span><br><b class="num">${winTxt(s)}</b></div><div><span class="muted">Netto</span><br><b class="num">${netTxt(s)}</b></div></div>
+      <div class="grid3 small" style="margin:12px 0 8px"><div><span class="muted">${S.src === "bt" ? "Backtest" : "Live"} trades</span><br><b class="num">${s.n + s.nPts}</b></div><div><span class="muted">Win rate</span><br><b class="num">${winTxt(s)}</b></div><div><span class="muted">Netto</span><br><b class="num">${netTxt(s)}</b></div></div>
       <div class="row small"><span class="muted">${last ? "Laatste signaal " + ago(signalTime(last)) : "Nog geen signaal ontvangen"}</span><b style="color:var(--acc)">${last ? "Details ›" : "Uitleg en installeren ›"}</b></div>
     </a>
     <div style="margin-top:12px">${modeSeg(x)}</div>
@@ -714,6 +773,7 @@ function stratCard(x) {
 
 function viewStrategies() {
   return `<h1>Strategieën</h1><p class="sub">Je scanners. Elke scanner zoekt een eigen setup op XAU/USD en stuurt een melding.</p>
+  ${srcSeg()}
   ${S.stratTableMissing ? `<div class="warn red" style="margin-bottom:12px">De strategie-tabel bestaat nog niet in Supabase. Draai eerst <b>02_strategies.sql</b> in de SQL Editor.</div>` : ""}
   ${S.strategies.map(stratCard).join("")}
   ${compareTable()}
@@ -722,7 +782,8 @@ function viewStrategies() {
       <div><b>Kopiëren</b> <span class="muted">· ${MODE_HELP.manual}</span></div>
       <div><b>Automatisch</b> <span class="muted">· ${MODE_HELP.auto}</span></div>
       <div><b>Uit</b> <span class="muted">· ${MODE_HELP.off}</span></div>
-    </div></div>`;
+    </div></div>
+  ${glossary()}`;
 }
 
 function btBlock(b) {
@@ -740,7 +801,7 @@ function btBlock(b) {
 function viewStrategy(id) {
   const x = S.strategies.find(s => s.id === id);
   if (!x) return `<a class="back" href="#/strategieen">‹ Strategieën</a><div class="empty">Strategie niet gevonden.</div>`;
-  const info = STRAT_INFO[id], list = S.trades.filter(t => stratOf(t) === id), s = stats(list), last = lastSignal(id);
+  const info = STRAT_INFO[id], all = tradesNow().filter(t => stratOf(t) === id), list = all.filter(t => inDays(t, periodDays())), s = stats(list), last = S.trades.filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
   const kpi = (k, v, color = "") => `<div class="kpi"><div class="k">${k}</div><div class="v num" style="${color ? "color:" + color : ""}">${v}</div></div>`;
   const pend = S.orders.filter(o => o.strategy === id && o.status === "pending").length;
   const ul = (arr) => `<ul class="rules small">${arr.map(r => `<li>${r}</li>`).join("")}</ul>`;
@@ -769,7 +830,8 @@ function viewStrategy(id) {
     ${info.note ? `<div class="warn blue small" style="margin-top:10px">${esc(info.note)}</div>` : ""}
   </div>` : ""}
 
-  <div class="card"><h2 style="margin-bottom:10px">Live resultaten</h2>
+  ${srcSeg()}${periodSeg()}${wlCard(all)}
+  <div class="card"><h2 style="margin-bottom:10px">${S.src === "bt" ? "Backtest-resultaten" : "Live resultaten"} · ${esc((PERIODS.find(p => p[0] === S.period) || PERIODS[4])[1].toLowerCase())}</h2>
     ${list.length ? `<div class="grid2">
       ${s.n ? kpi("Netto resultaat", fmtR(s.net), rColor(s.net)) : kpi("Netto (punten)", s.nPts ? (s.netPts > 0 ? "+" : "") + nl(s.netPts) : "—", rColor(s.netPts))}
       ${kpi("Win rate", winTxt(s))}
@@ -777,9 +839,9 @@ function viewStrategy(id) {
       ${kpi("Max drawdown", s.n ? nl(s.dd) + "R" : "—", s.dd > 0 ? "var(--sell)" : "")}
       ${kpi("Signalen / maand", nl(s.perMonth, 2))}
       ${kpi("Actief", s.open, s.open ? "var(--acc)" : "")}
-    </div>${s.n > 1 ? `<div style="margin-top:12px">${equitySvg(s.curve)}</div>` : ""}` : `<div class="empty" style="padding:10px 0">Nog geen signalen ontvangen.${info ? " Volg de stappen hieronder om de scanner te installeren." : ""}</div>`}
+    </div>${s.n > 1 ? `<div style="margin-top:12px">${equitySvg(s.curve)}</div>` : ""}` : `<div class="empty" style="padding:10px 0">${S.src === "bt" ? "Geen trades in deze periode." : "Nog geen live signalen in deze periode." + (info && !last ? " Volg de stappen hieronder om de scanner te installeren." : "")}</div>`}
   </div>
-  ${list.length ? `<div class="card list"><h2 style="margin-bottom:6px">Laatste trades</h2>${list.slice(0, 10).map(tradeRow).join("")}${list.length > 10 ? `<a class="btn block" href="#/trades" data-sfgo="${esc(id)}" style="margin-top:10px">Alle ${list.length} trades ›</a>` : ""}</div>` : ""}
+  ${list.length ? `<div class="card list"><h2 style="margin-bottom:6px">Laatste trades</h2>${list.slice(0, 10).map(tradeRow).join("")}${list.length > 10 ? `<a class="btn block" href="#/trades" data-sfgo="${esc(id)}" style="margin-top:10px">Alle ${list.length} trades bekijken ›</a>` : ""}</div>` : ""}
 
   ${info ? `<div class="card"><h2 style="margin-bottom:10px">Installeren in TradingView</h2>
     <div class="stack" style="font-size:14px;line-height:1.5">${info.install.map((st, i) => `<div class="step"><span class="stepn ${last ? "ok" : ""}">${i + 1}</span><span>${st}</span></div>`).join("")}</div>
@@ -887,7 +949,7 @@ function timeLbl(ms, tf, full) {
 function chartTrades(d) {
   if (!d.length) return [];
   const t0 = d[0].t;
-  return S.trades.filter(t => t.opened_at && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off" && (t.status !== "closed" || new Date(t.opened_at).getTime() >= t0));
+  return tradesNow().filter(t => t.opened_at && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off" && (t.status !== "closed" || new Date(t.opened_at).getTime() >= t0));
 }
 let chartRaf = 0;
 function schedule() { cancelAnimationFrame(chartRaf); chartRaf = requestAnimationFrame(drawChart); }
@@ -1108,6 +1170,7 @@ function viewChart() {
   const act = S.trades.filter(t => t.status !== "closed" && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off");
   const moved = CH.view[CH.tf]?.right != null;
   return `<h1>Grafiek</h1><p class="sub">XAU/USD met de signalen van je scanners</p>
+  ${srcSeg()}
   <div class="seg" style="margin-bottom:8px">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now style="margin-left:auto">Naar nu ›</button>` : ""}</div>
   <div class="seg" style="margin-bottom:10px">${[["alle", "Alle signalen"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button data-cs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   ${hasData() ? `<div class="chartbox"><canvas id="chartCanvas" role="img" aria-label="Koersgrafiek XAU/USD met signalen"></canvas><div id="chartMsg" class="chartmsg ${CH.cache[CH.tf] ? "hide" : ""}">Koersen laden…</div></div>
@@ -1168,6 +1231,8 @@ function bindLogin() {
 function bind(page, arg) {
   $$("[data-copy]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); copyText(b.dataset.copy, b); }));
   $$("[data-filter]").forEach(b => b.addEventListener("click", () => { S.filter = b.dataset.filter; rerender(); }));
+  $$("[data-src]").forEach(b => b.addEventListener("click", () => { S.src = b.dataset.src; S.calMonth = null; S.calDay = null; try { localStorage.setItem("floww-src", S.src); } catch {} rerender(); }));
+  $$("[data-period]").forEach(b => b.addEventListener("click", () => { S.period = b.dataset.period; rerender(); }));
   $$("[data-sfgo]").forEach(b => b.addEventListener("click", () => { S.stratFilter = b.dataset.sfgo; S.filter = "alle"; }));
   $$("[data-sf]").forEach(b => b.addEventListener("click", () => { S.stratFilter = b.dataset.sf; rerender(); }));
   $$("[data-mode]").forEach(b => b.addEventListener("click", async () => {
@@ -1199,7 +1264,7 @@ function bind(page, arg) {
   }
 
   if (page === "trade") {
-    const t = S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (!t) return;
+    const t = S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (!t) return; // backtest-trades hebben geen acties
     const inp = $("#nowPrice");
     if (inp) inp.addEventListener("input", () => {
       const p = num(inp.value), out = $("#devOut");
