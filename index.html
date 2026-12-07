@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FLOWW</title>
-<meta name="theme-color" content="#5B4BDB">
+<meta name="theme-color" content="#0D111C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,35 +12,35 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <style>
 :root{
-  --bg:#F4F5F8; --card:#FFFFFF; --card2:#F8F9FB; --line:#E6E8EE; --line2:#EEF0F4; --ink:#1B2030; --ink2:#3A4252; --mute:#6B7280;
-  --acc:#5B4BDB; --accbg:#ECEAFB; --acc-ink:#3D2FB0; --buy:#17835A; --buybg:#E3F5EC; --buy-ink:#0F5E3F; --sell:#C62F3A; --sellbg:#FBE6E8; --sell-ink:#8E1F28;
-  --gold:#8A6A1F; --goldbg:#FBF1D8; --gold-ink:#6B5117; --neutral:#EDEFF4; --shadow:0 1px 2px rgba(16,24,40,.05);
+  --bg:#F3F4F8; --card:#FFFFFF; --card2:#F7F8FB; --line:#E3E6EE; --line2:#EDEFF5; --ink:#141A2B; --ink2:#364055; --mute:#687187;
+  --acc:#A67C1F; --accbg:#F7EDD6; --acc-ink:#7A5A12; --buy:#138A55; --buybg:#E2F5EB; --buy-ink:#0C5E3A; --sell:#D23545; --sellbg:#FCE6E8; --sell-ink:#8F1E2A;
+  --gold:#A67C1F; --goldbg:#F7EDD6; --gold-ink:#7A5A12; --neutral:#ECEEF4; --shadow:0 1px 2px rgba(20,26,43,.06); --brand:#6C5CE7; --onacc:#FFFFFF;
 }
 html[data-theme="dark"]{
-  --bg:#0E1116; --card:#161A21; --card2:#1B2029; --line:#262C36; --line2:#20252E; --ink:#E8EBF0; --ink2:#C3C9D3; --mute:#8E97A4;
-  --acc:#8E82F0; --accbg:#24213F; --acc-ink:#B9B1FF; --buy:#3FBF86; --buybg:#14291F; --buy-ink:#7FE0B3; --sell:#EF6B74; --sellbg:#311A1D; --sell-ink:#FFA9AF;
-  --gold:#D8B460; --goldbg:#2E2713; --gold-ink:#F0D38D; --neutral:#232833; --shadow:none;
+  --bg:#0D111C; --card:#151B2B; --card2:#1B2236; --line:#252D44; --line2:#1E2539; --ink:#ECEFF7; --ink2:#C5CBDB; --mute:#8A93AC;
+  --acc:#E2B65B; --accbg:#2A2515; --acc-ink:#F2D594; --buy:#3DD68C; --buybg:#12291F; --buy-ink:#8BEBBE; --sell:#FF5D6C; --sellbg:#33161C; --sell-ink:#FFB0B8;
+  --gold:#E2B65B; --goldbg:#2A2515; --gold-ink:#F2D594; --neutral:#20283D; --shadow:none; --brand:#7C6CF2; --onacc:#17120A;
 }
 @media (prefers-color-scheme: dark){
   html[data-theme="auto"]{
-    --bg:#0E1116; --card:#161A21; --card2:#1B2029; --line:#262C36; --line2:#20252E; --ink:#E8EBF0; --ink2:#C3C9D3; --mute:#8E97A4;
-    --acc:#8E82F0; --accbg:#24213F; --acc-ink:#B9B1FF; --buy:#3FBF86; --buybg:#14291F; --buy-ink:#7FE0B3; --sell:#EF6B74; --sellbg:#311A1D; --sell-ink:#FFA9AF;
-    --gold:#D8B460; --goldbg:#2E2713; --gold-ink:#F0D38D; --neutral:#232833; --shadow:none;
+    --bg:#0D111C; --card:#151B2B; --card2:#1B2236; --line:#252D44; --line2:#1E2539; --ink:#ECEFF7; --ink2:#C5CBDB; --mute:#8A93AC;
+  --acc:#E2B65B; --accbg:#2A2515; --acc-ink:#F2D594; --buy:#3DD68C; --buybg:#12291F; --buy-ink:#8BEBBE; --sell:#FF5D6C; --sellbg:#33161C; --sell-ink:#FFB0B8;
+  --gold:#E2B65B; --goldbg:#2A2515; --gold-ink:#F2D594; --neutral:#20283D; --shadow:none; --brand:#7C6CF2; --onacc:#17120A;
   }
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
 body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--acc)}
 .wrap{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 24px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1em;font-size:18px}
-.logo{width:30px;height:30px;border-radius:9px;background:#5B4BDB;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:0}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:0}
 .hright{display:flex;align-items:center;gap:8px}
 .pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);white-space:nowrap}
 .pill.live{color:var(--buy);background:var(--buybg);border-color:transparent}
@@ -48,10 +48,10 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .iconbtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink2)}
 .iconbtn svg{width:18px;height:18px}
 .spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-h1{font-size:24px;margin:0 0 4px}
+h1{font-size:26px;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
 .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
 h2{font-size:15px;margin:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
 .muted{color:var(--mute)} .small{font-size:12px} .num{font-variant-numeric:tabular-nums}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .stack{display:flex;flex-direction:column;gap:10px}
@@ -81,7 +81,7 @@ h2{font-size:15px;margin:0}
 .copy{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;min-height:44px;font-size:13px;font-weight:600;color:var(--acc);cursor:pointer;flex:none}
 .copy.done{color:var(--buy);border-color:transparent;background:var(--buybg)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
-.btn.primary{background:#5B4BDB;border-color:#5B4BDB;color:#fff}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .btn.good{background:var(--buy);border-color:var(--buy);color:#fff}
 .btn.block{width:100%}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
@@ -100,9 +100,10 @@ textarea.in{min-height:84px;resize:vertical}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
 nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px;min-height:48px;justify-content:center;font-size:11px;color:var(--mute);text-decoration:none;position:relative}
 nav.bottom a.on{color:var(--acc)}
+nav.bottom a.on svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 45%,transparent))}
 nav.bottom svg{width:22px;height:22px}
 nav.bottom .cnt{position:absolute;top:2px;right:10px;background:var(--sell);color:#fff;font-size:10px;font-weight:700;border-radius:999px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 4px}
-.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:#1B2030;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:#1F2740;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw}
 .hide{display:none!important}
 .empty{text-align:center;padding:24px 10px;color:var(--mute);font-size:14px;line-height:1.5}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--acc);text-decoration:none;font-size:15px;min-height:44px}
@@ -143,6 +144,80 @@ details.fold[open] summary:after{content:"–"}
 .legend{display:flex;gap:10px;align-items:flex-start}.legend .sw{width:22px;height:12px;border-radius:3px;flex:none;margin-top:3px}
 .btblock{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin-top:10px}
 .info-i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--neutral);color:var(--mute);font-size:11px;font-weight:700;margin-left:4px}
+/* ===== FLOWW 5 ===== */
+.kicker{font-size:13px;color:var(--mute);font-weight:600}
+.hb{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 8px;margin-bottom:12px;overflow:hidden}
+.hb:before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;background:var(--acc);border-radius:0 0 2px 2px;opacity:.85}
+.hb-amt{font-size:40px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}
+.hb-delta{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
+.ptabs{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:3px;margin:14px 0 6px}
+.ptabs button{flex:1;border:0;background:transparent;border-radius:9px;min-height:34px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.ptabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .k{font-size:12px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:6px}
+.tile .v{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ringwrap{display:flex;align-items:center;gap:10px}
+.i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:12px;font-weight:800;font-style:italic;font-family:Georgia,serif;cursor:pointer;padding:0;flex:none}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+.sec h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.sec a{font-size:13px;font-weight:700;text-decoration:none}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:0 -16px 12px;padding:0 16px 4px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.sc{scroll-snap-align:start;flex:none;width:200px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit;position:relative;overflow:hidden}
+.sc .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+.sc .nm{font-weight:800;font-size:14px}
+.sc .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:8px}
+.live-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.live-dot.on{background:var(--buy);box-shadow:0 0 0 3px color-mix(in srgb,var(--buy) 25%,transparent)}
+.live-dot.off{background:var(--mute);opacity:.6}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pl{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--ink2)}
+.atrade{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;position:relative;overflow:hidden}
+.atrade:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sidec)}
+.lv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.lv3 div{background:var(--card2);border-radius:10px;padding:8px 10px}
+.lv3 span{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.lv3 b{font-size:15px;font-variant-numeric:tabular-nums}
+.scgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:620px){.scgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.scard .bar{position:absolute;left:0;top:0;right:0;height:3px}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.m3 span{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.m3 b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:4px 0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 12px;font-size:14px;font-weight:700;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer;min-height:44px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.fbar{display:flex;gap:8px;margin-bottom:10px}
+.fbar select{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:40px;padding:0 10px;font-size:13px;font-weight:700;color:var(--ink2)}
+.chipscroll{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 10px;padding:0 16px;scrollbar-width:none}
+.chipscroll::-webkit-scrollbar{display:none}
+.chipscroll button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:36px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chipscroll button.on{background:var(--accbg);border-color:var(--acc);color:var(--acc-ink)}
+.dayhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--mute);padding:14px 2px 6px}
+.srcsw{display:inline-flex;background:var(--card2);border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px;margin-bottom:12px}
+.srcsw button{border:0;background:transparent;border-radius:999px;padding:0 14px;min-height:32px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.srcsw button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.btnote{font-size:12px;color:var(--acc-ink);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:-4px 0 12px;display:flex;gap:8px;align-items:center}
+.coach{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line2)}
+.coach:first-of-type{border-top:0}
+.coach .ic{width:36px;height:36px;border-radius:12px;background:var(--accbg);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.coach .t{font-weight:800;font-size:15px;line-height:1.35}
+.coach .d{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.45}
+.qchips{display:flex;gap:6px;margin-top:8px}
+.qchips button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:36px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2)}
+.qchips button.on{border-color:var(--acc);background:var(--accbg);color:var(--acc-ink)}
+.sheet-bg{position:fixed;inset:0;background:rgba(5,8,15,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:720px;max-height:80vh;overflow:auto;animation:up .18s ease-out}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
+.sheet h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.sheet p{margin:0 0 10px;color:var(--ink2);line-height:1.55;font-size:15px}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -158,24 +233,25 @@ details.fold[open] summary:after{content:"–"}
   <main id="view"></main>
 </div>
 <nav class="bottom hide" id="nav">
-  <a href="#/vandaag" data-t="vandaag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Vandaag<span class="cnt hide" id="cntActive"></span></a>
+  <a href="#/home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home<span class="cnt hide" id="cntActive"></span></a>
+  <a href="#/scanners" data-t="scanners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>Scanners</a>
+  <a href="#/journaal" data-t="journaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><line x1="9" y1="8" x2="15" y2="8"/></svg>Journaal</a>
   <a href="#/grafiek" data-t="grafiek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="20"/><rect x="4" y="8" width="4" height="7" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><rect x="10" y="6" width="4" height="9" rx="1"/><line x1="18" y1="5" x2="18" y2="19"/><rect x="16" y="10" width="4" height="6" rx="1"/></svg>Grafiek</a>
-  <a href="#/trades" data-t="trades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Trades</a>
-  <a href="#/dashboard" data-t="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
-  <a href="#/strategieen" data-t="strategieen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Strategieën</a>
+  <a href="#/coach" data-t="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Coach</a>
 </nav>
+<div id="sheet" class="sheet-bg hide" role="dialog" aria-modal="true"><div class="sheet"><div class="grab"></div><div id="sheetBody"></div><button class="btn block" id="sheetClose" style="margin-top:8px">Sluiten</button></div></div>
 <div id="toast" class="toast hide" role="status" aria-live="polite"></div>
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "4.3";
+const APP_VERSION = "5.0";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
 const TZ = "Europe/Amsterdam";
 
 // ============ STATE ============
-const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, src: "live", period: "alles", takenFilter: "alle", user: null, updated: null, calc: { side: "BUY", mini: false } };
+const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, src: "live", period: "alles", takenFilter: "alle", homeP: "maand", stab: "overzicht", user: null, updated: null, calc: { side: "BUY", mini: false } };
 const MODES = { manual: "Kopiëren", auto: "Automatisch", off: "Uit" };
 const COLORS = ["#5B4BDB", "#C4A45C", "#17835A", "#C62F3A", "#2F80ED", "#E07A1F", "#8E44AD", "#11A3A3"];
 const DEFAULT_STRATS = [
@@ -298,6 +374,9 @@ function stats(list) {
   const ptsList = list.filter(t => t.status === "closed" && n(t.result_r) === null && n(t.result_pts) !== null).map(t => Number(t.result_pts));
   const ptsWins = ptsList.filter(x => x > 0).length, netPts = ptsList.reduce((a, b) => a + b, 0);
   const pipsArr = list.map(pipsOf).filter(v => v !== null), netPips = pipsArr.reduce((a, b) => a + b, 0);
+  const mArr = closed.map(moneyOf).filter(v => v !== null), netMoney = mArr.reduce((a, b) => a + b, 0);
+  const mWins = mArr.filter(v => v > 0), mLoss = mArr.filter(v => v < 0);
+  let mc = 0; const moneyCurve = [0]; closed.forEach(t => { const m = moneyOf(t); if (m !== null) { mc += m; moneyCurve.push(mc); } });
   const times = list.map(t => new Date(t.opened_at || t.updated_at).getTime()).filter(x => !isNaN(x));
   const first = times.length ? Math.min(...times) : null;
   const months = first ? Math.max((Date.now() - first) / (30.44 * 864e5), 1) : 1;
@@ -305,7 +384,8 @@ function stats(list) {
     win: R.length ? 100 * wins.length / R.length : null, pf: gl > 0 ? gw / gl : (gw > 0 ? Infinity : null),
     net: cum, avg: R.length ? cum / R.length : null, avgWin: wins.length ? gw / wins.length : null, avgLoss: losses.length ? -gl / losses.length : null,
     dd, curve, maxLoseStreak, perMonth: list.length / months, open: list.filter(t => t.status !== "closed").length, closed,
-    nPts: ptsList.length, netPts, winPts: ptsList.length ? 100 * ptsWins / ptsList.length : null, nPips: pipsArr.length, netPips };
+    nPts: ptsList.length, netPts, winPts: ptsList.length ? 100 * ptsWins / ptsList.length : null, nPips: pipsArr.length, netPips, netMoney, nMoney: mArr.length, moneyCurve,
+    avgWinM: mWins.length ? mWins.reduce((a, b) => a + b, 0) / mWins.length : null, avgLossM: mLoss.length ? mLoss.reduce((a, b) => a + b, 0) / mLoss.length : null };
 }
 
 // ============ MARKT & NIEUWS ============
@@ -380,6 +460,50 @@ async function setTaken(t, v) {
   if (t.bt) { const m = btTakenMap(); if (v === null) delete m[t.trade_id]; else m[t.trade_id] = v; try { localStorage.setItem("floww-bt-taken", JSON.stringify(m)); } catch {} return true; }
   return saveTrade(t.trade_id, { taken: v });
 }
+function riskPctFor(t) { const st = S.settings || DEFAULT_SETTINGS; return n(stratById(stratOf(t)).risk_pct) ?? (t.is_mini || stratOf(t) === "floww-mini" ? n(st.risk_mini_pct) : n(st.risk_main_pct)) ?? 1; }
+function moneyOf(t) {
+  if (t.status !== "closed") return null;
+  const st = S.settings || DEFAULT_SETTINGS, toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1;
+  const lots = n(t.lots), fill = n(t.fill_price) ?? n(t.entry), x = n(t.exit_price);
+  if (!t.bt && lots && fill !== null && x !== null) return (x - fill) * dir(t) * lots * (n(st.contract_size) || 100) / toUsd;
+  const r = n(t.result_r); if (r === null) return null;
+  return r * (n(st.account_equity) || 0) * riskPctFor(t) / 100;
+}
+const fmtMoney = (v, d = 0) => v === null || v === undefined || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + ccySym() + Math.abs(v).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+const money = (v, d = 0) => ccySym() + Number(v || 0).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+const counts = (t) => S.src === "bt" ? true : takenOf(t) === true;
+const INFO = {
+  saldo: ["Saldo", "Je startsaldo (Instellingen) plus het resultaat van je trades. Live tellen alleen trades mee die je als <b>genomen</b> hebt gemarkeerd. In de backtest zie je een gesimuleerd account dat elke trade had genomen.", "Bedragen komen uit je ingevulde lots. Zonder lots rekent de app met je risico per trade × de R van de trade."],
+  r: ["R (risico-eenheid)", "1R is wat je verliest als de stop loss geraakt wordt. +2R betekent: twee keer je risico gewonnen. Zo kun je trades eerlijk vergelijken, los van je lotgrootte."],
+  winrate: ["Win rate", "Het percentage trades dat met winst sloot. Bij FLOWW is 40–55% normaal, omdat de winnaars groter zijn dan de verliezers."],
+  pf: ["Profit factor", "Alle winst gedeeld door alle verlies. Boven 1 ben je winstgevend, vanaf 1,5 is het goed en vanaf 2 sterk."],
+  pips: ["Pips", "Het prijsverschil tussen entry en exit. Standaard is bij goud 1 pip = $0,10. Je kunt dit aanpassen bij Instellingen."],
+  nieuws: ["Groot nieuws", "Op donderdag en de eerste vrijdag van de maand komen om 14:30 belangrijke Amerikaanse cijfers. Goud beweegt dan wild. Open tussen 13:45 en 16:30 geen nieuwe trades; lopende trades laat je staan."],
+  backtest: ["Backtest-historie", "Zo zouden de scanners gehandeld hebben op echte XAU/USD-koersen, tot en met 7 december 2026. Dit zijn geen echte trades. Kleine verschillen met de TradingView Strategy Tester zijn mogelijk."],
+  genomen: ["Genomen", "Markeer bij elke trade of je hem echt hebt geplaatst. Dan zie je je eigen resultaat los van de signalen."],
+  plaatsen: ["Een signaal plaatsen", "1. Open de trade en vul de huidige prijs uit MetaTrader in.<br>2. Groen? Kopieer lots, SL en TP naar je order.<br>3. Tik op <b>Ik heb hem geplaatst</b>.<br>4. Melding <b>TP1 bevestigd</b>? Zet je SL op het nieuwe niveau."],
+  modes: ["Kopiëren, automatisch of uit", "<b>Kopiëren</b>: je krijgt een melding en zet de trade zelf in MetaTrader.<br><b>Automatisch</b>: de app zet de order klaar voor de FLOWW EA in MetaTrader 5 (in ontwikkeling, eerst demo).<br><b>Uit</b>: de scanner wordt genegeerd."],
+  dd: ["Max drawdown", "De grootste daling van een top naar een dal. Zoveel had je achter elkaar kunnen verliezen voordat het weer beter ging."],
+};
+function infoBtn(k) { return `<button class="i" type="button" data-info="${k}" aria-label="Uitleg ${esc(INFO[k] ? INFO[k][0] : "")}">i</button>`; }
+function openSheet(html) { $("#sheetBody").innerHTML = html; $("#sheet").classList.remove("hide"); }
+function closeSheet() { $("#sheet").classList.add("hide"); }
+const srcSwitch = () => `<div class="srcsw" role="group" aria-label="Bron"><button data-src="live" class="${S.src === "live" ? "on" : ""}">Live</button><button data-src="bt" class="${S.src === "bt" ? "on" : ""}">Backtest</button></div>${S.src === "bt" ? `<div class="btnote">Gesimuleerde historie, geen echte trades ${infoBtn("backtest")}</div>` : ""}`;
+function ringSvg(pct, col) {
+  const r = 18, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct || 0));
+  return `<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="23" cy="23" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c * v / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 23 23)"/></svg>`;
+}
+function curveSvg(curve, h = 120) {
+  if (curve.length < 2) return `<div class="small muted" style="padding:28px 0;text-align:center">Nog geen gesloten trades in deze periode</div>`;
+  const W = 340, min = Math.min(0, ...curve), max = Math.max(0, ...curve), rng = (max - min) || 1;
+  const x = i => i * W / (curve.length - 1), y = v => 6 + (h - 12) * (1 - (v - min) / rng);
+  const pts = curve.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" "), last = curve[curve.length - 1], col = last >= 0 ? "var(--buy)" : "var(--sell)";
+  return `<svg class="chart" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" style="height:${h}px" role="img" aria-label="Verloop van je resultaat">
+    <line x1="0" y1="${y(0)}" x2="${W}" y2="${y(0)}" style="stroke:var(--line)" stroke-dasharray="3 4"/>
+    <polygon points="0,${y(0)} ${pts} ${W},${y(0)}" style="fill:${col};fill-opacity:.12"/>
+    <polyline points="${pts}" fill="none" style="stroke:${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const HOME_P = [["dag", "Vandaag", 1], ["week", "Week", 7], ["maand", "Maand", 30], ["jaar", "Jaar", 365], ["alles", "Alles", null]];
 const applyTaken = (list) => S.takenFilter === "genomen" ? list.filter(t => takenOf(t) === true) : S.takenFilter === "niet" ? list.filter(t => takenOf(t) !== true) : list;
 const takenSeg = () => `<div class="seg" style="margin-bottom:12px">${[["alle", "Alle trades"], ["genomen", "✓ Alleen genomen"], ["niet", "Niet genomen"]].map(([k, l]) => `<button data-takenf="${k}" class="${S.takenFilter === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
 const takeBtn = (t) => { const v = takenOf(t); return `<button type="button" class="take ${v === true ? "yes" : v === false ? "no" : ""}" data-take="${esc(t.trade_id)}" aria-label="Genomen of niet genomen">${v === true ? "✓ Genomen" : v === false ? "✕ Niet" : "Genomen?"}</button>`; };
@@ -511,6 +635,62 @@ function viewLogin() {
   <a class="btn block" href="?demo=1">Bekijk de demo (voorbeelddata)</a>`;
 }
 
+function viewHome() {
+  const now = new Date(), open = marketOpen(now), chg = nextChange(now), news = newsInfo(now), st = S.settings || DEFAULT_SETTINGS;
+  const all = tradesNow(), mine = all.filter(counts), hp = HOME_P.find(p => p[0] === S.homeP) || HOME_P[2];
+  const inP = mine.filter(t => t.status === "closed" && inDays(t, hp[2]));
+  const sAll = stats(mine), sP = stats(inP), eq = n(st.account_equity) || 0, bal = eq + sAll.netMoney;
+  const active = S.trades.filter(t => t.status !== "closed");
+  const last = S.trades.filter(t => t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
+  const greet = (() => { const h = amsParts(now).min / 60; return h < 6 ? "Goedenacht" : h < 12 ? "Goedemorgen" : h < 18 ? "Goedemiddag" : "Goedenavond"; })();
+  const pctTxt = eq ? ((sP.netMoney >= 0 ? "+" : "−") + nl(Math.abs(100 * sP.netMoney / eq), 1) + "%") : "";
+  const scanners = S.strategies.filter(x => x.mode !== "off");
+  return `
+  <div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h1>${greet}</h1><div class="kicker">${now.toLocaleDateString("nl-NL", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })}</div></div>${srcSwitchMini()}</div>
+  ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerd account, geen echte trades ${infoBtn("backtest")}</div>` : ""}
+
+  <section class="hb" aria-label="Saldo">
+    <div class="row"><span class="kicker">${S.src === "bt" ? "Gesimuleerd saldo" : "Saldo"}</span>${infoBtn("saldo")}</div>
+    <div class="hb-amt">${money(bal)}</div>
+    <div class="hb-delta" style="color:${sP.nMoney ? rColor(sP.netMoney) : "var(--mute)"}">${sP.nMoney ? fmtMoney(sP.netMoney) + " <span style='opacity:.8'>(" + pctTxt + ")</span>" : "± " + ccySym() + "0"} <span class="muted" style="font-weight:600">${hp[0] === "alles" ? "totaal" : hp[0] === "dag" ? "vandaag" : "afgelopen " + hp[1].toLowerCase()}</span></div>
+    <div class="ptabs" role="tablist">${HOME_P.map(([k, l]) => `<button role="tab" aria-selected="${S.homeP === k}" data-homep="${k}" class="${S.homeP === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    ${curveSvg(sP.moneyCurve)}
+  </section>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Win rate ${infoBtn("winrate")}</div><div class="ringwrap">${ringSvg(sP.win, "var(--buy)")}<div><div class="v">${sP.win === null ? "—" : nl(sP.win, 0) + "%"}</div><div class="s">${sP.wins}W · ${sP.losses}L</div></div></div></div>
+    <div class="tile"><div class="k">Profit factor ${infoBtn("pf")}</div><div class="v">${pfTxt(sP.pf)}</div><div class="s">${sP.n} trades</div></div>
+    <div class="tile"><div class="k">Resultaat in R ${infoBtn("r")}</div><div class="v" style="color:${rColor(sP.net)}">${sP.n ? fmtR(sP.net) : "—"}</div><div class="s">${fmtPips(sP.nPips ? sP.netPips : null)}</div></div>
+    <div class="tile"><div class="k">Gem. winst / verlies</div><div class="v" style="font-size:17px"><span style="color:var(--buy)">${sP.avgWinM === null ? "—" : fmtMoney(sP.avgWinM)}</span> <span class="muted">/</span> <span style="color:var(--sell)">${sP.avgLossM === null ? "—" : fmtMoney(sP.avgLossM)}</span></div><div class="s">per trade</div></div>
+  </div>
+
+  <div class="pills">
+    <span class="pl"><span class="live-dot ${open ? "on" : "off"}"></span>Markt ${open ? "open" : "dicht"}${chg ? " · " + (open ? "sluit " : "opent ") + chg.toLocaleString("nl-NL", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" }) : ""}</span>
+    <span class="pl" style="${news.active ? "border-color:var(--sell);color:var(--sell)" : news.today ? "border-color:var(--gold);color:var(--gold-ink)" : ""}">${news.active ? "Nieuws nu: niet instappen" : news.today ? "Nieuws vandaag 14:30" : "Nieuws " + news.label}${infoBtn("nieuws")}</span>
+  </div>
+
+  <div class="sec"><h2>${active.length ? "Actieve trades" : "Nu"}</h2>${active.length ? infoBtn("plaatsen") : ""}</div>
+  ${active.length ? active.map(t => { const L = lotsFor(t), b = dir(t) === 1;
+    return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
+      <div class="row"><div class="status">${sideBadge(t)}<b>${esc(stratById(stratOf(t)).name)}</b></div>${statusBadge(t)}</div>
+      <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>Doel (TP2)</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
+      <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${L.lots === null ? "—" : L.lots.toFixed(2) + " lot"}</span><b style="color:var(--acc)">Open ›</b></div>
+      ${t.status === "tp1" ? `<div class="warn gold small" style="margin-top:10px">TP1 bevestigd: zet je SL op <b class="num">${px(t.sl_current)}</b></div>` : ""}</a>`; }).join("")
+  : `<div class="card row" style="padding:14px 16px"><div><b>Wachten op een setup</b><div class="small muted">${last ? "Laatste signaal " + ago(signalTime(last)) : "Nog geen live signaal ontvangen"}</div></div><a class="btn" href="#/grafiek" style="min-height:40px">Grafiek</a></div>`}
+
+  <div class="sec"><h2>Scanners</h2><a href="#/scanners">Alle ›</a></div>
+  <div class="hscroll">${scanners.map(x => { const s = stats(all.filter(t => stratOf(t) === x.id && counts(t) && t.status === "closed" && inDays(t, hp[2]))), lastS = S.trades.filter(t => stratOf(t) === x.id).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0], act = S.trades.some(t => stratOf(t) === x.id && t.status !== "closed");
+    return `<a class="sc" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>
+      <div class="row"><span class="nm">${esc(x.name)}</span><span class="live-dot ${act || lastS ? "on" : "off"}"></span></div>
+      <div class="small muted" style="margin-top:2px">${act ? "Trade actief" : lastS ? "Signaal " + ago(signalTime(lastS)) : "Wacht op eerste signaal"}</div>
+      <div class="v" style="color:${s.nMoney ? rColor(s.netMoney) : "var(--mute)"}">${s.nMoney ? fmtMoney(s.netMoney) : "—"}</div>
+      <div class="small muted">${s.n} trades · ${s.win === null ? "—" : nl(s.win, 0) + "% win"}</div></a>`; }).join("")}</div>
+
+  <div class="sec"><h2>P&amp;L-kalender</h2><a href="#/stats">Statistieken ›</a></div>
+  <div class="card">${calendar(mine)}</div>`;
+}
+function srcSwitchMini() { return `<div class="srcsw" style="margin:0" role="group" aria-label="Bron"><button data-src="live" class="${S.src === "live" ? "on" : ""}">Live</button><button data-src="bt" class="${S.src === "bt" ? "on" : ""}">Backtest</button></div>`; }
+
 function viewVandaag() {
   const now = new Date(), open = marketOpen(now), chg = nextChange(now), news = newsInfo(now);
   const active = S.trades.filter(t => t.status !== "closed");
@@ -567,6 +747,22 @@ function viewVandaag() {
   </div>`;
 }
 
+function viewJournal() {
+  const f = S.filter, sf = S.stratFilter, all = tradesNow(), days = periodDays();
+  const byStrat = applyTaken(all.filter(t => sf === "alle" ? true : stratOf(t) === sf));
+  const list = byStrat.filter(t => (f === "alle" ? true : f === "actief" ? t.status !== "closed" : t.status === "closed") && inDays(t, days));
+  const ps = stats(list), key = (t) => new Date(t.closed_at || t.opened_at).toLocaleDateString("sv-SE", { timeZone: TZ });
+  const groups = []; list.forEach(t => { const k = key(t), g = groups[groups.length - 1]; if (g && g.k === k) g.items.push(t); else groups.push({ k, items: [t] }); });
+  const sel = (name, opts, cur) => `<select data-sel="${name}" aria-label="${name}">${opts.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+  return `<div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h1>Journaal</h1><div class="kicker">${list.length} trades ${infoBtn("genomen")}</div></div>${srcSwitchMini()}</div>
+  ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}${liveEmpty()}
+  <div class="chipscroll">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+  <div class="fbar">${sel("period", PERIODS.map(p => [p[0], p[1]]), S.period)}${sel("taken", [["alle", "Alle trades"], ["genomen", "Genomen"], ["niet", "Niet genomen"]], S.takenFilter)}${sel("status", [["alle", "Alle"], ["actief", "Actief"], ["gesloten", "Gesloten"]], f)}</div>
+  <div class="card" style="padding:12px 16px"><div class="m3" style="margin:0"><div><span>Netto</span><b style="color:${ps.nMoney ? rColor(ps.netMoney) : "var(--mute)"}">${ps.nMoney ? fmtMoney(ps.netMoney) : "—"}</b></div><div><span>Win / verlies</span><b><span style="color:var(--buy)">${ps.wins}</span> / <span style="color:var(--sell)">${ps.losses}</span></b></div><div><span>Pips</span><b style="color:${rColor(ps.netPips)}">${ps.nPips ? fmtPips(ps.netPips).replace(" pips", "") : "—"}</b></div></div></div>
+  ${groups.length ? groups.map(g => { const dm = g.items.map(moneyOf).filter(v => v !== null).reduce((a, b) => a + b, 0), d = new Date(g.k + "T12:00:00");
+    return `<div class="dayhead"><span>${d.toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short", year: d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined })}</span><span style="color:${rColor(dm)}">${g.items.some(t => t.status === "closed") ? fmtMoney(dm) : ""}</span></div>
+      <div class="card list" style="padding:2px 14px;margin-bottom:4px">${g.items.map(tradeRow).join("")}</div>`; }).join("") : `<div class="card empty">Geen trades in deze selectie.${S.src === "live" ? "<br>Nieuwe signalen verschijnen hier automatisch." : ""}</div>`}`;
+}
 function viewTrades() {
   const f = S.filter, sf = S.stratFilter, all = tradesNow(), days = periodDays();
   const byStrat = applyTaken(all.filter(t => sf === "alle" ? true : stratOf(t) === sf));
@@ -690,7 +886,7 @@ function calendar(list) {
   if (!S.calMonth) { const latest = closed.map(t => new Date(t.closed_at)).sort((a, b) => b - a)[0] || new Date(); S.calMonth = { y: latest.getFullYear(), m: latest.getMonth() }; }
   const { y, m } = S.calMonth, first = new Date(y, m, 1), startDow = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
   const key = d => d.toLocaleDateString("sv-SE", { timeZone: TZ });
-  const byDay = {}; closed.forEach(t => { const k = key(new Date(t.closed_at)); (byDay[k] = byDay[k] || []).push(n(t.result_r) ?? 0); });
+  const byDay = {}; closed.forEach(t => { const k = key(new Date(t.closed_at)); (byDay[k] = byDay[k] || []).push(moneyOf(t) ?? 0); });
   const opened = {}; list.forEach(t => { if (t.opened_at) { const k = key(new Date(t.opened_at)); opened[k] = (opened[k] || 0) + 1; } });
   const todayK = key(new Date());
   let cells = ["ma", "di", "wo", "do", "vr", "za", "zo"].map(d => `<div class="h">${d}</div>`).join("");
@@ -699,8 +895,8 @@ function calendar(list) {
   for (let d = 1; d <= days; d++) {
     const k = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, r = byDay[k];
     const sum = r ? r.reduce((a, b) => a + b, 0) : null; if (r) { monthR += sum; monthN += r.length; }
-    const lbl = `${d} ${first.toLocaleDateString("nl-NL", { month: "long" })}${r ? ": " + r.length + " gesloten, " + fmtR(sum) : opened[k] ? ": " + opened[k] + " signaal" : ""}`;
-    cells += `<button type="button" class="d ${r ? (sum >= 0 ? "pos" : "neg") : ""} ${k === todayK ? "today" : ""} ${S.calDay === k ? "sel" : ""}" data-day="${k}" aria-label="${esc(lbl)}"><span>${d}</span>${r ? `<b>${sum > 0 ? "+" : ""}${sum.toFixed(1)}</b>` : opened[k] ? `<i>• ${opened[k]}</i>` : ""}</button>`;
+    const lbl = `${d} ${first.toLocaleDateString("nl-NL", { month: "long" })}${r ? ": " + r.length + " gesloten, " + fmtMoney(sum) : opened[k] ? ": " + opened[k] + " signaal" : ""}`;
+    cells += `<button type="button" class="d ${r ? (sum >= 0 ? "pos" : "neg") : ""} ${k === todayK ? "today" : ""} ${S.calDay === k ? "sel" : ""}" data-day="${k}" aria-label="${esc(lbl)}"><span>${d}</span>${r ? `<b>${Math.abs(sum) >= 1000 ? (sum > 0 ? "+" : "−") + nl(Math.abs(sum) / 1000, 1) + "k" : (sum > 0 ? "+" : sum < 0 ? "−" : "") + Math.round(Math.abs(sum))}</b>` : opened[k] ? `<i>• ${opened[k]}</i>` : ""}</button>`;
   }
   const label = first.toLocaleDateString("nl-NL", { month: "long", year: "numeric" });
   let panel = "";
@@ -712,10 +908,9 @@ function calendar(list) {
   }
   return `<div class="row" style="margin-bottom:10px">
       <button class="iconbtn" data-cal="-1" aria-label="Vorige maand">‹</button>
-      <div style="text-align:center"><b style="text-transform:capitalize">${label}</b><div class="small muted">${monthN ? monthN + " trade" + (monthN > 1 ? "s" : "") + " · " + fmtR(monthR) : "geen gesloten trades"}</div></div>
+      <div style="text-align:center"><b style="text-transform:capitalize">${label}</b><div class="small muted">${monthN ? monthN + " trade" + (monthN > 1 ? "s" : "") + " · " + fmtMoney(monthR) : "geen gesloten trades"}</div></div>
       <button class="iconbtn" data-cal="1" aria-label="Volgende maand">›</button></div>
-    <div class="cal">${cells}</div>
-    <div class="small muted" style="margin-top:8px">Tik op een dag om de trades te zien.</div>${panel}`;
+    <div class="cal">${cells}</div>${panel}`;
 }
 
 function viewDashboard() {
@@ -729,7 +924,7 @@ function viewDashboard() {
   const slip = taken.filter(t => n(t.fill_price) !== null).map(t => (n(t.fill_price) - n(t.entry)) * dir(t));
   const avgSlip = slip.length ? slip.reduce((a, b) => a + b, 0) / slip.length : null;
   const emo = closed.filter(t => t.emotion), plan = emo.filter(t => t.emotion === "Volgens plan").length;
-  return `<h1>Dashboard</h1><p class="sub">Resultaten van alle signalen, in R (1R = het risico tot de stop loss)</p>
+  return `<a class="back" href="#/home">‹ Home</a><h1>Statistieken</h1><p class="sub">Alle cijfers in R en ${ccySym()}</p>
   ${srcSeg()}${liveEmpty()}
   <div class="seg" style="margin-bottom:8px">${[["alle", "Alle strategieën"], ...S.strategies.map(x => [x.id, x.name])].map(([k, l]) => `<button data-dash="${esc(k)}" class="${f === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   ${periodSeg()}
@@ -785,35 +980,26 @@ const pfTxt = (v) => v === null ? "—" : v === Infinity ? "∞" : nl(v);
 const lastSignal = (id) => tradesNow().filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
 const btShort = (info) => info?.bt ? info.bt.map(b => `${b.tf}: PF ${nl(b.pf)} · ${nl(b.pm, 1)}/mnd`).join("  |  ") : "";
 
-function stratCard(x) {
-  const s = stratStats(x.id), info = STRAT_INFO[x.id], act = S.trades.filter(t => stratOf(t) === x.id && t.status !== "closed").length, last = S.trades.filter(t => stratOf(t) === x.id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
-  return `<div class="card" style="border-left:4px solid ${esc(x.color)}">
-    <a href="#/strategie/${encodeURIComponent(x.id)}" style="text-decoration:none;color:inherit;display:block">
-      <div class="row"><div class="grow"><b style="font-size:16px">${esc(x.name)}</b>${act ? ` <span class="badge b-open">${act} actief</span>` : ""}${x.mode === "off" ? ` <span class="badge b-closed">Uit</span>` : ""}
-        <div class="small muted" style="margin-top:2px">${esc(info ? info.short : (x.description || x.id))}</div></div>${sparkline(s.curve, x.color)}</div>
-      ${info ? `<div class="small" style="margin-top:8px"><span class="badge b-closed">${esc(info.tfs)}</span></div>
-      <div class="small muted" style="margin-top:6px">Backtest · ${esc(btShort(info))}</div>` : ""}
-      <div class="grid3 small" style="margin:12px 0 8px"><div><span class="muted">${S.src === "bt" ? "Backtest" : "Live"} trades</span><br><b class="num">${s.n + s.nPts}</b></div><div><span class="muted">Win rate</span><br><b class="num">${winTxt(s)}</b></div><div><span class="muted">Netto</span><br><b class="num">${netTxt(s)}</b></div></div>
-      <div class="row small"><span class="muted">${last ? "Laatste signaal " + ago(signalTime(last)) : "Nog geen signaal ontvangen"}</span><b style="color:var(--acc)">${last ? "Details ›" : "Uitleg en installeren ›"}</b></div>
-    </a>
-    <div style="margin-top:12px">${modeSeg(x)}</div>
-  </div>`;
+const IC = {"coin": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5\"/></svg>", "stop": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M8 3h8l5 5v8l-5 5H8l-5-5V8z\"/><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"/></svg>", "down": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 7 9 13 13 9 21 17\"/><polyline points=\"15 17 21 17 21 11\"/></svg>", "scale": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"/><path d=\"M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0zM8 21h8\"/></svg>", "up": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 17 9 11 13 15 21 7\"/><polyline points=\"15 7 21 7 21 13\"/></svg>", "half": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 1 0 16z\" fill=\"currentColor\"/></svg>"};
+function scannerCard(x, all) {
+  const info = STRAT_INFO[x.id], list = all.filter(t => stratOf(t) === x.id && counts(t)), s = stats(list);
+  const act = S.trades.some(t => stratOf(t) === x.id && t.status !== "closed"), lastS = S.trades.filter(t => stratOf(t) === x.id).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
+  return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>
+    <div class="row" style="align-items:flex-start"><div class="grow"><div class="status" style="gap:8px"><span class="live-dot ${act || lastS ? "on" : "off"}"></span><b style="font-size:17px">${esc(x.name)}</b>${x.mode === "off" ? `<span class="badge b-closed">Uit</span>` : x.mode === "auto" ? `<span class="badge b-open">Auto</span>` : ""}</div>
+      <div class="small muted" style="margin-top:4px">${esc(info ? info.short : (x.description || ""))}</div></div>${sparkline(s.moneyCurve, x.color)}</div>
+    <div class="m3"><div><span>Netto</span><b style="color:${s.nMoney ? rColor(s.netMoney) : "var(--mute)"}">${s.nMoney ? fmtMoney(s.netMoney) : "—"}</b></div><div><span>Win rate</span><b>${winTxt(s)}</b></div><div><span>Profit factor</span><b>${pfTxt(s.pf)}</b></div></div>
+    <div class="row small" style="margin-top:12px"><span class="muted">${info ? esc(info.tfs) : ""}</span><span class="muted">${act ? "Trade actief" : lastS ? "Signaal " + ago(signalTime(lastS)) : "Nog geen live signaal"}</span></div></a>`;
 }
-
-function viewStrategies() {
-  return `<h1>Strategieën</h1><p class="sub">Je scanners. Elke scanner zoekt een eigen setup op XAU/USD en stuurt een melding.</p>
-  ${srcSeg()}
-  ${S.stratTableMissing ? `<div class="warn red" style="margin-bottom:12px">De strategie-tabel bestaat nog niet in Supabase. Draai eerst <b>02_strategies.sql</b> in de SQL Editor.</div>` : ""}
-  ${S.strategies.map(stratCard).join("")}
-  ${compareTable()}
-  <div class="card small" style="line-height:1.55"><b>Wat betekenen de knoppen?</b>
-    <div class="stack" style="margin-top:8px">
-      <div><b>Kopiëren</b> <span class="muted">· ${MODE_HELP.manual}</span></div>
-      <div><b>Automatisch</b> <span class="muted">· ${MODE_HELP.auto}</span></div>
-      <div><b>Uit</b> <span class="muted">· ${MODE_HELP.off}</span></div>
-    </div></div>
-  ${glossary()}`;
+function viewScanners() {
+  const all = tradesNow();
+  return `<div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h1>Scanners</h1><div class="kicker">${S.strategies.filter(x => x.mode !== "off").length} actief op XAU/USD</div></div>${srcSwitchMini()}</div>
+  ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}
+  ${S.stratTableMissing ? `<div class="warn red" style="margin-bottom:12px">De strategie-tabel bestaat nog niet in Supabase. Draai eerst <b>02_strategies.sql</b>.</div>` : ""}
+  <div class="scgrid">${S.strategies.map(x => scannerCard(x, all)).join("")}</div>
+  <div class="sec"><h2>Vergelijken</h2>${infoBtn("pf")}</div>${compareTable()}`;
 }
+function stratCard(x) { return scannerCard(x, tradesNow()); }
+function viewStrategies() { return viewScanners(); }
 
 function btBlock(b) {
   return `<div class="btblock"><div class="row"><b>${esc(b.tf)}</b><span class="small muted">${esc(b.period)}</span></div>
@@ -829,54 +1015,80 @@ function btBlock(b) {
 
 function viewStrategy(id) {
   const x = S.strategies.find(s => s.id === id);
-  if (!x) return `<a class="back" href="#/strategieen">‹ Strategieën</a><div class="empty">Strategie niet gevonden.</div>`;
-  const info = STRAT_INFO[id], all = tradesNow().filter(t => stratOf(t) === id), list = all.filter(t => inDays(t, periodDays())), s = stats(list), last = S.trades.filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
-  const kpi = (k, v, color = "") => `<div class="kpi"><div class="k">${k}</div><div class="v num" style="${color ? "color:" + color : ""}">${v}</div></div>`;
+  if (!x) return `<a class="back" href="#/scanners">‹ Scanners</a><div class="empty">Scanner niet gevonden.</div>`;
+  const info = STRAT_INFO[id], all = tradesNow().filter(t => stratOf(t) === id && counts(t)), s = stats(all);
+  const last = S.trades.filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
   const pend = S.orders.filter(o => o.strategy === id && o.status === "pending").length;
-  const ul = (arr) => `<ul class="rules small">${arr.map(r => `<li>${r}</li>`).join("")}</ul>`;
-  return `<a class="back" href="#/strategieen">‹ Strategieën</a>
-  <div style="margin:2px 0 12px"><h1 style="display:flex;align-items:center;gap:10px"><span class="sdot" style="width:14px;height:14px;background:${esc(x.color)}"></span>${esc(x.name)}</h1>
-    <div class="small muted">${esc(info ? info.short : (x.description || ""))}${info ? " · " + esc(info.tfs) : ""}</div></div>
+  const tabs = [["overzicht", "Overzicht"], ...(info ? [["regels", "Regels"], ["backtest", "Backtest"]] : []), ["trades", "Trades"], ...(info ? [["installeren", "Installeren"]] : [])];
+  const tab = tabs.some(t => t[0] === S.stab) ? S.stab : "overzicht";
+  const ul = (arr) => `<ul class="rules small" style="padding-left:18px;margin:6px 0 0">${arr.map(r => `<li>${r}</li>`).join("")}</ul>`;
+  let body = "";
+  if (tab === "overzicht") body = `
+    <div class="tiles">
+      <div class="tile"><div class="k">Netto ${infoBtn("saldo")}</div><div class="v" style="color:${s.nMoney ? rColor(s.netMoney) : "var(--mute)"}">${s.nMoney ? fmtMoney(s.netMoney) : "—"}</div><div class="s">${s.n ? fmtR(s.net) + " · " + fmtPips(s.netPips) : "geen gesloten trades"}</div></div>
+      <div class="tile"><div class="k">Win rate ${infoBtn("winrate")}</div><div class="ringwrap">${ringSvg(s.win, x.color)}<div><div class="v">${s.win === null ? "—" : nl(s.win, 0) + "%"}</div><div class="s">${s.wins}W · ${s.losses}L</div></div></div></div>
+      <div class="tile"><div class="k">Profit factor ${infoBtn("pf")}</div><div class="v">${pfTxt(s.pf)}</div><div class="s">${nl(s.perMonth, 1)} signalen/mnd</div></div>
+      <div class="tile"><div class="k">Max drawdown ${infoBtn("dd")}</div><div class="v" style="color:${s.dd ? "var(--sell)" : "inherit"}">${s.n ? nl(s.dd, 1) + "R" : "—"}</div><div class="s">verliesreeks max ${s.maxLoseStreak}</div></div>
+    </div>
+    <div class="card">${curveSvg(s.moneyCurve, 140)}</div>
+    <div class="card"><div class="row" style="margin-bottom:10px"><h2>Hoe gebruik je deze scanner?</h2>${infoBtn("modes")}</div>${modeSeg(x)}
+      ${x.mode === "auto" ? `<div class="warn gold small" style="margin-top:10px">Automatisch werkt pas met de FLOWW EA in MetaTrader 5. Test eerst op demo.${pend ? ` ${pend} order(s) klaar.` : ""}</div>` : ""}
+      <form id="stratRisk" class="row" style="margin-top:12px;align-items:end"><label class="f grow">Risico per trade (%)<input class="in num" inputmode="decimal" name="risk_pct" value="${esc(x.risk_pct ?? "")}" placeholder="${x.id === "floww-mini" ? (S.settings?.risk_mini_pct ?? 0.5) : (S.settings?.risk_main_pct ?? 1)} (standaard)"></label><button class="btn" type="submit">Opslaan</button></form></div>`;
+  if (tab === "regels") body = `
+    <div class="card"><div class="status"><span class="badge b-buy">BUY</span><b>Kopen</b></div>${ul(info.buy)}</div>
+    <div class="card"><div class="status"><span class="badge b-sell">SELL</span><b>Verkopen</b></div>${ul(info.sell)}</div>
+    <div class="card"><div class="status"><span class="badge b-closed">WACHT</span><b>Niet instappen als</b></div>${ul(info.wait)}</div>
+    <div class="card"><div class="status"><span class="badge b-tp1">NA ENTRY</span><b>Trade beheren</b></div>${ul(["Sluit een candle voorbij TP1? Dan gaat de SL naar TP1 en is je winst beschermd.", "Laat de trade verder lopen tot TP2 of de stop.", "Markeer de trade als genomen en vul het journaal in."])}</div>`;
+  if (tab === "backtest") body = `${info.bt.map(btBlock).join("")}<div class="small muted" style="margin:12px 2px;line-height:1.5">${esc(info.note || "")} Getest op echte XAU/USD-koersen met dezelfde regels, inclusief slippage. Geen garantie voor de toekomst.</div>`;
+  if (tab === "trades") body = all.length ? `<div class="card list" style="padding:4px 14px">${all.slice(0, 60).map(tradeRow).join("")}</div>${all.length > 60 ? `<a class="btn block" href="#/journaal" data-sfgo="${esc(id)}">Alle ${all.length} trades in het journaal</a>` : ""}` : `<div class="empty">${S.src === "live" ? "Nog geen live trades. Ze verschijnen hier zodra de scanner een signaal stuurt." : "Geen trades."}</div>`;
+  if (tab === "installeren") body = `<div class="card"><div class="stack" style="font-size:14px;line-height:1.5">${info.install.map((st2, i) => `<div class="step"><span class="stepn ${last ? "ok" : ""}">${i + 1}</span><span>${st2}</span></div>`).join("")}</div>${last ? `<div class="warn green small" style="margin-top:12px">Werkt: laatste signaal ${ago(signalTime(last))}.</div>` : ""}</div>`;
+  return `<a class="back" href="#/scanners">‹ Scanners</a>
+  <div class="row" style="align-items:flex-end;margin:2px 0 6px"><div class="grow"><h1 style="display:flex;align-items:center;gap:10px"><span class="sdot" style="width:12px;height:12px;background:${esc(x.color)}"></span>${esc(x.name)}</h1>
+    <div class="kicker">${esc(info ? info.short : (x.description || ""))}${info ? " · " + esc(info.tfs) : ""}</div></div>${srcSwitchMini()}</div>
+  <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${tab === k}" data-stab="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>
+  ${body}
+  ${BUILTIN.includes(id) ? "" : `<button class="btn block" id="delStrat" style="color:var(--sell);margin-top:12px">Scanner verwijderen</button>`}`;
+}
 
-  <div class="card"><h2 style="margin-bottom:10px">Hoe wil je deze scanner gebruiken?</h2>${modeSeg(x)}<div class="small muted" style="margin-top:8px">${MODE_HELP[x.mode] || ""}</div>
-    ${x.mode === "auto" ? `<div class="warn gold" style="margin-top:10px"><b>Let op:</b> automatisch handelen werkt pas met de FLOWW EA in MetaTrader 5. Test eerst op een demo-account.${pend ? ` Er ${pend === 1 ? "staat 1 order" : "staan " + pend + " orders"} klaar.` : ""}</div>` : ""}
-    <form id="stratRisk" class="grid2" style="margin-top:12px;align-items:end">
-      <label class="f">Risico per trade (%)<input class="in num" inputmode="decimal" name="risk_pct" value="${esc(x.risk_pct ?? "")}" placeholder="${x.id === "floww-mini" ? (S.settings?.risk_mini_pct ?? 0.5) : (S.settings?.risk_main_pct ?? 1)} (standaard)"></label>
-      <button class="btn" type="submit">Opslaan</button>
-    </form>
+function calcCard() {
+  const st = S.settings || DEFAULT_SETTINGS, c = S.calc;
+  return `<div class="card"><form id="calcForm" class="stack" onsubmit="return false">
+    <div class="seg"><button type="button" data-cside="BUY" class="${c.side === "BUY" ? "on" : ""}">Buy</button><button type="button" data-cside="SELL" class="${c.side === "SELL" ? "on" : ""}">Sell</button>
+      <button type="button" data-cmini="0" class="${!c.mini ? "on" : ""}">Normaal ${nl(st.risk_main_pct, 2)}%</button><button type="button" data-cmini="1" class="${c.mini ? "on" : ""}">Mini ${nl(st.risk_mini_pct, 2)}%</button></div>
+    <div class="grid2"><label class="f">Entry<input class="in num" inputmode="decimal" name="entry" placeholder="3760.00"></label><label class="f">Stop loss<input class="in num" inputmode="decimal" name="sl" placeholder="3745.00"></label></div>
+    <label class="f">Take profit (optioneel)<input class="in num" inputmode="decimal" name="tp" placeholder="3790.00"></label>
+  </form><div id="calcOut" style="margin-top:12px"></div></div>`;
+}
+function viewCoach() {
+  const st = S.settings || DEFAULT_SETTINGS, eq = n(st.account_equity) || 0, pct = n(st.risk_main_pct) || 1, riskAmt = eq * pct / 100;
+  const active = S.strategies.filter(x => x.mode !== "off" && STRAT_INFO[x.id]);
+  const rows = active.flatMap(x => STRAT_INFO[x.id].bt.map(b => ({ x, b, rp: x.id === "floww-mini" ? (n(x.risk_pct) ?? n(st.risk_mini_pct) ?? pct / 2) : (n(x.risk_pct) ?? pct) })));
+  const sumDDpct = rows.reduce((a, r) => a + r.b.dd * r.rp, 0), sumDDR = rows.reduce((a, r) => a + r.b.dd, 0);
+  const maxStreak = rows.reduce((a, r) => Math.max(a, r.b.streak), 0), tpm = rows.reduce((a, r) => a + r.b.pm, 0);
+  const mR = rows.reduce((a, r) => a + r.b.pm * (r.b.net / r.b.n), 0), mMoney = rows.reduce((a, r) => a + r.b.pm * (r.b.net / r.b.n) * eq * r.rp / 100, 0);
+  const rec = sumDDR ? Math.max(0.1, Math.floor((10 / sumDDR) * 20) / 20) : pct;
+  const L10 = lotCalc({ entry: 1000, sl: 990, pct }), L20 = lotCalc({ entry: 1000, sl: 980, pct });
+  const item = (ic, t, d) => `<div class="coach"><span class="ic">${IC[ic]}</span><div><div class="t">${t}</div><div class="d">${d}</div></div></div>`;
+  return `<h1>Coach</h1><div class="kicker" style="margin-bottom:14px">Risicomanagement op basis van jouw account</div>
+  <div class="card">
+    <div class="grid2"><label class="f">Accountsaldo<input class="in num" inputmode="decimal" id="cEq" value="${esc(eq)}"></label>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Valuta<div class="qchips" style="margin:0">${["EUR", "USD"].map(c => `<button type="button" data-ccy="${c}" class="${st.account_ccy === c ? "on" : ""}" style="min-height:46px">${c === "EUR" ? "€ Euro" : "$ Dollar"}</button>`).join("")}</div></div></div>
+    <div class="f" style="margin-top:12px;font-size:13px;color:var(--ink2)">Risico per trade<div class="qchips">${[0.25, 0.5, 1, 2].map(v => `<button type="button" data-rpct="${v}" class="${pct === v ? "on" : ""}">${nl(v, v < 1 ? 2 : 0)}%</button>`).join("")}</div></div>
   </div>
-
-  ${info ? `<div class="card"><h2 style="margin-bottom:4px">Zo werkt hij</h2>
-    <details class="fold" open><summary>Wanneer kopen (BUY)</summary>${ul(info.buy)}</details>
-    <details class="fold"><summary>Wanneer verkopen (SELL)</summary>${ul(info.sell)}</details>
-    <details class="fold"><summary>Wanneer wachten</summary>${ul(info.wait)}</details>
-    <details class="fold"><summary>Na de entry</summary>${ul(["Sluit een candle voorbij TP1? Dan gaat de SL naar TP1 (winstbescherming). Je krijgt hier een melding van.", "Laat de trade verder lopen tot TP2 of de stop. Niet zelf ingrijpen.", "Vul het journaal in."])}</details>
+  <div class="card" style="padding-top:4px;padding-bottom:4px">
+    ${item("coin", `Per trade riskeer je ${money(riskAmt)}`, `${nl(pct, 2)}% van ${money(eq)}. Bij een stop van $10 is dat <b>${L10.lots === null ? "—" : L10.lots.toFixed(2)} lot</b>, bij $20 <b>${L20.lots === null ? "—" : L20.lots.toFixed(2)} lot</b>. De exacte lots staan bij elk signaal.`)}
+    ${item("stop", `Stop voor vandaag bij −${money(riskAmt * 3)}`, `Dat zijn 3 verliezers (${nl(pct * 3, 1)}%). Weekgrens: −${money(riskAmt * 6)}. Daarna pauze nemen en je journaal doorlopen.`)}
+    ${item("down", `Reken op ${maxStreak || "enkele"} verliezers op rij`, `Dat kwam in de backtest voor. Met jouw risico is dat −${money(riskAmt * maxStreak)} (${nl(pct * maxStreak, 1)}%). Dat hoort erbij; niet het risico verhogen om het terug te halen.`)}
+    ${item("scale", sumDDpct > 10 ? `Je risico is te hoog voor ${active.length} scanners tegelijk` : `Je risico past bij ${active.length} scanners`, `Als alle actieve scanners tegelijk hun grootste dip uit de backtest hebben, sta je op −${nl(sumDDpct, 1)}% (−${money(eq * sumDDpct / 100)}). ${sumDDpct > 10 ? `Advies: maximaal <b>${nl(rec, 2)}% per trade</b>, dan blijft dat onder 10%.` : "Dat blijft onder de 10%: prima."}`)}
+    ${item("half", "FLOWW Mini: halve inzet", `Op 30 minuten zijn de stops kleiner en de spread telt zwaarder. Gebruik voor Mini de helft van je normale risico (${nl((n(st.risk_mini_pct) ?? pct / 2), 2)}%).`)}
+    ${item("up", `±${nl(tpm, 0)} signalen per maand`, `In de backtest leverden je actieve scanners samen gemiddeld ${fmtR(mR)} per maand op, met jouw risico ongeveer ${fmtMoney(mMoney)}. Dit is een gemiddelde uit het verleden: live valt het vaak lager uit en er zitten ook verliesmaanden tussen.`)}
   </div>
-
-  <div class="card"><h2>Backtest</h2>
-    <div class="small muted" style="margin-top:4px;line-height:1.5">Getest op echte XAU/USD-koersen met precies deze regels, inclusief slippage. Resultaten uit het verleden zijn geen garantie.</div>
-    ${info.bt.map(btBlock).join("")}
-    ${info.note ? `<div class="warn blue small" style="margin-top:10px">${esc(info.note)}</div>` : ""}
-  </div>` : ""}
-
-  ${srcSeg()}${periodSeg()}${wlCard(all)}
-  <div class="card"><h2 style="margin-bottom:10px">${S.src === "bt" ? "Backtest-resultaten" : "Live resultaten"} · ${esc((PERIODS.find(p => p[0] === S.period) || PERIODS[4])[1].toLowerCase())}</h2>
-    ${list.length ? `<div class="grid2">
-      ${s.n ? kpi("Netto resultaat", fmtR(s.net), rColor(s.net)) : kpi("Netto (punten)", s.nPts ? (s.netPts > 0 ? "+" : "") + nl(s.netPts) : "—", rColor(s.netPts))}
-      ${kpi("Win rate", winTxt(s))}
-      ${kpi("Profit factor", pfTxt(s.pf))}
-      ${kpi("Max drawdown", s.n ? nl(s.dd) + "R" : "—", s.dd > 0 ? "var(--sell)" : "")}
-      ${kpi("Signalen / maand", nl(s.perMonth, 2))}
-      ${kpi("Actief", s.open, s.open ? "var(--acc)" : "")}
-    </div>${s.n > 1 ? `<div style="margin-top:12px">${equitySvg(s.curve)}</div>` : ""}` : `<div class="empty" style="padding:10px 0">${S.src === "bt" ? "Geen trades in deze periode." : "Nog geen live signalen in deze periode." + (info && !last ? " Volg de stappen hieronder om de scanner te installeren." : "")}</div>`}
-  </div>
-  ${list.length ? `<div class="card list"><h2 style="margin-bottom:6px">Laatste trades</h2>${list.slice(0, 10).map(tradeRow).join("")}${list.length > 10 ? `<a class="btn block" href="#/trades" data-sfgo="${esc(id)}" style="margin-top:10px">Alle ${list.length} trades bekijken ›</a>` : ""}</div>` : ""}
-
-  ${info ? `<div class="card"><h2 style="margin-bottom:10px">Installeren in TradingView</h2>
-    <div class="stack" style="font-size:14px;line-height:1.5">${info.install.map((st, i) => `<div class="step"><span class="stepn ${last ? "ok" : ""}">${i + 1}</span><span>${st}</span></div>`).join("")}</div>
-    ${last ? `<div class="warn green" style="margin-top:12px">Werkt: laatste signaal ${ago(signalTime(last))}.</div>` : ""}
-  </div>` : ""}
-  ${BUILTIN.includes(id) ? "" : `<button class="btn block" id="delStrat" style="color:var(--sell)">Strategie verwijderen</button>`}`;
+  <div class="sec"><h2>Per scanner</h2>${infoBtn("dd")}</div>
+  <div class="card" style="overflow-x:auto"><table class="t"><thead><tr><th>Scanner</th><th class="r">/mnd</th><th class="r">Max dip</th><th class="r">Jouw dip</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td><span class="sdot" style="display:inline-block;background:${esc(r.x.color)};margin-right:6px"></span>${esc(r.x.name.replace("FLOWW ", "").replace("SR ", ""))} <span class="muted small">${esc(r.b.tf)}</span></td><td class="r">${nl(r.b.pm, 1)}</td><td class="r">${nl(r.b.dd, 1)}R</td><td class="r" style="color:var(--sell)">−${money(eq * r.b.dd * r.rp / 100)}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">Geen actieve scanners</td></tr>`}
+  </tbody></table></div>
+  <div class="sec"><h2>Lot-calculator</h2></div>
+  ${calcCard()}`;
 }
 
 function viewTools() {
@@ -1223,27 +1435,30 @@ function viewChart() {
 }
 
 // ============ ROUTER ============
+const ALIAS = { "": "home", vandaag: "home", trades: "journaal", dashboard: "stats", strategieen: "scanners" };
 function route() {
-  const h = location.hash || "#/vandaag";
-  const [, page, arg] = h.split("/");
+  const h = location.hash || "#/home";
+  let [, page, arg] = h.split("/"); page = ALIAS[page ?? ""] ?? page;
   const loggedIn = DEMO || S.user;
   $("#nav").classList.toggle("hide", !loggedIn); $("#refresh").classList.toggle("hide", !loggedIn); $("#gear").classList.toggle("hide", !loggedIn);
   if (page !== "grafiek") clearInterval(CH.timer);
+  closeSheet();
   if (!loggedIn) { $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = page === "trade" ? "trades" : page === "strategie" ? "strategieen" : (page || "vandaag");
-  $("#gear").style.color = page === "meer" || page === "tools" ? "var(--acc)" : "";
+  const tab = { trade: "journaal", strategie: "scanners", stats: "home", tools: "coach" }[page] || page;
+  $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.trades.filter(t => t.status !== "closed").length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
   const v = $("#view");
   if (page === "trade") v.innerHTML = viewTrade(decodeURIComponent(arg || ""));
-  else if (page === "trades") v.innerHTML = viewTrades();
-  else if (page === "dashboard") v.innerHTML = viewDashboard();
+  else if (page === "journaal") v.innerHTML = viewJournal();
+  else if (page === "stats") v.innerHTML = viewDashboard();
   else if (page === "tools") v.innerHTML = viewTools();
-  else if (page === "strategieen") v.innerHTML = viewStrategies();
+  else if (page === "coach") v.innerHTML = viewCoach();
+  else if (page === "scanners") v.innerHTML = viewScanners();
   else if (page === "strategie") v.innerHTML = viewStrategy(decodeURIComponent(arg || ""));
   else if (page === "meer") v.innerHTML = viewMeer();
   else if (page === "grafiek") v.innerHTML = viewChart();
-  else v.innerHTML = viewVandaag();
+  else v.innerHTML = viewHome();
   bind(page, arg);
 }
 function rerender() { const y = window.scrollY; route(); window.scrollTo(0, y); }
@@ -1264,6 +1479,13 @@ function bind(page, arg) {
   $$("[data-copy]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); copyText(b.dataset.copy, b); }));
   $$("[data-filter]").forEach(b => b.addEventListener("click", () => { S.filter = b.dataset.filter; rerender(); }));
   $$("[data-src]").forEach(b => b.addEventListener("click", () => { S.src = b.dataset.src; S.calMonth = null; S.calDay = null; try { localStorage.setItem("floww-src", S.src); } catch {} rerender(); }));
+  $$("[data-info]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const x = INFO[b.dataset.info]; if (x) openSheet(`<h3>${x[0]}</h3>${x.slice(1).map(p => `<p>${p}</p>`).join("")}`); }));
+  $$("[data-homep]").forEach(b => b.addEventListener("click", () => { S.homeP = b.dataset.homep; rerender(); }));
+  $$("[data-stab]").forEach(b => b.addEventListener("click", () => { S.stab = b.dataset.stab; rerender(); }));
+  $$("[data-sel]").forEach(el => el.addEventListener("change", () => { const k = el.dataset.sel, v = el.value; if (k === "period") S.period = v; else if (k === "taken") S.takenFilter = v; else if (k === "status") S.filter = v; rerender(); }));
+  $$("[data-ccy]").forEach(b => b.addEventListener("click", async () => { if (await saveSettings({ account_ccy: b.dataset.ccy })) { toast("Valuta: " + b.dataset.ccy); rerender(); } }));
+  $$("[data-rpct]").forEach(b => b.addEventListener("click", async () => { const v = Number(b.dataset.rpct); if (await saveSettings({ risk_main_pct: v, risk_mini_pct: v / 2 })) { toast("Risico " + nl(v, 2) + "% per trade (Mini " + nl(v / 2, 2) + "%)"); rerender(); } }));
+  const cEq = $("#cEq"); if (cEq) cEq.addEventListener("change", async () => { const v = num(cEq.value); if (v === null || v <= 0) { toast("Vul een positief saldo in."); return; } if (await saveSettings({ account_equity: v })) { toast("Saldo opgeslagen"); rerender(); } });
   $$("[data-takenf]").forEach(b => b.addEventListener("click", () => { S.takenFilter = b.dataset.takenf; rerender(); }));
   $$("[data-pip]").forEach(b => b.addEventListener("click", () => { setPipSize(Number(b.dataset.pip)); toast("1 pip = $" + nl(Number(b.dataset.pip))); rerender(); }));
   $$("[data-take]").forEach(b => b.addEventListener("click", async (e) => {
@@ -1333,7 +1555,7 @@ function bind(page, arg) {
     }
   }
 
-  if (page === "tools") {
+  if (page === "tools" || page === "coach") {
     const f = $("#calcForm");
     const calc = () => {
       const fd = new FormData(f), e = num(fd.get("entry")), s = num(fd.get("sl")), tp = num(fd.get("tp")), out = $("#calcOut"), side = S.calc.side, cs = ccySym();
@@ -1407,7 +1629,10 @@ async function start() {
 }
 $("#refresh").addEventListener("click", () => refresh(true));
 document.addEventListener("visibilitychange", () => { if (!document.hidden && (S.user || DEMO)) refresh(false); });
-setInterval(() => { if (!document.hidden && (S.user || DEMO) && (location.hash || "#/vandaag").startsWith("#/vandaag")) rerender(); }, 60000);
+setInterval(() => { const h = location.hash || "#/home"; if (!document.hidden && (S.user || DEMO) && (h.startsWith("#/home") || h.startsWith("#/vandaag"))) rerender(); }, 60000);
+$("#sheetClose").addEventListener("click", closeSheet);
+$("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") closeSheet(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
 
 (async function init() {
   if (DEMO) { await start(); return; }
