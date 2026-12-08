@@ -222,6 +222,11 @@ details.fold[open] summary:after{content:"–"}
 .linkbtn{background:none;border:0;color:var(--acc);font-weight:600;font-size:13px;padding:10px 0 0;cursor:pointer;min-height:36px}
 
 .hb > *{position:relative;z-index:1}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}.phead h1{margin:0}
+.subtabs{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:4px;margin:0 0 14px}
+.subtabs a{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute);text-decoration:none;min-height:38px;display:flex;align-items:center;justify-content:center}
+.subtabs a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.22),inset 0 -2px 0 var(--acc)}
+.grp{font-size:15px;font-weight:800;color:var(--ink2);margin:22px 4px 8px}
 .m3 b{white-space:nowrap}.m3 b span{display:inline;font-size:inherit;font-weight:inherit}
 .hb-mark{position:absolute!important;z-index:0!important;right:-46px;top:-40px;width:190px;height:190px;opacity:.10;pointer-events:none;transform-style:preserve-3d;animation:float3d 16s ease-in-out infinite alternate}
 @keyframes float3d{0%{transform:perspective(700px) rotateY(-16deg) rotateX(8deg) translateY(0)}100%{transform:perspective(700px) rotateY(16deg) rotateX(-6deg) translateY(8px)}}
@@ -265,7 +270,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 <nav class="bottom hide" id="nav">
   <a href="#/home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home<span class="cnt hide" id="cntActive"></span></a>
   <a href="#/scanners" data-t="scanners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>Scanners</a>
-  <a href="#/journaal" data-t="journaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><line x1="9" y1="8" x2="15" y2="8"/></svg>Journaal</a>
+  <a href="#/journaal" data-t="journaal" aria-label="Trades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><line x1="9" y1="8" x2="15" y2="8"/></svg>Trades</a>
   <a href="#/grafiek" data-t="grafiek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="20"/><rect x="4" y="8" width="4" height="7" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><rect x="10" y="6" width="4" height="9" rx="1"/><line x1="18" y1="5" x2="18" y2="19"/><rect x="16" y="10" width="4" height="6" rx="1"/></svg>Grafiek</a>
   <a href="#/coach" data-t="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Coach</a>
 </nav>
@@ -274,7 +279,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "5.3";
+const APP_VERSION = "5.4";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -604,9 +609,9 @@ async function loadLibrary() {
 function viewLibrary() {
   if (S.lib === null) { loadLibrary().then(() => { if ((location.hash || "").startsWith("#/bibliotheek")) rerender(); }); }
   const files = S.lib || [];
-  return `<a class="back" href="#/coach">‹ Coach</a><h1>Bibliotheek</h1><div class="kicker" style="margin-bottom:14px">Je ebooks, privé opgeslagen. Alleen jij kunt ze openen.</div>
+  return `${phead("Coach", "Je ebooks, privé opgeslagen")}${subtabs(COACH_TABS, "bibliotheek")}
   <label class="btn primary block" style="margin-bottom:12px;cursor:pointer">Ebook toevoegen (PDF of EPUB)<input type="file" id="libUp" accept=".pdf,.epub,application/pdf,application/epub+zip" multiple hidden></label>
-  <div class="card list" style="padding:2px 14px">${S.lib === null ? `<div class="empty">Laden…</div>` : files.length ? files.map(f => `<div class="trow"><a class="item" href="#" data-libopen="${esc(f.name)}"><span class="side" style="background:var(--accbg);color:var(--acc);border-radius:10px">${/\.epub$/i.test(f.name) ? "EPUB" : "PDF"}</span><span class="grow"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name.replace(/\.(pdf|epub)$/i, ""))}</b><span class="small muted">${f.metadata?.size ? nl(f.metadata.size / 1048576, 1) + " MB" : f.demo ? "voorbeeld" : ""}</span></span></a>${f.demo ? "" : `<button class="take" data-libdel="${esc(f.name)}" aria-label="Verwijderen">✕</button>`}</div>`).join("") : `<div class="empty">Nog geen ebooks. Voeg je Forex Academie-boeken toe met de knop hierboven.</div>`}</div>
+  <div class="card list" style="padding:2px 14px">${S.lib === null ? `<div class="empty">Laden…</div>` : files.length ? files.map(f => `<div class="trow"><a class="item" href="#" data-libopen="${esc(f.name)}"><span class="side" style="background:var(--accbg);color:var(--acc);border-radius:10px">${/\.epub$/i.test(f.name) ? "EPUB" : "PDF"}</span><span class="grow"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name.replace(/\.(pdf|epub)$/i, ""))}</b><span class="small muted">${f.metadata?.size ? nl(f.metadata.size / 1048576, 1) + " MB" : f.demo ? "voorbeeld" : ""}</span></span></a>${f.demo ? "" : `<button class="take" data-libdel="${esc(f.name)}" aria-label="Verwijderen">✕</button>`}</div>`).join("") : `<div class="empty" style="line-height:1.55"><b style="color:var(--ink)">Nog geen boeken in de app</b><br>Sla je Forex Academie-PDF's op in de Bestanden-app en tik hierboven op <b>Ebook toevoegen</b>. Je kunt er meerdere tegelijk kiezen.</div>`}</div>
   <p class="small muted" style="margin:10px 2px;line-height:1.5">Bestanden staan in je eigen Supabase-opslag (niet op GitHub), alleen bereikbaar als je bent ingelogd.</p>`;
 }
 
@@ -823,6 +828,11 @@ function viewManual(id) {
     ${isNew ? "" : `<button class="btn block" type="button" id="manDel" style="color:var(--sell)">Trade verwijderen</button>`}
   </form>`;
 }
+// ---------- vaste paginakop en sub-tabbladen ----------
+const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}</h1>${sub ? `<div class="kicker">${sub}</div>` : ""}</div>${right}</div>`;
+const subtabs = (items, cur) => `<nav class="subtabs" aria-label="Onderdelen">${items.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
+const TRADE_TABS = [["journaal", "Journaal"], ["stats", "Statistieken"]];
+const COACH_TABS = [["coach", "Risico"], ["tools", "Calculator"], ["bibliotheek", "Boeken"]];
 const JTAGS = ["A+ setup", "Volgens plan", "Te vroeg in", "Te laat in", "FOMO", "Nieuws", "SL te krap", "Te vroeg dicht", "Spread", "Overtrading"];
 const HOME_P = [["dag", "Vandaag", 1], ["week", "Week", 7], ["maand", "Maand", 30], ["jaar", "Jaar", 365], ["alles", "Alles", null]];
 const applyTaken = (list) => S.takenFilter === "genomen" ? list.filter(t => takenOf(t) === true) : S.takenFilter === "niet" ? list.filter(t => takenOf(t) !== true) : list;
@@ -1088,7 +1098,7 @@ function viewJournal() {
   const ps = stats(list), key = (t) => new Date(t.closed_at || t.opened_at).toLocaleDateString("sv-SE", { timeZone: TZ });
   const groups = []; list.forEach(t => { const k = key(t), g = groups[groups.length - 1]; if (g && g.k === k) g.items.push(t); else groups.push({ k, items: [t] }); });
   const sel = (name, opts, cur) => `<select data-sel="${name}" aria-label="${name}">${opts.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select>`;
-  return `<div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h1>Journaal</h1><div class="kicker">${list.length} trades ${infoBtn("genomen")}</div></div>${srcSwitchMini()}</div>
+  return `${phead("Trades", `${list.length} trades ${infoBtn("genomen")}`, srcSwitchMini())}${subtabs(TRADE_TABS, "journaal")}
   ${S.src === "live" ? `<a class="btn primary block fab" href="#/eigen-trade" style="margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Eigen trade toevoegen</a>` : ""}
   ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}${liveEmpty()}
   <div class="chipscroll">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name]), ...(S.src === "live" && S.trades.some(t => stratOf(t) === "eigen") ? [["eigen", "Eigen trades"]] : [])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
@@ -1269,11 +1279,10 @@ function viewDashboard() {
   const slip = taken.filter(t => n(t.fill_price) !== null).map(t => (n(t.fill_price) - n(t.entry)) * dir(t));
   const avgSlip = slip.length ? slip.reduce((a, b) => a + b, 0) / slip.length : null;
   const emo = closed.filter(t => t.emotion), plan = emo.filter(t => t.emotion === "Volgens plan").length;
-  return `<a class="back" href="#/home">‹ Home</a><h1>Statistieken</h1><p class="sub">Alle cijfers in R en ${ccySym()}</p>
-  ${srcSeg()}${liveEmpty()}
-  <div class="seg" style="margin-bottom:8px">${[["alle", "Alle strategieën"], ...S.strategies.map(x => [x.id, x.name])].map(([k, l]) => `<button data-dash="${esc(k)}" class="${f === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
-  ${periodSeg()}
-  ${takenSeg()}
+  return `${phead("Trades", "Alle cijfers in R en " + ccySym(), srcSwitchMini())}${subtabs(TRADE_TABS, "stats")}
+  ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}${liveEmpty()}
+  <div class="chipscroll">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name]), ...(S.src === "live" && S.trades.some(t => stratOf(t) === "eigen") ? [["eigen", "Eigen trades"]] : [])].map(([k, l]) => `<button data-dash="${esc(k)}" class="${f === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+  <div class="fbar" style="grid-template-columns:1fr 1fr">${[["period", PERIODS.map(p => [p[0], p[1]]), S.period], ["taken", [["alle", "Alle trades"], ["genomen", "Genomen"], ["niet", "Niet genomen"]], S.takenFilter]].map(([name, opts, cur]) => `<select data-sel="${name}" aria-label="${name}">${opts.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select>`).join("")}</div>
   ${wlCard(stratList)}
   <div class="grid2" style="margin-bottom:12px">
     ${kpi("Netto resultaat", s.n ? fmtR(s.net) : "—", rColor(s.net))}
@@ -1337,7 +1346,7 @@ function scannerCard(x, all) {
 }
 function viewScanners() {
   const all = tradesNow();
-  return `<div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h1>Scanners</h1><div class="kicker">${S.strategies.filter(x => x.mode !== "off").length} actief op XAU/USD</div></div>${srcSwitchMini()}</div>
+  return `${phead("Scanners", `${S.strategies.filter(x => x.mode !== "off").length} actief op XAU/USD`, srcSwitchMini())}
   ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}
   ${S.stratTableMissing ? `<div class="warn red" style="margin-bottom:12px">De strategie-tabel bestaat nog niet in Supabase. Draai eerst <b>02_strategies.sql</b>.</div>` : ""}
   <div class="scgrid">${S.strategies.map(x => scannerCard(x, all)).join("")}</div>
@@ -1414,7 +1423,7 @@ function viewCoach() {
   const rec = sumDDR ? Math.max(0.1, Math.floor((10 / sumDDR) * 20) / 20) : pct;
   const L10 = lotCalc({ entry: 1000, sl: 990, pct }), L20 = lotCalc({ entry: 1000, sl: 980, pct });
   const item = (ic, t, d) => `<div class="coach"><span class="ic">${IC[ic]}</span><div><div class="t">${t}</div><div class="d">${d}</div></div></div>`;
-  return `<div class="row" style="align-items:flex-end;margin-bottom:14px"><div><h1>Coach</h1><div class="kicker">Risicomanagement op basis van jouw account</div></div><a class="btn" href="#/bibliotheek" style="min-height:40px">Bibliotheek</a></div>
+  return `${phead("Coach", "Risicomanagement op basis van " + (activeAcc() ? esc(activeAcc().name) : "jouw account"))}${subtabs(COACH_TABS, "coach")}
   <div class="card">
     <div class="grid2"><label class="f">Accountgrootte<input class="in num" inputmode="decimal" id="cEq" value="${esc(eq)}"></label>
       <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Valuta<div class="qchips" style="margin:0">${["EUR", "USD"].map(c => `<button type="button" data-ccy="${c}" class="${st.account_ccy === c ? "on" : ""}" style="min-height:46px">${c === "EUR" ? "€ Euro" : "$ Dollar"}</button>`).join("")}</div></div></div>
@@ -1440,7 +1449,7 @@ function viewCoach() {
 
 function viewTools() {
   const st = ST(), c = S.calc;
-  return `<h1>Calculator</h1><p class="sub">Lots en risico voor XAU/USD</p>
+  return `${phead("Coach", "Lots en risico voor XAU/USD")}${subtabs(COACH_TABS, "tools")}
   <div class="card"><form id="calcForm" class="stack" onsubmit="return false">
     <div class="seg"><button type="button" data-cside="BUY" class="${c.side === "BUY" ? "on" : ""}">Buy</button><button type="button" data-cside="SELL" class="${c.side === "SELL" ? "on" : ""}">Sell</button>
       <button type="button" data-cmini="0" class="${!c.mini ? "on" : ""}">Main ${nl(st.risk_main_pct, 1)}%</button><button type="button" data-cmini="1" class="${c.mini ? "on" : ""}">Mini ${nl(st.risk_mini_pct, 1)}%</button></div>
@@ -1453,8 +1462,8 @@ function viewTools() {
 function viewMeer() {
   const st = ST(), th = getTheme();
   const fld = (k, l, v) => `<label class="f">${l}<input class="in num" inputmode="decimal" name="${k}" value="${esc(v)}"></label>`;
-  return `<h1>Instellingen</h1><p class="sub">Calculator, account, koersdata, regels en export</p>
-  <a class="btn block" href="#/tools" style="margin-bottom:12px">Lot-calculator openen</a>
+  return `${phead("Instellingen", "Accounts, verbindingen en app")}
+  <div class="grp" style="margin-top:4px">Trading</div>
   <a class="card" href="#/accounts" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Accounts</h2><div class="small muted" style="margin-top:2px">${S.accounts.length ? S.accounts.map(a => esc(a.name)).join(" · ") : "Nog geen account"}</div></div><b style="color:var(--acc)">Beheren ›</b></div></a>
   <div class="card"><h2 style="margin-bottom:12px">Risico & broker</h2>
     <form id="setForm" class="stack">
@@ -1463,6 +1472,10 @@ function viewMeer() {
       <div class="grid2">${fld("eurusd", "EUR/USD-koers", st.eurusd)}${fld("max_deviation_pct", "Max. afwijking (% risico)", st.max_deviation_pct)}</div>
       <button class="btn primary block" type="submit">Opslaan</button>
     </form></div>
+  <div class="card"><h2 style="margin-bottom:6px">Pips bij goud</h2>
+    <p class="small muted" style="margin:0 0 10px;line-height:1.5">Hoeveel prijsbeweging is 1 pip? Bij de meeste brokers is dat bij XAU/USD $0,10 (3760,00 → 3761,00 = 10 pips). Sommige brokers rekenen $0,01 of $1,00. Kijk wat jouw MetaTrader toont.</p>
+    <div class="seg">${[[0.01, "$0,01"], [0.1, "$0,10 (meestal)"], [1, "$1,00"]].map(([v, l]) => `<button data-pip="${v}" class="${pipSize() === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
+  <div class="grp">Verbindingen</div>
   ${pushCard(false)}
   <div class="card"><h2 style="margin-bottom:8px">Verbinding met TradingView</h2>
     ${S.wlog.length ? `<div class="stack small">${S.wlog.slice(0, 6).map(w => `<div class="row" style="align-items:flex-start"><span class="status" style="gap:8px;align-items:flex-start"><span class="live-dot ${w.status === 200 ? "on" : "off"}" style="${w.status === 200 ? "" : "background:var(--sell);opacity:1"};margin-top:5px"></span><span>${esc(w.info || "")}</span></span><span class="muted" style="white-space:nowrap">${ago(new Date(w.received_at))}</span></div>`).join("")}</div>` : `<div class="small muted">Nog geen alerts ontvangen sinds de nieuwe webhook. Zodra TradingView een alert stuurt, zie je hier of hij goed is aangekomen.</div>`}
@@ -1472,13 +1485,10 @@ function viewMeer() {
       <button class="btn primary block" id="whCopy" style="margin-top:8px" ${S.whUrl ? "" : "disabled"}>Kopieer webhook-URL</button>
     </div>
   </div>
-  <a class="btn block" href="#/bibliotheek" style="margin-bottom:12px">Bibliotheek (ebooks)</a>
-  <div class="card"><h2 style="margin-bottom:6px">Pips bij goud</h2>
-    <p class="small muted" style="margin:0 0 10px;line-height:1.5">Hoeveel prijsbeweging is 1 pip? Bij de meeste brokers is dat bij XAU/USD $0,10 (3760,00 → 3761,00 = 10 pips). Sommige brokers rekenen $0,01 of $1,00. Kijk wat jouw MetaTrader toont.</p>
-    <div class="seg">${[[0.01, "$0,01"], [0.1, "$0,10 (meestal)"], [1, "$1,00"]].map(([v, l]) => `<button data-pip="${v}" class="${pipSize() === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
   <div class="card"><h2 style="margin-bottom:6px">Koersdata voor de grafiek</h2>
     <p class="small muted" style="margin:0 0 10px">Gratis Twelve Data API key. Wordt veilig in je eigen account bewaard, ook voor je andere toestellen.</p>
     <form id="tdSet" class="grid2" style="align-items:end"><label class="f">API key<input class="in" name="key" value="${esc(tdKey())}" placeholder="niet ingesteld" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" type="submit">Opslaan</button></form></div>
+  <div class="grp">App</div>
   <div class="card"><h2 style="margin-bottom:10px">Weergave</h2>
     <div class="seg">${[["auto", "Automatisch"], ["light", "Licht"], ["dark", "Donker"]].map(([k, l]) => `<button data-theme-set="${k}" class="${th === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
   <div class="card"><h2>FLOWW-regels</h2><p class="small muted" style="margin:4px 0 0">De regels van de andere scanners staan bij <a href="#/strategieen">Strategieën</a>.</p>
@@ -1770,7 +1780,7 @@ function keyCard() {
 function viewChart() {
   const act = S.trades.filter(t => t.status !== "closed" && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off");
   const moved = CH.view[CH.tf]?.right != null;
-  return `<h1>Grafiek</h1><p class="sub">XAU/USD met de signalen van je scanners</p>
+  return `${phead("Grafiek", "XAU/USD met de signalen van je scanners")}
   ${srcSeg()}
   <div class="seg" style="margin-bottom:8px">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now style="margin-left:auto">Naar nu ›</button>` : ""}</div>
   <div class="seg" style="margin-bottom:10px">${[["alle", "Alle signalen"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button data-cs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
@@ -1801,7 +1811,7 @@ function route() {
   if (page !== "grafiek") clearInterval(CH.timer);
   closeSheet();
   if (!loggedIn) { $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = { trade: "journaal", strategie: "scanners", stats: "home", tools: "coach", bibliotheek: "coach", accounts: "meer", account: "meer", "eigen-trade": "journaal" }[page] || page;
+  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "coach", bibliotheek: "coach", accounts: "meer", account: "meer", "eigen-trade": "journaal" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.trades.filter(t => t.status !== "closed").length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
