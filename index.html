@@ -222,6 +222,7 @@ body.onhome .pxtop{display:none}
 #privBtn.on{color:var(--acc)}
 .gh-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.gh-bell{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:flex;align-items:center;justify-content:center}.gh-bell svg{width:19px;height:19px}
 .gh-bell i{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--acc);color:#fff;font-size:10.5px;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.allv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.allv button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 11px;font:inherit}.allv button b{font-variant-numeric:tabular-nums;font-size:14px}.allv button span{font-size:11.5px;color:var(--mute);line-height:1.25}.allv button:active{border-color:var(--acc)}
 .alrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}.alrow:first-child{border-top:0}.alrow.done{opacity:.55}.alicon{width:30px;height:30px;border-radius:10px;background:var(--accbg);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:12px}
 .sess{border-radius:18px;padding:13px 16px;margin-bottom:12px;border:1px solid var(--line);background:var(--card)}
 .sess-r{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--ink2);font-weight:600}
@@ -409,7 +410,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "6.6";
+const APP_VERSION = "6.7";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -987,36 +988,71 @@ function checkAlarms(p) {
     if (a.triggered_at || a._fired) continue; const t = n(a.price);
     if ((a.direction === "above" && p >= t) || (a.direction === "below" && p <= t)) {
       a._fired = true; a.triggered_at = new Date().toISOString(); a.triggered_price = p;
-      toast(`Prijsalarm: goud ${a.direction === "above" ? "boven" : "onder"} ${nl(t)} (nu ${nl(p)})`);
+      toast(`🔔 ${a.note || "Prijsalarm"}: goud op ${nl(p)}`);
       if (!DEMO) sb.from("floww_price_alerts").update({ triggered_at: a.triggered_at, triggered_price: p }).eq("id", a.id).is("triggered_at", null).then(() => {});
     }
   }
 }
+function alarmLevels() {             // kant-en-klare niveaus: trades, Fibonacci, ronde getallen
+  const p = PX.p, out = []; if (!p) return out;
+  for (const t of S.trades.filter(t => t.status !== "closed")) {
+    const nm = stratById(stratOf(t)).name;
+    if (n(t.tp1) !== null && t.status !== "tp1") out.push([n(t.tp1), `TP1 ${nm}`]);
+    if (n(t.tp2) !== null) out.push([n(t.tp2), `TP2 ${nm}`]);
+    const sl = n(t.sl_current) ?? n(t.sl_initial); if (sl !== null) out.push([sl, `SL ${nm}`]);
+  }
+  for (const tf of ["240", "60"]) { const c = CH.cache[tf]; if (!c || !c.data.length) continue; const f = c.fib === undefined ? (c.fib = fibSetup(c.data)) : c.fib;
+    if (f && !f.invalid) { const lab = tf === "240" ? "4H" : "1H"; out.push([f.lvl(0.559), `Golden Zone ${lab} begin`], [f.lvl(0.618), `61,8% ${lab}`], [f.lvl(0.702), `Golden Zone ${lab} eind`]); break; } }
+  const step = 25, r0 = Math.round(p / step) * step; [r0 - step, r0, r0 + step].filter(v => Math.abs(v - p) > 1).forEach(v => out.push([v, `Rond getal ${nl(v, 0)}`]));
+  return out.filter(([v]) => isFinite(v) && Math.abs(v - p) > 0.3).sort((x, y) => Math.abs(x[0] - p) - Math.abs(y[0] - p)).slice(0, 8);
+}
 function alarmList() {
   const act = (S.alerts || []).filter(a => !a.triggered_at), done = (S.alerts || []).filter(a => a.triggered_at).slice(0, 5);
-  const row = (a, on) => `<div class="alrow ${on ? "" : "done"}"><span class="alicon">${a.direction === "above" ? "▲" : "▼"}</span><div style="flex:1"><b>${nl(n(a.price))}</b><div class="small muted">${on ? (a.direction === "above" ? "melding als goud stijgt tot" : "melding als goud daalt tot") + " deze prijs" : "afgegaan " + new Date(a.triggered_at).toLocaleString("nl-NL", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" })}${a.note ? " · " + esc(a.note) : ""}</div></div><button class="btn" type="button" data-aldel="${a.id}" style="min-height:36px;padding:0 12px">${on ? "Verwijder" : "Wis"}</button></div>`;
+  const row = (a, on) => `<div class="alrow ${on ? "" : "done"}"><span class="alicon">${a.direction === "above" ? "▲" : "▼"}</span>
+    <div style="flex:1;min-width:0"><b>${esc(a.note || "Prijsalarm")}</b><div class="small muted">${a.direction === "above" ? "stijgt tot" : "daalt tot"} <b class="num" style="color:var(--ink)">${nl(n(a.price))}</b>${on ? (PX.p ? ` · nog $${nl(Math.abs(n(a.price) - PX.p))}` : "") : " · afgegaan " + new Date(a.triggered_at).toLocaleString("nl-NL", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" })}</div></div>
+    <button class="btn" type="button" data-aledit="${a.id}" style="min-height:36px;padding:0 11px">${on ? "Wijzig" : "Opnieuw"}</button><button class="btn" type="button" data-aldel="${a.id}" aria-label="Verwijder" style="min-height:36px;padding:0 11px">✕</button></div>`;
   return (act.length ? act.map(a => row(a, true)).join("") : `<p class="small muted" style="margin:6px 0">Nog geen actief alarm.</p>`) + (done.length ? `<div class="small muted" style="margin:12px 0 2px;font-weight:700">Eerder afgegaan</div>` + done.map(a => row(a, false)).join("") : "");
 }
+function paintBell() { const b = $("#alarmBtn"); if (!b) return; const k = (S.alerts || []).filter(a => !a.triggered_at).length; let i = b.querySelector("i"); if (!k) { if (i) i.remove(); return; } if (!i) { i = document.createElement("i"); b.appendChild(i); } i.textContent = k; }
 function openAlarmSheet() {
-  const p = PX.p ?? 0;
-  openSheet(`<h2 style="margin:0 0 4px">Prijsalarm</h2><p class="small muted" style="margin:0 0 12px">Je krijgt een pushmelding zodra goud deze prijs raakt, ook als de app dicht is. De server controleert elke minuut.</p>
-    <form id="alarmForm" class="stack"><div class="grid2"><label class="f">Prijs<input class="in num" id="alPrice" inputmode="decimal" value="${p ? (Math.round(p) + (p > 0 ? 5 : 0)).toFixed(2) : ""}"></label><label class="f">Notitie (optioneel)<input class="in" id="alNote" placeholder="bv. Golden Zone" maxlength="60"></label></div>
-      <div class="qchips" style="margin:0">${[-20, -10, 10, 20].map(d => `<button type="button" data-ald="${d}">${d > 0 ? "+" : "−"}$${Math.abs(d)}</button>`).join("")}</div>
-      <div class="small muted" id="alHint"></div>
-      <button class="btn primary block" type="submit">Alarm zetten</button></form>
+  let editId = null;
+  const lv = alarmLevels();
+  openSheet(`<h2 style="margin:0 0 4px" id="alTitle">Nieuw prijsalarm</h2><p class="small muted" style="margin:0 0 12px">Je krijgt een pushmelding met deze naam zodra goud de prijs raakt, ook als de app dicht is.</p>
+    <form id="alarmForm" class="stack">
+      <label class="f">Naam van de melding<input class="in" id="alNote" placeholder="bv. Golden Zone geraakt" maxlength="60"></label>
+      <label class="f">Prijs waarop de melding afgaat<input class="in num" id="alPrice" inputmode="decimal" placeholder="${PX.p ? nl(PX.p) : ""}"></label>
+      ${lv.length ? `<div class="small muted" style="font-weight:700">Of kies een niveau</div><div class="allv">${lv.map(([v, l], i) => `<button type="button" data-allv="${i}"><b>${nl(v)}</b><span>${esc(l)}</span></button>`).join("")}</div>` : ""}
+      <div class="small" id="alHint" style="min-height:18px;color:var(--ink2)"></div>
+      <div class="grid2"><button class="btn primary block" type="submit" id="alSave">Alarm zetten</button><button class="btn block hide" type="button" id="alCancel">Annuleer</button></div></form>
     <div class="sec" style="margin-top:16px"><h2>Je alarmen</h2></div><div id="alarmList">${alarmList()}</div>`);
-  const inp = $("#alPrice"), hint = () => { const v = parseFloat(String(inp.value).replace(",", ".")); $("#alHint").textContent = isFinite(v) && PX.p ? (v > PX.p ? `Melding als goud stijgt tot ${nl(v)} (+$${nl(v - PX.p)})` : `Melding als goud daalt tot ${nl(v)} (−$${nl(PX.p - v)})`) : ""; };
-  inp.addEventListener("input", hint); hint();
-  $$("[data-ald]").forEach(b => b.addEventListener("click", () => { inp.value = ((PX.p ?? 0) + Number(b.dataset.ald)).toFixed(2); hint(); }));
+  const inp = $("#alPrice"), nm = $("#alNote");
+  const val = () => parseFloat(String(inp.value).replace(/\./g, (m, i, str) => (str.includes(",") ? "" : ".")).replace(",", "."));
+  const hint = () => { const v = val(); $("#alHint").innerHTML = isFinite(v) && PX.p ? (v > PX.p ? `▲ Melding als goud <b>stijgt</b> tot ${nl(v)} (nog $${nl(v - PX.p)})` : `▼ Melding als goud <b>daalt</b> tot ${nl(v)} (nog $${nl(PX.p - v)})`) : ""; };
+  const reset = () => { editId = null; inp.value = ""; nm.value = ""; $("#alTitle").textContent = "Nieuw prijsalarm"; $("#alSave").textContent = "Alarm zetten"; $("#alCancel").classList.add("hide"); hint(); };
+  inp.addEventListener("input", hint);
+  $$("[data-allv]").forEach(b => b.addEventListener("click", () => { const [v, l] = lv[+b.dataset.allv]; inp.value = v.toFixed(2); if (!nm.value || nm.dataset.auto === "1") { nm.value = l; nm.dataset.auto = "1"; } haptic(); hint(); }));
+  nm.addEventListener("input", () => { nm.dataset.auto = "0"; });
+  $("#alCancel").addEventListener("click", reset);
   $("#alarmForm").addEventListener("submit", async (e) => { e.preventDefault();
-    const v = parseFloat(String(inp.value).replace(",", ".")); if (!isFinite(v) || !PX.p) { toast("Vul een geldige prijs in"); return; }
-    const row = { price: v, direction: v > PX.p ? "above" : "below", note: $("#alNote").value.trim() || null, off: FAST.cal ? FAST.off : 0 };
-    if (DEMO) { S.alerts = [{ ...row, id: Date.now(), created_at: new Date().toISOString() }, ...(S.alerts || [])]; }
-    else { const { data, error } = await sb.from("floww_price_alerts").insert(row).select().single(); if (error) { toast("Opslaan mislukt: " + error.message); return; } S.alerts = [data, ...(S.alerts || [])]; }
-    toast(`Alarm gezet op ${nl(v)}`); $("#alarmList").innerHTML = alarmList(); $("#alNote").value = ""; rerender(); });
-  $("#alarmList").addEventListener("click", async (e) => { const b = e.target.closest("[data-aldel]"); if (!b) return; const id = b.dataset.aldel;
-    if (!DEMO) await sb.from("floww_price_alerts").delete().eq("id", id);
-    S.alerts = (S.alerts || []).filter(a => String(a.id) !== id); $("#alarmList").innerHTML = alarmList(); haptic(); rerender(); });
+    const v = val(); if (!isFinite(v) || !PX.p) { toast("Vul een geldige prijs in"); return; }
+    const row = { price: Math.round(v * 100) / 100, direction: v > PX.p ? "above" : "below", note: nm.value.trim() || null, off: FAST.cal ? FAST.off : 0, triggered_at: null, triggered_price: null };
+    if (editId) {
+      if (!DEMO) { const { error } = await sb.from("floww_price_alerts").update(row).eq("id", editId); if (error) { toast("Opslaan mislukt: " + error.message); return; } }
+      S.alerts = (S.alerts || []).map(a => String(a.id) === String(editId) ? { ...a, ...row, _fired: false } : a); toast(`Alarm aangepast: ${row.note || nl(row.price)}`);
+    } else {
+      if (DEMO) S.alerts = [{ ...row, id: Date.now(), created_at: new Date().toISOString() }, ...(S.alerts || [])];
+      else { const { data, error } = await sb.from("floww_price_alerts").insert(row).select().single(); if (error) { toast("Opslaan mislukt: " + error.message); return; } S.alerts = [data, ...(S.alerts || [])]; }
+      toast(`Alarm gezet: ${row.note || nl(row.price)}`);
+    }
+    $("#alarmList").innerHTML = alarmList(); reset(); paintBell(); });
+  $("#alarmList").addEventListener("click", async (e) => {
+    const d = e.target.closest("[data-aldel]"), ed = e.target.closest("[data-aledit]");
+    if (d) { const id = d.dataset.aldel; if (!DEMO) await sb.from("floww_price_alerts").delete().eq("id", id);
+      S.alerts = (S.alerts || []).filter(a => String(a.id) !== id); if (String(editId) === id) reset(); $("#alarmList").innerHTML = alarmList(); haptic(); paintBell(); }
+    if (ed) { const a = (S.alerts || []).find(x => String(x.id) === ed.dataset.aledit); if (!a) return; editId = a.id;
+      inp.value = n(a.price).toFixed(2); nm.value = a.note || ""; nm.dataset.auto = "0"; $("#alTitle").textContent = a.triggered_at ? "Alarm opnieuw zetten" : "Alarm wijzigen";
+      $("#alSave").textContent = a.triggered_at ? "Opnieuw zetten" : "Wijziging opslaan"; $("#alCancel").classList.remove("hide"); hint(); inp.focus(); $(".sheet").scrollTo({ top: 0, behavior: "smooth" }); }
+  });
 }
 function applyTick(p, tms = Date.now()) {
   if (!isFinite(p)) return;
