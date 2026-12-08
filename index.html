@@ -210,6 +210,10 @@ details.fold[open] summary:after{content:"–"}
 .qchips{display:flex;gap:6px;margin-top:8px}
 .qchips button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:36px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2)}
 .qchips button.on{border-color:var(--acc);background:var(--accbg);color:var(--acc-ink)}
+.accchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;margin:-4px 0 12px;min-height:36px}
+.meter{height:8px;border-radius:99px;background:var(--line2);overflow:hidden;margin:7px 0 5px}.meter span{display:block;height:100%;border-radius:99px}
+.prow{padding:10px 0;border-top:1px solid var(--line2)}.prow:first-of-type{border-top:0;padding-top:2px}.prow .row span{font-size:14px;color:var(--ink2);display:inline-flex;align-items:center;gap:4px}
+.linkbtn{background:none;border:0;color:var(--acc);font-weight:600;font-size:13px;padding:10px 0 0;cursor:pointer;min-height:36px}
 #stars button{font-size:20px;color:var(--line);background:var(--card)} #stars button.on{color:var(--acc);background:var(--accbg)}
 .sheet-bg{position:fixed;inset:0;background:rgba(5,8,15,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:720px;max-height:80vh;overflow:auto;animation:up .18s ease-out}
@@ -245,14 +249,14 @@ details.fold[open] summary:after{content:"–"}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "5.1";
+const APP_VERSION = "5.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
 const TZ = "Europe/Amsterdam";
 
 // ============ STATE ============
-const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, src: "live", period: "alles", takenFilter: "alle", homeP: "maand", stab: "overzicht", push: "onbekend", wlog: [], lib: null, user: null, updated: null, calc: { side: "BUY", mini: false } };
+const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, src: "live", period: "alles", takenFilter: "alle", homeP: "maand", stab: "overzicht", push: "onbekend", wlog: [], lib: null, accounts: [], user: null, updated: null, calc: { side: "BUY", mini: false } };
 const MODES = { manual: "Kopiëren", auto: "Automatisch", off: "Uit" };
 const COLORS = ["#5B4BDB", "#C4A45C", "#17835A", "#C62F3A", "#2F80ED", "#E07A1F", "#8E44AD", "#11A3A3"];
 const DEFAULT_STRATS = [
@@ -302,7 +306,7 @@ const stratById = (id) => S.strategies.find(s => s.id === id) || { id, name: id,
 const stratChip = (id) => { const s = stratById(id); return `<span class="badge" style="background:color-mix(in srgb, ${esc(s.color)} 18%, transparent);color:${esc(s.color)}">${esc(s.name)}</span>`; };
 const isFloww = (id) => id === "floww-main" || id === "floww-mini";
 let sb = null, channel = null;
-const DEFAULT_SETTINGS = { id: 1, account_equity: 10000, account_ccy: "USD", eurusd: 1.08, risk_main_pct: 1, risk_mini_pct: 0.5, contract_size: 100, lot_step: 0.01, max_deviation_pct: 20 };
+const DEFAULT_SETTINGS = { id: 1, account_equity: 10000, account_ccy: "USD", eurusd: 1.08, risk_main_pct: 1, risk_mini_pct: 0.5, contract_size: 100, lot_step: 0.01, max_deviation_pct: 20, active_account: null };
 
 // ============ THEMA ============
 function getTheme() { try { return localStorage.getItem("floww-theme") || "auto"; } catch { return "auto"; } }
@@ -320,7 +324,7 @@ const px = (v) => n(v) === null ? "—" : n(v).toFixed(2);
 const nl = (v, d = 2) => n(v) === null ? "—" : Number(v).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmtR = (v) => n(v) === null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nl(Math.abs(v)) + "R";
 const rColor = (v) => n(v) === null ? "var(--mute)" : v > 0 ? "var(--buy)" : v < 0 ? "var(--sell)" : "var(--mute)";
-const ccySym = () => (S.settings?.account_ccy === "EUR" ? "€" : "$");
+const ccySym = () => (ST().account_ccy === "EUR" ? "€" : "$");
 const dt = (v, opt = {}) => v ? new Date(v).toLocaleString("nl-NL", { timeZone: TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", ...opt }) : "—";
 const PATHS = { D1_H4: "D1 → H4", H4_H1: "H4 → H1", H1_M30_MINI: "H1 → M30 Mini", H4_OMK: "Omkering 4H", M30_OMK: "Omkering 30m", H1_OMK: "Omkering 1H", H1_VLAG: "Vlag 1H", M30_VLAG: "Vlag 30m", H4_VLAG: "Vlag 4H" };
 const pathName = (p) => PATHS[p] || p || "—";
@@ -341,7 +345,7 @@ async function copyText(text, btn) {
 }
 
 // ============ BEREKENINGEN ============
-function lotCalc({ entry, sl, mini, pct: pctOverride }, st = S.settings || DEFAULT_SETTINGS) {
+function lotCalc({ entry, sl, mini, pct: pctOverride }, st = ST()) {
   entry = n(entry); sl = n(sl);
   if (entry === null || sl === null || entry === sl) return { lots: null, pct: n(pctOverride) ?? (mini ? n(st.risk_mini_pct) : n(st.risk_main_pct)) };
   const pct = n(pctOverride) ?? (mini ? n(st.risk_mini_pct) : n(st.risk_main_pct));
@@ -459,12 +463,12 @@ function btTakenMap() { if (BT_TAKEN) return BT_TAKEN; try { BT_TAKEN = JSON.par
 const takenOf = (t) => t.bt ? (btTakenMap()[t.trade_id] ?? null) : (t.taken ?? null);
 async function setTaken(t, v) {
   if (t.bt) { const m = btTakenMap(); if (v === null) delete m[t.trade_id]; else m[t.trade_id] = v; try { localStorage.setItem("floww-bt-taken", JSON.stringify(m)); } catch {} return true; }
-  return saveTrade(t.trade_id, { taken: v });
+  return saveTrade(t.trade_id, { taken: v, ...(v && !t.account_id && activeAcc() ? { account_id: activeAcc().id } : {}) });
 }
-function riskPctFor(t) { const st = S.settings || DEFAULT_SETTINGS; return n(stratById(stratOf(t)).risk_pct) ?? (t.is_mini || stratOf(t) === "floww-mini" ? n(st.risk_mini_pct) : n(st.risk_main_pct)) ?? 1; }
+function riskPctFor(t) { const st = t.bt ? ST() : stFor(accOf(t)); return n(stratById(stratOf(t)).risk_pct) ?? (t.is_mini || stratOf(t) === "floww-mini" ? n(st.risk_mini_pct) : n(st.risk_main_pct)) ?? 1; }
 function moneyOf(t) {
   if (t.status !== "closed") return null;
-  const st = S.settings || DEFAULT_SETTINGS, toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1;
+  const st = t.bt ? ST() : stFor(accOf(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1;
   const lots = n(t.lots), fill = n(t.fill_price) ?? n(t.entry), x = n(t.exit_price);
   if (!t.bt && lots && fill !== null && x !== null) return (x - fill) * dir(t) * lots * (n(st.contract_size) || 100) / toUsd;
   const r = n(t.result_r); if (r === null) return null;
@@ -472,8 +476,11 @@ function moneyOf(t) {
 }
 const fmtMoney = (v, d = 0) => v === null || v === undefined || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + ccySym() + Math.abs(v).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
 const money = (v, d = 0) => ccySym() + Number(v || 0).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
-const counts = (t) => S.src === "bt" ? true : takenOf(t) === true;
+const counts = (t) => S.src === "bt" ? true : takenOf(t) === true && inAcc(t, activeAcc());
 const INFO = {
+  ftmo_dag: ["Dagverlies", "FTMO kijkt elke dag naar je saldo om 00:00 (Nederlandse tijd). Daaronder mag je niet verder zakken dan het maximale dagverlies (bij 1-Step 3% van je startgrootte). Ook open trades tellen mee.", "De app rekent met je gesloten trades en telt open trades mee alsof hun stop loss geraakt wordt. Zo zit je altijd aan de veilige kant."],
+  ftmo_max: ["Maximaal verlies", "Je saldo mag nooit meer dan 10% onder je startgrootte komen. Bij de 1-Step schuift die grens mee omhoog met je hoogste saldo om middernacht (nooit omlaag).", "Raak je deze grens, dan is de challenge voorbij."],
+  ftmo_cons: ["Consistentie", "Bij de FTMO 1-Step mag je beste dag niet meer dan 50% van je totale winst zijn. Ga je erover, dan is dat geen overtreding: je moet dan alleen doorhandelen tot het weer klopt."],
   saldo: ["Saldo", "Je startsaldo (Instellingen) plus het resultaat van je trades. Live tellen alleen trades mee die je als <b>genomen</b> hebt gemarkeerd. In de backtest zie je een gesimuleerd account dat elke trade had genomen.", "Bedragen komen uit je ingevulde lots. Zonder lots rekent de app met je risico per trade × de R van de trade."],
   r: ["R (risico-eenheid)", "1R is wat je verliest als de stop loss geraakt wordt. +2R betekent: twee keer je risico gewonnen. Zo kun je trades eerlijk vergelijken, los van je lotgrootte."],
   winrate: ["Win rate", "Het percentage trades dat met winst sloot. Bij FLOWW is 40–55% normaal, omdat de winnaars groter zijn dan de verliezers."],
@@ -576,6 +583,146 @@ function viewLibrary() {
   <div class="card list" style="padding:2px 14px">${S.lib === null ? `<div class="empty">Laden…</div>` : files.length ? files.map(f => `<div class="trow"><a class="item" href="#" data-libopen="${esc(f.name)}"><span class="side" style="background:var(--accbg);color:var(--acc);border-radius:10px">${/\.epub$/i.test(f.name) ? "EPUB" : "PDF"}</span><span class="grow"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name.replace(/\.(pdf|epub)$/i, ""))}</b><span class="small muted">${f.metadata?.size ? nl(f.metadata.size / 1048576, 1) + " MB" : f.demo ? "voorbeeld" : ""}</span></span></a>${f.demo ? "" : `<button class="take" data-libdel="${esc(f.name)}" aria-label="Verwijderen">✕</button>`}</div>`).join("") : `<div class="empty">Nog geen ebooks. Voeg je Forex Academie-boeken toe met de knop hierboven.</div>`}</div>
   <p class="small muted" style="margin:10px 2px;line-height:1.5">Bestanden staan in je eigen Supabase-opslag (niet op GitHub), alleen bereikbaar als je bent ingelogd.</p>`;
 }
+
+// ---------- accounts: prop firm (FTMO) en eigen broker ----------
+const PROGRAMS = {
+  ftmo_1step: { label: "FTMO 1-Step", kind: "prop", rules: { daily_loss_pct: 3, max_loss_pct: 10, max_loss_mode: "trailing_eod", min_days: 0 }, phases: [["challenge", "Challenge", 10, 50], ["funded", "Funded", null, null]] },
+  ftmo_2step: { label: "FTMO 2-Step", kind: "prop", rules: { daily_loss_pct: 5, max_loss_pct: 10, max_loss_mode: "static" }, phases: [["challenge", "Fase 1", 10, null, 4], ["verification", "Verificatie", 5, null, 4], ["funded", "Funded", null, null, 0]] },
+  custom_prop: { label: "Andere prop firm", kind: "prop", rules: {}, phases: [["challenge", "Challenge"], ["verification", "Verificatie"], ["funded", "Funded"]] },
+  custom: { label: "Eigen broker", kind: "broker", rules: {}, phases: [] },
+};
+const DEMO_ACCOUNTS = [
+  { id: "ftmo-1step-10k", name: "FTMO 1-Step €10K", kind: "prop", program: "ftmo_1step", phase: "challenge", size: 10000, ccy: "EUR", start_date: "2026-11-02", daily_loss_pct: 3, max_loss_pct: 10, max_loss_mode: "trailing_eod", target_pct: 10, min_days: 0, consistency_pct: 50, sort: 1 },
+  { id: "eigen-broker", name: "Eigen broker", kind: "broker", program: "custom", phase: null, size: 5000, ccy: "EUR", start_date: "2026-01-01", sort: 2 },
+];
+const activeAcc = () => S.accounts.find(a => a.id === S.settings?.active_account) || S.accounts[0] || null;
+const defaultAcc = () => S.accounts[0] || null;
+const accOf = (t) => S.accounts.find(a => a.id === t.account_id) || defaultAcc();
+function stFor(a) {
+  const st = S.settings || DEFAULT_SETTINGS; if (!a) return st;
+  const rp = n(a.risk_pct);
+  return { ...st, account_equity: n(a.size) ?? st.account_equity, account_ccy: a.ccy || st.account_ccy, risk_main_pct: rp ?? st.risk_main_pct, risk_mini_pct: rp !== null ? rp / 2 : st.risk_mini_pct };
+}
+function ST() { return stFor(activeAcc()); }
+const accStart = (a) => a?.start_date ? new Date(a.start_date + "T00:00:00").getTime() : 0;
+function inAcc(t, a) {
+  if (!a || t.bt) return true;
+  if (t.account_id) return t.account_id === a.id;
+  return a === defaultAcc() && new Date(t.closed_at || t.opened_at || 0).getTime() >= accStart(a);
+}
+const dayKey = (v) => new Date(v).toLocaleDateString("sv-SE", { timeZone: TZ });
+function tzOffset(ms) { const p = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(ms)); const g = k => +p.find(x => x.type === k).value; return Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"), g("second")) - Math.floor(ms / 1000) * 1000; }
+function amsMidnight(ms) { const [y, m, d] = dayKey(ms).split("-").map(Number), g = Date.UTC(y, m - 1, d); return g - tzOffset(g); }
+function openRiskOf(t, st) {
+  if (t.status === "closed") return 0;
+  const lots = n(t.lots), fill = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1;
+  if (lots && fill !== null && sl !== null) return Math.max(0, -(sl - fill) * dir(t) * lots * (n(st.contract_size) || 100) / toUsd);
+  return t.status === "tp1" ? 0 : (n(st.account_equity) || 0) * riskPctFor(t) / 100;
+}
+function accState(a) {
+  const st = stFor(a), size = n(a.size) || 0;
+  const list = S.trades.filter(t => takenOf(t) === true && inAcc(t, a));
+  const closed = list.filter(t => t.status === "closed" && t.closed_at).map(t => ({ t: new Date(t.closed_at).getTime(), m: moneyOf(t) ?? 0, day: dayKey(t.closed_at) }));
+  const hasBase = a.balance_at && n(a.balance_now) !== null, baseAt = hasBase ? new Date(a.balance_at).getTime() : null, base = hasBase ? n(a.balance_now) : size;
+  const sumTo = (T) => closed.reduce((x, c) => x + (c.t <= T ? c.m : 0), 0);
+  const balAt = (T) => base + sumTo(T) - (baseAt === null ? 0 : sumTo(baseAt));
+  const now = Date.now(), mid = amsMidnight(now), bal = balAt(now), dayStart = balAt(mid);
+  let hwm = size; for (let d = amsMidnight(Math.max(accStart(a), now - 400 * 864e5)), i = 0; d <= mid && i < 420; d = amsMidnight(d + 30 * 36e5), i++) hwm = Math.max(hwm, balAt(d));
+  const dlAmt = n(a.daily_loss_pct) ? size * n(a.daily_loss_pct) / 100 : null, mlAmt = n(a.max_loss_pct) ? size * n(a.max_loss_pct) / 100 : null;
+  const dayFloor = dlAmt === null ? null : dayStart - dlAmt;
+  const maxFloor = mlAmt === null ? null : (a.max_loss_mode === "trailing_eod" ? Math.max(size, hwm) : size) - mlAmt;
+  const openRisk = list.reduce((x, t) => x + openRiskOf(t, st), 0), worst = bal - openRisk;
+  const profit = bal - size, target = n(a.target_pct) ? size * n(a.target_pct) / 100 : null;
+  const byDay = {}; closed.forEach(c => { byDay[c.day] = (byDay[c.day] || 0) + c.m; });
+  const bestDay = Math.max(0, ...Object.values(byDay));
+  return { a, st, size, bal, dayStart, hwm, dlAmt, mlAmt, dayFloor, maxFloor, openRisk, worst, profit, target, todayPnl: bal - dayStart,
+    dayRoom: dayFloor === null ? null : worst - dayFloor, maxRoom: maxFloor === null ? null : worst - maxFloor,
+    tradeDays: new Set(list.filter(t => t.opened_at).map(t => dayKey(t.opened_at))).size, bestShare: profit > 0 && bestDay > 0 ? 100 * bestDay / profit : null, n: list.length, hasBase };
+}
+const accLabel = (a) => a ? `${(PROGRAMS[a.program] || PROGRAMS.custom).label}${a.kind === "prop" && a.phase ? " · " + (((PROGRAMS[a.program] || PROGRAMS.custom_prop).phases.find(p => p[0] === a.phase) || [, a.phase])[1]) : ""}` : "";
+const accMoney = (a, v, d = 0) => (a?.ccy === "USD" ? "$" : "€") + Math.round(Math.abs(v) * (d ? 100 : 1) / (d ? 100 : 1)).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+function meter(frac, col) { const v = Math.max(0, Math.min(1, frac || 0)); return `<div class="meter"><span style="width:${(v * 100).toFixed(1)}%;background:${col}"></span></div>`; }
+function accChip() {
+  const a = activeAcc(); if (!a || S.src === "bt") return "";
+  return `<button class="accchip" data-accsheet type="button"><span class="sdot" style="background:${a.kind === "prop" ? "var(--acc)" : "var(--buy)"}"></span>${esc(a.name)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>`;
+}
+function accSheet() {
+  const cur = activeAcc();
+  return `<h3>Account kiezen</h3><div class="stack" style="margin:12px 0">${S.accounts.map(a => `<button class="btn block" data-accpick="${esc(a.id)}" style="justify-content:space-between;${cur && cur.id === a.id ? "border-color:var(--acc);color:var(--acc)" : ""}"><span style="text-align:left"><b>${esc(a.name)}</b><span class="small muted" style="display:block;font-weight:500">${esc(accLabel(a))} · ${accMoney(a, n(a.size))}</span></span>${cur && cur.id === a.id ? "✓" : ""}</button>`).join("")}</div><a class="btn block" href="#/accounts" data-closesheet>Accounts beheren</a>`;
+}
+function propCard(a) {
+  if (!a || S.src === "bt") return "";
+  const x = accState(a), M = (v) => accMoney(a, v);
+  if (a.kind !== "prop") return "";
+  const rows = [];
+  if (x.target !== null) rows.push(`<div class="prow"><div class="row"><span>Winstdoel</span><b class="num" style="color:${x.profit >= 0 ? "var(--buy)" : "var(--sell)"}">${x.profit >= 0 ? "+" : "−"}${M(x.profit)} <span class="muted" style="font-weight:600">/ ${M(x.target)}</span></b></div>${meter(x.profit / x.target, "var(--buy)")}<div class="small muted">${x.profit >= x.target ? "Doel gehaald" : "Nog " + M(x.target - x.profit) + " te gaan"} (${nl(n(a.target_pct), 0)}%)</div></div>`);
+  if (x.dlAmt !== null) { const used = 1 - x.dayRoom / x.dlAmt, col = used > .7 ? "var(--sell)" : used > .4 ? "var(--gold)" : "var(--acc)";
+    rows.push(`<div class="prow"><div class="row"><span>Dagverlies vandaag ${infoBtn("ftmo_dag")}</span><b class="num" style="color:${x.dayRoom <= 0 ? "var(--sell)" : "inherit"}">nog ${M(Math.max(0, x.dayRoom))} <span class="muted" style="font-weight:600">/ ${M(x.dlAmt)}</span></b></div>${meter(used, col)}<div class="small muted">Grens vandaag: saldo ${M(x.dayFloor)}${x.openRisk > 0 ? ` · open trades meegerekend (−${M(x.openRisk)} als alle stops geraakt worden)` : ""}</div></div>`); }
+  if (x.mlAmt !== null) { const used = 1 - x.maxRoom / x.mlAmt, col = used > .7 ? "var(--sell)" : used > .4 ? "var(--gold)" : "var(--acc)";
+    rows.push(`<div class="prow"><div class="row"><span>Max verlies ${infoBtn("ftmo_max")}</span><b class="num">nog ${M(Math.max(0, x.maxRoom))} <span class="muted" style="font-weight:600">/ ${M(x.mlAmt)}</span></b></div>${meter(used, col)}<div class="small muted">Nooit onder ${M(x.maxFloor)}${a.max_loss_mode === "trailing_eod" ? " (schuift mee omhoog met je hoogste slotsaldo)" : " (vaste grens)"}</div></div>`); }
+  const extra = [];
+  if (n(a.consistency_pct) && x.bestShare !== null) extra.push(`<span class="pl" style="${x.bestShare > n(a.consistency_pct) ? "border-color:var(--gold);color:var(--gold-ink)" : ""}">Beste dag ${nl(x.bestShare, 0)}% van je winst (max ${nl(n(a.consistency_pct), 0)}%)${infoBtn("ftmo_cons")}</span>`);
+  if (n(a.min_days)) extra.push(`<span class="pl">Handelsdagen ${x.tradeDays}/${a.min_days}</span>`);
+  const warn = x.dlAmt !== null && x.dayRoom < x.dlAmt * 0.35 ? `<div class="warn red small" style="margin-bottom:10px"><b>${x.dayRoom <= 0 ? "Dagverlies bereikt." : "Bijna aan je dagverlies."}</b> ${x.dayRoom <= 0 ? "Open vandaag geen nieuwe trades." : "Nog " + M(x.dayRoom) + " ruimte. Neem vandaag geen nieuwe trade meer, of alleen met veel kleiner risico."}</div>` : "";
+  return `<section class="card propc"><div class="row" style="margin-bottom:10px"><div><b>${esc(a.name)}</b><div class="small muted">${esc(accLabel(a))} · saldo ${M(x.bal)}${x.todayPnl ? ` · vandaag <span style="color:${rColor(x.todayPnl)}">${x.todayPnl > 0 ? "+" : "−"}${M(x.todayPnl)}</span>` : ""}</div></div><a class="btn" href="#/account/${encodeURIComponent(a.id)}" style="min-height:36px;padding:0 12px;font-size:13px">Instellen</a></div>
+    ${warn}${rows.join("")}${extra.length ? `<div class="pills" style="margin:10px 0 0">${extra.join("")}</div>` : ""}
+    <button class="linkbtn" data-balupd="${esc(a.id)}" type="button">${x.hasBase ? "Saldo bijgewerkt " + ago(new Date(a.balance_at)) + " · opnieuw bijwerken" : "Klopt het saldo niet met MT5? Werk het bij"}</button></section>`;
+}
+function tradeAccWarn(t, L) {
+  const a = activeAcc(); if (!a || a.kind !== "prop" || t.taken === true) return "";
+  const x = accState(a), risk = L.realRiskAcc || 0; if (x.dlAmt === null || !risk) return "";
+  if (risk > x.dayRoom) return `<div class="warn red small" style="margin-top:10px"><b>Te groot voor ${esc(a.name)}.</b> Raakt deze trade de stop loss, dan zit je over je dagverlies (nog ${accMoney(a, Math.max(0, x.dayRoom))} ruimte). Sla hem over of halveer je lots.</div>`;
+  if (risk > x.dayRoom * 0.5) return `<div class="warn gold small" style="margin-top:10px">Deze trade gebruikt ${nl(100 * risk / Math.max(1, x.dayRoom), 0)}% van je resterende dagruimte bij ${esc(a.name)}.</div>`;
+  return "";
+}
+function viewAccounts() {
+  const cur = activeAcc();
+  return `<a class="back" href="#/meer">‹ Instellingen</a><h1>Accounts</h1><div class="kicker" style="margin-bottom:14px">Je challenge en je eigen broker-account apart bijhouden</div>
+  ${S.accounts.map(a => { const x = accState(a); return `<a class="card" href="#/account/${encodeURIComponent(a.id)}" style="display:block;text-decoration:none;color:inherit;${cur && cur.id === a.id ? "border-color:var(--acc)" : ""}">
+    <div class="row"><div><b style="font-size:16px">${esc(a.name)}</b><div class="small muted">${esc(accLabel(a))} · start ${accMoney(a, n(a.size))}</div></div>${cur && cur.id === a.id ? `<span class="badge b-open">Actief</span>` : ""}</div>
+    <div class="grid3 small" style="margin-top:12px"><div><span class="muted">Saldo</span><br><b class="num">${accMoney(a, x.bal)}</b></div><div><span class="muted">Resultaat</span><br><b class="num" style="color:${rColor(x.profit)}">${x.profit >= 0 ? "+" : "−"}${accMoney(a, x.profit)}</b></div><div><span class="muted">Trades</span><br><b class="num">${x.n}</b></div></div></a>`; }).join("")}
+  <a class="btn primary block" href="#/account/nieuw">Account toevoegen</a>
+  <p class="small muted" style="margin:12px 2px;line-height:1.5">Trades die je als <b>genomen</b> markeert, komen bij het actieve account. In het journaal van een trade kun je het account wijzigen.</p>`;
+}
+function viewAccount(id) {
+  const isNew = id === "nieuw", a = isNew ? { id: "", name: "", kind: "prop", program: "ftmo_1step", phase: "challenge", size: 10000, ccy: "EUR", start_date: dayKey(Date.now()), daily_loss_pct: 3, max_loss_pct: 10, max_loss_mode: "trailing_eod", target_pct: 10, min_days: 0, consistency_pct: 50 } : S.accounts.find(x => x.id === id);
+  if (!a) return `<a class="back" href="#/accounts">‹ Accounts</a><div class="empty">Account niet gevonden.</div>`;
+  const prog = PROGRAMS[a.program] || PROGRAMS.custom, cur = activeAcc();
+  const fld = (k, l, v, ph = "", type = "text") => `<label class="f">${l}<input class="in ${type === "text" ? "num" : ""}" ${type === "text" ? 'inputmode="decimal"' : `type="${type}"`} name="${k}" value="${esc(v ?? "")}" placeholder="${esc(ph)}"></label>`;
+  return `<a class="back" href="#/accounts">‹ Accounts</a><h1>${isNew ? "Nieuw account" : esc(a.name)}</h1><div class="kicker" style="margin-bottom:14px">${isNew ? "Kies het type: de regels worden automatisch ingevuld" : esc(accLabel(a))}</div>
+  <form id="accForm" data-id="${esc(a.id)}" class="stack">
+    <div class="card stack">
+      <label class="f">Naam<input class="in" name="name" value="${esc(a.name)}" placeholder="bijv. FTMO 1-Step €10K" required></label>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Type<div class="chips">${Object.entries(PROGRAMS).map(([k, p]) => `<button type="button" data-prog="${k}" class="${a.program === k ? "on" : ""}">${p.label}</button>`).join("")}</div></div>
+      <input type="hidden" name="program" value="${esc(a.program)}"><input type="hidden" name="phase" value="${esc(a.phase || "")}">
+      <div class="f ${prog.phases.length ? "" : "hide"}" id="phaseBox" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Fase<div class="chips" id="phaseChips">${prog.phases.map(([k, l]) => `<button type="button" data-phase="${k}" class="${a.phase === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div class="grid2">${fld("size", "Accountgrootte", a.size)}<label class="f">Valuta<select class="in" name="ccy"><option ${a.ccy === "EUR" ? "selected" : ""}>EUR</option><option ${a.ccy === "USD" ? "selected" : ""}>USD</option></select></label></div>
+      <div class="grid2">${fld("start_date", "Startdatum", a.start_date, "", "date")}${fld("risk_pct", "Risico per trade (%)", a.risk_pct, nl(n((S.settings || DEFAULT_SETTINGS).risk_main_pct), 2) + " (standaard)")}</div>
+    </div>
+    <div class="card stack ${prog.kind === "prop" ? "" : "hide"}" id="rulesBox"><h2>Regels van de challenge</h2>
+      <div class="grid2">${fld("daily_loss_pct", "Max dagverlies (%)", a.daily_loss_pct)}${fld("max_loss_pct", "Max totaal verlies (%)", a.max_loss_pct)}</div>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Max verlies is<div class="seg" id="mlMode">${[["static", "Vast"], ["trailing_eod", "Meeschuivend (einde dag)"]].map(([k, l]) => `<button type="button" data-mlmode="${k}" class="${a.max_loss_mode === k ? "on" : ""}">${l}</button>`).join("")}</div><input type="hidden" name="max_loss_mode" value="${esc(a.max_loss_mode || "static")}"></div>
+      <div class="grid3">${fld("target_pct", "Doel %", a.target_pct, "geen")}${fld("min_days", "Min. dagen", a.min_days, "0")}${fld("consistency_pct", "Beste dag %", a.consistency_pct, "geen")}</div>
+      <p class="small muted" style="margin:0;line-height:1.5">FTMO rekent het dagverlies vanaf je saldo om 00:00 (Nederlandse tijd), inclusief open trades. De bedragen gaan altijd over je <b>startgrootte</b>.</p>
+    </div>
+    <div class="card stack"><h2>Saldo in MetaTrader</h2>
+      <p class="small muted" style="margin:0;line-height:1.5">Zolang de FLOWW EA nog niet draait, rekent de app je saldo uit met de trades die je als genomen markeert. Klopt dat niet met MT5, vul dan hier je echte saldo in (Balance, niet Equity).</p>
+      ${fld("balance_now", "Huidig saldo", a.balance_now, "")}
+      ${a.balance_at ? `<div class="small muted">Laatst bijgewerkt ${ago(new Date(a.balance_at))}</div>` : ""}
+    </div>
+    <button class="btn primary block" type="submit">${isNew ? "Account toevoegen" : "Opslaan"}</button>
+    ${!isNew && (!cur || cur.id !== a.id) ? `<button class="btn block" type="button" data-accpick="${esc(a.id)}">Dit account gebruiken</button>` : ""}
+    ${!isNew && S.accounts.length > 1 ? `<button class="btn block" type="button" id="accDel" style="color:var(--sell)">Account verwijderen</button>` : ""}
+  </form>`;
+}
+async function saveAccount(id, patch) {
+  const a = S.accounts.find(x => x.id === id);
+  if (!DEMO) { const { error } = await sb.from("floww_accounts").update(patch).eq("id", id); if (error) { toast("Opslaan mislukt: " + error.message); return false; } }
+  if (a) Object.assign(a, patch); return true;
+}
+async function pickAccount(id) {
+  if (await saveSettings({ active_account: id })) { const a = S.accounts.find(x => x.id === id); toast("Actief account: " + (a ? a.name : id)); closeSheet(); rerender(); }
+}
 const JTAGS = ["A+ setup", "Volgens plan", "Te vroeg in", "Te laat in", "FOMO", "Nieuws", "SL te krap", "Te vroeg dicht", "Spread", "Overtrading"];
 const HOME_P = [["dag", "Vandaag", 1], ["week", "Week", 7], ["maand", "Maand", 30], ["jaar", "Jaar", 365], ["alles", "Alles", null]];
 const applyTaken = (list) => S.takenFilter === "genomen" ? list.filter(t => takenOf(t) === true) : S.takenFilter === "niet" ? list.filter(t => takenOf(t) !== true) : list;
@@ -621,7 +768,8 @@ async function loadAll() {
   if (DEMO) {
     if (!S.trades.length) S.trades = demoData().map(t => ({ ...t, strategy: t.strategy || (t.is_mini ? "floww-mini" : "floww-main") }));
     if (!S.strategies.length) S.strategies = DEFAULT_STRATS.map(s => ({ ...s }));
-    S.settings = S.settings || { ...DEFAULT_SETTINGS }; S.updated = new Date(); return true;
+    if (!S.accounts.length) S.accounts = DEMO_ACCOUNTS.map(a => ({ ...a }));
+    S.settings = S.settings || { ...DEFAULT_SETTINGS, active_account: "ftmo-1step-10k" }; S.updated = new Date(); return true;
   }
   const [tr, st, sg, od] = await Promise.all([
     sb.from("floww_trades").select("*").order("opened_at", { ascending: false, nullsFirst: false }).limit(1000),
@@ -640,6 +788,8 @@ async function loadAll() {
     S.strategies.sort((a, b) => (a.sort ?? 100) - (b.sort ?? 100));
   }
   S.orders = od.error ? [] : (od.data || []);
+  const ac = await sb.from("floww_accounts").select("*").order("sort").order("created_at");
+  S.accounts = ac.error ? [] : (ac.data || []);
   const wl = await sb.from("floww_webhook_log").select("*").order("received_at", { ascending: false }).limit(12);
   S.wlog = wl.error ? [] : (wl.data || []);
   S.updated = new Date(); return true;
@@ -712,10 +862,10 @@ function viewLogin() {
 }
 
 function viewHome() {
-  const now = new Date(), open = marketOpen(now), chg = nextChange(now), news = newsInfo(now), st = S.settings || DEFAULT_SETTINGS;
+  const now = new Date(), open = marketOpen(now), chg = nextChange(now), news = newsInfo(now), st = ST();
   const all = tradesNow(), mine = all.filter(counts), hp = HOME_P.find(p => p[0] === S.homeP) || HOME_P[2];
   const inP = mine.filter(t => t.status === "closed" && inDays(t, hp[2]));
-  const sAll = stats(mine), sP = stats(inP), eq = n(st.account_equity) || 0, bal = eq + sAll.netMoney;
+  const acc = activeAcc(), sAll = stats(mine), sP = stats(inP), eq = n(st.account_equity) || 0, bal = S.src === "live" && acc ? accState(acc).bal : eq + sAll.netMoney;
   const active = S.trades.filter(t => t.status !== "closed");
   const last = S.trades.filter(t => t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
   const greet = (() => { const h = amsParts(now).min / 60; return h < 6 ? "Goedenacht" : h < 12 ? "Goedemorgen" : h < 18 ? "Goedemiddag" : "Goedenavond"; })();
@@ -723,16 +873,18 @@ function viewHome() {
   const scanners = S.strategies.filter(x => x.mode !== "off");
   return `
   <div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h1>${greet}</h1><div class="kicker">${now.toLocaleDateString("nl-NL", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })}</div></div>${srcSwitchMini()}</div>
+  ${accChip()}
   ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerd account, geen echte trades ${infoBtn("backtest")}</div>` : ""}
 
   ${webhookWarning()}
   <section class="hb" aria-label="Saldo">
-    <div class="row"><span class="kicker">${S.src === "bt" ? "Gesimuleerd saldo" : "Saldo"}</span>${infoBtn("saldo")}</div>
+    <div class="row"><span class="kicker">${S.src === "bt" ? "Gesimuleerd saldo" : acc ? "Saldo · " + esc(acc.name) : "Saldo"}</span>${infoBtn("saldo")}</div>
     <div class="hb-amt">${money(bal)}</div>
     <div class="hb-delta" style="color:${sP.nMoney ? rColor(sP.netMoney) : "var(--mute)"}">${sP.nMoney ? fmtMoney(sP.netMoney) + " <span style='opacity:.8'>(" + pctTxt + ")</span>" : "± " + ccySym() + "0"} <span class="muted" style="font-weight:600">${hp[0] === "alles" ? "totaal" : hp[0] === "dag" ? "vandaag" : "afgelopen " + hp[1].toLowerCase()}</span></div>
     <div class="ptabs" role="tablist">${HOME_P.map(([k, l]) => `<button role="tab" aria-selected="${S.homeP === k}" data-homep="${k}" class="${S.homeP === k ? "on" : ""}">${l}</button>`).join("")}</div>
     ${curveSvg(sP.moneyCurve)}
   </section>
+  ${propCard(acc)}
 
   <div class="tiles">
     <div class="tile"><div class="k">Win rate ${infoBtn("winrate")}</div><div class="ringwrap">${ringSvg(sP.win, "var(--buy)")}<div><div class="v">${sP.win === null ? "—" : nl(sP.win, 0) + "%"}</div><div class="s">${sP.wins}W · ${sP.losses}L</div></div></div></div>
@@ -896,7 +1048,7 @@ function viewTrade(id) {
       ${copyLvl("Stop loss", px(slNow), px(slNow), 'style="color:var(--sell)"')}
       ${copyLvl("Take profit (TP2)", px(t.tp2), px(t.tp2), 'style="color:var(--buy)"')}
     </div>
-    <p class="small muted" style="margin:10px 0 0" id="riskLine">Risico ${nl(L.pct, 1)}% ≈ ${ccySym()}${nl(L.realRiskAcc)} · SL-afstand $${nl(L.dist)}${L.tooSmall ? ' · <b style="color:var(--sell)">kleiner dan minimum lot</b>' : ""}</p>
+    <p class="small muted" style="margin:10px 0 0" id="riskLine">Risico ${nl(L.pct, 1)}% ≈ ${ccySym()}${nl(L.realRiskAcc)} · SL-afstand $${nl(L.dist)}${activeAcc() ? " · " + esc(activeAcc().name) : ""}${L.tooSmall ? ' · <b style="color:var(--sell)">kleiner dan minimum lot</b>' : ""}</p>${tradeAccWarn(t, L)}
   </div>
 
   <div class="card">
@@ -936,6 +1088,7 @@ function viewTrade(id) {
       </div>
       <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Hoe ging het?
         <div class="chips" id="emoChips">${emotions.map(e => `<button type="button" data-emo="${esc(e)}" class="${t.emotion === e ? "on" : ""}">${e}</button>`).join("")}</div></div>
+      ${S.accounts.length ? `<label class="f">Account<select class="in" name="account_id">${S.accounts.map(a => `<option value="${esc(a.id)}" ${(t.account_id || (accOf(t) || {}).id) === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>` : ""}
       <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Kwaliteit van de setup
         <div class="qchips" id="stars" style="margin:0">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-star="${i}" class="${(t.rating || 0) >= i ? "on" : ""}" aria-label="${i} ster${i > 1 ? "ren" : ""}">★</button>`).join("")}</div></div>
       <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Tags
@@ -1137,7 +1290,7 @@ function viewStrategy(id) {
 }
 
 function calcCard() {
-  const st = S.settings || DEFAULT_SETTINGS, c = S.calc;
+  const st = ST(), c = S.calc;
   return `<div class="card"><form id="calcForm" class="stack" onsubmit="return false">
     <div class="seg"><button type="button" data-cside="BUY" class="${c.side === "BUY" ? "on" : ""}">Buy</button><button type="button" data-cside="SELL" class="${c.side === "SELL" ? "on" : ""}">Sell</button>
       <button type="button" data-cmini="0" class="${!c.mini ? "on" : ""}">Normaal ${nl(st.risk_main_pct, 2)}%</button><button type="button" data-cmini="1" class="${c.mini ? "on" : ""}">Mini ${nl(st.risk_mini_pct, 2)}%</button></div>
@@ -1146,7 +1299,7 @@ function calcCard() {
   </form><div id="calcOut" style="margin-top:12px"></div></div>`;
 }
 function viewCoach() {
-  const st = S.settings || DEFAULT_SETTINGS, eq = n(st.account_equity) || 0, pct = n(st.risk_main_pct) || 1, riskAmt = eq * pct / 100;
+  const st = ST(), eq = n(st.account_equity) || 0, pct = n(st.risk_main_pct) || 1, riskAmt = eq * pct / 100;
   const active = S.strategies.filter(x => x.mode !== "off" && STRAT_INFO[x.id]);
   const rows = active.flatMap(x => STRAT_INFO[x.id].bt.map(b => ({ x, b, rp: x.id === "floww-mini" ? (n(x.risk_pct) ?? n(st.risk_mini_pct) ?? pct / 2) : (n(x.risk_pct) ?? pct) })));
   const sumDDpct = rows.reduce((a, r) => a + r.b.dd * r.rp, 0), sumDDR = rows.reduce((a, r) => a + r.b.dd, 0);
@@ -1157,13 +1310,15 @@ function viewCoach() {
   const item = (ic, t, d) => `<div class="coach"><span class="ic">${IC[ic]}</span><div><div class="t">${t}</div><div class="d">${d}</div></div></div>`;
   return `<div class="row" style="align-items:flex-end;margin-bottom:14px"><div><h1>Coach</h1><div class="kicker">Risicomanagement op basis van jouw account</div></div><a class="btn" href="#/bibliotheek" style="min-height:40px">Bibliotheek</a></div>
   <div class="card">
-    <div class="grid2"><label class="f">Accountsaldo<input class="in num" inputmode="decimal" id="cEq" value="${esc(eq)}"></label>
+    <div class="grid2"><label class="f">Accountgrootte<input class="in num" inputmode="decimal" id="cEq" value="${esc(eq)}"></label>
       <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Valuta<div class="qchips" style="margin:0">${["EUR", "USD"].map(c => `<button type="button" data-ccy="${c}" class="${st.account_ccy === c ? "on" : ""}" style="min-height:46px">${c === "EUR" ? "€ Euro" : "$ Dollar"}</button>`).join("")}</div></div></div>
     <div class="f" style="margin-top:12px;font-size:13px;color:var(--ink2)">Risico per trade<div class="qchips">${[0.25, 0.5, 1, 2].map(v => `<button type="button" data-rpct="${v}" class="${pct === v ? "on" : ""}">${nl(v, v < 1 ? 2 : 0)}%</button>`).join("")}</div></div>
   </div>
   <div class="card" style="padding-top:4px;padding-bottom:4px">
     ${item("coin", `Per trade riskeer je ${money(riskAmt)}`, `${nl(pct, 2)}% van ${money(eq)}. Bij een stop van $10 is dat <b>${L10.lots === null ? "—" : L10.lots.toFixed(2)} lot</b>, bij $20 <b>${L20.lots === null ? "—" : L20.lots.toFixed(2)} lot</b>. De exacte lots staan bij elk signaal.`)}
-    ${item("stop", `Stop voor vandaag bij −${money(riskAmt * 3)}`, `Dat zijn 3 verliezers (${nl(pct * 3, 1)}%). Weekgrens: −${money(riskAmt * 6)}. Daarna pauze nemen en je journaal doorlopen.`)}
+    ${(() => { const a = activeAcc(); if (!a || a.kind !== "prop" || !n(a.daily_loss_pct)) return ""; const x = accState(a), dl = x.dlAmt, k = Math.floor(dl / Math.max(1, riskAmt) + 1e-9);
+      return item("stop", `${esc(a.name)}: max ${k > 1 ? k - 1 : 0} verliezers per dag`, `Je mag per dag hoogstens ${money(dl)} verliezen (${nl(n(a.daily_loss_pct), 0)}% van ${money(n(a.size))}). Met ${nl(pct, 2)}% per trade passen daar ${k} stops in. Houd één trade marge voor spread en slippage: na ${k > 1 ? k - 1 : 0} verlies${k - 1 === 1 ? "" : "zen"} stop je voor die dag.${k < 3 ? " <b>Overweeg een lager risico per trade.</b>" : ""}`); })()}
+    ${activeAcc()?.kind === "prop" && n(activeAcc().daily_loss_pct) ? "" : item("stop", `Stop voor vandaag bij −${money(riskAmt * 3)}`, `Dat zijn 3 verliezers (${nl(pct * 3, 1)}%). Weekgrens: −${money(riskAmt * 6)}. Daarna pauze nemen en je journaal doorlopen.`)}
     ${item("down", `Reken op ${maxStreak || "enkele"} verliezers op rij`, `Dat kwam in de backtest voor. Met jouw risico is dat −${money(riskAmt * maxStreak)} (${nl(pct * maxStreak, 1)}%). Dat hoort erbij; niet het risico verhogen om het terug te halen.`)}
     ${item("scale", sumDDpct > 10 ? `Je risico is te hoog voor ${active.length} scanners tegelijk` : `Je risico past bij ${active.length} scanners`, `Als alle actieve scanners tegelijk hun grootste dip uit de backtest hebben, sta je op −${nl(sumDDpct, 1)}% (−${money(eq * sumDDpct / 100)}). ${sumDDpct > 10 ? `Advies: maximaal <b>${nl(rec, 2)}% per trade</b>, dan blijft dat onder 10%.` : "Dat blijft onder de 10%: prima."}`)}
     ${item("half", "FLOWW Mini: halve inzet", `Op 30 minuten zijn de stops kleiner en de spread telt zwaarder. Gebruik voor Mini de helft van je normale risico (${nl((n(st.risk_mini_pct) ?? pct / 2), 2)}%).`)}
@@ -1178,7 +1333,7 @@ function viewCoach() {
 }
 
 function viewTools() {
-  const st = S.settings || DEFAULT_SETTINGS, c = S.calc;
+  const st = ST(), c = S.calc;
   return `<h1>Calculator</h1><p class="sub">Lots en risico voor XAU/USD</p>
   <div class="card"><form id="calcForm" class="stack" onsubmit="return false">
     <div class="seg"><button type="button" data-cside="BUY" class="${c.side === "BUY" ? "on" : ""}">Buy</button><button type="button" data-cside="SELL" class="${c.side === "SELL" ? "on" : ""}">Sell</button>
@@ -1190,14 +1345,14 @@ function viewTools() {
 }
 
 function viewMeer() {
-  const st = S.settings || DEFAULT_SETTINGS, th = getTheme();
+  const st = ST(), th = getTheme();
   const fld = (k, l, v) => `<label class="f">${l}<input class="in num" inputmode="decimal" name="${k}" value="${esc(v)}"></label>`;
   return `<h1>Instellingen</h1><p class="sub">Calculator, account, koersdata, regels en export</p>
   <a class="btn block" href="#/tools" style="margin-bottom:12px">Lot-calculator openen</a>
-  <div class="card"><h2 style="margin-bottom:12px">Account & risico</h2>
+  <a class="card" href="#/accounts" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Accounts</h2><div class="small muted" style="margin-top:2px">${S.accounts.length ? S.accounts.map(a => esc(a.name)).join(" · ") : "Nog geen account"}</div></div><b style="color:var(--acc)">Beheren ›</b></div></a>
+  <div class="card"><h2 style="margin-bottom:12px">Risico & broker</h2>
     <form id="setForm" class="stack">
-      <div class="grid2">${fld("account_equity", "Accountgrootte", st.account_equity)}<label class="f">Valuta<select class="in" name="account_ccy"><option ${st.account_ccy === "USD" ? "selected" : ""}>USD</option><option ${st.account_ccy === "EUR" ? "selected" : ""}>EUR</option></select></label></div>
-      <div class="grid2">${fld("risk_main_pct", "Risico Main (%)", st.risk_main_pct)}${fld("risk_mini_pct", "Risico Mini (%)", st.risk_mini_pct)}</div>
+      <div class="grid2">${fld("risk_main_pct", "Standaardrisico (%)", (S.settings || DEFAULT_SETTINGS).risk_main_pct)}${fld("risk_mini_pct", "Risico Mini (%)", (S.settings || DEFAULT_SETTINGS).risk_mini_pct)}</div>
       <div class="grid2">${fld("contract_size", "Oz per lot (broker)", st.contract_size)}${fld("lot_step", "Lot-stap", st.lot_step)}</div>
       <div class="grid2">${fld("eurusd", "EUR/USD-koers", st.eurusd)}${fld("max_deviation_pct", "Max. afwijking (% risico)", st.max_deviation_pct)}</div>
       <button class="btn primary block" type="submit">Opslaan</button>
@@ -1535,7 +1690,7 @@ function route() {
   if (page !== "grafiek") clearInterval(CH.timer);
   closeSheet();
   if (!loggedIn) { $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = { trade: "journaal", strategie: "scanners", stats: "home", tools: "coach", bibliotheek: "coach" }[page] || page;
+  const tab = { trade: "journaal", strategie: "scanners", stats: "home", tools: "coach", bibliotheek: "coach", accounts: "meer", account: "meer" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.trades.filter(t => t.status !== "closed").length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
@@ -1550,6 +1705,8 @@ function route() {
   else if (page === "meer") v.innerHTML = viewMeer();
   else if (page === "grafiek") v.innerHTML = viewChart();
   else if (page === "bibliotheek") v.innerHTML = viewLibrary();
+  else if (page === "accounts") v.innerHTML = viewAccounts();
+  else if (page === "account") v.innerHTML = viewAccount(decodeURIComponent(arg || ""));
   else v.innerHTML = viewHome();
   bind(page, arg);
 }
@@ -1572,6 +1729,43 @@ function bind(page, arg) {
   $$("[data-filter]").forEach(b => b.addEventListener("click", () => { S.filter = b.dataset.filter; rerender(); }));
   $$("[data-src]").forEach(b => b.addEventListener("click", () => { S.src = b.dataset.src; S.calMonth = null; S.calDay = null; try { localStorage.setItem("floww-src", S.src); } catch {} rerender(); }));
   $$("[data-info]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const x = INFO[b.dataset.info]; if (x) openSheet(`<h3>${x[0]}</h3>${x.slice(1).map(p => `<p>${p}</p>`).join("")}`); }));
+  $$("[data-accsheet]").forEach(b => b.addEventListener("click", () => openSheet(accSheet())));
+  $$("#view [data-accpick]").forEach(b => b.addEventListener("click", () => pickAccount(b.dataset.accpick)));
+  $$("[data-balupd]").forEach(b => b.addEventListener("click", () => { const a = S.accounts.find(x => x.id === b.dataset.balupd); if (!a) return;
+    openSheet(`<h3>Saldo bijwerken</h3><p>Vul het saldo (Balance) in dat MetaTrader nu toont voor ${esc(a.name)}. De app rekent vanaf nu verder met je nieuwe trades.</p><form id="balForm" class="stack" style="margin-top:12px"><input class="in num" inputmode="decimal" name="bal" placeholder="bijv. ${esc(n(a.size))}" required><button class="btn primary block" type="submit">Opslaan</button></form>`);
+    $("#balForm").addEventListener("submit", async (e) => { e.preventDefault(); const v = num(new FormData(e.target).get("bal")); if (v === null || v <= 0) { toast("Vul een positief bedrag in."); return; } if (await saveAccount(a.id, { balance_now: v, balance_at: new Date().toISOString() })) { toast("Saldo bijgewerkt"); closeSheet(); rerender(); } });
+  }));
+  const af = $("#accForm"); if (af) {
+    const setVal = (k, v) => { const el = af.elements[k]; if (el) el.value = v ?? ""; };
+    const applyPreset = () => { const p = PROGRAMS[af.elements.program.value] || PROGRAMS.custom, ph = (p.phases.find(x => x[0] === af.elements.phase.value) || p.phases[0] || []);
+      if (af.elements.program.value.startsWith("ftmo")) { Object.entries(p.rules).forEach(([k, v]) => setVal(k, v)); setVal("target_pct", ph[2] ?? ""); setVal("consistency_pct", ph[3] ?? ""); if (ph[4] !== undefined) setVal("min_days", ph[4]); $$("[data-mlmode]", af).forEach(x => x.classList.toggle("on", x.dataset.mlmode === af.elements.max_loss_mode.value)); }
+      if (!af.elements.name.value || af.dataset.autoname === "1") { af.elements.name.value = p.kind === "prop" && af.elements.program.value !== "custom_prop" ? `${p.label} ${af.elements.ccy.value === "USD" ? "$" : "€"}${Math.round((num(af.elements.size.value) || 0) / 1000)}K` : p.label; af.dataset.autoname = "1"; } };
+    af.elements.name.addEventListener("input", () => { af.dataset.autoname = "0"; });
+    $$("[data-prog]", af).forEach(b => b.addEventListener("click", () => { const k = b.dataset.prog, p = PROGRAMS[k]; af.elements.program.value = k; $$("[data-prog]", af).forEach(x => x.classList.toggle("on", x === b));
+      af.elements.phase.value = p.phases[0] ? p.phases[0][0] : ""; $("#phaseChips").innerHTML = p.phases.map(([pk, l]) => `<button type="button" data-phase="${pk}" class="${pk === af.elements.phase.value ? "on" : ""}">${l}</button>`).join(""); bindPhase();
+      $("#phaseBox").classList.toggle("hide", !p.phases.length); $("#rulesBox").classList.toggle("hide", p.kind !== "prop"); applyPreset(); }));
+    const bindPhase = () => $$("[data-phase]", af).forEach(b => b.addEventListener("click", () => { af.elements.phase.value = b.dataset.phase; $$("[data-phase]", af).forEach(x => x.classList.toggle("on", x === b)); applyPreset(); }));
+    bindPhase();
+    $$("[data-mlmode]", af).forEach(b => b.addEventListener("click", () => { af.elements.max_loss_mode.value = b.dataset.mlmode; $$("[data-mlmode]", af).forEach(x => x.classList.toggle("on", x === b)); }));
+    af.addEventListener("submit", async (e) => {
+      e.preventDefault(); const fd = new FormData(af), prog = PROGRAMS[fd.get("program")] || PROGRAMS.custom, nn = (k) => num(fd.get(k));
+      const row = { name: String(fd.get("name") || "").trim(), kind: prog.kind, program: fd.get("program"), phase: fd.get("phase") || null, size: nn("size"), ccy: fd.get("ccy"), start_date: fd.get("start_date") || dayKey(Date.now()), risk_pct: nn("risk_pct"),
+        daily_loss_pct: prog.kind === "prop" ? nn("daily_loss_pct") : null, max_loss_pct: prog.kind === "prop" ? nn("max_loss_pct") : null, max_loss_mode: fd.get("max_loss_mode") || "static",
+        target_pct: prog.kind === "prop" ? nn("target_pct") : null, min_days: prog.kind === "prop" ? (nn("min_days") ?? 0) : 0, consistency_pct: prog.kind === "prop" ? nn("consistency_pct") : null };
+      if (!row.name || !row.size || row.size <= 0) { toast("Vul een naam en een positieve accountgrootte in."); return; }
+      const id = af.dataset.id, old = S.accounts.find(x => x.id === id), bn = nn("balance_now");
+      if (bn !== null && (!old || bn !== n(old.balance_now))) { row.balance_now = bn; row.balance_at = new Date().toISOString(); }
+      if (bn === null && old && old.balance_now !== null && old.balance_now !== undefined) { row.balance_now = null; row.balance_at = null; }
+      if (id) { if (await saveAccount(id, row)) { toast("Account opgeslagen"); location.hash = "#/accounts"; } return; }
+      const nid = (row.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "account") + "-" + Date.now().toString(36).slice(-4);
+      const ins = { id: nid, ...row, sort: S.accounts.length + 1 };
+      if (!DEMO) { const { error } = await sb.from("floww_accounts").insert(ins); if (error) { toast("Toevoegen mislukt: " + error.message); return; } }
+      S.accounts.push(ins); if (S.accounts.length === 1) await saveSettings({ active_account: nid }); toast("Account toegevoegd"); location.hash = "#/accounts";
+    });
+    const del = $("#accDel"); if (del) del.addEventListener("click", async () => { const id = af.dataset.id; if (!confirm("Account verwijderen? Trades blijven bewaard.")) return;
+      if (!DEMO) { const { error } = await sb.from("floww_accounts").delete().eq("id", id); if (error) { toast("Verwijderen mislukt: " + error.message); return; } }
+      S.accounts = S.accounts.filter(x => x.id !== id); if (S.settings?.active_account === id) await saveSettings({ active_account: S.accounts[0]?.id || null }); toast("Verwijderd"); location.hash = "#/accounts"; });
+  }
   $$("[data-push]").forEach(b => b.addEventListener("click", () => { const a = b.dataset.push; if (a === "on") enablePush(); else if (a === "off") disablePush(); else testPush(); }));
   $$("[data-libopen]").forEach(b => b.addEventListener("click", async (e) => {
     e.preventDefault(); if (DEMO) { toast("In de demo zijn de boeken niet beschikbaar."); return; }
@@ -1590,9 +1784,9 @@ function bind(page, arg) {
   $$("[data-homep]").forEach(b => b.addEventListener("click", () => { S.homeP = b.dataset.homep; rerender(); }));
   $$("[data-stab]").forEach(b => b.addEventListener("click", () => { S.stab = b.dataset.stab; rerender(); }));
   $$("[data-sel]").forEach(el => el.addEventListener("change", () => { const k = el.dataset.sel, v = el.value; if (k === "period") S.period = v; else if (k === "taken") S.takenFilter = v; else if (k === "status") S.filter = v; rerender(); }));
-  $$("[data-ccy]").forEach(b => b.addEventListener("click", async () => { if (await saveSettings({ account_ccy: b.dataset.ccy })) { toast("Valuta: " + b.dataset.ccy); rerender(); } }));
+  $$("[data-ccy]").forEach(b => b.addEventListener("click", async () => { const a = activeAcc(); if (a ? await saveAccount(a.id, { ccy: b.dataset.ccy }) : await saveSettings({ account_ccy: b.dataset.ccy })) { toast("Valuta: " + b.dataset.ccy); rerender(); } }));
   $$("[data-rpct]").forEach(b => b.addEventListener("click", async () => { const v = Number(b.dataset.rpct); if (await saveSettings({ risk_main_pct: v, risk_mini_pct: v / 2 })) { toast("Risico " + nl(v, 2) + "% per trade (Mini " + nl(v / 2, 2) + "%)"); rerender(); } }));
-  const cEq = $("#cEq"); if (cEq) cEq.addEventListener("change", async () => { const v = num(cEq.value); if (v === null || v <= 0) { toast("Vul een positief saldo in."); return; } if (await saveSettings({ account_equity: v })) { toast("Saldo opgeslagen"); rerender(); } });
+  const cEq = $("#cEq"); if (cEq) cEq.addEventListener("change", async () => { const v = num(cEq.value); if (v === null || v <= 0) { toast("Vul een positief saldo in."); return; } const a = activeAcc(); if (a ? await saveAccount(a.id, { size: v }) : await saveSettings({ account_equity: v })) { toast("Accountgrootte opgeslagen"); rerender(); } });
   $$("[data-takenf]").forEach(b => b.addEventListener("click", () => { S.takenFilter = b.dataset.takenf; rerender(); }));
   $$("[data-pip]").forEach(b => b.addEventListener("click", () => { setPipSize(Number(b.dataset.pip)); toast("1 pip = $" + nl(Number(b.dataset.pip))); rerender(); }));
   $$("[data-take]").forEach(b => b.addEventListener("click", async (e) => {
@@ -1645,7 +1839,7 @@ function bind(page, arg) {
     const bt = $("#btnTaken"), bs = $("#btnSkip");
     if (bt) bt.addEventListener("click", async () => {
       const p = num($("#nowPrice")?.value); const L = lotsFor(t, p ?? undefined);
-      const patch = { taken: true, lots: n(t.lots) ?? (L.lots ?? null), fill_price: n(t.fill_price) ?? (p ?? n(t.entry)) };
+      const patch = { taken: true, lots: n(t.lots) ?? (L.lots ?? null), fill_price: n(t.fill_price) ?? (p ?? n(t.entry)), ...(t.account_id || !activeAcc() ? {} : { account_id: activeAcc().id }) };
       if (await saveTrade(t.trade_id, patch)) { toast("Geplaatst. Controleer lots en instapprijs in het journaal."); rerender(); }
     });
     if (bs) bs.addEventListener("click", async () => { if (await saveTrade(t.trade_id, { taken: false, emotion: t.emotion || "Gemist" })) { toast("Gemarkeerd als overgeslagen"); rerender(); } });
@@ -1667,7 +1861,7 @@ function bind(page, arg) {
       });
       jf.addEventListener("submit", async (e) => {
         e.preventDefault(); const fd = new FormData(jf);
-        const patch = { lots: num(fd.get("lots")), fill_price: num(fd.get("fill_price")), emotion: emo, notes: fd.get("notes") || null, review: fd.get("review") || null, rating, tags: tags.length ? tags : null };
+        const patch = { lots: num(fd.get("lots")), fill_price: num(fd.get("fill_price")), emotion: emo, notes: fd.get("notes") || null, review: fd.get("review") || null, rating, tags: tags.length ? tags : null, ...(fd.get("account_id") ? { account_id: fd.get("account_id") } : {}) };
         if (patch.lots !== null || patch.fill_price !== null) patch.taken = true;
         if (await saveTrade(jf.dataset.id, patch)) { toast("Journaal opgeslagen"); rerender(); }
       });
@@ -1748,6 +1942,7 @@ async function start() {
   .subscribe((status) => { if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") { conn.textContent = "Offline"; conn.className = "pill"; } else if (status === "SUBSCRIBED") { conn.textContent = "Live"; conn.className = "pill live"; } });
 }
 $("#refresh").addEventListener("click", () => refresh(true));
+$("#sheetBody").addEventListener("click", (e) => { const pk = e.target.closest("[data-accpick]"); if (pk) { e.preventDefault(); pickAccount(pk.dataset.accpick); return; } if (e.target.closest("[data-closesheet]")) closeSheet(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && (S.user || DEMO)) refresh(false); });
 setInterval(() => { const h = location.hash || "#/home"; if (!document.hidden && (S.user || DEMO) && (h.startsWith("#/home") || h.startsWith("#/vandaag"))) rerender(); }, 60000);
 $("#sheetClose").addEventListener("click", closeSheet);
