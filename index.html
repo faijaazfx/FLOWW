@@ -209,6 +209,21 @@ details.fold[open] summary:after{content:"–"}
 .srcsw button{border:0;background:transparent;border-radius:999px;padding:0 14px;min-height:32px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
 .srcsw button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .btnote{font-size:12px;color:var(--acc-ink);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:-4px 0 12px;display:flex;gap:8px;align-items:center}
+.nbanner{display:flex;flex-direction:column;gap:3px;border-radius:16px;padding:13px 15px;margin-bottom:10px;border:1px solid var(--line);background:var(--card)}.nbanner span{font-size:13px;color:var(--ink2)}
+.nbanner.bad{border-color:var(--sell);background:color-mix(in srgb,var(--sell) 12%,var(--card))}.nbanner.warn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}.nbanner.ok{border-color:color-mix(in srgb,var(--buy) 50%,var(--line))}
+.ncard{padding:2px 14px}.nrow{border-top:1px solid var(--line2)}.nrow:first-child{border-top:0}
+.nrow summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 0;cursor:pointer}.nrow summary::-webkit-details-marker{display:none}
+.ntime{font-weight:800;font-variant-numeric:tabular-nums;width:46px;flex:none}.nimp{width:9px;height:9px;border-radius:50%;flex:none}.nimp.hi{background:var(--sell);box-shadow:0 0 8px var(--sell)}.nimp.md{background:var(--gold)}
+.ntitle{flex:1;min-width:0;display:flex;flex-direction:column}.ntitle small{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nst{font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 9px}.nst.live{color:#fff;background:var(--sell);border-color:var(--sell)}.nst.past{color:var(--mute)}
+.nrow.isPast summary{opacity:.62}.nrow[open] summary{opacity:1}
+.nbody{padding:0 0 14px 56px;font-size:13px;color:var(--ink2);line-height:1.5}.nbody p{margin:8px 0}.ngold{color:var(--ink)}
+.nnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nnums div{background:var(--bg2,rgba(255,255,255,.04));border:1px solid var(--line2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}.nnums small{color:var(--mute);font-size:11px}.nnums b{font-size:15px}.nnums a{color:var(--acc)}
+.nrx{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border-radius:12px;padding:9px 11px;background:var(--accbg);margin:8px 0}.nrx small{width:100%;color:var(--mute)}.nrx b{font-size:17px}
+.nrule{font-size:12px;font-weight:700;color:var(--sell)}.nrule.soft{color:var(--mute);font-weight:600}
+@media (max-width:420px){.nbody{padding-left:0}}
+.ddrow{padding:12px 0;border-top:1px solid var(--line2)}.ddrow:first-of-type{border-top:0}.ddtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ddbar{height:6px;border-radius:6px;background:var(--line2);margin:8px 0 6px;overflow:hidden}.ddbar i{display:block;height:100%;border-radius:6px}
 .coach{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line2)}
 .coach:first-of-type{border-top:0}
 .coach .ic{width:36px;height:36px;border-radius:12px;background:var(--accbg);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
@@ -361,7 +376,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "6.2";
+const APP_VERSION = "6.3";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -539,11 +554,63 @@ function newsInfo(now = new Date()) {
   }
   return { active: false, today: false, label: "—", pill: "Nieuws —" };
 }
-async function loadNews() {
+async function loadNews(force) {
   if (DEMO) { const base = new Date(); const mk = (dd, h, m, title) => { const d = new Date(base.getTime() + dd * 864e5); const k = dayKey(d.getTime()); const g = Date.parse(k + "T" + String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":00Z"); return { title, impact: "High", country: "USD", at: new Date(g - tzOffset(g)).toISOString() }; };
     S.news = [mk(0, 14, 30, "CPI (inflatie)"), mk(1, 20, 0, "FOMC-rentebesluit"), mk(3, 14, 30, "Banencijfers (NFP)")]; return; }
-  try { const c = JSON.parse(localStorage.getItem("floww-news") || "null"); if (c && Date.now() - c.at < 30 * 6e4) { S.news = c.items; return; } } catch {}
-  try { const { data } = await sb.functions.invoke("floww-news", { body: {} }); if (data?.items) { S.news = data.items; try { localStorage.setItem("floww-news", JSON.stringify({ at: Date.now(), items: data.items })); } catch {} } } catch {}
+  try { const c = JSON.parse(localStorage.getItem("floww-news") || "null"); if (!force && c && Date.now() - c.at < 30 * 6e4) { S.news = c.items; S.newsAt = c.at; return; } } catch {}
+  try { const { data } = await sb.functions.invoke("floww-news", { body: {} }); if (data?.items) { S.news = data.items; S.newsAt = Date.now(); try { localStorage.setItem("floww-news", JSON.stringify({ at: Date.now(), items: data.items })); } catch {} } } catch {}
+}
+// ============ NIEUWSKALENDER ============
+const NEWS_EXPLAIN = [
+  [/core pce|pce price/i, "PCE-inflatie", "De inflatiemaat waar de Fed zelf het meest naar kijkt.", "Hoger dan verwacht: dollar sterker, goud vaak omlaag. Lager: goud vaak omhoog."],
+  [/cpi/i, "Inflatie (CPI)", "Hoeveel duurder het leven in de VS werd. Een van de grootste bewegers van goud.", "Hoger dan verwacht: de Fed houdt de rente hoog, goud vaak omlaag. Lager: goud vaak omhoog."],
+  [/ppi/i, "Producentenprijzen (PPI)", "Prijsstijging bij bedrijven: een voorbode van inflatie.", "Hoger dan verwacht: goud vaak omlaag. Lager: goud vaak omhoog."],
+  [/non-farm|nfp/i, "Banencijfers (NFP)", "Hoeveel banen er in de VS bij kwamen. Goud beweegt hier vaak $20–40 in minuten.", "Meer banen dan verwacht: goud vaak omlaag. Minder: goud vaak omhoog."],
+  [/unemployment rate/i, "Werkloosheid", "Het percentage werklozen in de VS, komt tegelijk met de banencijfers.", "Hoger dan verwacht: goud vaak omhoog. Lager: goud vaak omlaag."],
+  [/unemployment claims|jobless/i, "WW-aanvragen (wekelijks)", "Hoeveel mensen deze week een uitkering aanvroegen.", "Meer dan verwacht: goud vaak omhoog. Minder: goud vaak omlaag."],
+  [/fomc|federal funds|fed chair|powell|rate decision/i, "Rentebesluit Fed (FOMC)", "De Amerikaanse centrale bank beslist over de rente en geeft uitleg. De beweging kan uren doorgaan.", "Rente hoger of strengere toon: goud vaak omlaag. Renteverlaging of mildere toon: goud vaak omhoog."],
+  [/gdp/i, "Economische groei (BBP)", "Hoe hard de Amerikaanse economie groeide.", "Sterker dan verwacht: goud vaak omlaag. Zwakker: goud vaak omhoog."],
+  [/retail sales/i, "Winkelverkopen", "Hoeveel Amerikanen uitgaven in winkels.", "Hoger dan verwacht: goud vaak omlaag. Lager: goud vaak omhoog."],
+  [/ism|pmi/i, "Inkoopmanagersindex (PMI)", "Peiling onder bedrijven: boven 50 groeit de sector, onder 50 krimpt hij.", "Hoger dan verwacht: goud vaak omlaag. Lager: goud vaak omhoog."],
+  [/jolts|job openings/i, "Vacatures (JOLTS)", "Hoeveel openstaande vacatures er zijn.", "Meer dan verwacht: goud vaak omlaag. Minder: goud vaak omhoog."],
+];
+function newsMeta(title) { const m = NEWS_EXPLAIN.find(x => x[0].test(title)); return m ? { name: m[1], what: m[2], gold: m[3] } : { name: title, what: "Belangrijk Amerikaans economisch cijfer.", gold: "Goud kan rond dit moment hard en grillig bewegen." }; }
+function newsReaction(d) {               // echte goudbeweging na de publicatie, uit de 30m-candles
+  const c = CH.cache["30"]; if (!c || !c.data.length) return null; const t = d.getTime(), arr = c.data;
+  const i = arr.findIndex(b => b.t <= t && t < b.t + 18e5); if (i < 0 || i + 1 >= arr.length || Date.now() < t + 30 * 6e4) return null;
+  const base = arr[i].o, end = arr[Math.min(i + 1, arr.length - 1)].c, sl = arr.slice(i, i + 2), hi = Math.max(...sl.map(b => b.h)), lo = Math.min(...sl.map(b => b.l));
+  return { base, end, move: end - base, range: hi - lo };
+}
+const durTxt = (ms) => { const m = Math.round(Math.abs(ms) / 6e4); if (m < 60) return m + " min"; const h = Math.floor(m / 60), r = m % 60; return h < 24 ? `${h}u${r ? " " + r + "m" : ""}` : `${Math.floor(h / 24)}d ${h % 24}u`; };
+function viewNews() {
+  const now = Date.now(), all = (S.news || []).map(e => ({ ...e, d: new Date(e.at) })).sort((a, b) => a.d - b.d);
+  const show = S.newsAll ? all : all.filter(e => e.impact === "High");
+  const hm = (d) => d.toLocaleTimeString("nl-NL", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  const days = {}; show.forEach(e => { const k = dayKey(e.d.getTime()); (days[k] = days[k] || []).push(e); });
+  const todayK = dayKey(now), info = newsInfo(new Date());
+  const banner = info.active ? `<div class="nbanner bad"><b>Nu geen nieuwe trades</b><span>${esc(info.ev?.title || "Groot nieuws")}: wacht ${esc(info.label)}. Lopende trades laat je staan.</span></div>`
+    : info.ev ? `<div class="nbanner ${info.today ? "warn" : "ok"}"><b>${info.today ? "Vandaag nieuws om " + hm(info.ev.d) : "Vandaag geen groot nieuws"}</b><span>${info.today ? `Van ${hm(new Date(info.ev.d - 45 * 6e4))} tot ${hm(new Date(+info.ev.d + 90 * 6e4))} geen nieuwe trades.` : "Volgende: " + esc(info.pill)}</span></div>` : `<div class="nbanner ok"><b>Geen groot nieuws meer deze week</b><span>Traden kan volgens je normale regels.</span></div>`;
+  const row = (e) => {
+    const t = e.d.getTime(), past = now > t + 90 * 6e4, live = now >= t - 45 * 6e4 && now <= t + 90 * 6e4, m = newsMeta(e.title), rx = past || now > t ? newsReaction(e.d) : null;
+    const st = live ? `<span class="nst live">${now < t ? "over <span data-cd='" + t + "'>" + durTxt(t - now) + "</span>" : "nu bezig"}</span>` : past ? `<span class="nst past">geweest</span>` : `<span class="nst">over <span data-cd="${t}">${durTxt(t - now)}</span></span>`;
+    const ffUrl = "https://www.forexfactory.com/calendar?day=" + e.d.toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric", year: "numeric" }).replace(/[ ,]+/g, ".").toLowerCase();
+    return `<details class="nrow ${past ? "isPast" : ""} ${live ? "isLive" : ""}"><summary>
+      <span class="ntime">${hm(e.d)}</span><span class="nimp ${e.impact === "High" ? "hi" : "md"}" title="${e.impact === "High" ? "Grote impact" : "Middelgrote impact"}"></span>
+      <span class="ntitle"><b>${esc(m.name)}</b><small>${esc(e.title)}</small></span>${st}</summary>
+      <div class="nbody">
+        <div class="nnums"><div><small>Verwacht</small><b>${esc(e.forecast || "—")}</b></div><div><small>Vorige</small><b>${esc(e.previous || "—")}</b></div><div><small>Uitslag</small><b>${e.actual ? esc(e.actual) : past || now > t ? `<a href="${ffUrl}" target="_blank" rel="noopener">bekijk</a>` : "om " + hm(e.d)}</b></div></div>
+        <p>${esc(m.what)}</p><p class="ngold">${esc(m.gold)}</p>
+        ${rx ? `<div class="nrx"><small>Zo reageerde goud (eerste uur)</small><b style="color:${rColor(rx.move)}">${rx.move >= 0 ? "▲" : "▼"} $${nl(Math.abs(rx.move))}</b><span class="muted">van ${nl(rx.base)} naar ${nl(rx.end)} · uitslag binnen het uur $${nl(rx.range)}</span></div>` : now > t ? `<div class="nrx muted small">Goudreactie verschijnt zodra de koersdata er is.</div>` : ""}
+        ${e.impact === "High" ? `<div class="nrule">Niet instappen van ${hm(new Date(t - 45 * 6e4))} tot ${hm(new Date(t + 90 * 6e4))}</div>` : `<div class="nrule soft">Middelgrote impact: wel opletten, geen vaste stopregel</div>`}
+      </div></details>`;
+  };
+  const dayBlocks = Object.entries(days).map(([k, list]) => { const d = list[0].d, lbl = k === todayK ? "Vandaag" : d.toLocaleDateString("nl-NL", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" });
+    return `<div class="sec"><h2 style="text-transform:capitalize">${lbl}</h2><span class="muted small">${list.length} ${list.length === 1 ? "bericht" : "berichten"}</span></div><div class="card ncard">${list.map(row).join("")}</div>`; }).join("");
+  return `${phead("Coach", "Nieuwskalender: Amerikaanse cijfers van deze week")}${subtabs(COACH_TABS, "nieuws")}
+  ${banner}
+  <div class="qchips" style="margin:4px 0 6px"><button type="button" data-nall="0" class="${S.newsAll ? "" : "on"}">Alleen groot nieuws</button><button type="button" data-nall="1" class="${S.newsAll ? "on" : ""}">Ook middelgroot</button><button type="button" id="newsRefresh">Vernieuwen</button></div>
+  ${dayBlocks || `<div class="card muted">${S.news ? "Geen berichten in deze selectie." : "Nieuws laden…"}</div>`}
+  <p class="muted small" style="margin:14px 2px">Bron: ForexFactory-kalender (verwacht en vorige waarde). De uitslag zelf zit niet in de gratis feed: tik op "bekijk" voor het officiële cijfer. De goudreactie berekent de app zelf uit de koersdata.${S.newsAt ? " Bijgewerkt " + new Date(S.newsAt).toLocaleTimeString("nl-NL", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) + "." : ""}</p>`;
 }
 // ============ DATA ============
 const DEMO_TRADES = [{"trade_id":"bt_0","path":"D1_H4","tf":"240","is_mini":false,"side":"BUY","status":"closed","entry":1943.83,"sl_initial":1851.11,"sl_current":1851.11,"tp1":2038.38,"tp2":2147.14,"rr":2.2,"opened_at":"2020-08-26T22:00:00Z","closed_at":"2020-09-24T02:00:00Z","exit_price":1851.01,"result":"SL","result_r":-1.0},{"trade_id":"bt_1","path":"D1_H4","tf":"240","is_mini":false,"side":"SELL","status":"closed","entry":1733.0,"sl_initial":1786.21,"sl_current":1786.21,"tp1":1669.44,"tp2":1616.26,"rr":2.2,"opened_at":"2021-03-22T10:00:00Z","closed_at":"2021-04-19T06:00:00Z","exit_price":1786.31,"result":"SL","result_r":-1.0},{"trade_id":"bt_2","path":"D1_H4","tf":"240","is_mini":false,"side":"SELL","status":"closed","entry":1778.64,"sl_initial":1800.8,"sl_current":1800.8,"tp1":1706.23,"tp2":1651.07,"rr":5.79,"opened_at":"2021-08-19T02:00:00Z","closed_at":"2021-08-23T10:00:00Z","exit_price":1800.9,"result":"SL","result_r":-1.0},{"trade_id":"bt_3","path":"D1_H4","tf":"240","is_mini":false,"side":"SELL","status":"closed","entry":1847.4,"sl_initial":1883.4,"sl_current":1883.4,"tp1":1793.55,"tp2":1746.5,"rr":2.81,"opened_at":"2022-05-25T14:00:00Z","closed_at":"2022-07-06T14:00:00Z","exit_price":1746.5,"result":"TP2","result_r":2.8},{"trade_id":"bt_4","path":"D1_H4","tf":"240","is_mini":false,"side":"BUY","status":"closed","entry":1842.31,"sl_initial":1813.27,"sl_current":1813.27,"tp1":1933.75,"tp2":2004.82,"rr":5.62,"opened_at":"2023-02-19T23:00:00Z","closed_at":"2023-02-24T11:00:00Z","exit_price":1813.17,"result":"SL","result_r":-1.0},{"trade_id":"bt_5","path":"D1_H4","tf":"240","is_mini":false,"side":"BUY","status":"closed","entry":1995.52,"sl_initial":1970.75,"sl_current":1970.75,"tp1":2030.23,"tp2":2068.04,"rr":2.94,"opened_at":"2023-04-25T02:00:00Z","closed_at":"2023-05-03T22:00:00Z","exit_price":2068.04,"result":"TP2","result_r":2.93},{"trade_id":"bt_6","path":"D1_H4","tf":"240","is_mini":false,"side":"BUY","status":"closed","entry":2629.92,"sl_initial":2576.35,"sl_current":2576.35,"tp1":2690.32,"tp2":2743.28,"rr":2.12,"opened_at":"2024-10-10T18:00:00Z","closed_at":"2024-10-17T18:00:00Z","exit_price":2690.12,"result":"PROTECTED","result_r":1.12},{"trade_id":"bt_7","path":"D1_H4","tf":"240","is_mini":false,"side":"BUY","status":"closed","entry":3222.23,"sl_initial":3072.5,"sl_current":3072.5,"tp1":3456.52,"tp2":3664.29,"rr":2.95,"opened_at":"2025-05-15T22:00:00Z","closed_at":"2025-09-01T02:00:00Z","exit_price":3456.32,"result":"PROTECTED","result_r":1.56},{"trade_id":"bt_8","path":"D1_H4","tf":"240","is_mini":false,"side":"BUY","status":"closed","entry":4962.49,"sl_initial":4763.43,"sl_current":4763.43,"tp1":5056.36,"tp2":5461.45,"rr":2.51,"opened_at":"2026-02-06T15:00:00Z","closed_at":"2026-02-09T19:00:00Z","exit_price":5056.16,"result":"PROTECTED","result_r":0.47},{"trade_id":"bt_9","path":"D1_H4","tf":"240","is_mini":false,"side":"SELL","status":"closed","entry":4317.58,"sl_initial":4473.05,"sl_current":4473.05,"tp1":4029.14,"tp2":3810.7,"rr":3.26,"opened_at":"2026-06-17T22:00:00Z","closed_at":"2026-06-25T10:00:00Z","exit_price":4029.34,"result":"PROTECTED","result_r":1.85},{"trade_id":"bt_10","path":"D1_H4","tf":"240","is_mini":false,"side":"SELL","status":"closed","entry":4130.96,"sl_initial":4288.26,"sl_current":4288.26,"tp1":3930.76,"tp2":3762.4,"rr":2.35,"opened_at":"2026-07-07T06:00:00Z","closed_at":"2026-08-05T22:00:00Z","exit_price":4288.36,"result":"SL","result_r":-1.0},{"trade_id":"bt_11","path":"D1_H4","tf":"240","is_mini":false,"side":"SELL","status":"closed","entry":4164.77,"sl_initial":4191.55,"sl_current":4191.55,"tp1":4118.98,"tp2":4058.17,"rr":4.0,"opened_at":"2026-10-12T22:00:00Z","closed_at":"2026-10-13T02:00:00Z","exit_price":4191.65,"result":"SL","result_r":-1.0},{"trade_id":"bt_12","path":"H4_H1","tf":"60","is_mini":false,"side":"BUY","status":"closed","entry":3022.4,"sl_initial":2995.17,"sl_current":2995.17,"tp1":3048.11,"tp2":3078.29,"rr":2.06,"opened_at":"2025-03-24T07:00:00Z","closed_at":"2025-03-27T12:00:00Z","exit_price":3047.91,"result":"PROTECTED","result_r":0.94},{"trade_id":"bt_13","path":"H4_H1","tf":"60","is_mini":false,"side":"SELL","status":"closed","entry":4604.61,"sl_initial":4691.2,"sl_current":4691.2,"tp1":4504.48,"tp2":4416.45,"rr":2.18,"opened_at":"2026-05-01T05:00:00Z","closed_at":"2026-05-06T08:00:00Z","exit_price":4691.3,"result":"SL","result_r":-1.0},{"trade_id":"bt_14","path":"H4_H1","tf":"60","is_mini":false,"side":"SELL","status":"closed","entry":4013.01,"sl_initial":4063.07,"sl_current":4063.07,"tp1":3968.0,"tp2":3909.08,"rr":2.08,"opened_at":"2026-06-30T22:00:00Z","closed_at":"2026-07-01T13:00:00Z","exit_price":4063.17,"result":"SL","result_r":-1.0},{"trade_id":"bt_15","path":"H4_H1","tf":"60","is_mini":false,"side":"BUY","status":"closed","entry":4349.4,"sl_initial":4271.65,"sl_current":4271.65,"tp1":4450.58,"tp2":4537.06,"rr":2.42,"opened_at":"2026-08-14T10:00:00Z","closed_at":"2026-08-20T15:00:00Z","exit_price":4537.06,"result":"TP2","result_r":2.41},{"trade_id":"bt_16","path":"H4_H1","tf":"60","is_mini":false,"side":"SELL","status":"closed","entry":4462.76,"sl_initial":4556.28,"sl_current":4556.28,"tp1":4295.69,"tp2":4162.67,"rr":3.21,"opened_at":"2026-09-04T06:00:00Z","closed_at":"2026-09-14T10:00:00Z","exit_price":4295.89,"result":"PROTECTED","result_r":1.78},{"trade_id":"bt_17","path":"H4_H1","tf":"60","is_mini":false,"side":"SELL","status":"closed","entry":3566.54,"sl_initial":3633.42,"sl_current":3633.42,"tp1":3444.36,"tp2":3343.7,"rr":3.34,"opened_at":"2026-11-26T19:00:00Z","closed_at":"2026-11-27T02:00:00Z","exit_price":3633.52,"result":"SL","result_r":-1.0},{"trade_id":"bt_18","path":"H1_M30_MINI","tf":"30","is_mini":true,"side":"SELL","status":"closed","entry":4463.35,"sl_initial":4481.19,"sl_current":4481.19,"tp1":4438.76,"tp2":4410.76,"rr":2.97,"opened_at":"2026-06-04T08:00:00Z","closed_at":"2026-06-04T11:00:00Z","exit_price":4481.29,"result":"SL","result_r":-1.01},{"trade_id":"bt_19","path":"H1_M30_MINI","tf":"30","is_mini":true,"side":"SELL","status":"closed","entry":4070.31,"sl_initial":4105.39,"sl_current":4105.39,"tp1":3980.9,"tp2":3909.73,"rr":4.59,"opened_at":"2026-06-26T20:30:00Z","closed_at":"2026-06-30T04:00:00Z","exit_price":3981.1,"result":"PROTECTED","result_r":2.54},{"trade_id":"bt_20","path":"H1_M30_MINI","tf":"30","is_mini":true,"side":"BUY","status":"closed","entry":4175.16,"sl_initial":4164.07,"sl_current":4164.07,"tp1":4183.21,"tp2":4200.15,"rr":2.28,"opened_at":"2026-10-18T22:30:00Z","closed_at":"2026-10-18T23:30:00Z","exit_price":4183.01,"result":"PROTECTED","result_r":0.71},{"trade_id":"bt_21","path":"H1_M30_MINI","tf":"30","is_mini":true,"side":"SELL","status":"closed","entry":3945.8,"sl_initial":3997.8,"sl_current":3997.8,"tp1":3869.86,"tp2":3807.81,"rr":2.66,"opened_at":"2026-11-02T20:30:00Z","closed_at":"2026-11-04T05:30:00Z","exit_price":3997.9,"result":"SL","result_r":-1.0},{"trade_id":"bt_22","path":"H1_M30_MINI","tf":"30","is_mini":true,"side":"SELL","status":"closed","entry":3725.92,"sl_initial":3744.66,"sl_current":3744.66,"tp1":3704.21,"tp2":3679.36,"rr":2.5,"opened_at":"2026-11-19T09:30:00Z","closed_at":"2026-11-19T15:30:00Z","exit_price":3679.36,"result":"TP2","result_r":2.48}];
@@ -1047,7 +1114,7 @@ function viewManual(id) {
 const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}</h1>${sub ? `<div class="kicker">${sub}</div>` : ""}</div>${right}</div>`;
 const subtabs = (items, cur) => `<nav class="subtabs" aria-label="Onderdelen">${items.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
 const TRADE_TABS = [["journaal", "Journaal"], ["stats", "Statistieken"]];
-const COACH_TABS = [["coach", "Risico"], ["tools", "Calculator"], ["bibliotheek", "Boeken"]];
+const COACH_TABS = [["coach", "Risico"], ["nieuws", "Nieuws"], ["tools", "Calculator"], ["bibliotheek", "Boeken"]];
 const srLogo = (size) => `<div class="srl" style="--s:${size}px" role="img" aria-label="SkyRunners-logo"><img class="ring" src="brand/ring.png" alt=""><div class="sweep"></div><img class="marks" src="brand/marks.png" alt=""><div class="eye"><div class="bw l"><img src="brand/bull.png" alt=""></div><div class="bw r"><img src="brand/bear.png" alt=""></div></div></div>`;
 function playSplash() {
   const sp = $("#splash"); if (!sp) return;
@@ -1337,7 +1404,7 @@ function viewHome() {
 
   <div class="pills">
     <span class="pl"><span class="live-dot ${open ? "on" : "off"}"></span>Markt ${open ? "open" : "dicht"}${chg ? " · " + (open ? "sluit " : "opent ") + chg.toLocaleString("nl-NL", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" }) : ""}</span>
-    <span class="pl" style="${news.active ? "border-color:var(--sell);color:var(--sell)" : news.today ? "border-color:var(--gold);color:var(--gold-ink)" : ""}">${esc(news.pill)}${infoBtn("nieuws")}</span>
+    <a class="pl" href="#/nieuws" style="${news.active ? "border-color:var(--sell);color:var(--sell)" : news.today ? "border-color:var(--gold);color:var(--gold-ink)" : ""}">${esc(news.pill)} <span class="muted">›</span></a>
   </div>
 
   <div class="sec"><h2>${active.length ? "Actieve trades" : "Nu"}</h2>${active.length ? infoBtn("plaatsen") : ""}</div>
@@ -1769,10 +1836,15 @@ function viewCoach() {
     ${item("half", "FLOWW Mini: halve inzet", `Op 30 minuten zijn de stops kleiner en de spread telt zwaarder. Gebruik voor Mini de helft van je normale risico (${nl((n(st.risk_mini_pct) ?? pct / 2), 2)}%).`)}
     ${item("up", `±${nl(tpm, 0)} signalen per maand`, `In de backtest leverden je actieve scanners samen gemiddeld ${fmtR(mR)} per maand op, met jouw risico ongeveer ${fmtMoney(mMoney)}. Dit is een gemiddelde uit het verleden: live valt het vaak lager uit en er zitten ook verliesmaanden tussen.`)}
   </div>
-  <div class="sec"><h2>Per scanner</h2>${infoBtn("dd")}</div>
-  <div class="card" style="overflow-x:auto"><table class="t"><thead><tr><th>Scanner</th><th class="r">/mnd</th><th class="r">Max dip</th><th class="r">Jouw dip</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td><span class="sdot" style="display:inline-block;background:${esc(r.x.color)};margin-right:6px"></span>${esc(r.x.name.replace("FLOWW ", "").replace("SR ", ""))} <span class="muted small">${esc(r.b.tf)}</span></td><td class="r">${nl(r.b.pm, 1)}</td><td class="r">${nl(r.b.dd, 1)}R</td><td class="r" style="color:var(--sell)">−${money(eq * r.b.dd * r.rp / 100)}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">Geen actieve scanners</td></tr>`}
-  </tbody></table></div>
+  ${(() => { const a = activeAcc(), ml = a && a.kind === "prop" && n(a.max_loss_pct) ? n(a.size) * n(a.max_loss_pct) / 100 : eq * 0.1, mlLbl = a && a.kind === "prop" && n(a.max_loss_pct) ? "je max loss" : "10% van je account";
+    if (!rows.length) return "";
+    return `<div class="sec"><h2>Slechtste periode per scanner</h2></div>
+    <div class="card" style="padding-top:6px;padding-bottom:6px"><p class="muted small" style="margin:6px 0 4px">Zoveel verloor elke scanner in de backtest in zijn slechtste periode achter elkaar, omgerekend naar jouw inzet. Vergeleken met ${mlLbl} (${money(ml)}).</p>
+    ${rows.slice().sort((p, q) => q.b.dd * q.rp - p.b.dd * p.rp).map(r => { const loss = eq * r.b.dd * r.rp / 100, f = Math.min(1, loss / ml), col = f >= .6 ? "var(--sell)" : f >= .3 ? "var(--gold)" : "var(--buy)";
+      return `<div class="ddrow"><div class="ddtop"><span><span class="sdot" style="display:inline-block;background:${esc(r.x.color)};margin-right:7px"></span><b>${esc(r.x.name.replace("FLOWW ", "").replace("SR ", ""))}</b> <span class="muted small">${esc(r.b.tf)}</span></span><b style="color:${col}">−${money(loss)}</b></div>
+        <div class="ddbar"><i style="width:${Math.max(3, f * 100)}%;background:${col}"></i></div>
+        <div class="muted small">${r.b.pm >= 1.5 ? "±" + nl(r.b.pm, 0) + " signalen per maand" : r.b.pm >= 0.75 ? "±1 signaal per maand" : "±1 signaal per " + nl(1 / r.b.pm, 0) + " maanden"} · slechtste reeks ${r.b.streak} verlies${r.b.streak === 1 ? "" : "zen"} op rij · ${nl(f * 100, 0)}% van ${mlLbl}</div></div>`; }).join("")}
+    </div>`; })()}
   <div class="sec"><h2>Lot-calculator</h2></div>
   ${calcCard()}`;
 }
@@ -2151,7 +2223,7 @@ function route() {
   if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
   closeSheet();
   if (!loggedIn) { $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "coach", bibliotheek: "coach", accounts: "meer", account: "meer", "eigen-trade": "journaal" }[page] || page;
+  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "coach", bibliotheek: "coach", nieuws: "coach", accounts: "meer", account: "meer", "eigen-trade": "journaal" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.trades.filter(t => t.status !== "closed").length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
@@ -2166,11 +2238,20 @@ function route() {
   else if (page === "meer") v.innerHTML = viewMeer();
   else if (page === "grafiek") v.innerHTML = viewChart();
   else if (page === "bibliotheek") v.innerHTML = viewLibrary();
+  else if (page === "nieuws") v.innerHTML = viewNews();
   else if (page === "accounts") v.innerHTML = viewAccounts();
   else if (page === "eigen-trade") v.innerHTML = viewManual(arg ? decodeURIComponent(arg) : null);
   else if (page === "account") v.innerHTML = viewAccount(decodeURIComponent(arg || ""));
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   bind(page, arg); paintLive(false);
+  clearInterval(window._newsT);
+  if (page === "nieuws") {
+    window._newsT = setInterval(() => { if (document.hidden) return; $$("[data-cd]").forEach(el => { const t = +el.dataset.cd; el.textContent = durTxt(t - Date.now()); }); if ($$(".nrow").some(r => { const c = r.querySelector("[data-cd]"); return c && +c.dataset.cd - Date.now() < 45 * 6e4 && !r.classList.contains("isLive"); })) rerender(); }, 30000);
+    $$("[data-nall]").forEach(b => b.addEventListener("click", () => { S.newsAll = b.dataset.nall === "1"; rerender(); }));
+    const nr = $("#newsRefresh"); if (nr) nr.addEventListener("click", async () => { nr.textContent = "Bezig…"; await loadNews(true); rerender(); toast("Nieuws bijgewerkt"); });
+    if (!DEMO && tdKey() && !CH.cache["30"] && (S.news || []).some(e => new Date(e.at) < new Date())) loadChart("30").then(() => { if ((location.hash || "").startsWith("#/nieuws")) rerender(); }).catch(() => {});
+    if (DEMO && !CH.cache["30"]) loadChart("30").then(() => rerender());
+  }
 }
 function rerender() { const y = window.scrollY; route(); window.scrollTo(0, y); }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
