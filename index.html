@@ -310,7 +310,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "5.6";
+const APP_VERSION = "5.7";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1585,6 +1585,9 @@ function viewMeer() {
       <div class="small muted" style="line-height:1.5;margin-bottom:8px">Jouw webhook-URL. Plak deze in TradingView bij elke FLOWW-alert: Alert bewerken → <b>Notifications</b> → <b>Webhook URL</b>. Houd hem geheim.</div>
       <div class="in num small" id="whUrl" style="min-height:0;padding:10px 12px;word-break:break-all;color:var(--mute)">${DEMO ? "In de demo niet beschikbaar" : S.whUrl ? esc(S.whUrl.replace(/key=.+$/, "key=••••••••")) : "Laden…"}</div>
       <button class="btn primary block" id="whCopy" style="margin-top:8px" ${S.whUrl ? "" : "disabled"}>Kopieer webhook-URL</button>
+      <button class="btn block" id="whPing" style="margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>
+      <label class="f" style="margin-top:12px">Controleer de URL uit TradingView<input class="in" id="whCheck" placeholder="Plak hier de URL uit je alert" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <div class="small" id="whCheckOut" style="margin-top:6px"></div>
     </div>
   </div>
   <div class="card"><h2 style="margin-bottom:6px">Koersdata voor de grafiek</h2>
@@ -2159,6 +2162,12 @@ function bind(page, arg) {
   if (page === "meer") {
     const wc = $("#whCopy");
     if (wc) wc.addEventListener("click", () => { if (S.whUrl) copyText(S.whUrl, wc); });
+    const wp = $("#whPing"); if (wp) wp.addEventListener("click", async () => { if (!S.whUrl) return; wp.disabled = true; wp.textContent = "Testbericht versturen…";
+      try { await fetch(S.whUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ system: "FLOWW", event: "PING" }) }); } catch {}
+      setTimeout(async () => { await loadAll(); rerender(); toast(S.wlog[0]?.status === 200 ? "Verbinding werkt" : "Geen bevestiging ontvangen, probeer het nog eens"); }, 2500); });
+    const wk = $("#whCheck"); if (wk) wk.addEventListener("input", () => { const v = wk.value.trim(), o = $("#whCheckOut"); if (!v || !S.whUrl) { o.textContent = ""; return; }
+      const ok = v === S.whUrl, keyIn = (v.split("key=")[1] || ""), keyOk = (S.whUrl.split("key=")[1] || "");
+      o.innerHTML = ok ? `<b style="color:var(--buy)">✓ Klopt precies.</b> Deze URL werkt.` : !v.includes("/FLOWW-webhook-") ? `<b style="color:var(--sell)">Klopt niet:</b> het adres moet eindigen op <b>/FLOWW-webhook-?key=…</b> (let op het streepje na webhook).` : keyIn !== keyOk ? `<b style="color:var(--sell)">De code na key= klopt niet</b> (${keyIn.length} tekens, moet ${keyOk.length} zijn). Gebruik de knop Kopieer webhook-URL.` : `<b style="color:var(--gold)">Bijna:</b> de code klopt, maar er staat iets extra's in de URL (spatie of teken). Kopieer hem opnieuw.`; });
     if (!DEMO && !S.whUrl && !S.whLoading) { S.whLoading = true; sb.functions.invoke("floww-webhook-info", { body: {} }).then(({ data, error }) => { S.whLoading = false; const el = $("#whUrl"), b = $("#whCopy");
       if (error || !data?.url) { if (el) el.textContent = "Kon de URL niet ophalen: " + (data?.info || error?.message || "onbekend"); return; }
       S.whUrl = data.url; if (el) el.textContent = data.url.replace(/key=.+$/, "key=••••••••"); if (b) b.disabled = false; }); }
