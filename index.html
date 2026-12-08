@@ -271,6 +271,9 @@ body.onhome .pxtop{display:none}
 .cp-r.done.W .cp-n{background:color-mix(in srgb,var(--buy) 25%,transparent);color:var(--buy)}.cp-r.done.L .cp-n{background:color-mix(in srgb,var(--sell) 25%,transparent);color:var(--sell)}
 .cp-m{flex:1;min-width:0;display:flex;flex-direction:column}.cp-m small{font-size:11.5px;color:var(--mute)}
 .cp-btns{display:flex;gap:6px}.cp-btns button{width:38px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-weight:800}.cp-btns button.on.w{background:var(--buy);color:#06261a;border-color:var(--buy)}.cp-btns button.on.l{background:var(--sell);color:#fff;border-color:var(--sell)}
+.mt5{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px;position:relative}.mt5:empty{display:none}
+.mt5 div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}.mt5 .wide{grid-column:1/-1}
+.mt5 small{font-size:11px;color:var(--mute)}.mt5 b{font-size:15px;font-variant-numeric:tabular-nums}.mt5 b small{font-size:11px;font-weight:600;color:inherit;opacity:.85}
 .goldhero{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;border-radius:22px;padding:16px 18px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card))}
 .gh-k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
 .gh-p{font-size:40px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:2px}.gh-c{font-size:14px;margin-top:2px;min-height:18px}
@@ -458,7 +461,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.4";
+const APP_VERSION = "7.5";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1014,10 +1017,21 @@ function saldoCard() {
     <div class="row"><span class="kicker">${S.src === "bt" ? "Gesimuleerd saldo" : acc ? "Saldo · " + esc(acc.name) : "Saldo"}</span>${infoBtn("saldo")}</div>
     <div class="hb-amt" data-countup="${bal.toFixed(2)}">${money(bal)}</div>
     <div class="hb-delta" style="color:${sP.nMoney ? rColor(sP.netMoney) : "var(--mute)"}">${sP.nMoney ? fmtMoney(sP.netMoney) + " <span style='opacity:.8'>(" + pctTxt + ")</span>" : "± " + ccySym() + "0"} <span class="muted" style="font-weight:600">${hp[0] === "alles" ? "totaal" : hp[0] === "dag" ? "vandaag" : "afgelopen " + hp[1].toLowerCase()}</span></div>
-    <div class="small muted" data-openpl style="margin-top:2px;font-weight:600"></div>
+    <div class="mt5" data-mt5>${mt5Grid()}</div>
     <div class="ptabs" role="tablist">${HOME_P.map(([k, l]) => `<button role="tab" aria-selected="${S.homeP === k}" data-homep="${k}" class="${S.homeP === k ? "on" : ""}">${l}</button>`).join("")}</div>
     ${curveSvg(sP.moneyCurve)}
   </section>`;
+}
+function mt5Grid() {
+  const a = activeAcc(); if (!a || S.src === "bt") return "";
+  const x = accState(a), bal = x.bal, open = PX.p !== null ? openPnl() : 0, eqv = bal + open, start = n(a.size) || 0, total = bal - start;
+  const today = (() => { const mid = amsMidnight(Date.now()); return S.trades.filter(t => t.status === "closed" && takenOf(t) === true && inAcc(t, a) && t.closed_at && new Date(t.closed_at).getTime() >= mid).reduce((v, t) => v + (moneyOf(t) ?? 0), 0); })();
+  const c = (v) => `style="color:${rColor(v)}"`, pct = (v) => start ? ` <small>(${v >= 0 ? "+" : "−"}${nl(Math.abs(100 * v / start), 2)}%)</small>` : "";
+  return `<div><small>Balans</small><b>${money(bal, 2)}</b></div>
+    <div><small>Equity</small><b ${c(open)}>${money(eqv, 2)}</b></div>
+    <div><small>Open winst/verlies</small><b ${c(open)}>${fmtMoney(open, 2)}</b></div>
+    <div><small>Vandaag gesloten</small><b ${c(today)}>${fmtMoney(today, 2)}</b></div>
+    <div class="wide"><small>Totaal resultaat sinds start (${money(start)})</small><b ${c(total)}>${fmtMoney(total, 2)}${pct(total)}</b></div>`;
 }
 function viewAccountHub() {
   const a = activeAcc();
@@ -1327,6 +1341,7 @@ function paintLive(flash) {
   $$("[data-livepx]").forEach(el => { el.innerHTML = pxChipInner(); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("flash-up", "flash-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); } });
   $$("[data-float]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.float), f = t && floatOf(t); el.innerHTML = f ? floatTxt(f, !el.hasAttribute("data-nonow")) : ""; });
   $$("[data-openpl]").forEach(el => { const has = S.trades.some(t => t.status !== "closed" && takenOf(t) === true && n(t.lots) && inAcc(t, activeAcc())); if (!has || PX.p === null || S.src === "bt") { el.innerHTML = ""; return; } const v = openPnl(); el.innerHTML = `Open trades nu: <b style="color:${rColor(v)}">${fmtMoney(v)}</b>`; });
+  $$("[data-mt5]").forEach(el => { el.innerHTML = mt5Grid(); });
   $$("[data-tprog]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.tprog); el.innerHTML = t ? tradeProgress(t) : ""; });
   $$("[data-floatmini]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.floatmini), f = t && floatOf(t); el.innerHTML = f ? `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : fmtPips(f.pips)}</b><div class="muted">live</div>` : ""; });
   $$("[data-pxtop]").forEach(el => { el.textContent = PX.p === null ? (tdKey() || DEMO ? "laden…" : "—") : nl(PX.p); const a = el.closest(".pxtop"); if (a && flash && PX.prev !== null && PX.p !== PX.prev) { a.classList.remove("flash-up", "flash-dn"); void a.offsetWidth; a.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("flash-up", "flash-dn"), 900); } });
@@ -1746,7 +1761,7 @@ function viewHome() {
   ${hsec("trades", "Actieve trades", active.length ? `<b>${active.length} open</b>` : `<span>geen open trade</span>`, active.length ? active.map(activeTradeCard).join("") : `<div class="card row" style="padding:14px 16px;margin-bottom:12px"><div><b>Geen actieve trade</b><div class="small muted">${last ? "Laatste signaal " + ago(signalTime(last)) : "Nog geen live signaal ontvangen"}</div></div><a class="btn" href="#/grafiek" style="min-height:40px">Grafiek</a></div>`)}
   ${hsec("check", "Vandaag traden?", (() => { const c = S.src === "bt" ? null : checkin(); return c ? `<b style="color:${c.lvl === "ok" ? "var(--buy)" : c.lvl === "warn" ? "var(--gold-ink,var(--gold))" : "var(--sell)"}">${{ ok: "Ja, je mag traden", warn: "Ja, maar let op", bad: "Nu niet traden" }[c.lvl]}</b>` : ""; })(), checkinCard())}
   ${webhookWarning()}
-  ${hsec("acc", "Account", (() => { const a = activeAcc(); if (!a) return ""; const x = accState(a); return `<b>${money(x.bal)}</b>${a.kind === "prop" && x.dlAmt ? ` · dagruimte <b style="color:${x.dayRoom < (x.dlAmt * 0.3) ? "var(--sell)" : "inherit"}">${money(Math.max(0, x.dayRoom))}</b>` : ""}`; })(), `<a class="accrow" href="#/account-hub">${(() => { const a = activeAcc(); if (!a) return "<span><b>Account instellen</b></span>"; const x = accState(a); return `<span><b>${esc(a.name)} · ${money(x.bal)}</b><small>${a.kind === "prop" && x.dlAmt ? "dagruimte " + money(Math.max(0, x.dayRoom)) + " · nog " + money(Math.max(0, x.maxRoom)) + " tot max loss" : "saldo, statistieken en compoundplan"}</small></span>`; })()}<b style="color:var(--acc)">›</b></a>`)}
+  ${hsec("acc", "Account", (() => { const a = activeAcc(); if (!a) return ""; const x = accState(a); const op = PX.p !== null ? openPnl() : 0; return `<b>${money(x.bal)}</b>${op ? ` <span style="color:${rColor(op)}">${fmtMoney(op)}</span>` : ""}${a.kind === "prop" && x.dlAmt ? ` · dagruimte <b style="color:${x.dayRoom < (x.dlAmt * 0.3) ? "var(--sell)" : "inherit"}">${money(Math.max(0, x.dayRoom))}</b>` : ""}`; })(), `<a class="accrow" href="#/account-hub">${(() => { const a = activeAcc(); if (!a) return "<span><b>Account instellen</b></span>"; const x = accState(a); return `<span><b>${esc(a.name)} · ${money(x.bal)}</b><small>${a.kind === "prop" && x.dlAmt ? "dagruimte " + money(Math.max(0, x.dayRoom)) + " · nog " + money(Math.max(0, x.maxRoom)) + " tot max loss" : "saldo, statistieken en compoundplan"}</small></span>`; })()}<b style="color:var(--acc)">›</b></a>`)}
   ${[0, 1].includes(amsParts(now).wd) ? hsec("week", "Weekrapport", "<span>afgelopen 7 dagen</span>", weekReport(true)) : ""}
 
   ${pushCard(true)}
