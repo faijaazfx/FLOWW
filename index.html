@@ -210,6 +210,7 @@ details.fold[open] summary:after{content:"–"}
 .qchips{display:flex;gap:6px;margin-top:8px}
 .qchips button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:36px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2)}
 .qchips button.on{border-color:var(--acc);background:var(--accbg);color:var(--acc-ink)}
+#stars button{font-size:20px;color:var(--line);background:var(--card)} #stars button.on{color:var(--acc);background:var(--accbg)}
 .sheet-bg{position:fixed;inset:0;background:rgba(5,8,15,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:720px;max-height:80vh;overflow:auto;animation:up .18s ease-out}
 .sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
@@ -244,14 +245,14 @@ details.fold[open] summary:after{content:"–"}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "5.0";
+const APP_VERSION = "5.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
 const TZ = "Europe/Amsterdam";
 
 // ============ STATE ============
-const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, src: "live", period: "alles", takenFilter: "alle", homeP: "maand", stab: "overzicht", user: null, updated: null, calc: { side: "BUY", mini: false } };
+const S = { trades: [], strategies: [], orders: [], settings: null, filter: "alle", stratFilter: "alle", dashFilter: "alle", calMonth: null, calDay: null, src: "live", period: "alles", takenFilter: "alle", homeP: "maand", stab: "overzicht", push: "onbekend", wlog: [], lib: null, user: null, updated: null, calc: { side: "BUY", mini: false } };
 const MODES = { manual: "Kopiëren", auto: "Automatisch", off: "Uit" };
 const COLORS = ["#5B4BDB", "#C4A45C", "#17835A", "#C62F3A", "#2F80ED", "#E07A1F", "#8E44AD", "#11A3A3"];
 const DEFAULT_STRATS = [
@@ -485,6 +486,14 @@ const INFO = {
   modes: ["Kopiëren, automatisch of uit", "<b>Kopiëren</b>: je krijgt een melding en zet de trade zelf in MetaTrader.<br><b>Automatisch</b>: de app zet de order klaar voor de FLOWW EA in MetaTrader 5 (in ontwikkeling, eerst demo).<br><b>Uit</b>: de scanner wordt genegeerd."],
   dd: ["Max drawdown", "De grootste daling van een top naar een dal. Zoveel had je achter elkaar kunnen verliezen voordat het weer beter ging."],
 };
+async function shrinkImage(file, max = 1400) {
+  try {
+    const bmp = await createImageBitmap(file), sc = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(b => r(b || file), "image/jpeg", 0.82));
+  } catch { return file; }
+}
 function infoBtn(k) { return `<button class="i" type="button" data-info="${k}" aria-label="Uitleg ${esc(INFO[k] ? INFO[k][0] : "")}">i</button>`; }
 function openSheet(html) { $("#sheetBody").innerHTML = html; $("#sheet").classList.remove("hide"); }
 function closeSheet() { $("#sheet").classList.add("hide"); }
@@ -503,6 +512,71 @@ function curveSvg(curve, h = 120) {
     <polygon points="0,${y(0)} ${pts} ${W},${y(0)}" style="fill:${col};fill-opacity:.12"/>
     <polyline points="${pts}" fill="none" style="stroke:${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
+// ---------- pushmeldingen ----------
+const VAPID_PUBLIC = "BKydMSU_uCg9VzxJKpZmj6gBixvNfjDln9ACHeagU-E85jhaQ4yYpbtq7DC_-eWsBuI56TfXSqSzh7Xe_OkiYII";
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+function b64uToU8(s) { const p = s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4), b = atob(p), o = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }
+async function swReady() { if (!("serviceWorker" in navigator)) return null; try { await navigator.serviceWorker.register("sw.js"); return await navigator.serviceWorker.ready; } catch { return null; } }
+async function refreshPushState() {
+  if (DEMO) { S.push = "demo"; return; }
+  if (!pushSupported()) { S.push = isIOS && !isStandalone() ? "homescreen" : "unsupported"; return; }
+  if (Notification.permission === "denied") { S.push = "denied"; return; }
+  const reg = await swReady(); const sub = reg ? await reg.pushManager.getSubscription() : null;
+  S.push = sub ? "on" : "off";
+}
+async function enablePush() {
+  if (!pushSupported()) { toast(isIOS ? "Open FLOWW via het icoon op je beginscherm om meldingen aan te zetten." : "Deze browser ondersteunt geen pushmeldingen."); return; }
+  const perm = await Notification.requestPermission();
+  if (perm !== "granted") { toast("Meldingen zijn niet toegestaan. Zet ze aan bij Instellingen → Meldingen → FLOWW."); await refreshPushState(); rerender(); return; }
+  const reg = await swReady(); if (!reg) { toast("Meldingen konden niet worden gestart."); return; }
+  try {
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToU8(VAPID_PUBLIC) });
+    const j = sub.toJSON();
+    const { error } = await sb.from("floww_push_subs").upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_agent: navigator.userAgent.slice(0, 200) });
+    if (error) throw error;
+    S.push = "on"; toast("Meldingen staan aan"); rerender();
+  } catch (e) { toast("Aanzetten mislukt: " + (e.message || e)); }
+}
+async function disablePush() {
+  const reg = await swReady(), sub = reg ? await reg.pushManager.getSubscription() : null;
+  if (sub) { await sb.from("floww_push_subs").delete().eq("endpoint", sub.endpoint); await sub.unsubscribe(); }
+  S.push = "off"; toast("Meldingen staan uit"); rerender();
+}
+async function testPush() {
+  const { data, error } = await sb.functions.invoke("floww-push-test", { body: {} });
+  if (error) { toast("Test mislukt: " + error.message); return; }
+  toast(data?.sent ? "Testmelding verstuurd" : "Geen melding verstuurd: " + (data?.info || (data?.statuses || []).join(", ")));
+}
+function pushCard(compact) {
+  const st = DEMO ? "demo" : S.push;
+  if ((st === "on" || st === "demo" || st === "onbekend") && compact) return "";
+  const msg = { on: "Je krijgt een melding bij elk nieuw signaal, TP1 en exit.", off: "Krijg direct een melding op je telefoon bij een nieuw signaal, ook als de app dicht is.", denied: "Meldingen zijn geblokkeerd. Zet ze aan in je iPhone: Instellingen → Meldingen → FLOWW.", homescreen: "Meldingen werken alleen als je FLOWW opent via het icoon op je beginscherm (Safari → Deel → Zet op beginscherm).", unsupported: "Deze browser ondersteunt geen pushmeldingen.", demo: "In de demo staan meldingen uit.", onbekend: "Status wordt gecontroleerd…" }[st] || "";
+  return `<div class="card"><div class="row"><div class="grow"><b>Meldingen ${st === "on" ? "staan aan" : ""}</b><div class="small muted" style="margin-top:2px;line-height:1.45">${msg}</div></div>
+    ${st === "off" ? `<button class="btn primary" data-push="on" style="min-height:42px">Aanzetten</button>` : ""}</div>
+    ${st === "on" && !compact ? `<div class="grid2" style="margin-top:12px"><button class="btn" data-push="test">Testmelding</button><button class="btn" data-push="off">Uitzetten</button></div>` : ""}</div>`;
+}
+function webhookWarning() {
+  const last = S.wlog[0]; if (!last || last.status === 200) return "";
+  if (Date.now() - new Date(last.received_at).getTime() > 7 * 864e5) return "";
+  return `<div class="warn red" style="margin-bottom:12px"><b>Laatste TradingView-alert is geweigerd</b> (${ago(new Date(last.received_at))}): ${esc(last.info || "")}. ${last.status === 403 ? "Controleer de webhook-URL in je TradingView-alerts: die moet eindigen op <b>?key=</b> plus je eigen code." : ""} <a href="#/meer">Details</a></div>`;
+}
+// ---------- bibliotheek (ebooks, privé in Supabase Storage) ----------
+async function loadLibrary() {
+  if (DEMO) { S.lib = [{ name: "Forex Academie 1.pdf", demo: true }, { name: "Forex Academie 2.pdf", demo: true }, { name: "Forex Academie 3.pdf", demo: true }, { name: "Forex Academie - Strategieen.pdf", demo: true }]; return; }
+  const { data, error } = await sb.storage.from("library").list("", { limit: 200, sortBy: { column: "name", order: "asc" } });
+  S.lib = error ? [] : (data || []).filter(f => f.name && !f.name.startsWith("."));
+}
+function viewLibrary() {
+  if (S.lib === null) { loadLibrary().then(() => { if ((location.hash || "").startsWith("#/bibliotheek")) rerender(); }); }
+  const files = S.lib || [];
+  return `<a class="back" href="#/coach">‹ Coach</a><h1>Bibliotheek</h1><div class="kicker" style="margin-bottom:14px">Je ebooks, privé opgeslagen. Alleen jij kunt ze openen.</div>
+  <label class="btn primary block" style="margin-bottom:12px;cursor:pointer">Ebook toevoegen (PDF of EPUB)<input type="file" id="libUp" accept=".pdf,.epub,application/pdf,application/epub+zip" multiple hidden></label>
+  <div class="card list" style="padding:2px 14px">${S.lib === null ? `<div class="empty">Laden…</div>` : files.length ? files.map(f => `<div class="trow"><a class="item" href="#" data-libopen="${esc(f.name)}"><span class="side" style="background:var(--accbg);color:var(--acc);border-radius:10px">${/\.epub$/i.test(f.name) ? "EPUB" : "PDF"}</span><span class="grow"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name.replace(/\.(pdf|epub)$/i, ""))}</b><span class="small muted">${f.metadata?.size ? nl(f.metadata.size / 1048576, 1) + " MB" : f.demo ? "voorbeeld" : ""}</span></span></a>${f.demo ? "" : `<button class="take" data-libdel="${esc(f.name)}" aria-label="Verwijderen">✕</button>`}</div>`).join("") : `<div class="empty">Nog geen ebooks. Voeg je Forex Academie-boeken toe met de knop hierboven.</div>`}</div>
+  <p class="small muted" style="margin:10px 2px;line-height:1.5">Bestanden staan in je eigen Supabase-opslag (niet op GitHub), alleen bereikbaar als je bent ingelogd.</p>`;
+}
+const JTAGS = ["A+ setup", "Volgens plan", "Te vroeg in", "Te laat in", "FOMO", "Nieuws", "SL te krap", "Te vroeg dicht", "Spread", "Overtrading"];
 const HOME_P = [["dag", "Vandaag", 1], ["week", "Week", 7], ["maand", "Maand", 30], ["jaar", "Jaar", 365], ["alles", "Alles", null]];
 const applyTaken = (list) => S.takenFilter === "genomen" ? list.filter(t => takenOf(t) === true) : S.takenFilter === "niet" ? list.filter(t => takenOf(t) !== true) : list;
 const takenSeg = () => `<div class="seg" style="margin-bottom:12px">${[["alle", "Alle trades"], ["genomen", "✓ Alleen genomen"], ["niet", "Niet genomen"]].map(([k, l]) => `<button data-takenf="${k}" class="${S.takenFilter === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
@@ -566,6 +640,8 @@ async function loadAll() {
     S.strategies.sort((a, b) => (a.sort ?? 100) - (b.sort ?? 100));
   }
   S.orders = od.error ? [] : (od.data || []);
+  const wl = await sb.from("floww_webhook_log").select("*").order("received_at", { ascending: false }).limit(12);
+  S.wlog = wl.error ? [] : (wl.data || []);
   S.updated = new Date(); return true;
 }
 async function saveStrategy(id, patch) {
@@ -649,6 +725,7 @@ function viewHome() {
   <div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h1>${greet}</h1><div class="kicker">${now.toLocaleDateString("nl-NL", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })}</div></div>${srcSwitchMini()}</div>
   ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerd account, geen echte trades ${infoBtn("backtest")}</div>` : ""}
 
+  ${webhookWarning()}
   <section class="hb" aria-label="Saldo">
     <div class="row"><span class="kicker">${S.src === "bt" ? "Gesimuleerd saldo" : "Saldo"}</span>${infoBtn("saldo")}</div>
     <div class="hb-amt">${money(bal)}</div>
@@ -678,6 +755,7 @@ function viewHome() {
       ${t.status === "tp1" ? `<div class="warn gold small" style="margin-top:10px">TP1 bevestigd: zet je SL op <b class="num">${px(t.sl_current)}</b></div>` : ""}</a>`; }).join("")
   : `<div class="card row" style="padding:14px 16px"><div><b>Wachten op een setup</b><div class="small muted">${last ? "Laatste signaal " + ago(signalTime(last)) : "Nog geen live signaal ontvangen"}</div></div><a class="btn" href="#/grafiek" style="min-height:40px">Grafiek</a></div>`}
 
+  ${pushCard(true)}
   <div class="sec"><h2>Scanners</h2><a href="#/scanners">Alle ›</a></div>
   <div class="hscroll">${scanners.map(x => { const s = stats(all.filter(t => stratOf(t) === x.id && counts(t) && t.status === "closed" && inDays(t, hp[2]))), lastS = S.trades.filter(t => stratOf(t) === x.id).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0], act = S.trades.some(t => stratOf(t) === x.id && t.status !== "closed");
     return `<a class="sc" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>
@@ -858,7 +936,15 @@ function viewTrade(id) {
       </div>
       <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Hoe ging het?
         <div class="chips" id="emoChips">${emotions.map(e => `<button type="button" data-emo="${esc(e)}" class="${t.emotion === e ? "on" : ""}">${e}</button>`).join("")}</div></div>
-      <label class="f">Notities<textarea class="in" name="notes" placeholder="Wat zag je, wat voelde je, wat leer je ervan?">${esc(t.notes ?? "")}</textarea></label>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Kwaliteit van de setup
+        <div class="qchips" id="stars" style="margin:0">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-star="${i}" class="${(t.rating || 0) >= i ? "on" : ""}" aria-label="${i} ster${i > 1 ? "ren" : ""}">★</button>`).join("")}</div></div>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Tags
+        <div class="chips" id="tagChips">${JTAGS.map(g => `<button type="button" data-tag="${esc(g)}" class="${(t.tags || []).includes(g) ? "on" : ""}">${g}</button>`).join("")}</div></div>
+      <label class="f">Notities<textarea class="in" name="notes" placeholder="Wat zag je op de chart, wat voelde je?">${esc(t.notes ?? "")}</textarea></label>
+      <label class="f">Les voor de volgende keer<textarea class="in" name="review" placeholder="Wat doe je de volgende keer hetzelfde of anders?">${esc(t.review ?? "")}</textarea></label>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Screenshot
+        <div id="shotBox">${t.screenshot_url ? `<img id="shotImg" alt="Screenshot van deze trade" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block;min-height:60px;background:var(--card2)" data-path="${esc(t.screenshot_url)}">` : ""}</div>
+        <label class="btn block" style="cursor:pointer">${t.screenshot_url ? "Screenshot vervangen" : "Screenshot toevoegen"}<input type="file" id="shotUp" accept="image/*" hidden></label></div>
       <button class="btn primary block" type="submit">Journaal opslaan</button>
     </form>
   </div>`}`;
@@ -1069,7 +1155,7 @@ function viewCoach() {
   const rec = sumDDR ? Math.max(0.1, Math.floor((10 / sumDDR) * 20) / 20) : pct;
   const L10 = lotCalc({ entry: 1000, sl: 990, pct }), L20 = lotCalc({ entry: 1000, sl: 980, pct });
   const item = (ic, t, d) => `<div class="coach"><span class="ic">${IC[ic]}</span><div><div class="t">${t}</div><div class="d">${d}</div></div></div>`;
-  return `<h1>Coach</h1><div class="kicker" style="margin-bottom:14px">Risicomanagement op basis van jouw account</div>
+  return `<div class="row" style="align-items:flex-end;margin-bottom:14px"><div><h1>Coach</h1><div class="kicker">Risicomanagement op basis van jouw account</div></div><a class="btn" href="#/bibliotheek" style="min-height:40px">Bibliotheek</a></div>
   <div class="card">
     <div class="grid2"><label class="f">Accountsaldo<input class="in num" inputmode="decimal" id="cEq" value="${esc(eq)}"></label>
       <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Valuta<div class="qchips" style="margin:0">${["EUR", "USD"].map(c => `<button type="button" data-ccy="${c}" class="${st.account_ccy === c ? "on" : ""}" style="min-height:46px">${c === "EUR" ? "€ Euro" : "$ Dollar"}</button>`).join("")}</div></div></div>
@@ -1116,6 +1202,11 @@ function viewMeer() {
       <div class="grid2">${fld("eurusd", "EUR/USD-koers", st.eurusd)}${fld("max_deviation_pct", "Max. afwijking (% risico)", st.max_deviation_pct)}</div>
       <button class="btn primary block" type="submit">Opslaan</button>
     </form></div>
+  ${pushCard(false)}
+  <div class="card"><h2 style="margin-bottom:8px">Verbinding met TradingView</h2>
+    ${S.wlog.length ? `<div class="stack small">${S.wlog.slice(0, 6).map(w => `<div class="row" style="align-items:flex-start"><span class="status" style="gap:8px;align-items:flex-start"><span class="live-dot ${w.status === 200 ? "on" : "off"}" style="${w.status === 200 ? "" : "background:var(--sell);opacity:1"};margin-top:5px"></span><span>${esc(w.info || "")}</span></span><span class="muted" style="white-space:nowrap">${ago(new Date(w.received_at))}</span></div>`).join("")}</div>` : `<div class="small muted">Nog geen alerts ontvangen sinds de nieuwe webhook. Zodra TradingView een alert stuurt, zie je hier of hij goed is aangekomen.</div>`}
+  </div>
+  <a class="btn block" href="#/bibliotheek" style="margin-bottom:12px">Bibliotheek (ebooks)</a>
   <div class="card"><h2 style="margin-bottom:6px">Pips bij goud</h2>
     <p class="small muted" style="margin:0 0 10px;line-height:1.5">Hoeveel prijsbeweging is 1 pip? Bij de meeste brokers is dat bij XAU/USD $0,10 (3760,00 → 3761,00 = 10 pips). Sommige brokers rekenen $0,01 of $1,00. Kijk wat jouw MetaTrader toont.</p>
     <div class="seg">${[[0.01, "$0,01"], [0.1, "$0,10 (meestal)"], [1, "$1,00"]].map(([v, l]) => `<button data-pip="${v}" class="${pipSize() === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
@@ -1444,7 +1535,7 @@ function route() {
   if (page !== "grafiek") clearInterval(CH.timer);
   closeSheet();
   if (!loggedIn) { $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = { trade: "journaal", strategie: "scanners", stats: "home", tools: "coach" }[page] || page;
+  const tab = { trade: "journaal", strategie: "scanners", stats: "home", tools: "coach", bibliotheek: "coach" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.trades.filter(t => t.status !== "closed").length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
@@ -1458,6 +1549,7 @@ function route() {
   else if (page === "strategie") v.innerHTML = viewStrategy(decodeURIComponent(arg || ""));
   else if (page === "meer") v.innerHTML = viewMeer();
   else if (page === "grafiek") v.innerHTML = viewChart();
+  else if (page === "bibliotheek") v.innerHTML = viewLibrary();
   else v.innerHTML = viewHome();
   bind(page, arg);
 }
@@ -1480,6 +1572,21 @@ function bind(page, arg) {
   $$("[data-filter]").forEach(b => b.addEventListener("click", () => { S.filter = b.dataset.filter; rerender(); }));
   $$("[data-src]").forEach(b => b.addEventListener("click", () => { S.src = b.dataset.src; S.calMonth = null; S.calDay = null; try { localStorage.setItem("floww-src", S.src); } catch {} rerender(); }));
   $$("[data-info]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const x = INFO[b.dataset.info]; if (x) openSheet(`<h3>${x[0]}</h3>${x.slice(1).map(p => `<p>${p}</p>`).join("")}`); }));
+  $$("[data-push]").forEach(b => b.addEventListener("click", () => { const a = b.dataset.push; if (a === "on") enablePush(); else if (a === "off") disablePush(); else testPush(); }));
+  $$("[data-libopen]").forEach(b => b.addEventListener("click", async (e) => {
+    e.preventDefault(); if (DEMO) { toast("In de demo zijn de boeken niet beschikbaar."); return; }
+    const w = window.open("about:blank", "_blank");
+    const { data, error } = await sb.storage.from("library").createSignedUrl(b.dataset.libopen, 3600);
+    if (error || !data?.signedUrl) { if (w) w.close(); toast("Openen mislukt: " + (error?.message || "")); return; }
+    if (w) w.location.href = data.signedUrl; else location.href = data.signedUrl;
+  }));
+  $$("[data-libdel]").forEach(b => b.addEventListener("click", async () => { if (!confirm(`${b.dataset.libdel} verwijderen?`)) return; const { error } = await sb.storage.from("library").remove([b.dataset.libdel]); if (error) { toast("Verwijderen mislukt: " + error.message); return; } await loadLibrary(); rerender(); }));
+  const lu = $("#libUp"); if (lu) lu.addEventListener("change", async () => {
+    if (DEMO) { toast("In de demo worden geen bestanden opgeslagen."); return; }
+    const files = Array.from(lu.files || []); if (!files.length) return;
+    for (const f of files) { toast(`Uploaden: ${f.name}…`); const { error } = await sb.storage.from("library").upload(f.name.replace(/[^\w .()-]/g, "_"), f, { upsert: true, contentType: f.type || "application/pdf" }); if (error) { toast("Upload mislukt: " + error.message); return; } }
+    toast(files.length > 1 ? `${files.length} ebooks toegevoegd` : "Ebook toegevoegd"); await loadLibrary(); rerender();
+  });
   $$("[data-homep]").forEach(b => b.addEventListener("click", () => { S.homeP = b.dataset.homep; rerender(); }));
   $$("[data-stab]").forEach(b => b.addEventListener("click", () => { S.stab = b.dataset.stab; rerender(); }));
   $$("[data-sel]").forEach(el => el.addEventListener("change", () => { const k = el.dataset.sel, v = el.value; if (k === "period") S.period = v; else if (k === "taken") S.takenFilter = v; else if (k === "status") S.filter = v; rerender(); }));
@@ -1546,9 +1653,21 @@ function bind(page, arg) {
     if (jf) {
       let emo = t.emotion || null;
       $$("[data-emo]", jf).forEach(b => b.addEventListener("click", () => { emo = emo === b.dataset.emo ? null : b.dataset.emo; $$("[data-emo]", jf).forEach(x => x.classList.toggle("on", x.dataset.emo === emo)); }));
+      let rating = t.rating || null, tags = [...(t.tags || [])];
+      $$("[data-star]", jf).forEach(b => b.addEventListener("click", () => { const v = Number(b.dataset.star); rating = rating === v ? null : v; $$("[data-star]", jf).forEach(x => x.classList.toggle("on", rating !== null && Number(x.dataset.star) <= rating)); }));
+      $$("[data-tag]", jf).forEach(b => b.addEventListener("click", () => { const g = b.dataset.tag; tags = tags.includes(g) ? tags.filter(x => x !== g) : [...tags, g]; b.classList.toggle("on", tags.includes(g)); }));
+      const img = $("#shotImg"); if (img && !DEMO) sb.storage.from("journal").createSignedUrl(img.dataset.path, 3600).then(({ data }) => { if (data?.signedUrl) img.src = data.signedUrl; });
+      const up = $("#shotUp"); if (up) up.addEventListener("change", async () => {
+        const f = up.files && up.files[0]; if (!f) return; if (DEMO) { toast("In de demo worden geen bestanden opgeslagen."); return; }
+        toast("Screenshot uploaden…");
+        const blob = await shrinkImage(f), path = `${t.trade_id.replace(/[^a-zA-Z0-9_-]/g, "_")}/${Date.now()}.jpg`;
+        const { error } = await sb.storage.from("journal").upload(path, blob, { contentType: "image/jpeg", upsert: true });
+        if (error) { toast("Upload mislukt: " + error.message); return; }
+        if (await saveTrade(t.trade_id, { screenshot_url: path })) { toast("Screenshot opgeslagen"); rerender(); }
+      });
       jf.addEventListener("submit", async (e) => {
         e.preventDefault(); const fd = new FormData(jf);
-        const patch = { lots: num(fd.get("lots")), fill_price: num(fd.get("fill_price")), emotion: emo, notes: fd.get("notes") || null };
+        const patch = { lots: num(fd.get("lots")), fill_price: num(fd.get("fill_price")), emotion: emo, notes: fd.get("notes") || null, review: fd.get("review") || null, rating, tags: tags.length ? tags : null };
         if (patch.lots !== null || patch.fill_price !== null) patch.taken = true;
         if (await saveTrade(jf.dataset.id, patch)) { toast("Journaal opgeslagen"); rerender(); }
       });
@@ -1611,9 +1730,10 @@ async function start() {
   const conn = $("#conn");
   if (DEMO) { conn.textContent = "Demo"; conn.className = "pill demo"; await loadAll(); route(); return; }
   await loadAll(); route();
+  refreshPushState().then(rerender);
   conn.textContent = "Live"; conn.className = "pill live";
   if (channel) sb.removeChannel(channel);
-  channel = sb.channel("floww-trades").on("postgres_changes", { event: "*", schema: "public", table: "floww_trades" }, async (payload) => {
+  channel = sb.channel("floww-trades").on("postgres_changes", { event: "INSERT", schema: "public", table: "floww_webhook_log" }, async (payload) => { const w = payload.new || {}; S.wlog = [w, ...S.wlog].slice(0, 12); if (w.status !== 200) toast("TradingView-alert geweigerd: " + (w.info || "")); rerender(); }).on("postgres_changes", { event: "*", schema: "public", table: "floww_trades" }, async (payload) => {
     const t = payload.new || {}, prev = S.trades.find(x => x.trade_id === t.trade_id)?.status;
     if (payload.eventType === "INSERT") toast(`Nieuw signaal ${stratById(t.strategy || stratOf(t)).name}: ${t.side || ""} ${px(t.entry)} (${pathName(t.path)})`);
     else if (t.status === "tp1" && prev !== "tp1") toast(`TP1 bevestigd: verplaats SL naar ${px(t.sl_current)}`);
