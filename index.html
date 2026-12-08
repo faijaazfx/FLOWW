@@ -498,7 +498,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.9";
+const APP_VERSION = "7.9.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -970,8 +970,12 @@ function moneyOf(t) {
   return r * (n(st.account_equity) || 0) * riskPctFor(t) / 100;
 }
 // ---- swap (overnachtkosten) ----
-const SWAP_DEF = { long: -60, short: 0 };   // schatting in USD per lot per nacht; eigen MT5-waarden per account invullen
-function swapCfg(a) { if (!a) return null; const on = a.swap_on ?? (a.kind === "prop"); if (!on) return null; const L = n(a.swap_long), Sh = n(a.swap_short); return { long: L ?? SWAP_DEF.long, short: Sh ?? SWAP_DEF.short, day: n(a.swap_triple_day) ?? 3, est: L === null && Sh === null }; }
+const SWAP_DEF = { long: -60, short: 0 };   // schatting in USD per lot per nacht (andere brokers); eigen MT5-waarden per account invullen
+// FTMO XAUUSD-symbooltabel (ftmo.com/symbols, gecontroleerd 8 dec 2026): swap in punten, contract 100 oz → 1 punt = $1 per lot
+const SWAP_PRESETS = { ftmo: { long: -85, short: -27, day: 3, label: "FTMO-tarief" } };
+const swapPreset = (a) => String(a?.program || "").startsWith("ftmo") ? SWAP_PRESETS.ftmo : null;
+function swapCfg(a) { if (!a) return null; const on = a.swap_on ?? (a.kind === "prop"); if (!on) return null; const L = n(a.swap_long), Sh = n(a.swap_short), pre = swapPreset(a);
+  return { long: L ?? pre?.long ?? SWAP_DEF.long, short: Sh ?? pre?.short ?? SWAP_DEF.short, day: n(a.swap_triple_day) ?? pre?.day ?? 3, est: L === null && Sh === null && !pre, auto: L === null && Sh === null && !!pre }; }
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", hourCycle: "h23" });
 function nyHW(ms) { const p = NYF.formatToParts(new Date(ms)); return { wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.find(x => x.type === "weekday").value), h: +p.find(x => x.type === "hour").value }; }
 function rolloverCount(from, to, tripleDay = 3) {   // swapdagen: elke rollover om 17:00 New York (ma–vr), op de triple-dag ×3
@@ -986,11 +990,11 @@ function swapOf(t, end) {
   const from = Date.parse(t.filled_at || t.opened_at || ""), to = end ?? (t.status === "closed" ? Date.parse(t.closed_at || "") : Date.now());
   if (!isFinite(from) || !isFinite(to)) return null;
   const nights = rolloverCount(from, to, c.day), st = stFor(a), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, rate = dir(t) > 0 ? c.long : c.short;
-  return { nights, rate, est: c.est, m: nights * rate * lots * (n(st.contract_size) || 100) / 100 / toUsd };
+  return { nights, rate, est: c.est, auto: c.auto, m: nights * rate * lots * (n(st.contract_size) || 100) / 100 / toUsd };
 }
 function swapLine(t) {
   const sw = swapOf(t); if (!sw || !sw.nights) return "";
-  return `<div class="swapline"><span>Swap · ${sw.nights} ${sw.nights === 1 ? "swapdag" : "swapdagen"}</span><b style="color:${rColor(sw.m)}">${fmtMoney(sw.m, 2)}</b><small>${nl(Math.abs(sw.rate), 2)} ${sw.rate < 0 ? "kosten" : "vergoeding"} per lot per nacht × ${nl(n(t.lots), 2)} lot${sw.est ? " · <a href='#/account/" + encodeURIComponent(accOf(t).id) + "'>schatting, vul je MT5-swap in</a>" : ""}. Al meegeteld in je resultaat.</small></div>`;
+  return `<div class="swapline"><span>Swap · ${sw.nights} ${sw.nights === 1 ? "swapdag" : "swapdagen"}</span><b style="color:${rColor(sw.m)}">${fmtMoney(sw.m, 2)}</b><small>${nl(Math.abs(sw.rate), 2)} ${sw.rate < 0 ? "kosten" : "vergoeding"} per lot per nacht × ${nl(n(t.lots), 2)} lot${sw.auto ? " · FTMO-tarief" : ""}${sw.est ? " · <a href='#/account/" + encodeURIComponent(accOf(t).id) + "'>schatting, vul je MT5-swap in</a>" : ""}. Al meegeteld in je resultaat.</small></div>`;
 }
 const fmtMoney = (v, d = 0) => v === null || v === undefined || isNaN(v) ? "—" : PRIV ? (v > 0 ? "+" : v < 0 ? "−" : "") + ccySym() + "•••" : (v > 0 ? "+" : v < 0 ? "−" : "") + ccySym() + Math.abs(v).toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d });
 let PRIV = false; try { PRIV = localStorage.getItem("floww-priv") === "1"; } catch {}
@@ -1287,9 +1291,10 @@ function viewAccount(id) {
     </div>
     <div class="card stack"><div class="row"><h2>Swap (overnachtkosten)</h2><div class="seg" style="width:auto" id="swOn">${[["1", "Aan"], ["0", "Uit"]].map(([k, l]) => `<button type="button" data-swon="${k}" class="${(a.swap_on ?? (a.kind === "prop")) === (k === "1") ? "on" : ""}" style="min-width:56px">${l}</button>`).join("")}</div></div>
       <input type="hidden" name="swap_on" value="${(a.swap_on ?? (a.kind === "prop")) ? "1" : "0"}">
-      <p class="small muted" style="margin:0;line-height:1.5">Blijft een trade na 23:00 (NL-tijd, rollover) open staan, dan rekent je broker swap. De app telt dit automatisch mee, op basis van je lots. Zoek de waarden op in MT5: <b>Koersen → XAUUSD → Specificatie → Swap long / Swap short</b> (in punten; bij goud is 1 punt ≈ $1 per lot).</p>
-      <div class="grid2">${fld("swap_long", "Swap long (buy)", a.swap_long, nl(SWAP_DEF.long, 0))}${fld("swap_short", "Swap short (sell)", a.swap_short, nl(SWAP_DEF.short, 0))}</div><label class="f">3× swap op<select class="in" name="swap_triple_day">${[[3, "woensdag"], [5, "vrijdag"]].map(([k, l]) => `<option value="${k}" ${(n(a.swap_triple_day) ?? 3) === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
-      <p class="small muted" style="margin:0">Negatief = kosten, positief = je ontvangt swap. Leeg laten = schatting (long ${nl(SWAP_DEF.long, 0)}, short ${nl(SWAP_DEF.short, 0)} per lot per nacht).</p>
+      <p class="small muted" style="margin:0;line-height:1.5">Blijft een trade na 23:00 (NL-tijd, rollover) open staan, dan rekent je broker swap. De app telt dit automatisch mee, op basis van je lots.</p>
+      ${swapPreset(a) ? `<div class="warn green small" style="margin:0"><b>Automatisch: FTMO-tarief.</b> Long −85 · short −27 punten per lot per nacht ($85 / $27 per 1,00 lot), op woensdag 3×. Bron: FTMO-symbooltabel XAU/USD. Velden leeg laten; alleen invullen als FTMO de swap verandert.</div>` : `<p class="small muted" style="margin:0;line-height:1.5">Zoek de waarden op in MT5: <b>Koersen → XAUUSD → Specificatie → Swap long / Swap short</b> (in punten; bij goud is 1 punt ≈ $1 per lot).</p>`}
+      <div class="grid2">${fld("swap_long", "Swap long (buy)", a.swap_long, nl(swapPreset(a)?.long ?? SWAP_DEF.long, 0))}${fld("swap_short", "Swap short (sell)", a.swap_short, nl(swapPreset(a)?.short ?? SWAP_DEF.short, 0))}</div><label class="f">3× swap op<select class="in" name="swap_triple_day">${[[3, "woensdag"], [5, "vrijdag"]].map(([k, l]) => `<option value="${k}" ${(n(a.swap_triple_day) ?? 3) === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+      <p class="small muted" style="margin:0">Negatief = kosten, positief = je ontvangt swap. ${swapPreset(a) ? "Leeg laten = FTMO-tarief." : `Leeg laten = schatting (long ${nl(SWAP_DEF.long, 0)}, short ${nl(SWAP_DEF.short, 0)} per lot per nacht).`}</p>
     </div>
     <div class="card stack"><h2>Saldo in MetaTrader</h2>
       <p class="small muted" style="margin:0;line-height:1.5">Zolang de FLOWW EA nog niet draait, rekent de app je saldo uit met de trades die je als genomen markeert. Klopt dat niet met MT5, vul dan hier je echte saldo in (Balance, niet Equity).</p>
