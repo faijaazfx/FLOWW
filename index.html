@@ -2,7 +2,7 @@
 <html lang="nl" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>FLOWW</title>
 <meta name="theme-color" content="#060920">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -91,6 +91,9 @@ h2{font-size:15px;margin:0}
 .btn.good{background:var(--buy);border-color:var(--buy);color:#fff}
 .btn.block{width:100%}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,a,.tile,.card{-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px}
 .in{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--card);min-height:46px;width:100%;font-size:16px;color:var(--ink)}
 textarea.in{min-height:84px;resize:vertical}
 .warn{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
@@ -140,7 +143,7 @@ details.fold[open] summary:after{content:"–"}
 .hero.buy{border-left:4px solid var(--buy)} .hero.sell{border-left:4px solid var(--sell)}
 @media (max-width:520px){.levels{grid-template-columns:1fr}}
 .chartbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:8px}
-#chartCanvas{display:block;width:100%;height:min(60vh,520px);min-height:340px;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+#chartCanvas{display:block;width:100%;height:min(60vh,520px);min-height:340px;touch-action:none;overscroll-behavior:contain;cursor:crosshair;-webkit-user-select:none;user-select:none}
 .chartmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mute);font-size:14px;line-height:1.5;background:var(--card)}
 .tv{height:min(60vh,520px);min-height:340px;margin-top:10px;border-radius:12px;overflow:hidden}
 .cal button.d{appearance:none;-webkit-appearance:none;background:transparent;text-align:left;cursor:pointer;font:inherit;color:var(--mute)}
@@ -411,7 +414,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "6.9";
+const APP_VERSION = "7.0";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2111,7 +2114,7 @@ async function fetchCandles(tf, size) {
   const j = await r.json();
   if (j.status === "error" || !Array.isArray(j.values)) throw new Error(j.message || "Geen koersdata ontvangen");
   return j.values.map(v => { const x = String(v.datetime); return { t: Date.parse(x.length <= 10 ? x + "T00:00:00Z" : x.replace(" ", "T") + "Z"), o: +v.open, h: +v.high, l: +v.low, c: +v.close }; })
-    .filter(b => isFinite(b.t) && isFinite(b.c)).sort((a, b) => a.t - b.t);
+    .filter(b => isFinite(b.t) && isFinite(b.c) && !(b.h - b.l < 0.005 && !marketOpen(new Date(b.t + 60000)))).sort((a, b) => a.t - b.t);
 }
 async function loadChart(tf, update) {
   const c = CH.cache[tf];
@@ -2190,6 +2193,8 @@ function drawChart() {
   if (CH.fib && c.fib && !c.fib.invalid) [0.5, 0.8].forEach(r => { const v = c.fib.lvl(r); lo = Math.min(lo, v); hi = Math.max(hi, v); });
   active.forEach(t => [t.entry, n(t.sl_current) ?? t.sl_initial, t.tp2].forEach(p => { p = n(p); if (p !== null) { lo = Math.min(lo, p); hi = Math.max(hi, p); } }));
   const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
+  { const mid = (lo + hi) / 2 + (v.yo || 0), half = (hi - lo) / 2 / (v.yz || 1); lo = mid - half; hi = mid + half; }
+  CH.ppx = (hi - lo) / (PH - TOP - BOT); CH.plotW = PW;
   const Y = p => TOP + (PH - TOP - BOT) * (1 - (p - lo) / (hi - lo));
   const P = y => lo + (1 - (y - TOP) / (PH - TOP - BOT)) * (hi - lo);
   const dec = (hi - lo) < 20 ? 2 : (hi - lo) < 200 ? 1 : 0;
@@ -2350,33 +2355,51 @@ async function startChart() {
 }
 function bindChart() {
   const cv = $("#chartCanvas"); if (!cv) return;
-  const pts = new Map(); let drag = null, pinch = null, moved = false, lp = null;
+  const pts = new Map(); let drag = null, pinch = null, axis = null, moved = false, lp = null, lastTap = 0;
   const data = () => CH.cache[CH.tf]?.data || [];
   const geo = () => chartGeom(cv, data());
   const clampR = (r, g) => { const N = data().length; return Math.max(Math.min(r, N - 1 + g.nVis * 0.7), Math.min(N - 1, g.nVis * 0.3)); };
   const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const resetView = () => { const v = CH.view[CH.tf]; if (v) { v.right = null; v.bw = cv.clientWidth < 500 ? 7 : 9; v.yo = 0; v.yz = 1; } CH.cross = null; schedule(); haptic(); };
+  const showNow = () => { const tb = $(".tfbar"); if (tb && !tb.querySelector("[data-now]")) { const b = document.createElement("button"); b.className = "now"; b.dataset.now = "1"; b.textContent = "Naar nu ›"; b.addEventListener("click", () => { resetView(); b.remove(); }); tb.appendChild(b); } };
   cv.addEventListener("pointerdown", e => {
-    const p = pos(e); try { cv.setPointerCapture(e.pointerId); } catch {}
+    e.preventDefault(); const p = pos(e); try { cv.setPointerCapture(e.pointerId); } catch {}
     pts.set(e.pointerId, p); moved = false;
-    if (pts.size === 1) { drag = { x: p.x, r: geo().right }; clearTimeout(lp); if (e.pointerType !== "mouse") lp = setTimeout(() => { if (!moved) { CH.hold = true; CH.cross = p; drag = null; schedule(); } }, 320); }
-    else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { dist: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), bw: geo().v.bw, r: geo().right }; drag = null; clearTimeout(lp); }
+    const g = geo();
+    if (pts.size === 1) {
+      if (p.x > (CH.plotW || g.PW)) { axis = { y: p.y, yz: g.v.yz || 1 }; drag = null; return; }      // prijs-as: verticaal schalen
+      drag = { x: p.x, y: p.y, r: g.right, yo: g.v.yo || 0, ppx: CH.ppx || 1 }; clearTimeout(lp);
+      if (e.pointerType !== "mouse") lp = setTimeout(() => { if (!moved) { CH.hold = true; CH.cross = p; drag = null; haptic(); schedule(); } }, 320);
+    } else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { dist: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), dy: Math.max(10, Math.abs(a.y - b.y)), dx: Math.max(10, Math.abs(a.x - b.x)), bw: g.v.bw, yz: g.v.yz || 1, r: g.right }; drag = null; axis = null; clearTimeout(lp); }
   });
   cv.addEventListener("pointermove", e => {
     const p = pos(e);
     if (!pts.has(e.pointerId)) { if (e.pointerType === "mouse") { CH.cross = p; schedule(); } return; }
     pts.set(e.pointerId, p);
     if (CH.hold) { CH.cross = p; schedule(); return; }
-    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()], g = geo(); g.v.bw = Math.min(40, Math.max(2, pinch.bw * Math.hypot(a.x - b.x, a.y - b.y) / pinch.dist)); g.v.right = clampR(pinch.r, geo()); moved = true; schedule(); return; }
-    if (drag) { const dx = p.x - drag.x; if (Math.abs(dx) > 5) { moved = true; clearTimeout(lp); } if (moved) { const g = geo(); g.v.right = clampR(drag.r - dx / g.v.bw, g); if (e.pointerType !== "mouse") CH.cross = null; schedule(); } }
+    const g = geo();
+    if (axis) { g.v.yz = Math.min(8, Math.max(0.25, axis.yz * Math.exp((axis.y - p.y) * 0.006))); moved = true; showNow(); schedule(); return; }
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()], dx = Math.max(10, Math.abs(a.x - b.x)), dy = Math.max(10, Math.abs(a.y - b.y));
+      if (pinch.dx > pinch.dy) g.v.bw = Math.min(40, Math.max(2, pinch.bw * dx / pinch.dx)); else g.v.yz = Math.min(8, Math.max(0.25, pinch.yz * dy / pinch.dy));
+      g.v.right = clampR(pinch.r, geo()); moved = true; showNow(); schedule(); return; }
+    if (drag) { const dx = p.x - drag.x, dy = p.y - drag.y; if (Math.abs(dx) > 5 || Math.abs(dy) > 5) { moved = true; clearTimeout(lp); }
+      if (moved) { g.v.right = clampR(drag.r - dx / g.v.bw, g); g.v.yo = drag.yo + dy * drag.ppx; if (e.pointerType !== "mouse") CH.cross = null; showNow(); schedule(); } }
   });
   const end = e => {
     pts.delete(e.pointerId); clearTimeout(lp); if (pts.size < 2) pinch = null;
-    if (pts.size === 0) { if (!moved && !CH.hold && e.type === "pointerup" && e.pointerType !== "mouse") { CH.cross = CH.cross ? null : pos(e); schedule(); } CH.hold = false; drag = null; }
+    if (pts.size === 0) {
+      if (!moved && !CH.hold && e.type === "pointerup") {
+        const now = Date.now();
+        if (axis || now - lastTap < 300) { lastTap = 0; resetView(); }                               // dubbeltik of tik op de as: terug naar standaard
+        else { lastTap = now; if (e.pointerType !== "mouse") { CH.cross = CH.cross ? null : pos(e); schedule(); } }
+      }
+      CH.hold = false; drag = null; axis = null;
+    }
   };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
   cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !pts.size) { CH.cross = null; schedule(); } });
-  cv.addEventListener("wheel", e => { e.preventDefault(); const g = geo(); g.v.bw = Math.min(40, Math.max(2, g.v.bw * Math.exp(-e.deltaY * 0.0015))); g.v.right = clampR(g.right, geo()); schedule(); }, { passive: false });
-  cv.addEventListener("dblclick", () => { const v = CH.view[CH.tf]; if (v) { v.right = null; v.bw = cv.clientWidth < 500 ? 7 : 9; } CH.cross = null; schedule(); });
+  cv.addEventListener("wheel", e => { e.preventDefault(); const g = geo(); g.v.bw = Math.min(40, Math.max(2, g.v.bw * Math.exp(-e.deltaY * 0.0015))); g.v.right = clampR(g.right, geo()); showNow(); schedule(); }, { passive: false });
+  cv.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
 }
 window.addEventListener("resize", () => { if ($("#chartCanvas")) schedule(); });
 function mountTV() {
@@ -2400,7 +2423,7 @@ function keyCard() {
 }
 function viewChart() {
   const act = S.trades.filter(t => t.status !== "closed" && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off");
-  const moved = CH.view[CH.tf]?.right != null;
+  const moved = CH.view[CH.tf]?.right != null || (CH.view[CH.tf]?.yo || 0) !== 0 || (CH.view[CH.tf]?.yz || 1) !== 1;
   return `${phead("Grafiek", "XAU/USD met de signalen van je scanners")}
   ${hasData() ? `<div class="livebar"><div><div class="lp" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="small" data-livechg></div></div><div class="small muted" id="chartInfo" style="text-align:right"></div></div>` : ""}
   <div class="tfbar">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now class="now">Naar nu ›</button>` : ""}</div>
@@ -2596,7 +2619,7 @@ function bind(page, arg) {
     $$("[data-cs]").forEach(b => b.addEventListener("click", () => { CH.strat = b.dataset.cs; rerender(); }));
     $$("[data-layer]").forEach(b => b.addEventListener("click", () => { CH[b.dataset.layer] = !CH[b.dataset.layer]; rerender(); }));
     $$("[data-focus]").forEach(b => b.addEventListener("click", () => { CH.focus = b.dataset.focus; rerender(); }));
-    const nw = $("[data-now]"); if (nw) nw.addEventListener("click", () => { const v = CH.view[CH.tf]; if (v) v.right = null; CH.cross = null; rerender(); });
+    const nw = $("[data-now]"); if (nw) nw.addEventListener("click", () => { const v = CH.view[CH.tf]; if (v) { v.right = null; v.yo = 0; v.yz = 1; } CH.cross = null; rerender(); });
     const tf = $("#tdForm"); if (tf) tf.addEventListener("submit", (e) => { e.preventDefault(); const k = String(new FormData(tf).get("key") || "").trim(); if (!k) return; setTdKey(k); CH.cache = {}; startPrice(); toast("Datasleutel opgeslagen"); rerender(); });
     const fold = $("#tvFold"); if (fold) fold.addEventListener("toggle", () => { if (fold.open) mountTV(); });
     bindChart(); if (hasData()) startChart();
@@ -2731,6 +2754,8 @@ async function start() {
   .subscribe((status) => { if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") { conn.textContent = "Offline"; conn.className = "pill"; } else if (status === "SUBSCRIBED") { conn.textContent = "Live"; conn.className = "pill live"; } });
 }
 $("#refresh").addEventListener("click", () => refresh(true));
+// iOS: knijp-zoom en dubbeltik-zoom op de pagina blokkeren (de grafiek heeft zijn eigen zoom)
+["gesturestart", "gesturechange", "gestureend"].forEach(ev => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
 // ---- privacystand ----
 const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
