@@ -209,13 +209,29 @@ details.fold[open] summary:after{content:"–"}
 .srcsw button{border:0;background:transparent;border-radius:999px;padding:0 14px;min-height:32px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
 .srcsw button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .btnote{font-size:12px;color:var(--acc-ink);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:-4px 0 12px;display:flex;gap:8px;align-items:center}
-body.onhome .pxtop{visibility:hidden}
+body.onhome .pxtop{display:none}
+.brand .bt small{white-space:nowrap}
 .tnews .row .muted{white-space:nowrap}
 .tprog{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.tpn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
 .tpb{margin-top:10px}.tpb-track{position:relative;height:8px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--sell) 30%,transparent),var(--line2) 40%,var(--line2) 60%,color-mix(in srgb,var(--buy) 30%,transparent))}
 .tpb-fill{position:absolute;top:0;bottom:0;border-radius:8px;opacity:.85;transition:all .4s ease}.tpb-e{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;background:var(--ink2);border-radius:2px}
 .tpb-p{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--card),0 0 12px rgba(255,255,255,.6);transition:left .4s ease}
 .tpb-l{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-top:7px}.tpd{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2);margin-top:6px}
+#ptr{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translate(-50%,-50px);z-index:40;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--mute);display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .2s ease,opacity .2s ease;pointer-events:none}
+#ptr svg{width:18px;height:18px}#ptr.ready{color:var(--acc)}#ptr.spin svg{animation:spin .8s linear infinite;color:var(--acc)}@keyframes spin{to{transform:rotate(360deg)}}
+#privBtn.on{color:var(--acc)}
+.gh-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.gh-bell{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:flex;align-items:center;justify-content:center}.gh-bell svg{width:19px;height:19px}
+.gh-bell i{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--acc);color:#fff;font-size:10.5px;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.alrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}.alrow:first-child{border-top:0}.alrow.done{opacity:.55}.alicon{width:30px;height:30px;border-radius:10px;background:var(--accbg);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:12px}
+.sess{border-radius:18px;padding:13px 16px;margin-bottom:12px;border:1px solid var(--line);background:var(--card)}
+.sess-r{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--ink2);font-weight:600}
+.sess-t{position:relative;height:10px;border-radius:6px;background:var(--line2);overflow:hidden}.sess-t i{position:absolute;top:0;bottom:0;border-radius:6px;opacity:.85}.sess-t em{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 3px,transparent 3px 6px)}
+.sess-ax{position:relative;height:16px}.sess-ax small{position:absolute;top:2px;font-size:10px;color:var(--mute);transform:translateX(-2px)}.sess-ax b{position:absolute;top:-58px;height:62px;width:2px;margin-left:-1px;background:var(--ink);border-radius:2px;box-shadow:0 0 6px rgba(255,255,255,.5)}
+@media (orientation: landscape) and (max-height: 560px){
+  body.ongrafiek header.top,body.ongrafiek nav.bottom,body.ongrafiek #view>:not(.chartbox):not(.tfbar){display:none!important}
+  body.ongrafiek #view{padding-bottom:0}body.ongrafiek .tfbar{margin:0 0 6px}
+  body.ongrafiek #chartCanvas{height:calc(100vh - 62px - env(safe-area-inset-bottom));min-height:0}
+}
 .goldhero{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;border-radius:22px;padding:16px 18px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card))}
 .gh-k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
 .gh-p{font-size:40px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:2px}.gh-c{font-size:14px;margin-top:2px;min-height:18px}
@@ -371,12 +387,15 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
     <div class="brand"><img class="logo" src="icon-96-v3.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
     <div class="hright">
       <a class="pxtop" id="pxTop" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><span id="conn" class="pill"></span><span class="pxt"><small data-pxtopc>Goud</small><b data-pxtop>—</b></span></a>
+      <button class="iconbtn hide" id="privBtn" type="button" aria-label="Bedragen verbergen"></button>
       <a class="iconbtn hide" id="gear" href="#/meer" aria-label="Instellingen en meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
       <button class="iconbtn hide" id="refresh" aria-label="Verversen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg></button>
     </div>
   </header>
   <main id="view"></main>
 </div>
+<label id="hapL" aria-hidden="true" style="position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
+<div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg></div>
 <nav class="bottom hide" id="nav">
   <a href="#/home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home<span class="cnt hide" id="cntActive"></span></a>
   <a href="#/scanners" data-t="scanners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>Scanners</a>
@@ -390,7 +409,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "6.5";
+const APP_VERSION = "6.6";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -477,7 +496,8 @@ function ago(d) {
   if (m < 1) return "zojuist"; if (m < 60) return m + " min geleden"; const h = Math.round(m / 60);
   if (h < 48) return h + " uur geleden"; return Math.round(h / 24) + " dagen geleden";
 }
-function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.remove("hide"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add("hide"), 3500); }
+function haptic() { try { if (navigator.vibrate) navigator.vibrate(12); const l = $("#hapL"); if (l) l.click(); } catch {} }
+function toast(msg) { haptic(); const t = $("#toast"); t.textContent = msg; t.classList.remove("hide"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add("hide"), 3500); }
 async function copyText(text, btn) {
   if (!text) return;
   try { await navigator.clipboard.writeText(text); }
@@ -683,8 +703,9 @@ function moneyOf(t) {
   const r = n(t.result_r); if (r === null) return null;
   return r * (n(st.account_equity) || 0) * riskPctFor(t) / 100;
 }
-const fmtMoney = (v, d = 0) => v === null || v === undefined || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + ccySym() + Math.abs(v).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
-const money = (v, d = 0) => ccySym() + Number(v || 0).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtMoney = (v, d = 0) => v === null || v === undefined || isNaN(v) ? "—" : PRIV ? (v > 0 ? "+" : v < 0 ? "−" : "") + ccySym() + "•••" : (v > 0 ? "+" : v < 0 ? "−" : "") + ccySym() + Math.abs(v).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+let PRIV = false; try { PRIV = localStorage.getItem("floww-priv") === "1"; } catch {}
+const money = (v, d = 0) => PRIV ? ccySym() + "•••" : ccySym() + Number(v || 0).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
 const counts = (t) => S.src === "bt" ? true : takenOf(t) === true && inAcc(t, activeAcc());
 const INFO = {
   ftmo_dag: ["Dagverlies", "FTMO kijkt elke dag naar je saldo om 00:00 (Nederlandse tijd). Daaronder mag je niet verder zakken dan het maximale dagverlies (bij 1-Step 3% van je startgrootte). Ook open trades tellen mee.", "De app rekent met je gesloten trades en telt open trades mee alsof hun stop loss geraakt wordt. Zo zit je altijd aan de veilige kant."],
@@ -870,7 +891,7 @@ function accState(a) {
     tradeDays: new Set(list.filter(t => t.opened_at).map(t => dayKey(t.opened_at))).size, bestShare: profit > 0 && bestDay > 0 ? 100 * bestDay / profit : null, n: list.length, hasBase };
 }
 const accLabel = (a) => a ? `${(PROGRAMS[a.program] || PROGRAMS.custom).label}${a.kind === "prop" && a.phase ? " · " + (((PROGRAMS[a.program] || PROGRAMS.custom_prop).phases.find(p => p[0] === a.phase) || [, a.phase])[1]) : ""}` : "";
-const accMoney = (a, v, d = 0) => (a?.ccy === "USD" ? "$" : "€") + Math.round(Math.abs(v) * (d ? 100 : 1) / (d ? 100 : 1)).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+const accMoney = (a, v, d = 0) => (a?.ccy === "USD" ? "$" : "€") + (PRIV ? "•••" : "") + (PRIV ? "" : Math.round(Math.abs(v) * (d ? 100 : 1) / (d ? 100 : 1)).toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d }));
 function meter(frac, col) { const v = Math.max(0, Math.min(1, frac || 0)); return `<div class="meter"><span style="width:${(v * 100).toFixed(1)}%;background:${col}"></span></div>`; }
 function accChip() {
   const a = activeAcc(); if (!a || S.src === "bt") return "";
@@ -961,8 +982,45 @@ const TF_MS = { "30": 18e5, "60": 36e5, "240": 144e5, D: 864e5 };
 function credit(k = 1) { try { const key = "floww-tdc-" + dayKey(Date.now()), v = (+localStorage.getItem(key) || 0) + k; localStorage.setItem(key, v); return v; } catch { return 0; } }
 function creditsToday() { try { return +localStorage.getItem("floww-tdc-" + dayKey(Date.now())) || 0; } catch { return 0; } }
 const onChartPage = () => (location.hash || "").startsWith("#/grafiek");
+function checkAlarms(p) {
+  for (const a of (S.alerts || [])) {
+    if (a.triggered_at || a._fired) continue; const t = n(a.price);
+    if ((a.direction === "above" && p >= t) || (a.direction === "below" && p <= t)) {
+      a._fired = true; a.triggered_at = new Date().toISOString(); a.triggered_price = p;
+      toast(`Prijsalarm: goud ${a.direction === "above" ? "boven" : "onder"} ${nl(t)} (nu ${nl(p)})`);
+      if (!DEMO) sb.from("floww_price_alerts").update({ triggered_at: a.triggered_at, triggered_price: p }).eq("id", a.id).is("triggered_at", null).then(() => {});
+    }
+  }
+}
+function alarmList() {
+  const act = (S.alerts || []).filter(a => !a.triggered_at), done = (S.alerts || []).filter(a => a.triggered_at).slice(0, 5);
+  const row = (a, on) => `<div class="alrow ${on ? "" : "done"}"><span class="alicon">${a.direction === "above" ? "▲" : "▼"}</span><div style="flex:1"><b>${nl(n(a.price))}</b><div class="small muted">${on ? (a.direction === "above" ? "melding als goud stijgt tot" : "melding als goud daalt tot") + " deze prijs" : "afgegaan " + new Date(a.triggered_at).toLocaleString("nl-NL", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" })}${a.note ? " · " + esc(a.note) : ""}</div></div><button class="btn" type="button" data-aldel="${a.id}" style="min-height:36px;padding:0 12px">${on ? "Verwijder" : "Wis"}</button></div>`;
+  return (act.length ? act.map(a => row(a, true)).join("") : `<p class="small muted" style="margin:6px 0">Nog geen actief alarm.</p>`) + (done.length ? `<div class="small muted" style="margin:12px 0 2px;font-weight:700">Eerder afgegaan</div>` + done.map(a => row(a, false)).join("") : "");
+}
+function openAlarmSheet() {
+  const p = PX.p ?? 0;
+  openSheet(`<h2 style="margin:0 0 4px">Prijsalarm</h2><p class="small muted" style="margin:0 0 12px">Je krijgt een pushmelding zodra goud deze prijs raakt, ook als de app dicht is. De server controleert elke minuut.</p>
+    <form id="alarmForm" class="stack"><div class="grid2"><label class="f">Prijs<input class="in num" id="alPrice" inputmode="decimal" value="${p ? (Math.round(p) + (p > 0 ? 5 : 0)).toFixed(2) : ""}"></label><label class="f">Notitie (optioneel)<input class="in" id="alNote" placeholder="bv. Golden Zone" maxlength="60"></label></div>
+      <div class="qchips" style="margin:0">${[-20, -10, 10, 20].map(d => `<button type="button" data-ald="${d}">${d > 0 ? "+" : "−"}$${Math.abs(d)}</button>`).join("")}</div>
+      <div class="small muted" id="alHint"></div>
+      <button class="btn primary block" type="submit">Alarm zetten</button></form>
+    <div class="sec" style="margin-top:16px"><h2>Je alarmen</h2></div><div id="alarmList">${alarmList()}</div>`);
+  const inp = $("#alPrice"), hint = () => { const v = parseFloat(String(inp.value).replace(",", ".")); $("#alHint").textContent = isFinite(v) && PX.p ? (v > PX.p ? `Melding als goud stijgt tot ${nl(v)} (+$${nl(v - PX.p)})` : `Melding als goud daalt tot ${nl(v)} (−$${nl(PX.p - v)})`) : ""; };
+  inp.addEventListener("input", hint); hint();
+  $$("[data-ald]").forEach(b => b.addEventListener("click", () => { inp.value = ((PX.p ?? 0) + Number(b.dataset.ald)).toFixed(2); hint(); }));
+  $("#alarmForm").addEventListener("submit", async (e) => { e.preventDefault();
+    const v = parseFloat(String(inp.value).replace(",", ".")); if (!isFinite(v) || !PX.p) { toast("Vul een geldige prijs in"); return; }
+    const row = { price: v, direction: v > PX.p ? "above" : "below", note: $("#alNote").value.trim() || null, off: FAST.cal ? FAST.off : 0 };
+    if (DEMO) { S.alerts = [{ ...row, id: Date.now(), created_at: new Date().toISOString() }, ...(S.alerts || [])]; }
+    else { const { data, error } = await sb.from("floww_price_alerts").insert(row).select().single(); if (error) { toast("Opslaan mislukt: " + error.message); return; } S.alerts = [data, ...(S.alerts || [])]; }
+    toast(`Alarm gezet op ${nl(v)}`); $("#alarmList").innerHTML = alarmList(); $("#alNote").value = ""; rerender(); });
+  $("#alarmList").addEventListener("click", async (e) => { const b = e.target.closest("[data-aldel]"); if (!b) return; const id = b.dataset.aldel;
+    if (!DEMO) await sb.from("floww_price_alerts").delete().eq("id", id);
+    S.alerts = (S.alerts || []).filter(a => String(a.id) !== id); $("#alarmList").innerHTML = alarmList(); haptic(); rerender(); });
+}
 function applyTick(p, tms = Date.now()) {
   if (!isFinite(p)) return;
+  checkAlarms(p);
   PX.prev = PX.p; PX.p = p; PX.at = Date.now(); LIVE.lastTick = Date.now();
   if (PX.prevClose) PX.chg = 100 * (p - PX.prevClose) / PX.prevClose;
   for (const [tf, c] of Object.entries(CH.cache)) {
@@ -1291,6 +1349,7 @@ async function loadAll() {
     if (!S.accounts.length) S.accounts = DEMO_ACCOUNTS.map(a => ({ ...a }));
     S.settings = S.settings || { ...DEFAULT_SETTINGS, active_account: "ftmo-1step-10k" }; S.updated = new Date(); return true;
   }
+  sb.from("floww_price_alerts").select("*").order("created_at", { ascending: false }).limit(50).then(({ data }) => { if (data) { S.alerts = data; if ($("#alarmList")) $("#alarmList").innerHTML = alarmList(); } });
   const [tr, st, sg, od] = await Promise.all([
     sb.from("floww_trades").select("*").order("opened_at", { ascending: false, nullsFirst: false }).limit(1000),
     sb.from("floww_settings").select("*").eq("id", 1).maybeSingle(),
@@ -1410,6 +1469,26 @@ function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
       <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${L.lots === null ? "—" : L.lots.toFixed(2) + " lot"}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
       ${t.status === "tp1" ? `<div class="warn gold small" style="margin-top:10px">TP1 bevestigd: zet je SL op <b class="num">${px(t.sl_current)}</b></div>` : ""}</a>`; }
+function zonedHourToMs(dayStr, h, tz) {   // "YYYY-MM-DD" + uur in tijdzone tz -> epoch ms
+  const g = Date.UTC(+dayStr.slice(0, 4), +dayStr.slice(5, 7) - 1, +dayStr.slice(8, 10), h);
+  const off = (ms) => { const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms)); const q = (k) => +p.find(x => x.type === k).value; return Date.UTC(q("year"), q("month") - 1, q("day"), q("hour"), q("minute")) - ms; };
+  return g - off(g - off(g));
+}
+function sessionsCard(now) {
+  const dk = dayKey(now.getTime()), mid = amsMidnight(now.getTime()), toMin = (ms) => (ms - mid) / 6e4;
+  const S3 = [["Azië (Tokio)", "Asia/Tokyo", 9, 18, "#7FEFFD"], ["Londen", "Europe/London", 8, 17, "#9B8CFF"], ["New York", "America/New_York", 8, 17, "#E2B65B"]].map(([name, tz, a, b, col]) => {
+    let s0 = toMin(zonedHourToMs(dk, a, tz)), s1 = toMin(zonedHourToMs(dk, b, tz)); if (s0 >= 1440) { s0 -= 1440; s1 -= 1440; } if (s1 <= 0) { s0 += 1440; s1 += 1440; }
+    return { name, s0, s1, col }; });
+  const nm = toMin(now.getTime()), open = marketOpen(now), L = S3[1], N = S3[2], ov0 = Math.max(L.s0, N.s0), ov1 = Math.min(L.s1, N.s1);
+  const nowOpen = S3.filter(x => nm >= x.s0 && nm < x.s1).map(x => x.name.replace(" (Tokio)", ""));
+  const hm = (m) => String(Math.floor(((m % 1440) + 1440) % 1440 / 60)).padStart(2, "0") + ":" + String(Math.round(((m % 60) + 60) % 60)).padStart(2, "0");
+  const pc = (m) => Math.max(0, Math.min(100, m / 14.4));
+  const status = !open ? "Markt dicht" : nm >= ov0 && nm < ov1 ? "Drukste uren voor goud: Londen + New York" : nowOpen.length ? "Nu open: " + nowOpen.join(" + ") : "Rustige uren, weinig beweging";
+  return `<div class="sess"><div class="row"><b>${status}</b><span class="muted small">${hm(nm)}</span></div>
+    ${S3.map(x => `<div class="sess-r"><span>${x.name}</span><div class="sess-t"><i style="left:${pc(x.s0)}%;width:${pc(x.s1) - pc(x.s0)}%;background:${x.col}"></i>${ov1 > ov0 && x !== S3[0] ? `<em style="left:${pc(ov0)}%;width:${pc(ov1) - pc(ov0)}%"></em>` : ""}</div></div>`).join("")}
+    <div class="sess-r"><span></span><div class="sess-ax"><b style="left:${pc(nm)}%"></b>${[0, 6, 12, 18].map(h => `<small style="left:${h / 24 * 100}%">${String(h).padStart(2, "0")}</small>`).join("")}</div></div>
+    ${ov1 > ov0 ? `<div class="small muted" style="margin-top:6px">Beste uren voor goud: <b style="color:var(--gold-ink, var(--gold))">${hm(ov0)}–${hm(ov1)}</b> (Londen en New York tegelijk open)</div>` : ""}</div>`;
+}
 function todayNewsCard(now) {
   const hm = (d) => d.toLocaleTimeString("nl-NL", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }), tk = dayKey(now.getTime()), info = newsInfo(now);
   const today = (S.news || []).filter(e => e.impact === "High" && dayKey(new Date(e.at).getTime()) === tk).map(e => ({ ...e, d: new Date(e.at) })).sort((a, b) => a.d - b.d);
@@ -1434,8 +1513,9 @@ function viewHome() {
   <a class="goldhero" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek">
     <div><div class="gh-k"><span class="live-dot ${open ? "on" : "off"}"></span>XAU/USD · ${open ? "live" : "markt dicht"}</div>
       <div class="gh-p" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="gh-c" data-livechg></div></div>
-    <span class="gh-go">Grafiek ›</span></a>
+    <span class="gh-side"><button type="button" class="gh-bell" id="alarmBtn" aria-label="Prijsalarm">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'}${(S.alerts || []).filter(a => !a.triggered_at).length ? `<i>${(S.alerts || []).filter(a => !a.triggered_at).length}</i>` : ""}</button><span class="gh-go">Grafiek ›</span></span></a>
   ${todayNewsCard(now)}
+  ${sessionsCard(now)}
   ${active.length ? `<div class="sec"><h2>Actieve trades</h2>${infoBtn("plaatsen")}</div>${active.map(activeTradeCard).join("")}` : ""}
   ${accChip()}
   ${checkinCard()}
@@ -2269,7 +2349,8 @@ function route() {
   const h = location.hash || "#/home";
   let [, page, arg] = h.split("/"); page = ALIAS[page ?? ""] ?? page;
   const loggedIn = DEMO || S.user;
-  $("#nav").classList.toggle("hide", !loggedIn); $("#refresh").classList.toggle("hide", !loggedIn); $("#gear").classList.toggle("hide", !loggedIn);
+  $("#nav").classList.toggle("hide", !loggedIn); $("#refresh").classList.toggle("hide", !loggedIn); $("#gear").classList.toggle("hide", !loggedIn); $("#privBtn").classList.toggle("hide", !loggedIn);
+  document.body.classList.toggle("ongrafiek", page === "grafiek");
   if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
   closeSheet();
   if (!loggedIn) { $("#view").innerHTML = viewLogin(); bindLogin(); return; }
@@ -2296,6 +2377,7 @@ function route() {
   else if (page === "account") v.innerHTML = viewAccount(decodeURIComponent(arg || ""));
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   bind(page, arg); paintLive(false);
+  const ab = $("#alarmBtn"); if (ab) ab.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openAlarmSheet(); });
   clearInterval(window._newsT);
   if (page === "nieuws") {
     window._newsT = setInterval(() => { if (document.hidden) return; $$("[data-cd]").forEach(el => { const t = +el.dataset.cd; el.textContent = durTxt(t - Date.now()); }); if ($$(".nrow").some(r => { const c = r.querySelector("[data-cd]"); return c && +c.dataset.cd - Date.now() < 45 * 6e4 && !r.classList.contains("isLive"); })) rerender(); }, 30000);
@@ -2577,6 +2659,23 @@ async function start() {
   .subscribe((status) => { if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") { conn.textContent = "Offline"; conn.className = "pill"; } else if (status === "SUBSCRIBED") { conn.textContent = "Live"; conn.className = "pill live"; } });
 }
 $("#refresh").addEventListener("click", () => refresh(true));
+// ---- privacystand ----
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function paintPriv() { const b = $("#privBtn"); if (b) { b.innerHTML = PRIV ? EYE_OFF : EYE; b.setAttribute("aria-label", PRIV ? "Bedragen tonen" : "Bedragen verbergen"); b.classList.toggle("on", PRIV); } }
+paintPriv();
+$("#privBtn").addEventListener("click", () => { PRIV = !PRIV; try { localStorage.setItem("floww-priv", PRIV ? "1" : "0"); } catch {} paintPriv(); haptic(); rerender(); });
+// ---- trekken om te verversen ----
+(() => {
+  const ind = $("#ptr"); let y0 = null, dy = 0, busy = false;
+  const ok = (e) => !busy && window.scrollY <= 0 && !e.target.closest("#chartCanvas,.sheet,.sheet-bg,input,textarea,select,.hscroll,.chipscroll") && !$("#nav").classList.contains("hide");
+  addEventListener("touchstart", (e) => { if (ok(e) && e.touches.length === 1) { y0 = e.touches[0].clientY; dy = 0; } else y0 = null; }, { passive: true });
+  addEventListener("touchmove", (e) => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (window.scrollY > 0) { y0 = null; dy = 0; } const k = Math.min(1, dy / 80);
+    ind.style.transform = `translate(-50%, ${Math.min(70, dy * 0.6) - 50}px) rotate(${k * 270}deg)`; ind.style.opacity = k; ind.classList.toggle("ready", k >= 1); }, { passive: true });
+  addEventListener("touchend", async () => { if (y0 === null) return; y0 = null;
+    if (dy >= 80) { busy = true; haptic(); ind.classList.add("spin"); ind.style.transform = "translate(-50%, 18px)"; try { await refresh(true); } catch {} ind.classList.remove("spin"); busy = false; }
+    ind.style.transform = "translate(-50%, -50px)"; ind.style.opacity = 0; ind.classList.remove("ready"); dy = 0; });
+})();
 $("#sheetBody").addEventListener("click", (e) => { const pk = e.target.closest("[data-accpick]"); if (pk) { e.preventDefault(); pickAccount(pk.dataset.accpick); return; } if (e.target.closest("[data-closesheet]")) closeSheet(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && (S.user || DEMO)) { refresh(false); resumeLive(); } });
 setInterval(() => { const h = location.hash || "#/home"; if (!document.hidden && (S.user || DEMO) && (h.startsWith("#/home") || h.startsWith("#/vandaag"))) rerender(); }, 60000);
