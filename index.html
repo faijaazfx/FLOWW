@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="FLOWW">
-<link rel="apple-touch-icon" href="icon-180-v2.png">
-<link rel="icon" type="image/png" href="icon-192-v2.png">
+<link rel="apple-touch-icon" href="icon-180-v3.png">
+<link rel="icon" type="image/png" href="icon-192-v3.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -177,6 +177,7 @@ details.fold[open] summary:after{content:"–"}
 .sc .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:8px}
 .live-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 .live-dot.on{background:var(--buy);box-shadow:0 0 0 3px color-mix(in srgb,var(--buy) 25%,transparent)}
+@keyframes ldp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--buy) 55%,transparent)}100%{box-shadow:0 0 0 8px transparent}}.live-dot.pulse{animation:ldp 1.6s ease-out infinite}
 .live-dot.off{background:var(--mute);opacity:.6}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .pl{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--ink2)}
@@ -227,6 +228,12 @@ details.fold[open] summary:after{content:"–"}
 .subtabs a{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute);text-decoration:none;min-height:38px;display:flex;align-items:center;justify-content:center}
 .subtabs a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.22),inset 0 -2px 0 var(--acc)}
 .grp{font-size:15px;font-weight:800;color:var(--ink2);margin:22px 4px 8px}
+.livebar{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;background:radial-gradient(120% 140% at 100% 0%,var(--glow2),transparent 60%),var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.livebar .lp{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;border-radius:8px;padding:0 4px;margin-left:-4px}
+.tick-up{animation:tU .8s ease-out}.tick-dn{animation:tD .8s ease-out}@keyframes tU{0%{color:var(--buy);background:color-mix(in srgb,var(--buy) 18%,transparent)}100%{background:transparent}}@keyframes tD{0%{color:var(--sell);background:color-mix(in srgb,var(--sell) 18%,transparent)}100%{background:transparent}}
+.tfbar{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:3px;margin-bottom:10px}
+.tfbar button{flex:1;border:0;background:transparent;border-radius:9px;min-height:34px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.tfbar button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.22),inset 0 -2px 0 var(--acc)}.tfbar .now{flex:none;padding:0 10px;color:var(--acc)}
 .m3 b{white-space:nowrap}.m3 b span{display:inline;font-size:inherit;font-weight:inherit}
 .hb-mark{position:absolute!important;z-index:0!important;right:-46px;top:-40px;width:190px;height:190px;opacity:.10;pointer-events:none;transform-style:preserve-3d;animation:float3d 16s ease-in-out infinite alternate}
 @keyframes float3d{0%{transform:perspective(700px) rotateY(-16deg) rotateX(8deg) translateY(0)}100%{transform:perspective(700px) rotateY(16deg) rotateX(-6deg) translateY(8px)}}
@@ -258,7 +265,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><img class="logo" src="icon-96-v2.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
+    <div class="brand"><img class="logo" src="icon-96-v3.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
     <div class="hright">
       <span id="conn" class="pill">…</span>
       <a class="iconbtn hide" id="gear" href="#/meer" aria-label="Instellingen en meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
@@ -279,7 +286,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "5.4";
+const APP_VERSION = "5.5";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -756,13 +763,62 @@ async function pickAccount(id) {
 }
 
 // ---------- live koers XAU/USD en open winst/verlies ----------
-const PX = { p: null, prev: null, chg: null, at: 0, timer: null };
+const PX = { p: null, prev: null, chg: null, prevClose: null, at: 0, timer: null };
+const LIVE = { ws: null, mode: "off", hb: null, poll: null, okAt: 0, lastTick: 0 };
+const TF_MS = { "30": 18e5, "60": 36e5, "240": 144e5, D: 864e5 };
+function credit(k = 1) { try { const key = "floww-tdc-" + dayKey(Date.now()), v = (+localStorage.getItem(key) || 0) + k; localStorage.setItem(key, v); return v; } catch { return 0; } }
+function creditsToday() { try { return +localStorage.getItem("floww-tdc-" + dayKey(Date.now())) || 0; } catch { return 0; } }
+const onChartPage = () => (location.hash || "").startsWith("#/grafiek");
+function applyTick(p, tms = Date.now()) {
+  if (!isFinite(p)) return;
+  PX.prev = PX.p; PX.p = p; PX.at = Date.now(); LIVE.lastTick = Date.now();
+  if (PX.prevClose) PX.chg = 100 * (p - PX.prevClose) / PX.prevClose;
+  for (const [tf, c] of Object.entries(CH.cache)) {
+    const d = c.data; if (!d.length) continue; const ms = TF_MS[tf] || 36e5, last = d[d.length - 1];
+    if (!DEMO && tms >= last.t + ms) d.push({ t: last.t + Math.floor((tms - last.t) / ms) * ms, o: p, h: p, l: p, c: p });
+    else { last.c = p; if (p > last.h) last.h = p; if (p < last.l) last.l = p; }
+    c.ema = null;
+  }
+  if ($("#chartCanvas")) { schedule(); chartInfo(); }
+  paintLive(true);
+}
+function wsStart() {
+  if (DEMO || !tdKey() || !("WebSocket" in window)) return false;
+  try { LIVE.ws && LIVE.ws.close(); } catch {}
+  const ws = new WebSocket("wss://ws.twelvedata.com/v1/quotes/price?apikey=" + encodeURIComponent(tdKey()));
+  LIVE.ws = ws; LIVE.mode = "connecting";
+  const fail = () => { if (LIVE.ws !== ws) return; LIVE.ws = null; clearInterval(LIVE.hb); LIVE.mode = "poll"; schedulePoll(0); chartInfo(); };
+  const to = setTimeout(() => { if (LIVE.mode === "connecting" && LIVE.ws === ws) { try { ws.close(); } catch {} fail(); } }, 9000);
+  ws.onopen = () => { try { ws.send(JSON.stringify({ action: "subscribe", params: { symbols: "XAU/USD" } })); } catch {} };
+  ws.onmessage = (e) => {
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m.event === "subscribe-status") {
+      clearTimeout(to);
+      if (m.status === "ok" && (m.success || []).length) { LIVE.mode = "ws"; LIVE.okAt = Date.now(); clearTimeout(LIVE.poll); clearInterval(LIVE.hb); LIVE.hb = setInterval(() => { try { ws.send(JSON.stringify({ action: "heartbeat" })); } catch {} }, 10000); chartInfo(); }
+      else { try { ws.close(); } catch {} fail(); }
+    } else if (m.event === "price") applyTick(Number(m.price), m.timestamp ? m.timestamp * 1000 : Date.now());
+  };
+  ws.onerror = () => { clearTimeout(to); try { ws.close(); } catch {} fail(); };
+  ws.onclose = () => { clearTimeout(to); if (LIVE.ws !== ws) return; LIVE.ws = null; clearInterval(LIVE.hb);
+    if (LIVE.mode === "ws") { LIVE.mode = "reconnect"; setTimeout(() => { if (!document.hidden && LIVE.mode === "reconnect") wsStart(); }, 3000); } else fail(); };
+  return true;
+}
+function pollEvery() { const used = creditsToday(); return used > 700 ? 180000 : onChartPage() ? (used > 450 ? 45000 : 20000) : 90000; }
+function schedulePoll(delay) { clearTimeout(LIVE.poll); LIVE.poll = setTimeout(async () => { if (LIVE.mode !== "poll") return; if (!document.hidden) await pollOnce(); schedulePoll(); }, delay ?? pollEvery()); }
+async function pollOnce() {
+  if (!tdKey()) return;
+  if (onChartPage() || PX.prevClose) {
+    try { const r = await fetch(`https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`); credit(); const j = await r.json(); const v = Number(j.price); if (isFinite(v)) applyTick(v); } catch {}
+  } else if (await fetchPrice()) applyTick(PX.p);
+}
+function tickDemo() { const d = DEMO_CANDLES["30"], last = d[d.length - 1]; PX.prevClose = PX.prevClose || d[d.length - 48][4]; const base = PX.p ?? last[4]; const p = Math.round((base + (Math.random() - 0.5) * 1.4 + (last[4] - base) * 0.05) * 100) / 100; applyTick(p, last[0] * 1000 + 60000); }
 async function fetchPrice() {
   if (DEMO) { const d = DEMO_CANDLES["30"], last = d[d.length - 1], base = last[4] + Math.sin(Date.now() / 9000) * 1.6 + Math.sin(Date.now() / 2300) * 0.4; PX.prev = PX.p; PX.p = Math.round(base * 100) / 100; PX.chg = 100 * (PX.p - d[d.length - 48][4]) / d[d.length - 48][4]; PX.at = Date.now(); return true; }
   if (!tdKey()) return false;
   try {
     const r = await fetch(`https://api.twelvedata.com/quote?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`), j = await r.json();
     const v = Number(j.close); if (!isFinite(v) || j.status === "error") return false;
+    credit(); PX.prevClose = isFinite(Number(j.previous_close)) ? Number(j.previous_close) : PX.prevClose; PX.quoteAt = Date.now();
     PX.prev = PX.p; PX.p = v; PX.chg = isFinite(Number(j.percent_change)) ? Number(j.percent_change) : null; PX.at = Date.now(); return true;
   } catch { return false; }
 }
@@ -783,10 +839,22 @@ function paintLive(flash) {
   $$("[data-float]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.float), f = t && floatOf(t); el.innerHTML = f ? floatTxt(f, !el.hasAttribute("data-nonow")) : ""; });
   $$("[data-openpl]").forEach(el => { const has = S.trades.some(t => t.status !== "closed" && takenOf(t) === true && n(t.lots) && inAcc(t, activeAcc())); if (!has || PX.p === null || S.src === "bt") { el.innerHTML = ""; return; } const v = openPnl(); el.innerHTML = `Open trades nu: <b style="color:${rColor(v)}">${fmtMoney(v)}</b>`; });
   $$("[data-floatmini]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.floatmini), f = t && floatOf(t); el.innerHTML = f ? `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : f.R !== null ? fmtR(f.R) : fmtPips(f.pips)}</b><div class="muted">live</div>` : ""; });
-  $$("[data-livebig]").forEach(el => { el.textContent = PX.p === null ? "—" : px(PX.p); });
+  $$("[data-livebig]").forEach(el => { el.textContent = PX.p === null ? "—" : px(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
+  $$("[data-livechg]").forEach(el => { if (PX.chg === null) { el.textContent = ""; return; } const up = PX.chg >= 0; el.innerHTML = `<b style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</b> <span class="muted">vandaag</span>`; });
 }
-async function tickPrice() { if (document.hidden) return; if (await fetchPrice()) paintLive(true); }
-function startPrice() { clearInterval(PX.timer); tickPrice(); PX.timer = setInterval(tickPrice, DEMO ? 6000 : 90000); }
+function startPrice() {
+  clearInterval(PX.timer); clearTimeout(LIVE.poll);
+  if (DEMO) { LIVE.mode = "demo"; tickDemo(); PX.timer = setInterval(() => { if (!document.hidden) tickDemo(); }, 2500); return; }
+  if (!tdKey()) { LIVE.mode = "off"; return; }
+  fetchPrice().then(ok => { if (ok) applyTick(PX.p); });
+  if (!wsStart()) { LIVE.mode = "poll"; schedulePoll(); }
+  PX.timer = setInterval(() => {
+    if (document.hidden) return;
+    if (LIVE.mode === "ws" && marketOpen(new Date()) && Date.now() - Math.max(LIVE.lastTick, LIVE.okAt) > 180000) { try { LIVE.ws && LIVE.ws.close(); } catch {} LIVE.ws = null; LIVE.mode = "poll"; schedulePoll(0); }
+    if (Date.now() - (PX.quoteAt || 0) > 30 * 6e4) fetchPrice().then(ok => { if (ok) applyTick(PX.p); });
+  }, 30000);
+}
+function resumeLive() { if (DEMO || !tdKey()) return; if ((LIVE.mode === "ws" || LIVE.mode === "reconnect") && !LIVE.ws) wsStart(); else if (LIVE.mode === "poll") schedulePoll(0); }
 function liveCard(t) {
   if (t.status === "closed" || t.bt) return "";
   const e = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), tp = n(t.tp2);
@@ -1512,7 +1580,7 @@ const hasData = () => DEMO || !!tdKey();
 async function fetchCandles(tf, size) {
   if (DEMO) return (DEMO_CANDLES[tf] || []).map(([t, o, h, l, c]) => ({ t: t * 1000, o, h, l, c }));
   const iv = (TF_OPTS.find(x => x[0] === tf) || TF_OPTS[1])[2];
-  const r = await fetch(`https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=${iv}&outputsize=${size}&timezone=UTC&apikey=${encodeURIComponent(tdKey())}`);
+  const r = await fetch(`https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=${iv}&outputsize=${size}&timezone=UTC&apikey=${encodeURIComponent(tdKey())}`); credit();
   const j = await r.json();
   if (j.status === "error" || !Array.isArray(j.values)) throw new Error(j.message || "Geen koersdata ontvangen");
   return j.values.map(v => { const x = String(v.datetime); return { t: Date.parse(x.length <= 10 ? x + "T00:00:00Z" : x.replace(" ", "T") + "Z"), o: +v.open, h: +v.high, l: +v.low, c: +v.close }; })
@@ -1619,8 +1687,7 @@ function drawChart() {
     ctx.strokeStyle = hexA(C.gold, .9); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(f.a), Y(f.up ? f.lo : f.hi)); ctx.lineTo(X(f.b), Y(f.up ? f.hi : f.lo)); ctx.stroke(); ctx.lineWidth = 1;
     ctx.fillStyle = C.gold; ctx.textAlign = "left"; ctx.font = "600 10px Inter, system-ui, sans-serif";
     const gzt = `Golden Zone · ${f.up ? "BUY" : "SELL"}-zone`, gzw = ctx.measureText(gzt).width;
-    if (PW - xb - 8 > gzw + 70) ctx.fillText(gzt, Math.max(4, xb + 4), Math.min(y1, y2) - 8);
-    else { ctx.textAlign = "right"; ctx.fillText(gzt, Math.max(gzw + 4, xb - 4), (y1 + y2) / 2); ctx.textAlign = "left"; }
+    /* label staat in de legenda bovenaan */
     ctx.font = "11px Inter, system-ui, sans-serif";
   }
   // actieve trades: vlakken + lijnen
@@ -1708,7 +1775,16 @@ function drawChart() {
 function chartInfo() {
   const el = $("#chartInfo"), c = CH.cache[CH.tf]; if (!el || !c || !c.data.length) return;
   const last = c.data[c.data.length - 1];
-  el.textContent = `${DEMO ? "Demo-koersen" : "Twelve Data"} · ${px(last.c)} · ${DEMO ? timeLbl(last.t, "60", true) : "bijgewerkt " + new Date(c.at).toLocaleTimeString("nl-NL", { timeZone: TZ, hour: "2-digit", minute: "2-digit" })}`;
+  const mode = DEMO ? ["on", "Demo · beweegt live"] : LIVE.mode === "ws" ? ["on", "Realtime"] : LIVE.mode === "poll" ? ["on", `Ververst elke ${Math.round(pollEvery() / 1000)} sec`] : LIVE.mode === "connecting" || LIVE.mode === "reconnect" ? ["off", "Verbinden…"] : ["off", "Geen live koers"];
+  el.innerHTML = `<div style="display:flex;align-items:center;gap:6px;justify-content:flex-end"><span class="live-dot ${mode[0]} ${mode[0] === "on" ? "pulse" : ""}"></span>${mode[1]}</div><div id="chartCd" style="margin-top:3px"></div>`;
+  chartCountdown();
+}
+function chartCountdown() {
+  const el = $("#chartCd"), c = CH.cache[CH.tf]; if (!el || !c || !c.data.length) return;
+  const ms = TF_MS[CH.tf] || 36e5, last = c.data[c.data.length - 1], left = last.t + ms - Date.now();
+  if (DEMO || left <= 0 || left > ms) { el.textContent = (TF_OPTS.find(x => x[0] === CH.tf) || [])[1] + "-candle"; return; }
+  const h = Math.floor(left / 36e5), m = Math.floor(left % 36e5 / 6e4), sec = Math.floor(left % 6e4 / 1000);
+  el.textContent = "candle sluit over " + (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
 }
 async function startChart() {
   const msg = $("#chartMsg"); if (!$("#chartCanvas")) return;
@@ -1721,11 +1797,13 @@ async function startChart() {
   } catch (e) {
     if (!have) { msg.innerHTML = `<div>Kon geen koersen laden.<br><span class="small">${esc(e.message)}</span><br><br><span class="small">Controleer je datasleutel bij Instellingen (tandwiel rechtsboven).</span></div>`; msg.classList.remove("hide"); }
   }
-  clearInterval(CH.timer);
+  clearInterval(CH.timer); clearInterval(CH.cd);
+  CH.cd = setInterval(chartCountdown, 1000);
+  if (LIVE.mode === "poll") schedulePoll(0);
   if (!DEMO) CH.timer = setInterval(async () => {
-    if (document.hidden || !(location.hash || "").startsWith("#/grafiek")) return;
-    try { await loadChart(CH.tf, true); chartInfo(); schedule(); } catch { /* volgende poging over een minuut */ }
-  }, 60000);
+    if (document.hidden || !onChartPage()) return;
+    try { await loadChart(CH.tf, true); chartInfo(); schedule(); } catch { /* volgende poging later */ }
+  }, 5 * 6e4);
 }
 function bindChart() {
   const cv = $("#chartCanvas"); if (!cv) return;
@@ -1780,12 +1858,12 @@ function keyCard() {
 function viewChart() {
   const act = S.trades.filter(t => t.status !== "closed" && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off");
   const moved = CH.view[CH.tf]?.right != null;
-  return `${phead("Grafiek", "XAU/USD met de signalen van je scanners")}
-  ${srcSeg()}
-  <div class="seg" style="margin-bottom:8px">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now style="margin-left:auto">Naar nu ›</button>` : ""}</div>
-  <div class="seg" style="margin-bottom:10px">${[["alle", "Alle signalen"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button data-cs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+  return `${phead("Grafiek", "XAU/USD met de signalen van je scanners", srcSwitchMini())}
+  ${hasData() ? `<div class="livebar"><div><div class="lp" data-livebig>${PX.p === null ? "—" : px(PX.p)}</div><div class="small" data-livechg></div></div><div class="small muted" id="chartInfo" style="text-align:right"></div></div>` : ""}
+  <div class="tfbar">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now class="now">Naar nu ›</button>` : ""}</div>
+  <div class="chipscroll">${[["alle", "Alle signalen"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button data-cs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   ${hasData() ? `<div class="chartbox"><canvas id="chartCanvas" role="img" aria-label="Koersgrafiek XAU/USD met signalen"></canvas><div id="chartMsg" class="chartmsg ${CH.cache[CH.tf] ? "hide" : ""}">Koersen laden…</div></div>
-  <div class="row small muted" style="margin:0 2px 10px;flex-wrap:wrap;gap:4px 10px"><span id="chartInfo"></span><span>Sleep, knijp om te zoomen, tik voor de prijs</span></div>
+  <div class="small muted" style="margin:0 2px 10px">Sleep, knijp om te zoomen, tik voor de prijs</div>
   <div class="chips" style="margin-bottom:12px">${[["ema", "EMA 5/10"], ["fib", "Golden Zone"], ["sig", "Signalen"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}</div>` : keyCard()}
   ${act.length ? `<div class="card"><h2 style="margin-bottom:4px">Actieve trades</h2>${act.length > 1 ? `<p class="small muted" style="margin:0 0 10px">De grafiek toont de levels van één trade tegelijk. Tik op "Toon in grafiek" om te wisselen.</p>` : `<div style="height:6px"></div>`}${act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)).map((t, i) => `${act.length > 1 ? `<button class="btn block" data-focus="${esc(t.trade_id)}" style="min-height:38px;margin-bottom:8px;${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "border-color:var(--acc);color:var(--acc)" : ""}">${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "✓ In de grafiek" : "Toon in grafiek"}</button>` : ""}<a href="#/trade/${encodeURIComponent(t.trade_id)}" style="text-decoration:none;color:inherit;display:block;margin-bottom:14px">
       <div class="row" style="margin-bottom:8px"><div class="status">${sideBadge(t)}${stratChip(stratOf(t))}</div>${statusBadge(t)}</div>
@@ -1808,7 +1886,7 @@ function route() {
   let [, page, arg] = h.split("/"); page = ALIAS[page ?? ""] ?? page;
   const loggedIn = DEMO || S.user;
   $("#nav").classList.toggle("hide", !loggedIn); $("#refresh").classList.toggle("hide", !loggedIn); $("#gear").classList.toggle("hide", !loggedIn);
-  if (page !== "grafiek") clearInterval(CH.timer);
+  if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
   closeSheet();
   if (!loggedIn) { $("#view").innerHTML = viewLogin(); bindLogin(); return; }
   const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "coach", bibliotheek: "coach", accounts: "meer", account: "meer", "eigen-trade": "journaal" }[page] || page;
@@ -1969,7 +2047,7 @@ function bind(page, arg) {
     $$("[data-layer]").forEach(b => b.addEventListener("click", () => { CH[b.dataset.layer] = !CH[b.dataset.layer]; b.classList.toggle("on", CH[b.dataset.layer]); schedule(); }));
     $$("[data-focus]").forEach(b => b.addEventListener("click", () => { CH.focus = b.dataset.focus; rerender(); }));
     const nw = $("[data-now]"); if (nw) nw.addEventListener("click", () => { const v = CH.view[CH.tf]; if (v) v.right = null; CH.cross = null; rerender(); });
-    const tf = $("#tdForm"); if (tf) tf.addEventListener("submit", (e) => { e.preventDefault(); const k = String(new FormData(tf).get("key") || "").trim(); if (!k) return; setTdKey(k); CH.cache = {}; toast("Datasleutel opgeslagen"); rerender(); });
+    const tf = $("#tdForm"); if (tf) tf.addEventListener("submit", (e) => { e.preventDefault(); const k = String(new FormData(tf).get("key") || "").trim(); if (!k) return; setTdKey(k); CH.cache = {}; startPrice(); toast("Datasleutel opgeslagen"); rerender(); });
     const fold = $("#tvFold"); if (fold) fold.addEventListener("toggle", () => { if (fold.open) mountTV(); });
     bindChart(); if (hasData()) startChart();
   }
@@ -2056,7 +2134,7 @@ function bind(page, arg) {
       if (await saveSettings(patch)) toast("Instellingen opgeslagen");
     });
     $$("[data-theme-set]").forEach(b => b.addEventListener("click", () => { setTheme(b.dataset.themeSet); rerender(); }));
-    const td = $("#tdSet"); if (td) td.addEventListener("submit", (e) => { e.preventDefault(); setTdKey(String(new FormData(td).get("key") || "").trim()); CH.cache = {}; toast("Datasleutel opgeslagen"); });
+    const td = $("#tdSet"); if (td) td.addEventListener("submit", (e) => { e.preventDefault(); setTdKey(String(new FormData(td).get("key") || "").trim()); CH.cache = {}; startPrice(); toast("Datasleutel opgeslagen"); });
     $("#exportCsv").addEventListener("click", () => {
       const cols = ["trade_id", "strategy", "path", "is_mini", "side", "status", "entry", "sl_initial", "sl_current", "tp1", "tp2", "rr", "opened_at", "tp1_at", "closed_at", "exit_price", "result", "result_r", "result_pts", "pips", "taken", "lots", "fill_price", "emotion", "notes"];
       const q = v => { const s = String(v ?? ""); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
@@ -2098,7 +2176,7 @@ async function start() {
 }
 $("#refresh").addEventListener("click", () => refresh(true));
 $("#sheetBody").addEventListener("click", (e) => { const pk = e.target.closest("[data-accpick]"); if (pk) { e.preventDefault(); pickAccount(pk.dataset.accpick); return; } if (e.target.closest("[data-closesheet]")) closeSheet(); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && (S.user || DEMO)) refresh(false); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && (S.user || DEMO)) { refresh(false); resumeLive(); } });
 setInterval(() => { const h = location.hash || "#/home"; if (!document.hidden && (S.user || DEMO) && (h.startsWith("#/home") || h.startsWith("#/vandaag"))) rerender(); }, 60000);
 $("#sheetClose").addEventListener("click", closeSheet);
 $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") closeSheet(); });
