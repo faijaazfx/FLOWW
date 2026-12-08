@@ -279,6 +279,8 @@ body.onhome .pxtop{display:none}
 .mt5 small{font-size:11px;color:var(--mute)}.mt5 b{font-size:15px;font-variant-numeric:tabular-nums}.mt5 b small{font-size:11px;font-weight:600;color:inherit;opacity:.85}
 .eqbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:-2px 0 14px;text-decoration:none;color:var(--ink)}
 .eqbar span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}.eqbar small{font-size:11px;color:var(--mute)}.eqbar b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accf{margin-bottom:10px}.acctag{color:var(--acc);font-weight:700}
+.takeacc{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.takeacc.on{border-color:var(--acc)}.takeacc input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}.takeacc span.grow{display:flex;flex-direction:column}.takeacc small{font-size:11.5px;color:var(--mute)}
 .goldhero{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;border-radius:22px;padding:16px 18px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card))}
 .gh-k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
 .gh-p{font-size:40px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:2px}.gh-c{font-size:14px;margin-top:2px;min-height:18px}
@@ -467,7 +469,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.7";
+const APP_VERSION = "7.8";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -852,6 +854,36 @@ const fmtPips = (v) => v === null || v === undefined ? "—" : (v > 0 ? "+" : v 
 let BT_TAKEN = null;
 function btTakenMap() { if (BT_TAKEN) return BT_TAKEN; try { BT_TAKEN = JSON.parse(localStorage.getItem("floww-bt-taken") || "{}") || {}; } catch { BT_TAKEN = {}; } return BT_TAKEN; }
 const takenOf = (t) => t.bt ? (btTakenMap()[t.trade_id] ?? null) : (t.taken ?? null);
+function openTakeSheet(t, fillPrice) {
+  const accs = S.accounts, orig = S.trades.find(x => x.trade_id === (t.copy_of || t.trade_id)) || t;
+  const onAcc = (a) => [orig, ...S.trades.filter(c => c.copy_of === orig.trade_id)].find(x => x.taken === true && inAcc(x, a));
+  const lotsFor2 = (a) => { const L = lotCalc({ entry: fillPrice ?? orig.entry, sl: orig.sl_initial ?? orig.sl_current, mini: orig.is_mini, pct: stratById(stratOf(orig)).risk_pct }, stFor(a)); return L.lots; };
+  openSheet(`<h2 style="margin:0 0 4px">Op welk account genomen?</h2><p class="small muted" style="margin:0 0 12px">Kies één of meer accounts. Elk account krijgt zijn eigen trade met eigen lots, resultaat en Traders POV.</p>
+    <form id="takeForm" class="stack">${accs.map(a => { const ex = onAcc(a), l = ex ? n(ex.lots) : lotsFor2(a);
+      return `<label class="takeacc ${ex ? "on" : ""}"><input type="checkbox" name="acc" value="${esc(a.id)}" ${ex || (!accs.some(onAcc) && a.id === activeAcc()?.id) ? "checked" : ""}><span class="grow"><b>${esc(a.name)}</b><small>${a.kind === "prop" ? "prop" : "broker"} · ${money(n(a.size) || 0)}${ex ? " · al genomen" : ""}</small></span>
+        <input class="in num" inputmode="decimal" name="lots_${esc(a.id)}" value="${l === null || l === undefined ? "" : Number(l).toFixed(2)}" aria-label="Lots ${esc(a.name)}" style="width:84px;min-height:40px"><span class="small muted">lot</span></label>`; }).join("")}
+      <button class="btn primary block" type="submit">Opslaan</button></form>`);
+  $("#takeForm").addEventListener("submit", async (e) => { e.preventDefault(); const fd = new FormData(e.target), pick = fd.getAll("acc");
+    if (!pick.length) { toast("Kies minstens één account"); return; }
+    const fields = ["strategy", "path", "is_mini", "symbol", "tf", "side", "status", "entry", "sl_initial", "sl_current", "tp1", "tp2", "rr", "opened_at", "tp1_at", "closed_at", "exit_price", "result", "result_r", "result_pts", "filled_at", "entry_ref", "px_off", "source"];
+    const group = [orig, ...S.trades.filter(c => c.copy_of === orig.trade_id)];
+    for (const a of accs) {
+      const has = group.find(x => x.taken === true && inAcc(x, a)), want = pick.includes(a.id), lots = num(fd.get("lots_" + a.id));
+      if (want && has) { if (lots !== null && lots !== n(has.lots)) await saveTrade(has.trade_id, { lots }); continue; }
+      if (want && !has) {
+        if (orig.taken !== true) { await saveTrade(orig.trade_id, { taken: true, account_id: a.id, lots, fill_price: n(orig.fill_price) ?? fillPrice ?? n(orig.entry) }); continue; }
+        const row = { trade_id: orig.trade_id + "~" + a.id, copy_of: orig.trade_id, taken: true, account_id: a.id, lots, fill_price: n(orig.fill_price) ?? fillPrice ?? n(orig.entry), updated_at: new Date().toISOString() };
+        fields.forEach(k => { if (orig[k] !== undefined) row[k] = orig[k]; });
+        if (!DEMO) { const { error } = await sb.from("floww_trades").upsert(row, { onConflict: "trade_id" }); if (error) { toast("Opslaan mislukt: " + error.message); return; } }
+        S.trades = S.trades.filter(x => x.trade_id !== row.trade_id); S.trades.unshift(row); continue;
+      }
+      if (!want && has) {
+        if (has.copy_of) { if (!DEMO) await sb.from("floww_trades").delete().eq("trade_id", has.trade_id); S.trades = S.trades.filter(x => x.trade_id !== has.trade_id); }
+        else await saveTrade(has.trade_id, { taken: false });
+      }
+    }
+    riskPing(); closeSheet(); toast(pick.length > 1 ? `Genomen op ${pick.length} accounts` : "Gemarkeerd als genomen"); rerender(); });
+}
 async function setTaken(t, v) {
   if (t.bt) { const m = btTakenMap(); if (v === null) delete m[t.trade_id]; else m[t.trade_id] = v; try { localStorage.setItem("floww-bt-taken", JSON.stringify(m)); } catch {} return true; }
   return saveTrade(t.trade_id, { taken: v, ...(v && !t.account_id && activeAcc() ? { account_id: activeAcc().id } : {}) });
@@ -1702,7 +1734,7 @@ function tradeRow(t) {
   return `<div class="trow"><a class="item" href="#/trade/${encodeURIComponent(t.trade_id)}">
     <span class="side ${t.side === "SELL" ? "b-sell" : "b-buy"}">${esc(t.side || "?")}</span>
     <span class="grow"><span class="row"><b class="num">${px(t.entry)}</b>${statusBadge(t)}</span>
-      <span class="small muted"><span style="color:${esc(stratById(stratOf(t)).color)};font-weight:600">${esc(stratById(stratOf(t)).name)}</span>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${dt(signalTime(t))}</span></span>
+      <span class="small muted"><span style="color:${esc(stratById(stratOf(t)).color)};font-weight:600">${esc(stratById(stratOf(t)).name)}</span>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${dt(signalTime(t))}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) && !t.bt ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span></span>
     ${t.status === "closed" ? `<span class="rescol">${resultTxt(t)}<div class="small num" style="color:${rColor(pp)}">${fmtPips(pp)}</div></span>` : t.bt ? "" : `<span class="rescol small" data-floatmini="${esc(t.trade_id)}"></span>`}
   </a>${isManual(t) ? `<span class="take yes" title="Eigen trade">Eigen</span>` : takeBtn(t)}</div>`;
 }
@@ -1751,7 +1783,7 @@ function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
       <div class="row"><div class="status">${sideBadge(t)}<b>${esc(stratById(stratOf(t)).name)}</b></div>${statusBadge(t)}</div>
       <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
-      <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}</span><b style="color:var(--acc)">Open ›</b></div>
+      <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
       ${posGroupLine(t)}
       ${t.status !== "pending" && (isManual(t) || t.taken === true) ? `<div class="row" style="margin-top:10px;gap:8px"><span class="small muted">Zelfde trade nog eens inkopen?</span><span class="btn scaleup" data-scale="${esc(t.trade_id)}">+ Bijkopen</span></div>` : ""}
@@ -1887,8 +1919,9 @@ function viewVandaag() {
   </div>`;
 }
 
+const accMatch = (t) => { if (S.src === "bt" || !S.accounts.length || S.accFilter === "alle") return true; const a = S.accounts.find(x => x.id === (S.accFilter || activeAcc()?.id)); if (!a) return true; return t.taken === true || isManual(t) || t.copy_of ? inAcc(t, a) : !S.trades.some(c => c.copy_of === t.trade_id && c.account_id === a.id); };
 function viewJournal() {
-  const f = S.filter, sf = S.stratFilter, all = tradesNow(), days = periodDays();
+  const f = S.filter, sf = S.stratFilter, all = tradesNow().filter(accMatch), days = periodDays();
   const byStrat = applyTaken(all.filter(t => sf === "alle" ? true : stratOf(t) === sf));
   const list = byStrat.filter(t => (f === "alle" ? true : f === "actief" ? t.status !== "closed" : t.status === "closed") && inDays(t, days));
   const counted = list.filter(counts), notCounted = list.filter(t => t.status === "closed" && !counts(t)).length;
@@ -1898,7 +1931,8 @@ function viewJournal() {
   return `${phead("Trades", `${list.length} trades ${infoBtn("genomen")}`, srcSwitchMini())}${subtabs(TRADE_TABS, "journaal")}
   ${S.src === "live" ? `<a class="btn primary block fab" href="#/eigen-trade" style="margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Eigen trade toevoegen</a>` : ""}
   ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}${liveEmpty()}
-  ${S.src === "live" && S.trades.some(t => t.status !== "closed") ? `<div class="sec"><h2>Nu actief</h2><span class="muted small">live</span></div><div class="card list" style="padding:2px 14px;margin-bottom:14px">${S.trades.filter(t => t.status !== "closed").map(tradeRow).join("")}</div><div class="sec"><h2>Alle trades</h2></div>` : ""}
+  ${S.src === "live" && S.accounts.length > 1 ? `<div class="chipscroll accf">${[["alle", "Alle accounts"], ...S.accounts.map(a => [a.id, a.name])].map(([k, l]) => `<button data-accf="${esc(k)}" class="${(S.accFilter || activeAcc()?.id) === k ? "on" : ""}">${k === "alle" ? "" : `<span class="sdot" style="display:inline-block;background:${S.accounts.find(a => a.id === k)?.kind === "prop" ? "var(--acc)" : "var(--buy)"};margin-right:6px"></span>`}${esc(l)}</button>`).join("")}</div>` : ""}
+  ${S.src === "live" && S.trades.some(t => t.status !== "closed" && accMatch(t)) ? `<div class="sec"><h2>Nu actief</h2><span class="muted small">live</span></div><div class="card list" style="padding:2px 14px;margin-bottom:14px">${S.trades.filter(t => t.status !== "closed" && accMatch(t)).map(tradeRow).join("")}</div><div class="sec"><h2>Alle trades</h2></div>` : ""}
   <div class="chipscroll">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name]), ...(S.src === "live" && S.trades.some(t => stratOf(t) === "eigen") ? [["eigen", "Eigen trades"]] : [])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   <div class="fbar">${sel("period", PERIODS.map(p => [p[0], p[1]]), S.period)}${sel("taken", [["alle", "Alle trades"], ["genomen", "Genomen"], ["niet", "Niet genomen"]], S.takenFilter)}${sel("status", [["alle", "Alle"], ["actief", "Actief"], ["gesloten", "Gesloten"]], f)}</div>
   <div class="card" style="padding:12px 16px"><div class="m3" style="margin:0"><div><span>Netto</span><b style="color:${ps.nMoney ? rColor(ps.netMoney) : "var(--mute)"}">${ps.nMoney ? fmtMoney(ps.netMoney) : "—"}</b></div><div><span>Win / verlies</span><b><span style="color:var(--buy)">${ps.wins}</span> / <span style="color:var(--sell)">${ps.losses}</span></b></div><div><span>Pips</span><b style="color:${rColor(ps.netPips)}">${ps.nPips ? fmtPips(ps.netPips).replace(" pips", "") : "—"}</b></div></div>${notCounted && S.src === "live" ? `<div class="small muted" style="margin-top:8px">Alleen genomen trades tellen mee. ${notCounted} niet genomen ${notCounted === 1 ? "trade telt" : "trades tellen"} niet mee.</div>` : ""}</div>
@@ -1973,6 +2007,7 @@ function viewTrade(id) {
     <div class="grid2"><button class="btn good" id="btnTaken">Ik heb hem geplaatst</button><button class="btn" id="btnSkip">Overgeslagen</button></div>
   </div>` : `
   <div class="warn ${(n(t.result_r) ?? n(t.result_pts)) > 0 ? "green" : (n(t.result_r) ?? n(t.result_pts)) < 0 ? "red" : "gold"}" style="margin-bottom:12px">Gesloten op <b class="num">${px(t.exit_price)}</b> · ${esc({ TP2: "TP2 geraakt", PROTECTED: "beschermd gesloten", SL: "stop loss", WIN: "winst", LOSS: "verlies" }[t.result] || t.result || "")} · ${resultTxt(t)} · <b class="num">${fmtPips(pipsOf(t))}</b><br><span class="small">${dt(t.closed_at)}</span></div>
+  ${S.accounts.length > 1 && !t.bt && !isManual(t) ? `<button type="button" class="btn block" id="takeAccBtn" style="margin-bottom:12px">Accounts: ${esc([t, ...S.trades.filter(c => c.copy_of === (t.copy_of || t.trade_id)), ...(t.copy_of ? S.trades.filter(c => c.trade_id === t.copy_of) : [])].filter(x => x.taken === true).map(x => accOf(x)?.name).filter(Boolean).join(" + ") || "nog geen")} · wijzigen</button>` : ""}
   <div class="card"><div class="row"><div><h2>Heb je deze trade genomen?</h2><div class="small muted">Telt mee bij "Alleen genomen"${t.bt ? " (bewaard op dit toestel)" : ""}</div></div>${takeBtn(t)}</div></div>`}
 
   <div class="card">
@@ -2854,11 +2889,13 @@ function bind(page, arg) {
     e.preventDefault(); e.stopPropagation();
     const id = b.dataset.take, t = S.trades.find(x => x.trade_id === id) || btData().find(x => x.trade_id === id); if (!t) return;
     const cur = takenOf(t), next = cur === true ? false : true;
+    if (!t.bt && S.accounts.length > 1 && (next || S.trades.some(c => c.copy_of === (t.copy_of || t.trade_id)))) { openTakeSheet(t); return; }
     if (await setTaken(t, next)) { toast(next ? "Gemarkeerd als genomen" : "Gemarkeerd als niet genomen"); rerender(); }
   }));
   $$("[data-period]").forEach(b => b.addEventListener("click", () => { S.period = b.dataset.period; rerender(); }));
   $$("[data-sfgo]").forEach(b => b.addEventListener("click", () => { S.stratFilter = b.dataset.sfgo; S.filter = "alle"; }));
   $$("[data-sf]").forEach(b => b.addEventListener("click", () => { S.stratFilter = b.dataset.sf; rerender(); }));
+  $$("[data-accf]").forEach(b => b.addEventListener("click", () => { S.accFilter = b.dataset.accf; rerender(); }));
   $$("[data-mode]").forEach(b => b.addEventListener("click", async () => {
     const id = b.dataset.sid, mode = b.dataset.mode, x = stratById(id); if (x.mode === mode) return;
     if (mode === "auto" && !confirm(`${x.name} op Automatisch zetten?\n\nNieuwe signalen worden dan als order klaargezet voor de FLOWW EA in MetaTrader 5. Gebruik dit eerst op een demo-account.`)) return;
@@ -2897,9 +2934,11 @@ function bind(page, arg) {
       out.innerHTML = `<div class="warn ${r.level}"><b>${r.title}</b> ${r.text}</div>`;
       if (r.ok) { const L = lotsFor(t, p); const lv = $("#lotV"); if (lv && L.lots !== null) { lv.textContent = L.lots.toFixed(2); lv.closest(".lvl").querySelector(".copy").dataset.copy = L.lots.toFixed(2); $("#riskLine").innerHTML = `Bij prijs ${px(p)}: risico ${nl(L.pct, 1)}% ≈ ${ccySym()}${nl(L.realRiskAcc)} · SL-afstand $${nl(L.dist)}`; } }
     });
+    const tab = $("#takeAccBtn"); if (tab) tab.addEventListener("click", () => openTakeSheet(t));
     const bt = $("#btnTaken"), bs = $("#btnSkip");
     if (bt) bt.addEventListener("click", async () => {
       const p = num($("#nowPrice")?.value); const L = lotsFor(t, p ?? undefined);
+      if (S.accounts.length > 1) { openTakeSheet(t, p ?? undefined); return; }
       const patch = { taken: true, lots: n(t.lots) ?? (L.lots ?? null), fill_price: n(t.fill_price) ?? (p ?? n(t.entry)), ...(t.account_id || !activeAcc() ? {} : { account_id: activeAcc().id }) };
       if (await saveTrade(t.trade_id, patch)) { toast("Geplaatst. Vul je POV in bij deze trade."); rerender(); }
     });
