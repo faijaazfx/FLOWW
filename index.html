@@ -234,6 +234,29 @@ details.fold[open] summary:after{content:"–"}
 .tfbar{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:3px;margin-bottom:10px}
 .tfbar button{flex:1;border:0;background:transparent;border-radius:9px;min-height:34px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
 .tfbar button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.22),inset 0 -2px 0 var(--acc)}.tfbar .now{flex:none;padding:0 10px;color:var(--acc)}
+/* bewegend SkyRunners-logo: stier en beer lopen het oog in, daarna gloeit de ring */
+.srl{position:relative;width:var(--s,160px);height:var(--s,160px);margin:0 auto}
+.srl img,.srl .eye,.srl .sweep,.srl .bw{position:absolute;inset:0;width:100%;height:100%}
+.srl .ring{opacity:.22;transform:scale(.9);animation:srRing 1.1s cubic-bezier(.2,.8,.2,1) 1.35s forwards,srBreathe 3.2s ease-in-out 2.6s infinite}
+.srl .eye{-webkit-mask:url(brand/eye_mask.png) center/100% 100% no-repeat;mask:url(brand/eye_mask.png) center/100% 100% no-repeat}
+.srl .bw.l{animation:srRunL 1.05s cubic-bezier(.16,.84,.3,1) .15s both}.srl .bw.r{animation:srRunR 1.05s cubic-bezier(.16,.84,.3,1) .4s both}
+.srl .bw.l img{animation:srGallop .26s ease-in-out .15s 4}.srl .bw.r img{animation:srGallop .26s ease-in-out .4s 4}
+.srl .marks{opacity:0;animation:srMarks .5s ease-out 1.2s forwards}
+.srl .sweep{opacity:0;-webkit-mask:url(brand/ring.png) center/100% 100% no-repeat;mask:url(brand/ring.png) center/100% 100% no-repeat;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.95) 82%,transparent 90%);animation:srSweep 1.1s ease-in-out 1.55s forwards}
+@keyframes srRunL{0%{transform:translate(-62%,-18%) rotate(-10deg)}100%{transform:none}}
+@keyframes srRunR{0%{transform:translate(62%,14%) rotate(8deg)}100%{transform:none}}
+@keyframes srGallop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5%)}}
+@keyframes srMarks{0%{opacity:0;transform:rotate(-14deg) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes srRing{0%{opacity:.22;transform:scale(.9);filter:none}55%{opacity:1;transform:scale(1.03);filter:drop-shadow(0 0 calc(var(--s,160px)*.05) #86F2FF) drop-shadow(0 0 calc(var(--s,160px)*.1) #6A3BE0)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 calc(var(--s,160px)*.025) rgba(134,242,255,.7)) drop-shadow(0 0 calc(var(--s,160px)*.06) rgba(106,59,224,.75))}}
+@keyframes srBreathe{0%,100%{filter:drop-shadow(0 0 calc(var(--s,160px)*.025) rgba(134,242,255,.7)) drop-shadow(0 0 calc(var(--s,160px)*.06) rgba(106,59,224,.75))}50%{filter:drop-shadow(0 0 calc(var(--s,160px)*.04) rgba(134,242,255,.95)) drop-shadow(0 0 calc(var(--s,160px)*.09) rgba(106,59,224,1))}}
+@keyframes srSweep{0%{opacity:1;transform:rotate(-40deg)}85%{opacity:1}100%{opacity:0;transform:rotate(320deg)}}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(80% 60% at 50% 42%,#121a52,#03051a 72%);transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash .t{opacity:0;animation:srText .6s ease-out 1.7s forwards;text-align:center}
+#splash .t b{display:block;font-size:30px;letter-spacing:.18em;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#splash .t span{font-size:11px;letter-spacing:.24em;color:#8C93B8;font-weight:800}
+@keyframes srText{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.srl *{animation:none!important;opacity:1!important;transform:none!important}.srl .sweep{opacity:0!important}#splash{display:none}}
 .m3 b{white-space:nowrap}.m3 b span{display:inline;font-size:inherit;font-weight:inherit}
 .hb-mark{position:absolute!important;z-index:0!important;right:-46px;top:-40px;width:190px;height:190px;opacity:.10;pointer-events:none;transform-style:preserve-3d;animation:float3d 16s ease-in-out infinite alternate}
 @keyframes float3d{0%{transform:perspective(700px) rotateY(-16deg) rotateX(8deg) translateY(0)}100%{transform:perspective(700px) rotateY(16deg) rotateX(-6deg) translateY(8px)}}
@@ -283,10 +306,11 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 </nav>
 <div id="sheet" class="sheet-bg hide" role="dialog" aria-modal="true"><div class="sheet"><div class="grab"></div><div id="sheetBody"></div><button class="btn block" id="sheetClose" style="margin-top:8px">Sluiten</button></div></div>
 <div id="toast" class="toast hide" role="status" aria-live="polite"></div>
+<div id="splash" class="hide" aria-hidden="true"></div>
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "5.5";
+const APP_VERSION = "5.6";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -901,6 +925,16 @@ const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}<
 const subtabs = (items, cur) => `<nav class="subtabs" aria-label="Onderdelen">${items.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
 const TRADE_TABS = [["journaal", "Journaal"], ["stats", "Statistieken"]];
 const COACH_TABS = [["coach", "Risico"], ["tools", "Calculator"], ["bibliotheek", "Boeken"]];
+const srLogo = (size) => `<div class="srl" style="--s:${size}px" role="img" aria-label="SkyRunners-logo"><img class="ring" src="brand/ring.png" alt=""><div class="sweep"></div><img class="marks" src="brand/marks.png" alt=""><div class="eye"><div class="bw l"><img src="brand/bull.png" alt=""></div><div class="bw r"><img src="brand/bear.png" alt=""></div></div></div>`;
+function playSplash() {
+  const sp = $("#splash"); if (!sp) return;
+  let seen = false; try { seen = sessionStorage.getItem("floww-splash") === "1"; sessionStorage.setItem("floww-splash", "1"); } catch {}
+  if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  sp.innerHTML = srLogo(Math.min(240, Math.round(innerWidth * 0.58))) + `<div class="t"><b>FLOWW</b><span>BY SKYRUNNERS</span></div>`;
+  sp.classList.remove("hide", "out");
+  const end = () => { sp.classList.add("out"); setTimeout(() => { sp.classList.add("hide"); sp.innerHTML = ""; }, 480); };
+  const tm = setTimeout(end, 2900); sp.onclick = () => { clearTimeout(tm); end(); };
+}
 const JTAGS = ["A+ setup", "Volgens plan", "Te vroeg in", "Te laat in", "FOMO", "Nieuws", "SL te krap", "Te vroeg dicht", "Spread", "Overtrading"];
 const HOME_P = [["dag", "Vandaag", 1], ["week", "Week", 7], ["maand", "Maand", 30], ["jaar", "Jaar", 365], ["alles", "Alles", null]];
 const applyTaken = (list) => S.takenFilter === "genomen" ? list.filter(t => takenOf(t) === true) : S.takenFilter === "niet" ? list.filter(t => takenOf(t) !== true) : list;
@@ -1030,7 +1064,7 @@ function tradeRow(t) {
 
 // ============ VIEWS ============
 function viewLogin() {
-  return `<div class="login-hero"><img src="logo-256.png" alt="SkyRunners-logo"><h1 class="gradtext">FLOWW</h1><div class="by">BY SKYRUNNERS</div></div>
+  return `<div class="login-hero" id="loginLogo">${srLogo(150)}<h1 class="gradtext">FLOWW</h1><div class="by">BY SKYRUNNERS</div></div>
   <p class="sub" style="text-align:center">Log in met je FLOWW-account.</p>
   <div class="card"><form id="loginForm" class="stack">
     <label class="f">E-mail<input class="in" type="email" name="email" autocomplete="username" required></label>
@@ -1915,6 +1949,7 @@ window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); })
 
 // ============ INTERACTIE ============
 function bindLogin() {
+  const ll = $("#loginLogo"); if (ll) ll.addEventListener("click", () => { const o = ll.querySelector(".srl"); if (o) o.replaceWith(o.cloneNode(true)); });
   $("#loginForm").addEventListener("submit", async (e) => {
     e.preventDefault(); const fd = new FormData(e.target), btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Bezig…";
     const { data, error } = await sb.auth.signInWithPassword({ email: fd.get("email"), password: fd.get("password") });
@@ -2183,6 +2218,7 @@ $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") clos
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
 
 (async function init() {
+  playSplash();
   if (DEMO) { await start(); return; }
   if (!window.supabase) { $("#view").innerHTML = `<div class="warn red">Kan Supabase niet laden. Controleer je internetverbinding en ververs de pagina.</div><a class="btn block" style="margin-top:12px" href="?demo=1">Bekijk de demo</a>`; return; }
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
