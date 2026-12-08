@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="FLOWW">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,7 +44,7 @@ a{color:var(--acc)}
 .wrap{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 24px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1em;font-size:18px}
-.logo{width:34px;height:34px;border-radius:50%;display:block;filter:drop-shadow(0 2px 8px var(--glow))}
+.logo{width:34px;height:34px;border-radius:10px;display:block;box-shadow:0 4px 14px -4px var(--glow),0 0 0 1px rgba(255,255,255,.06)}
 .brand .bt{display:flex;flex-direction:column;line-height:1}.brand .bt b{font-weight:800;letter-spacing:.14em;font-size:17px}.brand .bt small{font-size:9.5px;letter-spacing:.16em;color:var(--mute);font-weight:700;margin-top:3px}
 body{background:radial-gradient(900px 420px at 50% -240px,var(--glow),transparent 70%),var(--bg);background-repeat:no-repeat}
 .hright{display:flex;align-items:center;gap:8px}
@@ -252,7 +253,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><img class="logo" src="logo-96.png" alt="SkyRunners" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
+    <div class="brand"><img class="logo" src="icon-96.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
     <div class="hright">
       <span id="conn" class="pill">…</span>
       <a class="iconbtn hide" id="gear" href="#/meer" aria-label="Instellingen en meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
