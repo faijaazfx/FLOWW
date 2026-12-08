@@ -253,6 +253,7 @@ details.fold[open] summary:after{content:"–"}
 #splash{position:fixed;inset:0;z-index:50;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#151d5c 0%,#070a26 46%,#020311 100%);transition:opacity .55s ease}
 #splash.out{opacity:0;pointer-events:none}#splash.out .stage{transform:scale(1.08);filter:blur(6px);transition:transform .55s ease,filter .55s ease}
 #splash canvas{position:absolute;inset:0;width:100%;height:100%}
+#splash.isvid{background:#04061a}#splash .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#04061a}
 #splash .vig{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 42%,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
 #splash .stage{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:26px}
 .sp{position:relative;width:var(--s);height:var(--s)}
@@ -360,7 +361,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "5.9";
+const APP_VERSION = "6.0";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1018,6 +1019,20 @@ function playSplash() {
   const sp = $("#splash"); if (!sp) return;
   let seen = false; try { seen = sessionStorage.getItem("floww-splash") === "1"; sessionStorage.setItem("floww-splash", "1"); } catch {}
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // cinematische intro (vooraf gerenderde video); CSS-animatie alleen als terugval
+  sp.innerHTML = `<video class="vid" src="brand/intro.mp4" poster="brand/intro_poster.jpg" muted playsinline webkit-playsinline autoplay preload="auto" aria-label="FLOWW by SkyRunners"></video>`;
+  sp.classList.remove("hide", "out"); sp.classList.add("isvid");
+  const v = sp.querySelector("video"); let done = false, fb = false;
+  const endV = () => { if (done) return; done = true; sp.classList.add("out"); setTimeout(() => { sp.classList.add("hide"); sp.classList.remove("isvid"); sp.innerHTML = ""; }, 600); };
+  const fallback = () => { if (fb || done || v.currentTime > 0.2) return; fb = true; sp.classList.remove("isvid"); cssSplash(sp); };
+  v.addEventListener("ended", () => setTimeout(endV, 250));
+  v.addEventListener("error", fallback);
+  const pr = v.play(); if (pr && pr.catch) pr.catch(fallback);
+  const guard = setTimeout(() => { if (v.currentTime < 0.05) fallback(); }, 1500);
+  const hard = setTimeout(() => { if (!fb) endV(); }, 6500);
+  sp.onclick = () => { clearTimeout(guard); clearTimeout(hard); if (fb) return; endV(); };
+}
+function cssSplash(sp) {
   let draw = true; try { CSS.registerProperty({ name: "--sa", syntax: "<angle>", inherits: false, initialValue: "0deg" }); } catch (e) { draw = !!(window.CSS && CSS.registerProperty) && /already/i.test(String(e)); }
   const S0 = Math.min(250, Math.round(Math.min(innerWidth, innerHeight) * 0.6));
   const lay = (src, c) => `<img class="${c}" src="brand/${src}.png" alt="">`;
