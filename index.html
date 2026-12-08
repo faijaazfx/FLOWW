@@ -250,13 +250,59 @@ details.fold[open] summary:after{content:"–"}
 @keyframes srRing{0%{opacity:.22;transform:scale(.9);filter:none}55%{opacity:1;transform:scale(1.03);filter:drop-shadow(0 0 calc(var(--s,160px)*.05) #86F2FF) drop-shadow(0 0 calc(var(--s,160px)*.1) #6A3BE0)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 calc(var(--s,160px)*.025) rgba(134,242,255,.7)) drop-shadow(0 0 calc(var(--s,160px)*.06) rgba(106,59,224,.75))}}
 @keyframes srBreathe{0%,100%{filter:drop-shadow(0 0 calc(var(--s,160px)*.025) rgba(134,242,255,.7)) drop-shadow(0 0 calc(var(--s,160px)*.06) rgba(106,59,224,.75))}50%{filter:drop-shadow(0 0 calc(var(--s,160px)*.04) rgba(134,242,255,.95)) drop-shadow(0 0 calc(var(--s,160px)*.09) rgba(106,59,224,1))}}
 @keyframes srSweep{0%{opacity:1;transform:rotate(-40deg)}85%{opacity:1}100%{opacity:0;transform:rotate(320deg)}}
-#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(80% 60% at 50% 42%,#121a52,#03051a 72%);transition:opacity .45s ease}
-#splash.out{opacity:0;pointer-events:none}
-#splash .t{opacity:0;animation:srText .6s ease-out 1.7s forwards;text-align:center}
-#splash .t b{display:block;font-size:30px;letter-spacing:.18em;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-#splash .t span{font-size:11px;letter-spacing:.24em;color:#8C93B8;font-weight:800}
-@keyframes srText{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.srl *{animation:none!important;opacity:1!important;transform:none!important}.srl .sweep{opacity:0!important}#splash{display:none}}
+#splash{position:fixed;inset:0;z-index:50;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#151d5c 0%,#070a26 46%,#020311 100%);transition:opacity .55s ease}
+#splash.out{opacity:0;pointer-events:none}#splash.out .stage{transform:scale(1.08);filter:blur(6px);transition:transform .55s ease,filter .55s ease}
+#splash canvas{position:absolute;inset:0;width:100%;height:100%}
+#splash .vig{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 42%,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+#splash .stage{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:26px}
+.sp{position:relative;width:var(--s);height:var(--s)}
+.sp > *{position:absolute;inset:0;width:100%;height:100%}
+.sp .rw{-webkit-mask:conic-gradient(from 0deg,#000 var(--sa),transparent calc(var(--sa) + .5deg));mask:conic-gradient(from 0deg,#000 var(--sa),transparent calc(var(--sa) + .5deg));animation:spDraw 1.05s cubic-bezier(.7,0,.25,1) .25s forwards}
+.sp.nodraw .rw{-webkit-mask:none;mask:none;opacity:0;animation:spFade .8s ease .3s forwards}
+.sp .rw img{width:100%;height:100%;animation:spIgnite 1.2s cubic-bezier(.2,.8,.2,1) 1.62s both}
+.sp .spark{opacity:0;animation:spSpark 1.05s cubic-bezier(.7,0,.25,1) .25s forwards}
+.sp .spark i{position:absolute;left:50%;top:3.2%;width:7%;height:7%;margin-left:-3.5%;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,rgba(134,242,255,.9) 38%,rgba(134,242,255,0) 70%);filter:blur(.3px)}
+.sp .eye{-webkit-mask:url(brand/eye_mask.png) center/100% 100% no-repeat;mask:url(brand/eye_mask.png) center/100% 100% no-repeat}
+.sp .eye img{position:absolute;inset:0;width:100%;height:100%}
+.sp .b1{animation:spBull .95s cubic-bezier(.12,.86,.26,1) .62s both}.sp .b2{opacity:.34;animation:spBull .95s cubic-bezier(.12,.86,.26,1) .67s both,spGhost .3s ease 1.45s forwards}.sp .b3{opacity:.16;animation:spBull .95s cubic-bezier(.12,.86,.26,1) .72s both,spGhost .3s ease 1.5s forwards}
+.sp .r1{animation:spBear .95s cubic-bezier(.12,.86,.26,1) .8s both}.sp .r2{opacity:.34;animation:spBear .95s cubic-bezier(.12,.86,.26,1) .85s both,spGhost .3s ease 1.6s forwards}.sp .r3{opacity:.16;animation:spBear .95s cubic-bezier(.12,.86,.26,1) .9s both,spGhost .3s ease 1.65s forwards}
+.sp .mk{opacity:0;animation:spMarks .55s cubic-bezier(.2,.8,.2,1) 1.5s forwards}
+.sp .flash{opacity:0;background:radial-gradient(circle at 52% 52%,rgba(255,255,255,.9),rgba(134,242,255,.45) 28%,transparent 60%);animation:spFlash .7s ease-out 1.62s forwards}
+.sp .shock{opacity:0;inset:8%;border-radius:50%;border:2px solid rgba(134,242,255,.9);box-shadow:0 0 24px rgba(134,242,255,.6),inset 0 0 18px rgba(106,59,224,.6);animation:spShock .9s cubic-bezier(.1,.7,.2,1) 1.62s forwards}
+.sp .sweep{opacity:0;-webkit-mask:url(brand/ring.png) center/100% 100% no-repeat;mask:url(brand/ring.png) center/100% 100% no-repeat;background:conic-gradient(from 0deg,transparent 0 72%,rgba(255,255,255,.95) 83%,transparent 92%);animation:spSweep 1.2s ease-in-out 1.85s forwards}
+.sp .halo{inset:-18%;opacity:0;background:radial-gradient(circle,rgba(110,91,234,.55),rgba(134,242,255,.12) 45%,transparent 68%);animation:spHalo 1.4s ease-out 1.62s forwards,spBreath 3.4s ease-in-out 3s infinite}
+.wm{display:flex;flex-direction:column;align-items:center;gap:8px}
+.wm .w{display:flex;gap:.06em;font-size:calc(var(--s)*.2);font-weight:800;letter-spacing:.08em}
+.wm .w span{display:inline-block;background:linear-gradient(135deg,#C9F7FF 0%,#8FB0F0 45%,#9B7BF2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(40%);filter:blur(8px);animation:spLetter .7s cubic-bezier(.2,.8,.2,1) forwards}
+.wm .by{font-size:calc(var(--s)*.055);font-weight:800;color:#9AA2C8;letter-spacing:.08em;opacity:0;animation:spBy .9s cubic-bezier(.2,.8,.2,1) 2.45s forwards}
+@property --sa{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spDraw{to{--sa:361deg}}
+@keyframes spFade{to{opacity:1}}
+@keyframes spSpark{0%{opacity:0;transform:rotate(0)}8%{opacity:1}90%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
+@keyframes spIgnite{0%{filter:brightness(.55) saturate(.7)}35%{filter:brightness(1.45) saturate(1.2) drop-shadow(0 0 calc(var(--s)*.05) #9ff4ff)}100%{filter:brightness(1) saturate(1) drop-shadow(0 0 calc(var(--s)*.025) rgba(134,242,255,.6))}}
+@keyframes spBull{0%{transform:translate(-75%,-22%) rotate(-12deg) scale(1.12);filter:blur(5px)}70%{filter:blur(0)}86%{transform:translate(1.5%,.6%) rotate(1deg) scale(.99)}100%{transform:none;filter:none}}
+@keyframes spBear{0%{transform:translate(78%,18%) rotate(10deg) scale(1.12);filter:blur(5px)}70%{filter:blur(0)}86%{transform:translate(-1.5%,-.6%) rotate(-1deg) scale(.99)}100%{transform:none;filter:none}}
+@keyframes spGhost{to{opacity:0}}
+@keyframes spMarks{0%{opacity:0;transform:rotate(-20deg) scale(.94)}100%{opacity:1;transform:none}}
+@keyframes spFlash{0%{opacity:0;transform:scale(.6)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes spShock{0%{opacity:.95;transform:scale(.55)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes spSweep{0%{opacity:1;transform:rotate(-30deg)}88%{opacity:1}100%{opacity:0;transform:rotate(330deg)}}
+@keyframes spHalo{0%{opacity:0;transform:scale(.7)}40%{opacity:1}100%{opacity:.75;transform:scale(1)}}
+@keyframes spBreath{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes spLetter{to{opacity:1;transform:none;filter:none}}
+@keyframes spBy{0%{opacity:0;letter-spacing:.08em}100%{opacity:1;letter-spacing:.34em}}
+@media (prefers-reduced-motion: reduce){.srl *{animation:none!important;opacity:1!important;transform:none!important}.srl .sweep{opacity:0!important}#splash{display:none!important}}
+.pxtop{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 10px;border:1px solid var(--line);background:var(--card);border-radius:12px;text-decoration:none;color:var(--ink);min-height:40px}
+.pxtop .pxt{display:flex;flex-direction:column;line-height:1.1}.pxtop small{font-size:10px;font-weight:700;color:var(--mute)}.pxtop b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pxtop #conn{font-size:0;width:8px;height:8px;min-width:8px;padding:0;border:0;border-radius:50%;background:var(--mute)}.pxtop #conn.live{background:var(--buy);animation:ldp 1.6s ease-out infinite}.pxtop #conn.demo{background:var(--gold)}
+.pxtop.flash-up b{color:var(--buy)}.pxtop.flash-dn b{color:var(--sell)}.pxtop b{transition:color .6s}
+#refresh{display:none!important}
+.strow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2)}.strow:first-of-type{border-top:0}
+.sti{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--neutral);color:var(--mute)}.sti.ok{background:var(--buybg);color:var(--buy)}.sti.bad{background:var(--sellbg);color:var(--sell)}
+.showing{font-size:13px;color:var(--mute);margin:0 2px 8px}
+.legend2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.lgrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--ink2)}.lgrow > b{width:52px;font-size:11px;color:var(--mute);font-weight:800}
+.lg{display:inline-flex;align-items:center;gap:6px}.lg i{display:inline-block;width:16px;height:12px;border-radius:2px}
 .m3 b{white-space:nowrap}.m3 b span{display:inline;font-size:inherit;font-weight:inherit}
 .hb-mark{position:absolute!important;z-index:0!important;right:-46px;top:-40px;width:190px;height:190px;opacity:.10;pointer-events:none;transform-style:preserve-3d;animation:float3d 16s ease-in-out infinite alternate}
 @keyframes float3d{0%{transform:perspective(700px) rotateY(-16deg) rotateX(8deg) translateY(0)}100%{transform:perspective(700px) rotateY(16deg) rotateX(-6deg) translateY(8px)}}
@@ -290,7 +336,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
   <header class="top">
     <div class="brand"><img class="logo" src="icon-96-v3.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
     <div class="hright">
-      <span id="conn" class="pill">…</span>
+      <a class="pxtop" id="pxTop" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><span id="conn" class="pill"></span><span class="pxt"><small data-pxtopc>Goud</small><b data-pxtop>—</b></span></a>
       <a class="iconbtn hide" id="gear" href="#/meer" aria-label="Instellingen en meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
       <button class="iconbtn hide" id="refresh" aria-label="Verversen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg></button>
     </div>
@@ -310,7 +356,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "5.7";
+const APP_VERSION = "5.8";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -618,6 +664,27 @@ async function testPush() {
   if (error) { toast("Test mislukt: " + error.message); return; }
   toast(data?.sent ? "Testmelding verstuurd" : "Geen melding verstuurd: " + (data?.info || (data?.statuses || []).join(", ")));
 }
+function statusCard() {
+  const last = S.wlog[0];
+  const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : last.status === 200 ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
+  const pm = { on: ["ok", "Meldingen staan aan", "Je krijgt een melding bij elk signaal, TP1 en exit."], off: ["bad", "Meldingen staan uit", "Zet ze aan om niets te missen."], denied: ["bad", "Meldingen geblokkeerd", "Zet ze aan in iPhone-instellingen → Meldingen → FLOWW."], homescreen: ["bad", "Meldingen werken nog niet", "Open FLOWW via het icoon op je beginscherm."], unsupported: ["bad", "Meldingen niet beschikbaar", "Deze browser ondersteunt geen pushmeldingen."], demo: ["wait", "Meldingen", "In de demo staan meldingen uit."] }[DEMO ? "demo" : S.push] || ["wait", "Meldingen", "Status wordt gecontroleerd…"];
+  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
+  const ic = (k) => k === "ok" ? `<span class="sti ok">✓</span>` : k === "bad" ? `<span class="sti bad">!</span>` : `<span class="sti">•</span>`;
+  const row = ([k, t, sub], extra = "") => `<div class="strow">${ic(k)}<div class="grow"><b>${t}</b><div class="small muted" style="line-height:1.45;margin-top:1px">${sub}</div>${extra}</div></div>`;
+  const allOk = [tv[0], pm[0], kd[0]].every(k => k === "ok");
+  return `<div class="card"><div class="row" style="margin-bottom:6px"><h2>Status</h2><span class="badge ${allOk ? "b-buy" : "b-tp1"}">${allOk ? "Alles werkt" : "Actie nodig"}</span></div>
+    ${row(pm, S.push === "off" ? `<button class="btn primary" data-push="on" style="min-height:38px;margin-top:8px">Aanzetten</button>` : S.push === "on" ? `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-push="test" style="min-height:36px;font-size:13px">Testmelding</button><button class="btn" data-push="off" style="min-height:36px;font-size:13px">Uitzetten</button></div>` : "")}
+    ${row(tv, `<button class="btn" id="whPing" style="min-height:36px;font-size:13px;margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>`)}
+    ${row(kd)}
+    <details class="fold" style="margin-top:6px"><summary>Webhook-URL voor TradingView</summary>
+      <div style="padding-top:6px">
+      <div class="small muted" style="line-height:1.5;margin-bottom:8px">Jouw webhook-URL. Plak deze in TradingView bij elke FLOWW-alert: Alert bewerken → <b>Notifications</b> → <b>Webhook URL</b>. Houd hem geheim.</div>
+      <div class="in num small" id="whUrl" style="min-height:0;padding:10px 12px;word-break:break-all;color:var(--mute)">${DEMO ? "In de demo niet beschikbaar" : S.whUrl ? esc(S.whUrl.replace(/key=.+$/, "key=••••••••")) : "Laden…"}</div>
+      <button class="btn primary block" id="whCopy" style="margin-top:8px" ${S.whUrl ? "" : "disabled"}>Kopieer webhook-URL</button>
+      <label class="f" style="margin-top:12px">Controleer de URL uit TradingView<input class="in" id="whCheck" placeholder="Plak hier de URL uit je alert" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <div class="small" id="whCheckOut" style="margin-top:6px"></div>
+      </div></details></div>`;
+}
 function pushCard(compact) {
   const st = DEMO ? "demo" : S.push;
   if ((st === "on" || st === "demo" || st === "onbekend") && compact) return "";
@@ -863,7 +930,9 @@ function paintLive(flash) {
   $$("[data-float]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.float), f = t && floatOf(t); el.innerHTML = f ? floatTxt(f, !el.hasAttribute("data-nonow")) : ""; });
   $$("[data-openpl]").forEach(el => { const has = S.trades.some(t => t.status !== "closed" && takenOf(t) === true && n(t.lots) && inAcc(t, activeAcc())); if (!has || PX.p === null || S.src === "bt") { el.innerHTML = ""; return; } const v = openPnl(); el.innerHTML = `Open trades nu: <b style="color:${rColor(v)}">${fmtMoney(v)}</b>`; });
   $$("[data-floatmini]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.floatmini), f = t && floatOf(t); el.innerHTML = f ? `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : f.R !== null ? fmtR(f.R) : fmtPips(f.pips)}</b><div class="muted">live</div>` : ""; });
-  $$("[data-livebig]").forEach(el => { el.textContent = PX.p === null ? "—" : px(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
+  $$("[data-pxtop]").forEach(el => { el.textContent = PX.p === null ? (tdKey() || DEMO ? "laden…" : "—") : nl(PX.p); const a = el.closest(".pxtop"); if (a && flash && PX.prev !== null && PX.p !== PX.prev) { a.classList.remove("flash-up", "flash-dn"); void a.offsetWidth; a.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("flash-up", "flash-dn"), 900); } });
+  $$("[data-pxtopc]").forEach(el => { if (PX.chg === null) { el.textContent = "Goud"; return; } const up = PX.chg >= 0; el.innerHTML = `Goud <span style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>`; });
+  $$("[data-livebig]").forEach(el => { el.textContent = PX.p === null ? "—" : nl(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
   $$("[data-livechg]").forEach(el => { if (PX.chg === null) { el.textContent = ""; return; } const up = PX.chg >= 0; el.innerHTML = `<b style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</b> <span class="muted">vandaag</span>`; });
 }
 function startPrice() {
@@ -930,10 +999,34 @@ function playSplash() {
   const sp = $("#splash"); if (!sp) return;
   let seen = false; try { seen = sessionStorage.getItem("floww-splash") === "1"; sessionStorage.setItem("floww-splash", "1"); } catch {}
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  sp.innerHTML = srLogo(Math.min(240, Math.round(innerWidth * 0.58))) + `<div class="t"><b>FLOWW</b><span>BY SKYRUNNERS</span></div>`;
+  let draw = true; try { CSS.registerProperty({ name: "--sa", syntax: "<angle>", inherits: false, initialValue: "0deg" }); } catch (e) { draw = !!(window.CSS && CSS.registerProperty) && /already/i.test(String(e)); }
+  const S0 = Math.min(250, Math.round(Math.min(innerWidth, innerHeight) * 0.6));
+  const lay = (src, c) => `<img class="${c}" src="brand/${src}.png" alt="">`;
+  sp.innerHTML = `<canvas></canvas><div class="vig"></div><div class="stage"><div class="sp ${draw ? "" : "nodraw"}" style="--s:${S0}px">
+    <div class="halo"></div><div class="rw">${lay("ring", "")}</div><div class="spark"><i></i></div><div class="sweep"></div>${lay("marks", "mk")}
+    <div class="eye">${lay("bull", "b3")}${lay("bull", "b2")}${lay("bull", "b1")}${lay("bear", "r3")}${lay("bear", "r2")}${lay("bear", "r1")}</div>
+    <div class="flash"></div><div class="shock"></div></div>
+    <div class="wm" style="--s:${S0}px"><div class="w">${"FLOWW".split("").map((ch, i) => `<span style="animation-delay:${(1.95 + i * 0.07).toFixed(2)}s">${ch}</span>`).join("")}</div><div class="by">BY SKYRUNNERS</div></div></div>`;
   sp.classList.remove("hide", "out");
-  const end = () => { sp.classList.add("out"); setTimeout(() => { sp.classList.add("hide"); sp.innerHTML = ""; }, 480); };
-  const tm = setTimeout(end, 2900); sp.onclick = () => { clearTimeout(tm); end(); };
+  // sterrenveld
+  const cv = sp.querySelector("canvas"), ctx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1); let raf = 0, t0 = performance.now();
+  const fit = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }; fit();
+  const stars = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + .3, p: Math.random() * 6.3, v: Math.random() * .4 + .1 }));
+  const tick = (now) => { const t = (now - t0) / 1000; ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const st of stars) { const a = (.25 + .55 * (0.5 + 0.5 * Math.sin(t * 2 * st.v + st.p))) * Math.min(1, t / .6); ctx.fillStyle = `rgba(200,225,255,${a})`; ctx.beginPath(); ctx.arc((st.x * innerWidth + t * 6 * st.v) % innerWidth * dpr, (st.y * innerHeight - t * 3 * st.v) * dpr, st.r * dpr, 0, 7); ctx.fill(); }
+    raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
+  const end = () => { if (sp.classList.contains("out")) return; sp.classList.add("out"); setTimeout(() => { cancelAnimationFrame(raf); sp.classList.add("hide"); sp.innerHTML = ""; }, 600); };
+  const tm = setTimeout(end, 4300); sp.onclick = () => { clearTimeout(tm); end(); };
+}
+const stratCode = (id) => ({ "floww-main": "FLOWW", "floww-mini": "MINI", "sr-omkering": "OMK", "sr-vlag": "VLAG", eigen: "EIGEN" }[id] || String(stratById(id).name || id).slice(0, 5).toUpperCase());
+function chartLegend() {
+  const sw = (style, label) => `<span class="lg"><i style="${style}"></i>${label}</span>`;
+  const strats = CH.strat === "alle" ? S.strategies.filter(x => x.mode !== "off") : [stratById(CH.strat)];
+  return `<div class="legend2">
+    <div class="lgrow"><b>Signalen</b>${strats.map(x => sw(`background:${esc(x.color)};clip-path:polygon(50% 0,100% 100%,0 100%)`, `${esc(x.name)} <span class="muted">(${stratCode(x.id)})</span>`)).join("")}</div>
+    <div class="lgrow"><b>Lijnen</b>${CH.ema ? sw("background:#22D3EE;height:3px", "EMA 5") + sw("background:#9CA3AF;height:3px", "EMA 10") : ""}${CH.fib ? sw("background:rgba(226,182,91,.35);height:10px", "Golden Zone 55,9–70,2%") + sw("background:repeating-linear-gradient(90deg,#E2B65B 0 5px,transparent 5px 9px);height:2px", "61,8%") + sw("background:repeating-linear-gradient(90deg,#FF5D6C 0 2px,transparent 2px 5px);height:2px", "78,6% ongeldig") : ""}</div>
+    <div class="lgrow"><b>Trade</b>${sw("background:#C7CBE3;height:2px", "Entry") + sw("background:var(--buy);height:2px", "TP2 (doel)") + sw("background:repeating-linear-gradient(90deg,#22D3EE 0 4px,transparent 4px 8px);height:2px", "TP1") + sw("background:repeating-linear-gradient(90deg,var(--sell) 0 3px,transparent 3px 6px);height:2px", "Stop loss")}</div>
+  </div>`;
 }
 const JTAGS = ["A+ setup", "Volgens plan", "Te vroeg in", "Te laat in", "FOMO", "Nieuws", "SL te krap", "Te vroeg dicht", "Spread", "Overtrading"];
 const HOME_P = [["dag", "Vandaag", 1], ["week", "Week", 7], ["maand", "Maand", 30], ["jaar", "Jaar", 365], ["alles", "Alles", null]];
@@ -1108,7 +1201,6 @@ function viewHome() {
   </div>
 
   <div class="pills">
-    ${pxChip()}
     <span class="pl"><span class="live-dot ${open ? "on" : "off"}"></span>Markt ${open ? "open" : "dicht"}${chg ? " · " + (open ? "sluit " : "opent ") + chg.toLocaleString("nl-NL", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" }) : ""}</span>
     <span class="pl" style="${news.active ? "border-color:var(--sell);color:var(--sell)" : news.today ? "border-color:var(--gold);color:var(--gold-ink)" : ""}">${news.active ? "Nieuws nu: niet instappen" : news.today ? "Nieuws vandaag 14:30" : "Nieuws " + news.label}${infoBtn("nieuws")}</span>
   </div>
@@ -1565,7 +1657,8 @@ function viewMeer() {
   const st = ST(), th = getTheme();
   const fld = (k, l, v) => `<label class="f">${l}<input class="in num" inputmode="decimal" name="${k}" value="${esc(v)}"></label>`;
   return `${phead("Instellingen", "Accounts, verbindingen en app")}
-  <div class="grp" style="margin-top:4px">Trading</div>
+  ${statusCard()}
+  <div class="grp">Trading</div>
   <a class="card" href="#/accounts" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Accounts</h2><div class="small muted" style="margin-top:2px">${S.accounts.length ? S.accounts.map(a => esc(a.name)).join(" · ") : "Nog geen account"}</div></div><b style="color:var(--acc)">Beheren ›</b></div></a>
   <div class="card"><h2 style="margin-bottom:12px">Risico & broker</h2>
     <form id="setForm" class="stack">
@@ -1578,18 +1671,6 @@ function viewMeer() {
     <p class="small muted" style="margin:0 0 10px;line-height:1.5">Hoeveel prijsbeweging is 1 pip? Bij de meeste brokers is dat bij XAU/USD $0,10 (3760,00 → 3761,00 = 10 pips). Sommige brokers rekenen $0,01 of $1,00. Kijk wat jouw MetaTrader toont.</p>
     <div class="seg">${[[0.01, "$0,01"], [0.1, "$0,10 (meestal)"], [1, "$1,00"]].map(([v, l]) => `<button data-pip="${v}" class="${pipSize() === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
   <div class="grp">Verbindingen</div>
-  ${pushCard(false)}
-  <div class="card"><h2 style="margin-bottom:8px">Verbinding met TradingView</h2>
-    ${S.wlog.length ? `<div class="stack small">${S.wlog.slice(0, 6).map(w => `<div class="row" style="align-items:flex-start"><span class="status" style="gap:8px;align-items:flex-start"><span class="live-dot ${w.status === 200 ? "on" : "off"}" style="${w.status === 200 ? "" : "background:var(--sell);opacity:1"};margin-top:5px"></span><span>${esc(w.info || "")}</span></span><span class="muted" style="white-space:nowrap">${ago(new Date(w.received_at))}</span></div>`).join("")}</div>` : `<div class="small muted">Nog geen alerts ontvangen sinds de nieuwe webhook. Zodra TradingView een alert stuurt, zie je hier of hij goed is aangekomen.</div>`}
-    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)">
-      <div class="small muted" style="line-height:1.5;margin-bottom:8px">Jouw webhook-URL. Plak deze in TradingView bij elke FLOWW-alert: Alert bewerken → <b>Notifications</b> → <b>Webhook URL</b>. Houd hem geheim.</div>
-      <div class="in num small" id="whUrl" style="min-height:0;padding:10px 12px;word-break:break-all;color:var(--mute)">${DEMO ? "In de demo niet beschikbaar" : S.whUrl ? esc(S.whUrl.replace(/key=.+$/, "key=••••••••")) : "Laden…"}</div>
-      <button class="btn primary block" id="whCopy" style="margin-top:8px" ${S.whUrl ? "" : "disabled"}>Kopieer webhook-URL</button>
-      <button class="btn block" id="whPing" style="margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>
-      <label class="f" style="margin-top:12px">Controleer de URL uit TradingView<input class="in" id="whCheck" placeholder="Plak hier de URL uit je alert" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
-      <div class="small" id="whCheckOut" style="margin-top:6px"></div>
-    </div>
-  </div>
   <div class="card"><h2 style="margin-bottom:6px">Koersdata voor de grafiek</h2>
     <p class="small muted" style="margin:0 0 10px">Gratis Twelve Data API key. Wordt veilig in je eigen account bewaard, ook voor je andere toestellen.</p>
     <form id="tdSet" class="grid2" style="align-items:end"><label class="f">API key<input class="in" name="key" value="${esc(tdKey())}" placeholder="niet ingesteld" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" type="submit">Opslaan</button></form></div>
@@ -1636,17 +1717,21 @@ async function loadChart(tf, update) {
 }
 function emaArr(d, len) { const k = 2 / (len + 1); let e = d.length ? d[0].c : 0; return d.map((b, i) => (e = i ? b.c * k + e * (1 - k) : b.c)); }
 function fibSetup(d) {
-  const L = 5; let ph = -1, pl = -1;
+  const L = 5, piv = [];
   for (let i = L; i < d.length - L; i++) {
     let isH = true, isL = true;
     for (let k = i - L; k <= i + L; k++) { if (k === i) continue; if (d[k].h >= d[i].h) isH = false; if (d[k].l <= d[i].l) isL = false; }
-    if (isH) ph = i; if (isL) pl = i;
+    if (isH) piv.push({ i, t: "H" }); if (isL) piv.push({ i, t: "L" });
   }
-  if (ph < 0 || pl < 0) return null;
-  const up = pl < ph, a = up ? pl : ph, b = up ? ph : pl, hi = d[ph].h, lo = d[pl].l, rng = hi - lo;
-  const lvl = r => up ? hi - r * rng : lo + r * rng;
-  for (let i = b + 1; i < d.length; i++) if (up ? d[i].c < lvl(0.786) : d[i].c > lvl(0.786)) return { invalid: true };
-  return { up, a, b, hi, lo, lvl };
+  let atr = 0; const nA = Math.min(100, d.length - 1); for (let i = d.length - nA; i < d.length; i++) atr += Math.max(d[i].h - d[i].l, Math.abs(d[i].h - d[i - 1].c), Math.abs(d[i].l - d[i - 1].c)); atr /= Math.max(1, nA);
+  for (let k = piv.length - 1; k > 0 && k >= piv.length - 24; k--) {
+    const pb = piv[k]; let pa = null; for (let j = k - 1; j >= 0; j--) if (piv[j].t !== pb.t) { pa = piv[j]; break; } if (!pa) continue;
+    const up = pb.t === "H", hi = up ? d[pb.i].h : d[pa.i].h, lo = up ? d[pa.i].l : d[pb.i].l, rng = hi - lo; if (rng <= 0 || rng < atr * 4) continue;
+    const lvl = r => up ? hi - r * rng : lo + r * rng; let bad = false;
+    for (let i = pb.i + 1; i < d.length; i++) if (up ? (d[i].c < lvl(0.786) || d[i].h > hi) : (d[i].c > lvl(0.786) || d[i].l < lo)) { bad = true; break; }
+    if (!bad) return { up, a: pa.i, b: pb.i, hi, lo, lvl };
+  }
+  return { invalid: true };
 }
 function idxAt(d, t) { let lo = 0, hi = d.length - 1, ans = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (d[m].t <= t) { ans = m; lo = m + 1; } else hi = m - 1; } return ans; }
 function niceStep(r) { const p = Math.pow(10, Math.floor(Math.log10(r))), f = r / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
@@ -1693,6 +1778,7 @@ function drawChart() {
   let lo = Infinity, hi = -Infinity;
   for (let i = i0; i <= i1; i++) { lo = Math.min(lo, d[i].l); hi = Math.max(hi, d[i].h); }
   if (!isFinite(lo)) { const b = d[d.length - 1]; lo = b.l; hi = b.h; }
+  if (CH.fib && c.fib && !c.fib.invalid) [0.5, 0.8].forEach(r => { const v = c.fib.lvl(r); lo = Math.min(lo, v); hi = Math.max(hi, v); });
   active.forEach(t => [t.entry, n(t.sl_current) ?? t.sl_initial, t.tp2].forEach(p => { p = n(p); if (p !== null) { lo = Math.min(lo, p); hi = Math.max(hi, p); } }));
   const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
   const Y = p => TOP + (PH - TOP - BOT) * (1 - (p - lo) / (hi - lo));
@@ -1721,6 +1807,7 @@ function drawChart() {
     const xb = Math.max(X(f.b), -10), y1 = Y(f.lvl(0.559)), y2 = Y(f.lvl(0.702));
     ctx.fillStyle = hexA(C.gold, C.dark ? 0.16 : 0.18); ctx.fillRect(xb, Math.min(y1, y2), PW - xb, Math.abs(y2 - y1));
     hline(f.lvl(0.618), C.gold, [5, 4], xb); hline(f.lvl(0.786), C.sell, [2, 3], xb);
+    hline(f.lvl(0), hexA(C.gold, .45), [1, 4], xb); hline(f.lvl(1), hexA(C.gold, .45), [1, 4], xb);
     ctx.strokeStyle = hexA(C.gold, .9); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(f.a), Y(f.up ? f.lo : f.hi)); ctx.lineTo(X(f.b), Y(f.up ? f.hi : f.lo)); ctx.stroke(); ctx.lineWidth = 1;
     ctx.fillStyle = C.gold; ctx.textAlign = "left"; ctx.font = "600 10px Inter, system-ui, sans-serif";
     const gzt = `Golden Zone · ${f.up ? "BUY" : "SELL"}-zone`, gzw = ctx.measureText(gzt).width;
@@ -1766,8 +1853,19 @@ function drawChart() {
     ctx.fillStyle = col; ctx.beginPath();
     if (buy) { ctx.moveTo(x, y - s2); ctx.lineTo(x - s2, y + s2); ctx.lineTo(x + s2, y + s2); } else { ctx.moveTo(x, y + s2); ctx.lineTo(x - s2, y - s2); ctx.lineTo(x + s2, y - s2); }
     ctx.closePath(); ctx.fill();
-    ctx.font = "700 10px Inter, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText(buy ? "BUY" : "SELL", x, buy ? y + 17 : y - 17); ctx.font = "11px Inter, system-ui, sans-serif";
+    ctx.font = "700 10px Inter, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText((buy ? "BUY" : "SELL") + (CH.strat === "alle" ? " · " + stratCode(stratOf(t)) : ""), x, buy ? y + 17 : y - 17); ctx.font = "11px Inter, system-ui, sans-serif";
   });
+  // Fibonacci-labels (na de candles, zodat ze leesbaar blijven)
+  if (CH.fib && f && !f.invalid) {
+    ctx.font = "700 10px Inter, system-ui, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    const lab = [[0, "0%"], [0.559, "55,9%"], [0.618, "61,8%"], [0.702, "70,2%"], [0.786, "78,6% ongeldig"], [1, "100%"]];
+    let lastY = -99; lab.map(([r, t]) => [Y(f.lvl(r)), t, r]).sort((p, q) => p[0] - q[0]).forEach(([yy, t, r]) => {
+      if (yy < TOP || yy > PH - 4 || Math.abs(yy - lastY) < 13) return; lastY = yy; const w = ctx.measureText(t).width + 8;
+      const lx = Math.max(4, Math.min(PW - w - 70, X(f.b) + 6));
+      ctx.fillStyle = hexA(C.bg.length === 7 ? C.bg : "#0F1333", .82); ctx.fillRect(lx, yy - 7, w, 14);
+      ctx.textAlign = "left"; ctx.fillStyle = r === 0.786 ? C.sell : r === 0.618 ? C.gold : hexA(C.gold, .8); ctx.fillText(t, lx + 4, yy); });
+    ctx.textAlign = "left"; ctx.font = "11px Inter, system-ui, sans-serif";
+  }
   // laatste prijs
   const last = d[d.length - 1], lc = last.c >= last.o ? C.buy : C.sell;
   hline(last.c, lc, [1, 3]);
@@ -1805,8 +1903,7 @@ function drawChart() {
   [["O", hb.o], ["H", hb.h], ["L", hb.l], ["C", hb.c]].forEach(([k, val]) => { ctx.fillStyle = C.mute; ctx.fillText(k, lx, 12); lx += 9; ctx.fillStyle = up ? C.buy : C.sell; const tx = val.toFixed(dec === 0 ? 2 : 2); ctx.fillText(tx, lx, 12); lx += ctx.measureText(tx).width + 8; });
   let ly = 29, lx2 = 8; ctx.font = "10px Inter, system-ui, sans-serif";
   const leg = (col, txt, dash) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(lx2, ly); ctx.lineTo(lx2 + 12, ly); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1; ctx.fillStyle = C.mute; ctx.fillText(txt, lx2 + 16, ly); lx2 += 16 + ctx.measureText(txt).width + 12; };
-  if (CH.ema) { leg(C.ema5, "EMA 5"); leg(C.ema10, "EMA 10"); }
-  if (CH.fib && f && !f.invalid) leg(C.gold, "Golden Zone (laatste swing)");
+  if (CH.fib && f && f.invalid) { ctx.fillStyle = C.mute; ctx.fillText("Geen geldige Fibonacci-swing in beeld", lx2, ly); }
   ctx.font = "11px Inter, system-ui, sans-serif";
 }
 function chartInfo() {
@@ -1896,23 +1993,15 @@ function viewChart() {
   const act = S.trades.filter(t => t.status !== "closed" && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off");
   const moved = CH.view[CH.tf]?.right != null;
   return `${phead("Grafiek", "XAU/USD met de signalen van je scanners", srcSwitchMini())}
-  ${hasData() ? `<div class="livebar"><div><div class="lp" data-livebig>${PX.p === null ? "—" : px(PX.p)}</div><div class="small" data-livechg></div></div><div class="small muted" id="chartInfo" style="text-align:right"></div></div>` : ""}
+  ${hasData() ? `<div class="livebar"><div><div class="lp" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="small" data-livechg></div></div><div class="small muted" id="chartInfo" style="text-align:right"></div></div>` : ""}
   <div class="tfbar">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now class="now">Naar nu ›</button>` : ""}</div>
   <div class="chipscroll">${[["alle", "Alle signalen"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button data-cs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+  <div class="showing">Je ziet: <b style="color:${CH.strat === "alle" ? "var(--ink)" : esc(stratById(CH.strat).color)}">${CH.strat === "alle" ? "alle scanners" : esc(stratById(CH.strat).name)}</b> op ${(TF_OPTS.find(x => x[0] === CH.tf) || [])[1]}${CH.fib ? " · Fibonacci van de laatste swing" : ""}</div>
   ${hasData() ? `<div class="chartbox"><canvas id="chartCanvas" role="img" aria-label="Koersgrafiek XAU/USD met signalen"></canvas><div id="chartMsg" class="chartmsg ${CH.cache[CH.tf] ? "hide" : ""}">Koersen laden…</div></div>
-  <div class="small muted" style="margin:0 2px 10px">Sleep, knijp om te zoomen, tik voor de prijs</div>
-  <div class="chips" style="margin-bottom:12px">${[["ema", "EMA 5/10"], ["fib", "Golden Zone"], ["sig", "Signalen"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}</div>` : keyCard()}
+  <div class="chips" style="margin:0 0 10px">${[["ema", "EMA 5/10"], ["fib", "Fibonacci"], ["sig", "Signalen"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}</div>${chartLegend()}<div class="small muted" style="margin:6px 2px 12px">Sleep, knijp om te zoomen, tik voor de prijs.</div>` : keyCard()}
   ${act.length ? `<div class="card"><h2 style="margin-bottom:4px">Actieve trades</h2>${act.length > 1 ? `<p class="small muted" style="margin:0 0 10px">De grafiek toont de levels van één trade tegelijk. Tik op "Toon in grafiek" om te wisselen.</p>` : `<div style="height:6px"></div>`}${act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)).map((t, i) => `${act.length > 1 ? `<button class="btn block" data-focus="${esc(t.trade_id)}" style="min-height:38px;margin-bottom:8px;${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "border-color:var(--acc);color:var(--acc)" : ""}">${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "✓ In de grafiek" : "Toon in grafiek"}</button>` : ""}<a href="#/trade/${encodeURIComponent(t.trade_id)}" style="text-decoration:none;color:inherit;display:block;margin-bottom:14px">
       <div class="row" style="margin-bottom:8px"><div class="status">${sideBadge(t)}${stratChip(stratOf(t))}</div>${statusBadge(t)}</div>
       <div class="grid3 small"><div><span class="muted">Entry</span><br><b class="num">${px(t.entry)}</b></div><div><span class="muted">SL</span><br><b class="num" style="color:var(--sell)">${px(n(t.sl_current) ?? t.sl_initial)}</b></div><div><span class="muted">TP2</span><br><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div></div></a>`).join("")}</div>` : ""}
-  <div class="card"><h2 style="margin-bottom:10px">Wat zie je in de grafiek?</h2>
-    <div class="stack small" style="line-height:1.45">
-      <div class="legend"><span class="sw" style="background:linear-gradient(90deg,var(--buy) 50%,var(--sell) 50%)"></span><span>Groene en rode candles: de koers van goud.</span></div>
-      <div class="legend"><span class="sw" style="background:linear-gradient(90deg,#22D3EE 50%,#9CA3AF 50%)"></span><span><b>EMA 5 (blauw) en EMA 10 (grijs).</b> Ligt EMA 5 boven EMA 10 en sluit de candle erboven? Dan is er koopbevestiging. Andersom is er verkoopbevestiging.</span></div>
-      <div class="legend"><span class="sw" style="background:${hexA("#C4A45C", .35)};border:1px dashed #C4A45C"></span><span><b>Golden Zone</b> (55,9–70,2%) van de laatste swing. Hier zoekt FLOWW een instap. De rode stippellijn (78,6%) betekent dat de setup ongeldig is. Dit is indicatief: de echte FLOWW-setup komt van een hogere timeframe.</span></div>
-      <div class="legend"><span class="sw" style="background:#5B4BDB;clip-path:polygon(50% 0,100% 100%,0 100%)"></span><span><b>Driehoekjes</b> zijn signalen. De kleur hoort bij de strategie. De stippellijn naar het bolletje toont het verloop tot de exit: groen is winst, rood verlies.</span></div>
-      <div class="legend"><span class="sw" style="background:linear-gradient(180deg,${hexA("#17835A", .35)} 50%,${hexA("#C62F3A", .35)} 50%)"></span><span><b>Actieve trade:</b> een groen vlak tot TP2 en een rood vlak tot de SL, met de prijzen rechts op de as.</span></div>
-    </div></div>
   <details class="card" id="tvFold"><summary style="cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center">TradingView-grafiek (zonder FLOWW-levels)</summary><div id="tvBox" class="tv"></div></details>`;
 }
 
@@ -2082,7 +2171,7 @@ function bind(page, arg) {
   if (page === "grafiek") {
     $$("[data-tf]").forEach(b => b.addEventListener("click", () => { CH.tf = b.dataset.tf; CH.cross = null; rerender(); }));
     $$("[data-cs]").forEach(b => b.addEventListener("click", () => { CH.strat = b.dataset.cs; rerender(); }));
-    $$("[data-layer]").forEach(b => b.addEventListener("click", () => { CH[b.dataset.layer] = !CH[b.dataset.layer]; b.classList.toggle("on", CH[b.dataset.layer]); schedule(); }));
+    $$("[data-layer]").forEach(b => b.addEventListener("click", () => { CH[b.dataset.layer] = !CH[b.dataset.layer]; rerender(); }));
     $$("[data-focus]").forEach(b => b.addEventListener("click", () => { CH.focus = b.dataset.focus; rerender(); }));
     const nw = $("[data-now]"); if (nw) nw.addEventListener("click", () => { const v = CH.view[CH.tf]; if (v) v.right = null; CH.cross = null; rerender(); });
     const tf = $("#tdForm"); if (tf) tf.addEventListener("submit", (e) => { e.preventDefault(); const k = String(new FormData(tf).get("key") || "").trim(); if (!k) return; setTdKey(k); CH.cache = {}; startPrice(); toast("Datasleutel opgeslagen"); rerender(); });
@@ -2170,7 +2259,7 @@ function bind(page, arg) {
       o.innerHTML = ok ? `<b style="color:var(--buy)">✓ Klopt precies.</b> Deze URL werkt.` : !v.includes("/FLOWW-webhook-") ? `<b style="color:var(--sell)">Klopt niet:</b> het adres moet eindigen op <b>/FLOWW-webhook-?key=…</b> (let op het streepje na webhook).` : keyIn !== keyOk ? `<b style="color:var(--sell)">De code na key= klopt niet</b> (${keyIn.length} tekens, moet ${keyOk.length} zijn). Gebruik de knop Kopieer webhook-URL.` : `<b style="color:var(--gold)">Bijna:</b> de code klopt, maar er staat iets extra's in de URL (spatie of teken). Kopieer hem opnieuw.`; });
     if (!DEMO && !S.whUrl && !S.whLoading) { S.whLoading = true; sb.functions.invoke("floww-webhook-info", { body: {} }).then(({ data, error }) => { S.whLoading = false; const el = $("#whUrl"), b = $("#whCopy");
       if (error || !data?.url) { if (el) el.textContent = "Kon de URL niet ophalen: " + (data?.info || error?.message || "onbekend"); return; }
-      S.whUrl = data.url; if (el) el.textContent = data.url.replace(/key=.+$/, "key=••••••••"); if (b) b.disabled = false; }); }
+      S.whUrl = data.url; if (el) el.textContent = data.url.replace(/key=.+$/, "key=••••••••"); if (b) b.disabled = false; const pb = $("#whPing"); if (pb) pb.disabled = false; }); }
     $("#setForm").addEventListener("submit", async (e) => {
       e.preventDefault(); const fd = new FormData(e.target), patch = {};
       for (const [k, v] of fd.entries()) patch[k] = k === "account_ccy" ? v : num(v);
