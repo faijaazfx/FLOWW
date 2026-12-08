@@ -1490,8 +1490,8 @@ function viewMeer() {
 // ============ GRAFIEK ============
 const TF_OPTS = [["30", "30m", "30min"], ["60", "1H", "1h"], ["240", "4H", "4h"], ["D", "1D", "1day"]];
 const CH = { tf: "60", strat: "alle", focus: null, cache: {}, view: {}, cross: null, hold: false, ema: true, fib: true, sig: true, timer: null, updated: null };
-function tdKey() { try { return localStorage.getItem("floww-td-key") || ""; } catch { return ""; } }
-function setTdKey(k) { try { if (k) localStorage.setItem("floww-td-key", k); else localStorage.removeItem("floww-td-key"); } catch {} }
+function tdKey() { let k = ""; try { k = localStorage.getItem("floww-td-key") || ""; } catch {} return k || S.settings?.td_key || ""; }
+function setTdKey(k) { try { if (k) localStorage.setItem("floww-td-key", k); else localStorage.removeItem("floww-td-key"); } catch {} if (!DEMO && S.settings && S.settings.td_key !== (k || null)) saveSettings({ td_key: k || null }); }
 const hasData = () => DEMO || !!tdKey();
 
 async function fetchCandles(tf, size) {
@@ -2056,7 +2056,9 @@ async function refresh(manual) {
 async function start() {
   const conn = $("#conn");
   if (DEMO) { conn.textContent = "Demo"; conn.className = "pill demo"; await loadAll(); route(); startPrice(); return; }
-  await loadAll(); route(); startPrice();
+  await loadAll();
+  try { const lk = localStorage.getItem("floww-td-key"); if (lk && S.settings && !S.settings.td_key) saveSettings({ td_key: lk }); } catch {}
+  route(); startPrice();
   refreshPushState().then(rerender);
   conn.textContent = "Live"; conn.className = "pill live";
   if (channel) sb.removeChannel(channel);
