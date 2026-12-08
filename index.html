@@ -211,6 +211,11 @@ details.fold[open] summary:after{content:"–"}
 .btnote{font-size:12px;color:var(--acc-ink);background:var(--accbg);border-radius:10px;padding:8px 12px;margin:-4px 0 12px;display:flex;gap:8px;align-items:center}
 body.onhome .pxtop{visibility:hidden}
 .tnews .row .muted{white-space:nowrap}
+.tprog{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.tpn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.tpb{margin-top:10px}.tpb-track{position:relative;height:8px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--sell) 30%,transparent),var(--line2) 40%,var(--line2) 60%,color-mix(in srgb,var(--buy) 30%,transparent))}
+.tpb-fill{position:absolute;top:0;bottom:0;border-radius:8px;opacity:.85;transition:all .4s ease}.tpb-e{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;background:var(--ink2);border-radius:2px}
+.tpb-p{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--card),0 0 12px rgba(255,255,255,.6);transition:left .4s ease}
+.tpb-l{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-top:7px}.tpd{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2);margin-top:6px}
 .goldhero{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;border-radius:22px;padding:16px 18px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card))}
 .gh-k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
 .gh-p{font-size:40px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:2px}.gh-c{font-size:14px;margin-top:2px;min-height:18px}
@@ -385,7 +390,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "6.4";
+const APP_VERSION = "6.5";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1058,6 +1063,7 @@ function paintLive(flash) {
   $$("[data-livepx]").forEach(el => { el.innerHTML = pxChipInner(); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("flash-up", "flash-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); } });
   $$("[data-float]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.float), f = t && floatOf(t); el.innerHTML = f ? floatTxt(f, !el.hasAttribute("data-nonow")) : ""; });
   $$("[data-openpl]").forEach(el => { const has = S.trades.some(t => t.status !== "closed" && takenOf(t) === true && n(t.lots) && inAcc(t, activeAcc())); if (!has || PX.p === null || S.src === "bt") { el.innerHTML = ""; return; } const v = openPnl(); el.innerHTML = `Open trades nu: <b style="color:${rColor(v)}">${fmtMoney(v)}</b>`; });
+  $$("[data-tprog]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.tprog); el.innerHTML = t ? tradeProgress(t) : ""; });
   $$("[data-floatmini]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.floatmini), f = t && floatOf(t); el.innerHTML = f ? `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : f.R !== null ? fmtR(f.R) : fmtPips(f.pips)}</b><div class="muted">live</div>` : ""; });
   $$("[data-pxtop]").forEach(el => { el.textContent = PX.p === null ? (tdKey() || DEMO ? "laden…" : "—") : nl(PX.p); const a = el.closest(".pxtop"); if (a && flash && PX.prev !== null && PX.p !== PX.prev) { a.classList.remove("flash-up", "flash-dn"); void a.offsetWidth; a.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("flash-up", "flash-dn"), 900); } });
   $$("[data-pxtopc]").forEach(el => { if (PX.chg === null) { el.textContent = "Goud"; return; } const up = PX.chg >= 0; el.innerHTML = `Goud <span style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>`; });
@@ -1377,12 +1383,32 @@ function viewLogin() {
   <a class="btn block" href="?demo=1">Bekijk de demo (voorbeelddata)</a>`;
 }
 
+function tradeProgress(t) {
+  const p = PX.p, e = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), tp = n(t.tp2), d = dir(t);
+  if (p === null || e === null) return "";
+  const st = stFor(accOf(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, cs = n(st.contract_size) || 100;
+  const taken = takenOf(t) === true && n(t.lots), lots = taken ? n(t.lots) : lotsFor(t).lots, pts = (p - e) * d;
+  const m = lots ? pts * lots * cs / toUsd : null, s0 = n(t.sl_initial), R = s0 !== null && s0 !== n(t.entry) ? pts / Math.abs(n(t.entry) - s0) : null;
+  const pip = pipSize(), money = (v) => fmtMoney(v);
+  let bar = "", dist = "", alarm = "";
+  if (sl !== null && tp !== null && tp !== sl) {
+    const pos = (x) => Math.max(0, Math.min(1, (x - sl) / (tp - sl))), pe = pos(e), pp = pos(p), lo = Math.min(pe, pp), hi = Math.max(pe, pp);
+    const toTp = (tp - p) * d, toSl = (p - sl) * d, mAt = (x) => lots ? (x - e) * d * lots * cs / toUsd : null;
+    bar = `<div class="tpb"><div class="tpb-track"><i class="tpb-fill" style="left:${lo * 100}%;width:${(hi - lo) * 100}%;background:${pts >= 0 ? "var(--buy)" : "var(--sell)"}"></i><b class="tpb-e" style="left:${pe * 100}%"></b><b class="tpb-p" style="left:${pp * 100}%"></b></div>
+      <div class="tpb-l"><span style="color:var(--sell)">SL ${px(sl)}${mAt(sl) !== null ? " · " + money(mAt(sl)) : ""}</span><span style="color:var(--buy)">TP2 ${px(tp)}${mAt(tp) !== null ? " · " + money(mAt(tp)) : ""}</span></div></div>`;
+    if (toSl <= 0) alarm = `<div class="warn red small" style="margin-top:8px"><b>Prijs staat voorbij je stop loss.</b> Controleer in MT5 of de trade gesloten is.</div>`;
+    else dist = `<div class="tpd"><span>Nog <b>$${nl(toTp)}</b> (${Math.round(toTp / pip).toLocaleString("nl-NL")} pips) tot TP2</span><span>$${nl(toSl)} boven SL</span></div>`;
+    if (n(t.tp1) !== null && t.status !== "tp1" && toSl > 0) { const toTp1 = (n(t.tp1) - p) * d; if (toTp1 > 0) dist += `<div class="tpd"><span class="muted">TP1 ${px(t.tp1)}: nog $${nl(toTp1)}</span></div>`; }
+  }
+  return `<div class="tpn"><span class="muted">Nu ${px(p)}</span><span>${m !== null ? `<b style="color:${rColor(m)};font-size:17px">${fmtMoney(m)}</b>` : ""} <b style="color:${rColor(pts)}">${R !== null ? fmtR(R) + " · " : ""}${fmtPips(pts / pip)}</b></span></div>
+    ${m !== null && !taken ? `<div class="muted small" style="text-align:right;margin-top:-2px">bij ${lots.toFixed(2)} lot (advies)</div>` : ""}${bar}${dist}${alarm}`;
+}
 function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
       <div class="row"><div class="status">${sideBadge(t)}<b>${esc(stratById(stratOf(t)).name)}</b></div>${statusBadge(t)}</div>
       <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>Doel (TP2)</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
       <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${L.lots === null ? "—" : L.lots.toFixed(2) + " lot"}</span><b style="color:var(--acc)">Open ›</b></div>
-      <div class="livepl" data-float="${esc(t.trade_id)}"></div>
+      <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
       ${t.status === "tp1" ? `<div class="warn gold small" style="margin-top:10px">TP1 bevestigd: zet je SL op <b class="num">${px(t.sl_current)}</b></div>` : ""}</a>`; }
 function todayNewsCard(now) {
   const hm = (d) => d.toLocaleTimeString("nl-NL", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }), tk = dayKey(now.getTime()), info = newsInfo(now);
