@@ -220,6 +220,7 @@ body.onhome .pxtop{display:none}
 #ptr{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translate(-50%,-50px);z-index:40;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--mute);display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .2s ease,opacity .2s ease;pointer-events:none}
 #ptr svg{width:18px;height:18px}#ptr.ready{color:var(--acc)}#ptr.spin svg{animation:spin .8s linear infinite;color:var(--acc)}@keyframes spin{to{transform:rotate(360deg)}}
 #privBtn.on{color:var(--acc)}
+.gh-cal{margin-top:6px;border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:700;color:var(--acc);text-align:left}
 .gh-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.gh-bell{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:flex;align-items:center;justify-content:center}.gh-bell svg{width:19px;height:19px}
 .gh-bell i{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--acc);color:#fff;font-size:10.5px;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .allv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.allv button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 11px;font:inherit}.allv button b{font-variant-numeric:tabular-nums;font-size:14px}.allv button span{font-size:11.5px;color:var(--mute);line-height:1.25}.allv button:active{border-color:var(--acc)}
@@ -410,7 +411,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "6.8";
+const APP_VERSION = "6.9";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -791,7 +792,7 @@ function statusCard() {
   const last = S.wlog[0];
   const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : last.status === 200 ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
   const pm = { on: ["ok", "Meldingen staan aan", "Je krijgt een melding bij elk signaal, TP1 en exit."], off: ["bad", "Meldingen staan uit", "Zet ze aan om niets te missen."], denied: ["bad", "Meldingen geblokkeerd", "Zet ze aan in iPhone-instellingen → Meldingen → FLOWW."], homescreen: ["bad", "Meldingen werken nog niet", "Open FLOWW via het icoon op je beginscherm."], unsupported: ["bad", "Meldingen niet beschikbaar", "Deze browser ondersteunt geen pushmeldingen."], demo: ["wait", "Meldingen", "In de demo staan meldingen uit."] }[DEMO ? "demo" : S.push] || ["wait", "Meldingen", "Status wordt gecontroleerd…"];
-  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : FAST.live ? ["ok", "Live koers: elke seconde", tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Goudstream (vul je Twelve Data-sleutel in voor exacte spotprijs)."] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
+  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : FAST.live && MCAL ? ["ok", "Live koers: elke seconde", "Gelijkgezet met je MT5-prijs."] : FAST.live ? ["ok", "Live koers: elke seconde", tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Goudstream (vul je Twelve Data-sleutel in voor exacte spotprijs)."] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
   const ic = (k) => k === "ok" ? `<span class="sti ok">✓</span>` : k === "bad" ? `<span class="sti bad">!</span>` : `<span class="sti">•</span>`;
   const row = ([k, t, sub], extra = "") => `<div class="strow">${ic(k)}<div class="grow"><b>${t}</b><div class="small muted" style="line-height:1.45;margin-top:1px">${sub}</div>${extra}</div></div>`;
   const allOk = [tv[0], pm[0], kd[0]].every(k => k === "ok");
@@ -1035,7 +1036,7 @@ function openAlarmSheet() {
   $("#alCancel").addEventListener("click", reset);
   $("#alarmForm").addEventListener("submit", async (e) => { e.preventDefault();
     const v = val(); if (!isFinite(v) || !PX.p) { toast("Vul een geldige prijs in"); return; }
-    const row = { price: Math.round(v * 100) / 100, direction: v > PX.p ? "above" : "below", note: nm.value.trim() || null, off: FAST.cal ? FAST.off : 0, triggered_at: null, triggered_price: null };
+    const row = { price: Math.round(v * 100) / 100, direction: v > PX.p ? "above" : "below", note: nm.value.trim() || null, off: effOff(), triggered_at: null, triggered_price: null };
     if (editId) {
       if (!DEMO) { const { error } = await sb.from("floww_price_alerts").update(row).eq("id", editId); if (error) { toast("Opslaan mislukt: " + error.message); return; } }
       S.alerts = (S.alerts || []).map(a => String(a.id) === String(editId) ? { ...a, ...row, _fired: false } : a); toast(`Alarm aangepast: ${row.note || nl(row.price)}`);
@@ -1092,11 +1093,40 @@ function wsStart() {
 // ---- snelle stream: Binance XAUUSDT (goud-perpetual, indexprijs elke seconde), gekalibreerd op Twelve Data ----
 const FAST_URLS = ["wss://fstream.binance.com/ws/xauusdt@markPrice@1s", "wss://fstream.binance.com/market/ws/xauusdt@markPrice@1s", "wss://fstream.binance.com/public/ws/xauusdt@bookTicker"];
 const FAST = { u: 0, ws: null, live: false, raw: null, rawAt: 0, off: 0, cal: false, lastPaint: 0, retry: null, watchdog: null, fails: 0 };
+// ---- gelijkzetten met de broker (MT5): vaste correctie op de goudstream ----
+let MCAL = null; try { MCAL = JSON.parse(localStorage.getItem("floww-mcal") || "null"); } catch {}
+if (MCAL && Date.now() - MCAL.at > 14 * 864e5) MCAL = null;
+const effOff = () => MCAL ? MCAL.off : FAST.cal ? FAST.off : 0;
+function setMcal(off) {
+  MCAL = off === null ? null : { off, at: Date.now() };
+  try { if (MCAL) localStorage.setItem("floww-mcal", JSON.stringify(MCAL)); else localStorage.removeItem("floww-mcal"); } catch {}
+  if (!DEMO && S.user) { try { sb.from("floww_settings").update({ px_off: MCAL ? Math.round(MCAL.off * 100) / 100 : null, px_off_at: MCAL ? new Date().toISOString() : null }).eq("id", 1).then(() => {}); } catch {} }
+  if (FAST.raw !== null) applyTick(Math.round((FAST.raw + effOff()) * 100) / 100);
+}
+function openCalSheet() {
+  const live = FAST.live && FAST.raw !== null && Date.now() - FAST.rawAt < 5000;
+  openSheet(`<h2 style="margin:0 0 4px">Gelijkzetten met MT5</h2>
+    <p class="small muted" style="margin:0 0 12px;line-height:1.5">Elke broker heeft een iets andere goudprijs. Vul de prijs in die je nu in MT5 ziet (de <b>Bid</b>, de prijs op je grafiek). De app neemt dat verschil over, zodat je hier dezelfde prijs ziet als bij FTMO. Doe dit op een rustig moment: tik op Gelijkzetten binnen een paar seconden nadat je de prijs hebt overgenomen.</p>
+    ${live ? `<form id="calForm" class="stack"><label class="f">Prijs in MT5 (Bid)<input class="in num" id="calPx" inputmode="decimal" value="${nl(PX.p)}"></label>
+      <div class="small muted" id="calHint">App nu: ${nl(PX.p)}</div>
+      <button class="btn primary block" type="submit">Gelijkzetten</button></form>` : `<div class="warn small">De live goudstream is nu niet actief (markt dicht of geen verbinding). Probeer het als de markt open is.</div>`}
+    ${MCAL ? `<div class="row small" style="margin-top:14px"><span class="muted">Gelijkgezet ${new Date(MCAL.at).toLocaleString("nl-NL", { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" })}</span><button class="btn" type="button" id="calReset" style="min-height:36px">Terug naar automatisch</button></div>` : ""}`);
+  const f = $("#calForm"); if (f) {
+    const inp = $("#calPx"), val = () => parseFloat(String(inp.value).replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
+    inp.addEventListener("input", () => { const v = val(); $("#calHint").textContent = isFinite(v) && PX.p ? `Verschil met de app nu: ${v - PX.p >= 0 ? "+" : "−"}$${nl(Math.abs(v - PX.p))}` : ""; });
+    inp.addEventListener("focus", () => inp.select());
+    f.addEventListener("submit", (e) => { e.preventDefault(); const v = val();
+      if (!isFinite(v) || FAST.raw === null || Date.now() - FAST.rawAt > 5000) { toast("Geen live koers, probeer opnieuw"); return; }
+      const off = v - FAST.raw; if (Math.abs(off) > v * 0.01) { toast("Dat verschil is te groot, controleer de prijs"); return; }
+      setMcal(off); closeSheet(); toast(`Gelijkgezet met MT5 (${nl(v)})`); rerender(); });
+  }
+  const r = $("#calReset"); if (r) r.addEventListener("click", () => { setMcal(null); closeSheet(); toast("Weer automatisch (Twelve Data)"); rerender(); });
+}
 function fastCalib(td) {               // td = XAU/USD van Twelve Data; afwijking stream ↔ spot bijhouden
   if (!isFinite(td) || FAST.raw === null || Date.now() - FAST.rawAt > 4000) return;
   const o = td - FAST.raw; if (Math.abs(o) > td * 0.006) return;   // onrealistisch verschil: negeren
   FAST.off = FAST.cal ? FAST.off * 0.6 + o * 0.4 : o; FAST.cal = true;
-  if (!DEMO && S.user && Date.now() - (FAST.savedAt || 0) > 6e5) { FAST.savedAt = Date.now(); try { sb.from("floww_settings").update({ px_off: Math.round(FAST.off * 100) / 100, px_off_at: new Date().toISOString() }).eq("id", 1).then(() => {}); } catch {} }
+  if (!MCAL && !DEMO && S.user && Date.now() - (FAST.savedAt || 0) > 6e5) { FAST.savedAt = Date.now(); try { sb.from("floww_settings").update({ px_off: Math.round(FAST.off * 100) / 100, px_off_at: new Date().toISOString() }).eq("id", 1).then(() => {}); } catch {} }
 }
 function fastStart() {
   if (DEMO || !("WebSocket" in window) || FAST.ws) return;
@@ -1113,9 +1143,9 @@ function fastStart() {
     const v = m.b && m.a ? (Number(m.b) + Number(m.a)) / 2 : (Number(m.i) || Number(m.p)); if (!isFinite(v) || v <= 0) return;
     arm(); FAST.raw = v; FAST.rawAt = Date.now(); FAST.fails = 0;
     if (!marketOpen(new Date())) { if (FAST.live) { FAST.live = false; chartInfo(); } return; }   // goudmarkt dicht: geen ticks
-    if (PX.p !== null && !FAST.cal && tdKey() && Math.abs(v - PX.p) > PX.p * 0.006) return;      // wacht op kalibratie
+    if (!MCAL && PX.p !== null && !FAST.cal && tdKey() && Math.abs(v - PX.p) > PX.p * 0.006) return;      // wacht op kalibratie
     if (!FAST.live) { FAST.live = true; chartInfo(); paintStatusRows(); }
-    const p = Math.round((v + (FAST.cal ? FAST.off : 0)) * 100) / 100;
+    const p = Math.round((v + effOff()) * 100) / 100;
     if (Date.now() - FAST.lastPaint < 900 || p === PX.p) return;
     FAST.lastPaint = Date.now(); applyTick(p, Number(m.E) || Date.now());
   };
@@ -1551,7 +1581,7 @@ function viewHome() {
   <div class="row" style="align-items:flex-end;margin-bottom:12px"><div><h1>${greet}</h1><div class="kicker">${now.toLocaleDateString("nl-NL", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })}</div></div></div>
   <a class="goldhero" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek">
     <div><div class="gh-k"><span class="live-dot ${open ? "on" : "off"}"></span>XAU/USD · ${open ? "live" : "markt dicht"}</div>
-      <div class="gh-p" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="gh-c" data-livechg></div></div>
+      <div class="gh-p" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="gh-c" data-livechg></div><button type="button" class="gh-cal" id="calBtn">${MCAL ? "✓ gelijk met MT5" : "Klopt niet met MT5? Gelijkzetten"}</button></div>
     <span class="gh-side"><button type="button" class="gh-bell" id="alarmBtn" aria-label="Prijsalarm">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'}${(S.alerts || []).filter(a => !a.triggered_at).length ? `<i>${(S.alerts || []).filter(a => !a.triggered_at).length}</i>` : ""}</button><span class="gh-go">Grafiek ›</span></span></a>
   ${todayNewsCard(now)}
   ${sessionsCard(now)}
@@ -2418,6 +2448,7 @@ function route() {
   else if (page === "account") v.innerHTML = viewAccount(decodeURIComponent(arg || ""));
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   bind(page, arg); paintLive(false);
+  const cb = $("#calBtn"); if (cb) cb.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openCalSheet(); });
   const ab = $("#alarmBtn"); if (ab) ab.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openAlarmSheet(); });
   clearInterval(window._newsT);
   if (page === "nieuws") {
