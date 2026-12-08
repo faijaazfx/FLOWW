@@ -499,7 +499,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.9.2";
+const APP_VERSION = "7.9.3";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1110,7 +1110,7 @@ function pushCard(compact) {
     ${st === "on" && !compact ? `<div class="grid2" style="margin-top:12px"><button class="btn" data-push="test">Testmelding</button><button class="btn" data-push="off">Uitzetten</button></div>` : ""}</div>`;
 }
 function webhookWarning() {
-  const last = S.wlog[0]; if (!last || last.status === 200) return "";
+  const last = S.wlog[0]; if (!last || last.status === 200 || /^geen geldige JSON/.test(last.info || "")) return "";   // gewone TradingView-alarmen zijn geen fout
   if (Date.now() - new Date(last.received_at).getTime() > 7 * 864e5) return "";
   return `<div class="warn red" style="margin-bottom:12px"><b>Laatste TradingView-alert is geweigerd</b> (${ago(new Date(last.received_at))}): ${esc(last.info || "")}. ${last.status === 403 ? "Controleer de webhook-URL in je TradingView-alerts: die moet eindigen op <b>?key=</b> plus je eigen code." : ""} <a href="#/meer">Webhook-URL kopiëren</a></div>`;
 }
