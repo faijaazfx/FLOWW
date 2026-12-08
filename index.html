@@ -361,7 +361,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "6.1";
+const APP_VERSION = "6.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -915,7 +915,8 @@ function wsStart() {
   return true;
 }
 // ---- snelle stream: Binance XAUUSDT (goud-perpetual, indexprijs elke seconde), gekalibreerd op Twelve Data ----
-const FAST = { ws: null, live: false, raw: null, rawAt: 0, off: 0, cal: false, lastPaint: 0, retry: null, watchdog: null, fails: 0 };
+const FAST_URLS = ["wss://fstream.binance.com/ws/xauusdt@markPrice@1s", "wss://fstream.binance.com/market/ws/xauusdt@markPrice@1s", "wss://fstream.binance.com/public/ws/xauusdt@bookTicker"];
+const FAST = { u: 0, ws: null, live: false, raw: null, rawAt: 0, off: 0, cal: false, lastPaint: 0, retry: null, watchdog: null, fails: 0 };
 function fastCalib(td) {               // td = XAU/USD van Twelve Data; afwijking stream ↔ spot bijhouden
   if (!isFinite(td) || FAST.raw === null || Date.now() - FAST.rawAt > 4000) return;
   const o = td - FAST.raw; if (Math.abs(o) > td * 0.006) return;   // onrealistisch verschil: negeren
@@ -924,16 +925,16 @@ function fastCalib(td) {               // td = XAU/USD van Twelve Data; afwijkin
 function fastStart() {
   if (DEMO || !("WebSocket" in window) || FAST.ws) return;
   clearTimeout(FAST.retry);
-  let ws; try { ws = new WebSocket("wss://fstream.binance.com/ws/xauusdt@markPrice@1s"); } catch { return; }
+  let ws; try { ws = new WebSocket(FAST_URLS[FAST.u % FAST_URLS.length]); } catch { return; }
   FAST.ws = ws;
   const stop = (again) => { if (FAST.ws !== ws) return; FAST.ws = null; FAST.live = false; clearTimeout(FAST.watchdog); try { ws.close(); } catch {}
     chartInfo(); if (LIVE.mode === "poll") schedulePoll(0);
-    if (again && !document.hidden) { FAST.fails++; FAST.retry = setTimeout(fastStart, Math.min(60000, 4000 * FAST.fails)); } };
+    if (again && !document.hidden) { FAST.fails++; FAST.u++; FAST.retry = setTimeout(fastStart, FAST.fails <= FAST_URLS.length ? 1500 : Math.min(60000, 4000 * FAST.fails)); } };
   const arm = () => { clearTimeout(FAST.watchdog); FAST.watchdog = setTimeout(() => stop(true), 15000); };
   arm();
   ws.onmessage = (e) => {
     let m; try { m = JSON.parse(e.data); } catch { return; }
-    const v = Number(m.i) || Number(m.p); if (!isFinite(v) || v <= 0) return;
+    const v = m.b && m.a ? (Number(m.b) + Number(m.a)) / 2 : (Number(m.i) || Number(m.p)); if (!isFinite(v) || v <= 0) return;
     arm(); FAST.raw = v; FAST.rawAt = Date.now(); FAST.fails = 0;
     if (!marketOpen(new Date())) { if (FAST.live) { FAST.live = false; chartInfo(); } return; }   // goudmarkt dicht: geen ticks
     if (PX.p !== null && !FAST.cal && tdKey() && Math.abs(v - PX.p) > PX.p * 0.006) return;      // wacht op kalibratie
