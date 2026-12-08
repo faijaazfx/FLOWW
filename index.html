@@ -410,7 +410,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "6.7";
+const APP_VERSION = "6.8";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1096,6 +1096,7 @@ function fastCalib(td) {               // td = XAU/USD van Twelve Data; afwijkin
   if (!isFinite(td) || FAST.raw === null || Date.now() - FAST.rawAt > 4000) return;
   const o = td - FAST.raw; if (Math.abs(o) > td * 0.006) return;   // onrealistisch verschil: negeren
   FAST.off = FAST.cal ? FAST.off * 0.6 + o * 0.4 : o; FAST.cal = true;
+  if (!DEMO && S.user && Date.now() - (FAST.savedAt || 0) > 6e5) { FAST.savedAt = Date.now(); try { sb.from("floww_settings").update({ px_off: Math.round(FAST.off * 100) / 100, px_off_at: new Date().toISOString() }).eq("id", 1).then(() => {}); } catch {} }
 }
 function fastStart() {
   if (DEMO || !("WebSocket" in window) || FAST.ws) return;
@@ -1435,9 +1436,10 @@ async function saveSettings(patch) {
 
 // ============ BOUWSTENEN ============
 function statusBadge(t) {
+  if (t.status === "pending") return `<span class="badge b-closed">Wacht op entry</span>`;
   if (t.status === "open") return `<span class="badge b-open">Open</span>`;
   if (t.status === "tp1") return `<span class="badge b-tp1">TP1 · beschermd</span>`;
-  const map = { TP2: ["b-buy", "TP2"], TP: ["b-buy", "TP"], WIN: ["b-buy", "Winst"], PROTECTED: ["b-tp1", "Beschermd"], SL: ["b-sell", "Stop loss"], LOSS: ["b-sell", "Verlies"], BE: ["b-closed", "Break-even"] };
+  const map = { TP2: ["b-buy", "TP2"], TP: ["b-buy", "TP"], WIN: ["b-buy", "Winst"], PROTECTED: ["b-tp1", "Beschermd"], SL: ["b-sell", "Stop loss"], NOT_FILLED: ["b-closed", "Niet gevuld"], LOSS: ["b-sell", "Verlies"], BE: ["b-closed", "Break-even"] };
   const [c, l] = map[t.result] || ["b-closed", "Gesloten"];
   return `<span class="badge ${c}">${l}</span>`;
 }
@@ -1481,6 +1483,7 @@ function viewLogin() {
 function tradeProgress(t) {
   const p = PX.p, e = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), tp = n(t.tp2), d = dir(t);
   if (p === null || e === null) return "";
+  if (t.status === "pending") { const dist = Math.abs(p - e); return `<div class="tpn"><span class="muted">Nu ${px(p)}</span><span><b style="color:var(--gold-ink,var(--gold))">Wacht op entry ${px(e)}</b></span></div><div class="tpd"><span>Nog <b>$${nl(dist)}</b> (${Math.round(dist / pipSize()).toLocaleString("nl-NL")} pips) tot de entry</span><span>telt pas mee na entry</span></div>`; }
   const st = stFor(accOf(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, cs = n(st.contract_size) || 100;
   const taken = takenOf(t) === true && n(t.lots), lots = taken ? n(t.lots) : lotsFor(t).lots, pts = (p - e) * d;
   const m = lots ? pts * lots * cs / toUsd : null, s0 = n(t.sl_initial), R = s0 !== null && s0 !== n(t.entry) ? pts / Math.abs(n(t.entry) - s0) : null;
@@ -1698,6 +1701,8 @@ function viewTrade(id) {
     <div><div class="big">${esc(t.symbol && !isFloww(stratOf(t)) ? t.symbol : "XAU/USD")}</div><div class="small muted"><a href="#/strategie/${encodeURIComponent(stratOf(t))}" style="color:${esc(stratById(stratOf(t)).color)};font-weight:600;text-decoration:none">${esc(stratById(stratOf(t)).name)}</a>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · signaal ${dt(sig)} (${ago(sig)})</div></div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">${sideBadge(t, true)}${statusBadge(t)}</div>
   </div>
+  ${t.auto_closed ? `<div class="warn gold small" style="margin-bottom:12px"><b>Door de app gesloten op basis van de koers.</b> TradingView stuurde geen exit-signaal; de app zag dat de prijs ${t.result === "TP2" ? "TP2" : t.result === "NOT_FILLED" ? "de stop loss raakte vóór de entry" : "de stop loss"} ${t.result === "NOT_FILLED" ? "" : "raakte "}op ${dt(new Date(t.closed_at))}. Controleer in MT5 of je trade echt zo gesloten is.</div>` : ""}
+  ${t.status === "pending" ? `<div class="warn gold small" style="margin-bottom:12px"><b>Nog niet actief.</b> De order staat op ${px(t.entry)}; de trade telt pas mee zodra de prijs daar komt. Raakt de prijs eerst de stop loss, dan vervalt de trade ("niet gevuld").</div>` : ""}
   ${liveCard(t)}
 
   ${!closed && stratById(stratOf(t)).mode === "auto" ? `
