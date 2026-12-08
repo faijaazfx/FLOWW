@@ -418,7 +418,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.1";
+const APP_VERSION = "7.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2083,19 +2083,13 @@ function viewCoach() {
         <div class="ddbar"><i style="width:${Math.max(3, f * 100)}%;background:${col}"></i></div>
         <div class="muted small">${r.b.pm >= 1.5 ? "±" + nl(r.b.pm, 0) + " signalen per maand" : r.b.pm >= 0.75 ? "±1 signaal per maand" : "±1 signaal per " + nl(1 / r.b.pm, 0) + " maanden"} · slechtste reeks ${r.b.streak} verlies${r.b.streak === 1 ? "" : "zen"} op rij · ${nl(f * 100, 0)}% van ${mlLbl}</div></div>`; }).join("")}
     </div>`; })()}
-  <div class="sec"><h2>Lot-calculator</h2></div>
-  ${calcCard()}`;
+  <a class="card" href="#/tools" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Lots uitrekenen</h2><div class="small muted" style="margin-top:2px">Entry en stop loss invullen, de app rekent lots, risico en RR uit</div></div><b style="color:var(--acc)">Calculator ›</b></div></a>`;
 }
 
 function viewTools() {
   const st = ST(), c = S.calc;
   return `${phead("Trades", "Lots en risico voor XAU/USD")}${subtabs(TRADE_TABS, "tools")}
-  <div class="card"><form id="calcForm" class="stack" onsubmit="return false">
-    <div class="seg"><button type="button" data-cside="BUY" class="${c.side === "BUY" ? "on" : ""}">Buy</button><button type="button" data-cside="SELL" class="${c.side === "SELL" ? "on" : ""}">Sell</button>
-      <button type="button" data-cmini="0" class="${!c.mini ? "on" : ""}">Main ${nl(st.risk_main_pct, 1)}%</button><button type="button" data-cmini="1" class="${c.mini ? "on" : ""}">Mini ${nl(st.risk_mini_pct, 1)}%</button></div>
-    <div class="grid2"><label class="f">Entry<input class="in num" inputmode="decimal" name="entry" placeholder="4232.00"></label><label class="f">Stop loss<input class="in num" inputmode="decimal" name="sl" placeholder="4214.50"></label></div>
-    <label class="f">Take profit (optioneel)<input class="in num" inputmode="decimal" name="tp" placeholder="4272.00"></label>
-  </form><div id="calcOut" style="margin-top:12px"></div></div>
+  ${calcCard()}
   <div class="card small muted" style="line-height:1.5">Rekent met prijsafstand in $ (geen pips; bij goud verschilt de pip-definitie per broker). 1 lot = ${nl(st.contract_size, 0)} oz, dus $${nl(st.contract_size, 0)} per $1 koersbeweging per lot. Controleer de contractgrootte bij je broker${st.account_ccy === "EUR" ? `; omrekening tegen EUR/USD ${nl(st.eurusd, 4)}` : ""}.</div>`;
 }
 
@@ -2704,7 +2698,7 @@ function bind(page, arg) {
     }
   }
 
-  if (page === "tools" || page === "coach") {
+  if ((page === "tools" || page === "coach") && $("#calcForm")) {
     const f = $("#calcForm");
     const calc = () => {
       const fd = new FormData(f), e = num(fd.get("entry")), s = num(fd.get("sl")), tp = num(fd.get("tp")), out = $("#calcOut"), side = S.calc.side, cs = ccySym();
