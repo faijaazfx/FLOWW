@@ -237,6 +237,10 @@ body.onhome .pxtop{display:none}
   body.ongrafiek #view{padding-bottom:0}body.ongrafiek .tfbar{margin:0 0 6px}
   body.ongrafiek #chartCanvas{height:calc(100vh - 62px - env(safe-area-inset-bottom));min-height:0}
 }
+.povsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.povsum div{background:var(--card2,rgba(255,255,255,.04));border:1px solid var(--line2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.povsum small{font-size:11px;color:var(--mute)}.povsum b{font-size:14px;font-variant-numeric:tabular-nums}
+.pf{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink);font-weight:700}.pf>span{font-weight:500;color:var(--mute);font-size:12px;margin-top:-4px}
+.posgrp{margin-top:10px;padding:9px 11px;border-radius:12px;background:var(--accbg);font-size:12.5px;color:var(--ink2)}
+.scaleup{min-height:34px;padding:0 12px;font-size:13px;margin-left:auto}
 .goldhero{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;border-radius:22px;padding:16px 18px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card))}
 .gh-k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
 .gh-p{font-size:40px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:2px}.gh-c{font-size:14px;margin-top:2px;min-height:18px}
@@ -414,7 +418,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.0";
+const APP_VERSION = "7.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1192,7 +1196,7 @@ function paintLive(flash) {
   $$("[data-float]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.float), f = t && floatOf(t); el.innerHTML = f ? floatTxt(f, !el.hasAttribute("data-nonow")) : ""; });
   $$("[data-openpl]").forEach(el => { const has = S.trades.some(t => t.status !== "closed" && takenOf(t) === true && n(t.lots) && inAcc(t, activeAcc())); if (!has || PX.p === null || S.src === "bt") { el.innerHTML = ""; return; } const v = openPnl(); el.innerHTML = `Open trades nu: <b style="color:${rColor(v)}">${fmtMoney(v)}</b>`; });
   $$("[data-tprog]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.tprog); el.innerHTML = t ? tradeProgress(t) : ""; });
-  $$("[data-floatmini]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.floatmini), f = t && floatOf(t); el.innerHTML = f ? `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : f.R !== null ? fmtR(f.R) : fmtPips(f.pips)}</b><div class="muted">live</div>` : ""; });
+  $$("[data-floatmini]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.floatmini), f = t && floatOf(t); el.innerHTML = f ? `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : fmtPips(f.pips)}</b><div class="muted">live</div>` : ""; });
   $$("[data-pxtop]").forEach(el => { el.textContent = PX.p === null ? (tdKey() || DEMO ? "laden…" : "—") : nl(PX.p); const a = el.closest(".pxtop"); if (a && flash && PX.prev !== null && PX.p !== PX.prev) { a.classList.remove("flash-up", "flash-dn"); void a.offsetWidth; a.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("flash-up", "flash-dn"), 900); } });
   $$("[data-pxtopc]").forEach(el => { if (PX.chg === null) { el.textContent = "Goud"; return; } const up = PX.chg >= 0; el.innerHTML = `Goud <span style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>`; });
   $$("[data-livebig]").forEach(el => { el.textContent = PX.p === null ? "—" : nl(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
@@ -1227,11 +1231,14 @@ const isManual = (t) => t.source === "manual" || String(t.trade_id || "").starts
 const localDT = (v) => { const d = v ? new Date(v) : new Date(), o = tzOffset(d.getTime()); return new Date(d.getTime() + o).toISOString().slice(0, 16); };
 const fromLocalDT = (s) => { if (!s) return null; const g = Date.parse(s + ":00Z"); return new Date(g - tzOffset(g)).toISOString(); };
 function viewManual(id) {
-  const t = id ? S.trades.find(x => x.trade_id === id) : null, isNew = !t, a = activeAcc();
-  const v = t || { side: "BUY", symbol: "XAUUSD", status: "open", strategy: "eigen", account_id: a?.id, opened_at: new Date().toISOString() };
+  const src = id && id.startsWith("+") ? S.trades.find(x => x.trade_id === id.slice(1)) : null;
+  const t = id && !src ? S.trades.find(x => x.trade_id === id) : null, isNew = !t, a = activeAcc();
+  const v = t || (src ? { side: src.side, symbol: src.symbol || "XAUUSD", status: "open", strategy: isManual(src) ? (src.strategy || "eigen") : "eigen", account_id: src.account_id || a?.id, opened_at: new Date().toISOString(),
+    lots: src.lots, entry: PX.p !== null ? Math.round(PX.p * 100) / 100 : null, sl_current: n(src.sl_current) ?? n(src.sl_initial), tp2: src.tp2, parent_id: src.parent_id || src.trade_id, notes: "" }
+    : { side: "BUY", symbol: "XAUUSD", status: "open", strategy: "eigen", account_id: a?.id, opened_at: new Date().toISOString() });
   const fld = (k, l, val, ph = "") => `<label class="f">${l}<input class="in num" inputmode="decimal" name="${k}" value="${esc(val ?? "")}" placeholder="${esc(ph)}"></label>`;
-  return `<a class="back" href="${isNew ? "#/journaal" : "#/trade/" + encodeURIComponent(t.trade_id)}">‹ ${isNew ? "Journaal" : "Trade"}</a><h1>${isNew ? "Eigen trade toevoegen" : "Trade bijwerken"}</h1><div class="kicker" style="margin-bottom:14px">Voor trades die je zelf in MetaTrader hebt gezet</div>
-  <form id="manForm" data-id="${esc(t?.trade_id || "")}" class="stack">
+  return `<a class="back" href="${isNew ? "#/journaal" : "#/trade/" + encodeURIComponent(t.trade_id)}">‹ ${isNew ? "Trade POV" : "Trade"}</a><h1>${src ? "Bijkopen" : isNew ? "Eigen trade toevoegen" : "Trade bijwerken"}</h1><div class="kicker" style="margin-bottom:14px">${src ? `Zelfde ${src.side === "SELL" ? "sell" : "buy"} als je trade op ${px(n(src.fill_price) ?? src.entry)}. Entry staat op de huidige prijs; pas aan wat afwijkt.` : "Voor trades die je zelf in MetaTrader hebt gezet"}</div>
+  <form id="manForm" data-id="${esc(t?.trade_id || "")}" data-parent="${esc(v.parent_id || "")}" class="stack">
     <div class="card stack">
       <div class="seg" id="sideSeg">${[["BUY", "Buy"], ["SELL", "Sell"]].map(([k, l]) => `<button type="button" data-mside="${k}" class="${v.side === k ? "on" : ""}" style="flex:1">${l}</button>`).join("")}</div><input type="hidden" name="side" value="${esc(v.side)}">
       <div class="grid2"><label class="f">Account<select class="in" name="account_id">${S.accounts.map(x => `<option value="${esc(x.id)}" ${v.account_id === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("") || `<option value="">—</option>`}</select></label>
@@ -1256,7 +1263,7 @@ function viewManual(id) {
 // ---------- vaste paginakop en sub-tabbladen ----------
 const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}</h1>${sub ? `<div class="kicker">${sub}</div>` : ""}</div>${right}</div>`;
 const subtabs = (items, cur) => `<nav class="subtabs" aria-label="Onderdelen">${items.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
-const TRADE_TABS = [["journaal", "Journaal"], ["stats", "Statistieken"], ["tools", "Calculator"]];
+const TRADE_TABS = [["journaal", "Trade POV"], ["stats", "Statistieken"], ["tools", "Calculator"]];
 const SCAN_TABS = [["scanners", "Scanners"], ["coach", "Risico"]];
 const srLogo = (size) => `<div class="srl" style="--s:${size}px" role="img" aria-label="SkyRunners-logo"><img class="ring" src="brand/ring.png" alt=""><div class="sweep"></div><img class="marks" src="brand/marks.png" alt=""><div class="eye"><div class="bw l"><img src="brand/bull.png" alt=""></div><div class="bw r"><img src="brand/bear.png" alt=""></div></div></div>`;
 function playSplash() {
@@ -1531,15 +1538,24 @@ function tradeProgress(t) {
     else dist = `<div class="tpd"><span>Nog <b>$${nl(toTp)}</b> (${Math.round(toTp / pip).toLocaleString("nl-NL")} pips) tot TP2</span><span>$${nl(toSl)} boven SL</span></div>`;
     if (n(t.tp1) !== null && t.status !== "tp1" && toSl > 0) { const toTp1 = (n(t.tp1) - p) * d; if (toTp1 > 0) dist += `<div class="tpd"><span class="muted">TP1 ${px(t.tp1)}: nog $${nl(toTp1)}</span></div>`; }
   }
-  return `<div class="tpn"><span class="muted">Nu ${px(p)}</span><span>${m !== null ? `<b style="color:${rColor(m)};font-size:17px">${fmtMoney(m)}</b>` : ""} <b style="color:${rColor(pts)}">${R !== null ? fmtR(R) + " · " : ""}${fmtPips(pts / pip)}</b></span></div>
+  return `<div class="tpn"><span class="muted">Nu ${px(p)}</span><span>${m !== null ? `<b style="color:${rColor(m)};font-size:17px">${fmtMoney(m)}</b>` : ""} <b style="color:${rColor(pts)}">${fmtPips(pts / pip)}</b></span></div>
     ${m !== null && !taken ? `<div class="muted small" style="text-align:right;margin-top:-2px">bij ${lots.toFixed(2)} lot (advies)</div>` : ""}${bar}${dist}${alarm}`;
+}
+function posGroup(t) { const root = t.parent_id || t.trade_id; return S.trades.filter(x => x.status !== "closed" && (x.trade_id === root || x.parent_id === root)); }
+function posGroupLine(t) {
+  const g = posGroup(t); if (g.length < 2) return "";
+  const st = stFor(accOf(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, cs = n(st.contract_size) || 100;
+  let lots = 0, w = 0, m = 0; g.forEach(x => { const l = n(x.lots) || 0, e = n(x.fill_price) ?? n(x.entry); lots += l; w += l * e; if (PX.p !== null) m += (PX.p - e) * dir(x) * l * cs / toUsd; });
+  return `<div class="posgrp"><b>Positie: ${g.length} entries</b> · gem. ${px(lots ? w / lots : n(t.entry))} · ${nl(lots, 2)} lot${PX.p !== null && lots ? ` · samen <b style="color:${rColor(m)}">${fmtMoney(m)}</b>` : ""}</div>`;
 }
 function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
       <div class="row"><div class="status">${sideBadge(t)}<b>${esc(stratById(stratOf(t)).name)}</b></div>${statusBadge(t)}</div>
-      <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>Doel (TP2)</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
-      <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${L.lots === null ? "—" : L.lots.toFixed(2) + " lot"}</span><b style="color:var(--acc)">Open ›</b></div>
+      <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
+      <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
+      ${posGroupLine(t)}
+      ${t.status !== "pending" && (isManual(t) || t.taken === true) ? `<div class="row" style="margin-top:10px;gap:8px"><span class="small muted">Zelfde trade nog eens inkopen?</span><span class="btn scaleup" data-scale="${esc(t.trade_id)}">+ Bijkopen</span></div>` : ""}
       ${t.status === "tp1" ? `<div class="warn gold small" style="margin-top:10px">TP1 bevestigd: zet je SL op <b class="num">${px(t.sl_current)}</b></div>` : ""}</a>`; }
 function zonedHourToMs(dayStr, h, tz) {   // "YYYY-MM-DD" + uur in tijdzone tz -> epoch ms
   const g = Date.UTC(+dayStr.slice(0, 4), +dayStr.slice(5, 7) - 1, +dayStr.slice(8, 10), h);
@@ -1691,7 +1707,8 @@ function viewJournal() {
   const f = S.filter, sf = S.stratFilter, all = tradesNow(), days = periodDays();
   const byStrat = applyTaken(all.filter(t => sf === "alle" ? true : stratOf(t) === sf));
   const list = byStrat.filter(t => (f === "alle" ? true : f === "actief" ? t.status !== "closed" : t.status === "closed") && inDays(t, days));
-  const ps = stats(list), key = (t) => new Date(t.closed_at || t.opened_at).toLocaleDateString("sv-SE", { timeZone: TZ });
+  const counted = list.filter(counts), notCounted = list.filter(t => t.status === "closed" && !counts(t)).length;
+  const ps = stats(counted), key = (t) => new Date(t.closed_at || t.opened_at).toLocaleDateString("sv-SE", { timeZone: TZ });
   const groups = []; list.forEach(t => { const k = key(t), g = groups[groups.length - 1]; if (g && g.k === k) g.items.push(t); else groups.push({ k, items: [t] }); });
   const sel = (name, opts, cur) => `<select data-sel="${name}" aria-label="${name}">${opts.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select>`;
   return `${phead("Trades", `${list.length} trades ${infoBtn("genomen")}`, srcSwitchMini())}${subtabs(TRADE_TABS, "journaal")}
@@ -1699,9 +1716,9 @@ function viewJournal() {
   ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}${liveEmpty()}
   <div class="chipscroll">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name]), ...(S.src === "live" && S.trades.some(t => stratOf(t) === "eigen") ? [["eigen", "Eigen trades"]] : [])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   <div class="fbar">${sel("period", PERIODS.map(p => [p[0], p[1]]), S.period)}${sel("taken", [["alle", "Alle trades"], ["genomen", "Genomen"], ["niet", "Niet genomen"]], S.takenFilter)}${sel("status", [["alle", "Alle"], ["actief", "Actief"], ["gesloten", "Gesloten"]], f)}</div>
-  <div class="card" style="padding:12px 16px"><div class="m3" style="margin:0"><div><span>Netto</span><b style="color:${ps.nMoney ? rColor(ps.netMoney) : "var(--mute)"}">${ps.nMoney ? fmtMoney(ps.netMoney) : "—"}</b></div><div><span>Win / verlies</span><b><span style="color:var(--buy)">${ps.wins}</span> / <span style="color:var(--sell)">${ps.losses}</span></b></div><div><span>Pips</span><b style="color:${rColor(ps.netPips)}">${ps.nPips ? fmtPips(ps.netPips).replace(" pips", "") : "—"}</b></div></div></div>
-  ${groups.length ? groups.map(g => { const dm = g.items.map(moneyOf).filter(v => v !== null).reduce((a, b) => a + b, 0), d = new Date(g.k + "T12:00:00");
-    return `<div class="dayhead"><span>${d.toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short", year: d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined })}</span><span style="color:${rColor(dm)}">${g.items.some(t => t.status === "closed") ? fmtMoney(dm) : ""}</span></div>
+  <div class="card" style="padding:12px 16px"><div class="m3" style="margin:0"><div><span>Netto</span><b style="color:${ps.nMoney ? rColor(ps.netMoney) : "var(--mute)"}">${ps.nMoney ? fmtMoney(ps.netMoney) : "—"}</b></div><div><span>Win / verlies</span><b><span style="color:var(--buy)">${ps.wins}</span> / <span style="color:var(--sell)">${ps.losses}</span></b></div><div><span>Pips</span><b style="color:${rColor(ps.netPips)}">${ps.nPips ? fmtPips(ps.netPips).replace(" pips", "") : "—"}</b></div></div>${notCounted && S.src === "live" ? `<div class="small muted" style="margin-top:8px">Alleen genomen trades tellen mee. ${notCounted} niet genomen ${notCounted === 1 ? "trade telt" : "trades tellen"} niet mee.</div>` : ""}</div>
+  ${groups.length ? groups.map(g => { const dm = g.items.filter(counts).map(moneyOf).filter(v => v !== null).reduce((a, b) => a + b, 0), d = new Date(g.k + "T12:00:00");
+    return `<div class="dayhead"><span>${d.toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short", year: d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined })}</span><span style="color:${rColor(dm)}">${g.items.some(t => t.status === "closed" && counts(t)) ? fmtMoney(dm) : ""}</span></div>
       <div class="card list" style="padding:2px 14px;margin-bottom:4px">${g.items.map(tradeRow).join("")}</div>`; }).join("") : `<div class="card empty">Geen trades in deze selectie.${S.src === "live" ? "<br>Nieuwe signalen verschijnen hier automatisch." : ""}</div>`}`;
 }
 function viewTrades() {
@@ -1737,6 +1754,7 @@ function viewTrade(id) {
   ${t.auto_closed ? `<div class="warn gold small" style="margin-bottom:12px"><b>Door de app gesloten op basis van de koers.</b> TradingView stuurde geen exit-signaal; de app zag dat de prijs ${t.result === "TP2" ? "TP2" : t.result === "NOT_FILLED" ? "de stop loss raakte vóór de entry" : "de stop loss"} ${t.result === "NOT_FILLED" ? "" : "raakte "}op ${dt(new Date(t.closed_at))}. Controleer in MT5 of je trade echt zo gesloten is.</div>` : ""}
   ${t.status === "pending" ? `<div class="warn gold small" style="margin-bottom:12px"><b>Nog niet actief.</b> De order staat op ${px(t.entry)}; de trade telt pas mee zodra de prijs daar komt. Raakt de prijs eerst de stop loss, dan vervalt de trade ("niet gevuld").</div>` : ""}
   ${liveCard(t)}
+  ${!closed && t.status !== "pending" && (isManual(t) || t.taken === true) ? `${posGroupLine(t)}<a class="btn block" href="#/eigen-trade/${encodeURIComponent("+" + t.trade_id)}" style="margin:0 0 12px">+ Bijkopen (zelfde trade opschalen)</a>` : ""}
 
   ${!closed && stratById(stratOf(t)).mode === "auto" ? `
   ${t.status === "tp1" ? `<div class="warn gold" style="margin-bottom:12px"><b>TP1 bevestigd.</b> De EA verplaatst de SL automatisch naar <b class="num">${px(t.sl_current)}</b>.</div>` : ""}
@@ -1775,10 +1793,9 @@ function viewTrade(id) {
   <div class="card">
     <h2 style="margin-bottom:10px">Levels</h2>
     <div class="grid2 levels">
-      ${copyLvl("Entry", px(t.entry), px(t.entry))}
-      ${copyLvl("RR tot TP2", t.rr ? "1 : " + nl(t.rr) : "—", "")}
-      ${copyLvl("TP1", px(t.tp1), px(t.tp1))}
-      ${copyLvl("TP2", px(t.tp2), px(t.tp2))}
+      ${copyLvl("Entry", px(n(t.fill_price) ?? t.entry), px(n(t.fill_price) ?? t.entry))}
+      ${copyLvl(isManual(t) ? "RR" : "RR tot TP2", t.rr ? "1 : " + nl(t.rr) : "—", "")}
+      ${isManual(t) ? copyLvl("Take profit", px(t.tp2), px(t.tp2)) : copyLvl("TP1", px(t.tp1), px(t.tp1)) + copyLvl("TP2", px(t.tp2), px(t.tp2))}
       ${copyLvl("SL (start)", px(t.sl_initial), px(t.sl_initial))}
       ${copyLvl("SL (nu)", px(slNow), px(slNow))}
     </div>
@@ -1793,28 +1810,47 @@ function viewTrade(id) {
     </div>
   </div>
 
-  ${t.bt ? `<div class="warn blue small">Backtest-trade: zo zou de scanner gehandeld hebben. Dit was geen echte trade, dus er is geen journaal.</div>` : `<div class="card">
-    <h2 style="margin-bottom:12px">Journaal</h2>
-    <form id="journalForm" data-id="${esc(t.trade_id)}" class="stack">
-      <div class="grid2">
-        <label class="f">Lots<input class="in num" inputmode="decimal" name="lots" value="${esc(t.lots ?? "")}" placeholder="${L.lots === null ? "" : L.lots.toFixed(2)}"></label>
-        <label class="f">Instapprijs (fill)<input class="in num" inputmode="decimal" name="fill_price" value="${esc(t.fill_price ?? "")}" placeholder="${px(t.entry)}"></label>
-      </div>
-      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Hoe ging het?
-        <div class="chips" id="emoChips">${emotions.map(e => `<button type="button" data-emo="${esc(e)}" class="${t.emotion === e ? "on" : ""}">${e}</button>`).join("")}</div></div>
-      ${S.accounts.length ? `<label class="f">Account<select class="in" name="account_id">${S.accounts.map(a => `<option value="${esc(a.id)}" ${(t.account_id || (accOf(t) || {}).id) === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>` : ""}
-      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Kwaliteit van de setup
+  ${t.bt ? `<div class="warn blue small">Backtest-trade: zo zou de scanner gehandeld hebben. Dit was geen echte trade, dus er is geen POV.</div>` : povCard(t, L)}`;
+}
+const POV_EXEC = ["Volgens plan", "Te vroeg ingestapt", "Te laat ingestapt", "Te vroeg gesloten", "Te lang vastgehouden", "SL/TP tussentijds aangepast", "Positie te groot", "Buiten mijn plan", "Gemist"];
+const POV_MIND = ["Gefocust", "Geduldig", "Zelfverzekerd", "Twijfel", "FOMO", "Revenge", "Overmoedig", "Vermoeid", "Afgeleid", "Gestrest"];
+const POV_CTX = ["A+ setup", "Golden Zone", "Break of structure", "Trend mee", "Tegen de trend", "Nieuws", "Lage liquiditeit", "Spread", "Opgeschaald"];
+function povCard(t, L) {
+  const lots = n(t.lots) ?? (t.taken === true ? L.lots : null), fill = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), tp = n(t.tp2);
+  const m = moneyOf(t), chips = (id, list, on, attr) => `<div class="chips" id="${id}">${list.map(e => `<button type="button" data-${attr}="${esc(e)}" class="${on(e) ? "on" : ""}">${e}</button>`).join("")}</div>`;
+  const tags = t.tags || [];
+  return `<div class="card">
+    <div class="row" style="margin-bottom:4px"><h2>Jouw POV</h2><span class="muted small">je eigen kijk op deze trade</span></div>
+    <div class="povsum">
+      <div><small>Richting</small><b style="color:${t.side === "SELL" ? "var(--sell)" : "var(--buy)"}">${t.side === "SELL" ? "Sell" : "Buy"}</b></div>
+      <div><small>Instap</small><b>${px(fill)}</b></div>
+      <div><small>Lots</small><b>${lots === null ? "—" : nl(lots, 2)}</b></div>
+      <div><small>Stop loss</small><b style="color:var(--sell)">${px(sl)}</b></div>
+      <div><small>${isManual(t) ? "Take profit" : "TP2"}</small><b style="color:var(--buy)">${px(tp)}</b></div>
+      <div><small>Resultaat</small><b style="color:${rColor(m ?? n(t.result_pts) ?? 0)}">${t.status === "closed" ? (m !== null && counts(t) ? fmtMoney(m) : resultTxt(t)) : "loopt"}</b></div>
+    </div>
+    <form id="journalForm" data-id="${esc(t.trade_id)}" class="stack" style="margin-top:14px">
+      <div class="f pf">Uitvoering<span>Hoe heb je de trade uitgevoerd?</span>${chips("emoChips", POV_EXEC, e => t.emotion === e, "emo")}</div>
+      <div class="f pf">Mindset<span>Hoe stond je erin? Meerdere mogelijk.</span>${chips("mindChips", POV_MIND, e => tags.includes(e), "tag")}</div>
+      <div class="f pf">Context<span>Wat speelde mee in de markt?</span>${chips("tagChips", POV_CTX, e => tags.includes(e), "tag")}</div>
+      <div class="f pf">Kwaliteit van de setup<span>1 = zwak, 5 = A+ volgens je regels</span>
         <div class="qchips" id="stars" style="margin:0">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-star="${i}" class="${(t.rating || 0) >= i ? "on" : ""}" aria-label="${i} ster${i > 1 ? "ren" : ""}">★</button>`).join("")}</div></div>
-      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Tags
-        <div class="chips" id="tagChips">${JTAGS.map(g => `<button type="button" data-tag="${esc(g)}" class="${(t.tags || []).includes(g) ? "on" : ""}">${g}</button>`).join("")}</div></div>
-      <label class="f">Notities<textarea class="in" name="notes" placeholder="Wat zag je op de chart, wat voelde je?">${esc(t.notes ?? "")}</textarea></label>
-      <label class="f">Les voor de volgende keer<textarea class="in" name="review" placeholder="Wat doe je de volgende keer hetzelfde of anders?">${esc(t.review ?? "")}</textarea></label>
-      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)">Screenshot
+      <label class="f">Analyse<textarea class="in" name="notes" placeholder="Waarom deze trade? Structuur, Golden Zone, bevestiging, wat zag je op de chart?">${esc(t.notes ?? "")}</textarea></label>
+      <label class="f">Key takeaway<textarea class="in" name="review" placeholder="Wat neem je mee naar je volgende trade?">${esc(t.review ?? "")}</textarea></label>
+      <div class="f pf">Screenshot
         <div id="shotBox">${t.screenshot_url ? `<img id="shotImg" alt="Screenshot van deze trade" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block;min-height:60px;background:var(--card2)" data-path="${esc(t.screenshot_url)}">` : ""}</div>
         <label class="btn block" style="cursor:pointer">${t.screenshot_url ? "Screenshot vervangen" : "Screenshot toevoegen"}<input type="file" id="shotUp" accept="image/*" hidden></label></div>
-      <button class="btn primary block" type="submit">Journaal opslaan</button>
+      <details class="fold"><summary>Uitvoering aanpassen (lots, instapprijs, account)</summary>
+        <div class="grid2" style="margin-top:10px">
+          <label class="f">Lots<input class="in num" inputmode="decimal" name="lots" value="${esc(lots === null ? "" : lots.toFixed(2))}"></label>
+          <label class="f">Instapprijs (fill)<input class="in num" inputmode="decimal" name="fill_price" value="${esc(fill === null ? "" : fill.toFixed(2))}"></label>
+        </div>
+        ${S.accounts.length ? `<label class="f" style="margin-top:10px">Account<select class="in" name="account_id">${S.accounts.map(a => `<option value="${esc(a.id)}" ${(t.account_id || (accOf(t) || {}).id) === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>` : ""}
+        <p class="small muted" style="margin:8px 0 0">Standaard staat hier de entry van het signaal en je advies-lots. Pas het alleen aan als je in MT5 anders bent ingestapt.</p>
+      </details>
+      <button class="btn primary block" type="submit">POV opslaan</button>
     </form>
-  </div>`}`;
+  </div>`;
 }
 
 function equitySvg(curve) {
@@ -2472,6 +2508,7 @@ function route() {
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   bind(page, arg); paintLive(false);
   const cb = $("#calBtn"); if (cb) cb.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openCalSheet(); });
+  $$("[data-scale]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); location.hash = "#/eigen-trade/" + encodeURIComponent("+" + b.dataset.scale); }));
   const ab = $("#alarmBtn"); if (ab) ab.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openAlarmSheet(); });
   clearInterval(window._newsT);
   if (page === "nieuws") {
@@ -2514,7 +2551,7 @@ function bind(page, arg) {
       if (sl !== null && (sl - entry) * d >= 0) { toast("De stop loss ligt aan de verkeerde kant voor een " + (d === 1 ? "Buy" : "Sell") + "."); return; }
       if (closedNow && exit === null && nn("profit") === null) { toast("Vul de slotprijs of het resultaat in."); return; }
       const row = { side, symbol: String(fd.get("symbol") || "XAUUSD").toUpperCase(), strategy: fd.get("strategy") || "eigen", account_id: fd.get("account_id") || null, lots, entry, fill_price: entry, sl_initial: sl, sl_current: sl, tp2: tp, tp1: null,
-        rr: sl !== null && tp !== null ? Math.round(100 * Math.abs(tp - entry) / Math.abs(entry - sl)) / 100 : null, opened_at: fromLocalDT(fd.get("opened_at")) || new Date().toISOString(), notes: fd.get("notes") || null, taken: true, source: "manual", is_mini: false, updated_at: new Date().toISOString() };
+        rr: sl !== null && tp !== null ? Math.round(100 * Math.abs(tp - entry) / Math.abs(entry - sl)) / 100 : null, opened_at: fromLocalDT(fd.get("opened_at")) || new Date().toISOString(), notes: fd.get("notes") || null, taken: true, source: "manual", parent_id: mf.dataset.parent || null, filled_at: fromLocalDT(fd.get("opened_at")) || new Date().toISOString(), is_mini: false, updated_at: new Date().toISOString() };
       if (closedNow) { const pts = exit !== null ? (exit - entry) * d : null, pr = nn("profit"); Object.assign(row, { status: "closed", exit_price: exit, closed_at: fromLocalDT(fd.get("closed_at")) || new Date().toISOString(), profit: pr, result_pts: pts,
           result_r: pts !== null && sl !== null ? Math.round(100 * pts / Math.abs(entry - sl)) / 100 : null, result: (pr ?? pts) > 0 ? "WIN" : (pr ?? pts) < 0 ? "LOSS" : "BE" }); }
       else Object.assign(row, { status: "open", exit_price: null, closed_at: null, profit: null, result: null, result_r: null, result_pts: null });
@@ -2639,14 +2676,14 @@ function bind(page, arg) {
     if (bt) bt.addEventListener("click", async () => {
       const p = num($("#nowPrice")?.value); const L = lotsFor(t, p ?? undefined);
       const patch = { taken: true, lots: n(t.lots) ?? (L.lots ?? null), fill_price: n(t.fill_price) ?? (p ?? n(t.entry)), ...(t.account_id || !activeAcc() ? {} : { account_id: activeAcc().id }) };
-      if (await saveTrade(t.trade_id, patch)) { toast("Geplaatst. Controleer lots en instapprijs in het journaal."); rerender(); }
+      if (await saveTrade(t.trade_id, patch)) { toast("Geplaatst. Vul je POV in bij deze trade."); rerender(); }
     });
     if (bs) bs.addEventListener("click", async () => { if (await saveTrade(t.trade_id, { taken: false, emotion: t.emotion || "Gemist" })) { toast("Gemarkeerd als overgeslagen"); rerender(); } });
     const jf = $("#journalForm");
     if (jf) {
       let emo = t.emotion || null;
       $$("[data-emo]", jf).forEach(b => b.addEventListener("click", () => { emo = emo === b.dataset.emo ? null : b.dataset.emo; $$("[data-emo]", jf).forEach(x => x.classList.toggle("on", x.dataset.emo === emo)); }));
-      let rating = t.rating || null, tags = [...(t.tags || [])];
+      let rating = t.rating || null, tags = [...(t.tags || [])].filter(g => POV_MIND.includes(g) || POV_CTX.includes(g) || JTAGS.includes(g));
       $$("[data-star]", jf).forEach(b => b.addEventListener("click", () => { const v = Number(b.dataset.star); rating = rating === v ? null : v; $$("[data-star]", jf).forEach(x => x.classList.toggle("on", rating !== null && Number(x.dataset.star) <= rating)); }));
       $$("[data-tag]", jf).forEach(b => b.addEventListener("click", () => { const g = b.dataset.tag; tags = tags.includes(g) ? tags.filter(x => x !== g) : [...tags, g]; b.classList.toggle("on", tags.includes(g)); }));
       const img = $("#shotImg"); if (img && !DEMO) sb.storage.from("journal").createSignedUrl(img.dataset.path, 3600).then(({ data }) => { if (data?.signedUrl) img.src = data.signedUrl; });
@@ -2661,8 +2698,8 @@ function bind(page, arg) {
       jf.addEventListener("submit", async (e) => {
         e.preventDefault(); const fd = new FormData(jf);
         const patch = { lots: num(fd.get("lots")), fill_price: num(fd.get("fill_price")), emotion: emo, notes: fd.get("notes") || null, review: fd.get("review") || null, rating, tags: tags.length ? tags : null, ...(fd.get("account_id") ? { account_id: fd.get("account_id") } : {}) };
-        if (patch.lots !== null || patch.fill_price !== null) patch.taken = true;
-        if (await saveTrade(jf.dataset.id, patch)) { toast("Journaal opgeslagen"); rerender(); }
+        if (t.taken !== true && (num(fd.get("lots")) !== (n(t.lots) ?? null))) patch.taken = true;
+        if (await saveTrade(jf.dataset.id, patch)) { toast("POV opgeslagen"); rerender(); }
       });
     }
   }
