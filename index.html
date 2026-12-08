@@ -593,7 +593,7 @@ function pushCard(compact) {
 function webhookWarning() {
   const last = S.wlog[0]; if (!last || last.status === 200) return "";
   if (Date.now() - new Date(last.received_at).getTime() > 7 * 864e5) return "";
-  return `<div class="warn red" style="margin-bottom:12px"><b>Laatste TradingView-alert is geweigerd</b> (${ago(new Date(last.received_at))}): ${esc(last.info || "")}. ${last.status === 403 ? "Controleer de webhook-URL in je TradingView-alerts: die moet eindigen op <b>?key=</b> plus je eigen code." : ""} <a href="#/meer">Details</a></div>`;
+  return `<div class="warn red" style="margin-bottom:12px"><b>Laatste TradingView-alert is geweigerd</b> (${ago(new Date(last.received_at))}): ${esc(last.info || "")}. ${last.status === 403 ? "Controleer de webhook-URL in je TradingView-alerts: die moet eindigen op <b>?key=</b> plus je eigen code." : ""} <a href="#/meer">Webhook-URL kopiëren</a></div>`;
 }
 // ---------- bibliotheek (ebooks, privé in Supabase Storage) ----------
 async function loadLibrary() {
@@ -1466,13 +1466,18 @@ function viewMeer() {
   ${pushCard(false)}
   <div class="card"><h2 style="margin-bottom:8px">Verbinding met TradingView</h2>
     ${S.wlog.length ? `<div class="stack small">${S.wlog.slice(0, 6).map(w => `<div class="row" style="align-items:flex-start"><span class="status" style="gap:8px;align-items:flex-start"><span class="live-dot ${w.status === 200 ? "on" : "off"}" style="${w.status === 200 ? "" : "background:var(--sell);opacity:1"};margin-top:5px"></span><span>${esc(w.info || "")}</span></span><span class="muted" style="white-space:nowrap">${ago(new Date(w.received_at))}</span></div>`).join("")}</div>` : `<div class="small muted">Nog geen alerts ontvangen sinds de nieuwe webhook. Zodra TradingView een alert stuurt, zie je hier of hij goed is aangekomen.</div>`}
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)">
+      <div class="small muted" style="line-height:1.5;margin-bottom:8px">Jouw webhook-URL. Plak deze in TradingView bij elke FLOWW-alert: Alert bewerken → <b>Notifications</b> → <b>Webhook URL</b>. Houd hem geheim.</div>
+      <div class="in num small" id="whUrl" style="min-height:0;padding:10px 12px;word-break:break-all;color:var(--mute)">${DEMO ? "In de demo niet beschikbaar" : S.whUrl ? esc(S.whUrl.replace(/key=.+$/, "key=••••••••")) : "Laden…"}</div>
+      <button class="btn primary block" id="whCopy" style="margin-top:8px" ${S.whUrl ? "" : "disabled"}>Kopieer webhook-URL</button>
+    </div>
   </div>
   <a class="btn block" href="#/bibliotheek" style="margin-bottom:12px">Bibliotheek (ebooks)</a>
   <div class="card"><h2 style="margin-bottom:6px">Pips bij goud</h2>
     <p class="small muted" style="margin:0 0 10px;line-height:1.5">Hoeveel prijsbeweging is 1 pip? Bij de meeste brokers is dat bij XAU/USD $0,10 (3760,00 → 3761,00 = 10 pips). Sommige brokers rekenen $0,01 of $1,00. Kijk wat jouw MetaTrader toont.</p>
     <div class="seg">${[[0.01, "$0,01"], [0.1, "$0,10 (meestal)"], [1, "$1,00"]].map(([v, l]) => `<button data-pip="${v}" class="${pipSize() === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
   <div class="card"><h2 style="margin-bottom:6px">Koersdata voor de grafiek</h2>
-    <p class="small muted" style="margin:0 0 10px">Gratis Twelve Data API key. Wordt alleen op dit toestel bewaard.</p>
+    <p class="small muted" style="margin:0 0 10px">Gratis Twelve Data API key. Wordt veilig in je eigen account bewaard, ook voor je andere toestellen.</p>
     <form id="tdSet" class="grid2" style="align-items:end"><label class="f">API key<input class="in" name="key" value="${esc(tdKey())}" placeholder="niet ingesteld" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" type="submit">Opslaan</button></form></div>
   <div class="card"><h2 style="margin-bottom:10px">Weergave</h2>
     <div class="seg">${[["auto", "Automatisch"], ["light", "Licht"], ["dark", "Donker"]].map(([k, l]) => `<button data-theme-set="${k}" class="${th === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
@@ -2029,6 +2034,11 @@ function bind(page, arg) {
   }
 
   if (page === "meer") {
+    const wc = $("#whCopy");
+    if (wc) wc.addEventListener("click", () => { if (S.whUrl) copyText(S.whUrl, wc); });
+    if (!DEMO && !S.whUrl && !S.whLoading) { S.whLoading = true; sb.functions.invoke("floww-webhook-info", { body: {} }).then(({ data, error }) => { S.whLoading = false; const el = $("#whUrl"), b = $("#whCopy");
+      if (error || !data?.url) { if (el) el.textContent = "Kon de URL niet ophalen: " + (data?.info || error?.message || "onbekend"); return; }
+      S.whUrl = data.url; if (el) el.textContent = data.url.replace(/key=.+$/, "key=••••••••"); if (b) b.disabled = false; }); }
     $("#setForm").addEventListener("submit", async (e) => {
       e.preventDefault(); const fd = new FormData(e.target), patch = {};
       for (const [k, v] of fd.entries()) patch[k] = k === "account_ccy" ? v : num(v);
