@@ -242,6 +242,7 @@ body.onhome .pxtop{display:none}
 .posgrp{margin-top:10px;padding:9px 11px;border-radius:12px;background:var(--accbg);font-size:12.5px;color:var(--ink2)}
 .scaleup{min-height:34px;padding:0 12px;font-size:13px;margin-left:auto}
 .hamb{display:inline-flex;flex-direction:column;gap:3.5px;margin-right:2px}.hamb i{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink2)}#menuBtn{cursor:pointer}
+.srctag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--tc);background:color-mix(in srgb,var(--tc) 16%,transparent);border:1px solid color-mix(in srgb,var(--tc) 30%,transparent);white-space:nowrap}
 .swapline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:12px;font-size:14px}.swapline b{margin-left:auto;font-variant-numeric:tabular-nums}.swapline small{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.45}.swapline a{color:var(--acc)}
 .nalert{margin:10px 0 4px;display:flex;flex-direction:column;gap:6px}.nalert>small{font-size:11px;color:var(--mute);font-weight:700}.nalert .qchips{margin:0}.nalert button:disabled{opacity:.35}.nal-cal{display:flex;gap:8px;flex-wrap:wrap}.nal-cal .btn{min-height:36px;padding:0 12px;font-size:13px}.nbell{font-size:12px}
 .naauto{padding:12px 14px}
@@ -498,7 +499,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.9.1";
+const APP_VERSION = "7.9.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1885,9 +1886,11 @@ function posGroupLine(t) {
   let lots = 0, w = 0, m = 0; g.forEach(x => { const l = n(x.lots) || 0, e = n(x.fill_price) ?? n(x.entry); lots += l; w += l * e; if (PX.p !== null) m += (PX.p - e) * dir(x) * l * cs / toUsd; });
   return `<div class="posgrp"><b>Positie: ${g.length} entries</b> · gem. ${px(lots ? w / lots : n(t.entry))} · ${nl(lots, 2)} lot${PX.p !== null && lots ? ` · samen <b style="color:${rColor(m)}">${fmtMoney(m)}</b>` : ""}</div>`;
 }
+const symOf = (t) => { const x = String(t.symbol || "XAUUSD").toUpperCase().split(":").pop().replace(/[^A-Z]/g, "").replace(/(XAUUSD).*$/, "$1").replace(/^(GOLD|XAUUSDT)$/, "XAUUSD"); return x.length === 6 ? x.slice(0, 3) + "/" + x.slice(3) : x; };
+const srcTag = (t) => { const st = stratById(stratOf(t)), man = isManual(t) || stratOf(t) === "eigen"; return `<span class="srctag" style="--tc:${esc(man ? "#94A3B8" : st.color)}">${esc(man ? "Eigen trade" : st.name)}</span>`; };
 function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
-      <div class="row"><div class="status">${sideBadge(t)}<b>${esc(stratById(stratOf(t)).name)}</b></div>${statusBadge(t)}</div>
+      <div class="row"><div class="status">${sideBadge(t)}<b>${esc(symOf(t))}</b>${srcTag(t)}</div>${statusBadge(t)}</div>
       <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
       <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
