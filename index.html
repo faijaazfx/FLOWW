@@ -361,7 +361,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "6.0";
+const APP_VERSION = "6.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -688,7 +688,7 @@ function statusCard() {
   const last = S.wlog[0];
   const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : last.status === 200 ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
   const pm = { on: ["ok", "Meldingen staan aan", "Je krijgt een melding bij elk signaal, TP1 en exit."], off: ["bad", "Meldingen staan uit", "Zet ze aan om niets te missen."], denied: ["bad", "Meldingen geblokkeerd", "Zet ze aan in iPhone-instellingen → Meldingen → FLOWW."], homescreen: ["bad", "Meldingen werken nog niet", "Open FLOWW via het icoon op je beginscherm."], unsupported: ["bad", "Meldingen niet beschikbaar", "Deze browser ondersteunt geen pushmeldingen."], demo: ["wait", "Meldingen", "In de demo staan meldingen uit."] }[DEMO ? "demo" : S.push] || ["wait", "Meldingen", "Status wordt gecontroleerd…"];
-  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
+  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : FAST.live ? ["ok", "Live koers: elke seconde", tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Goudstream (vul je Twelve Data-sleutel in voor exacte spotprijs)."] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
   const ic = (k) => k === "ok" ? `<span class="sti ok">✓</span>` : k === "bad" ? `<span class="sti bad">!</span>` : `<span class="sti">•</span>`;
   const row = ([k, t, sub], extra = "") => `<div class="strow">${ic(k)}<div class="grow"><b>${t}</b><div class="small muted" style="line-height:1.45;margin-top:1px">${sub}</div>${extra}</div></div>`;
   const allOk = [tv[0], pm[0], kd[0]].every(k => k === "ok");
@@ -907,19 +907,51 @@ function wsStart() {
       clearTimeout(to);
       if (m.status === "ok" && (m.success || []).length) { LIVE.mode = "ws"; LIVE.okAt = Date.now(); clearTimeout(LIVE.poll); clearInterval(LIVE.hb); LIVE.hb = setInterval(() => { try { ws.send(JSON.stringify({ action: "heartbeat" })); } catch {} }, 10000); chartInfo(); }
       else { try { ws.close(); } catch {} fail(); }
-    } else if (m.event === "price") applyTick(Number(m.price), m.timestamp ? m.timestamp * 1000 : Date.now());
+    } else if (m.event === "price") { fastCalib(Number(m.price)); if (!FAST.live) applyTick(Number(m.price), m.timestamp ? m.timestamp * 1000 : Date.now()); }
   };
   ws.onerror = () => { clearTimeout(to); try { ws.close(); } catch {} fail(); };
   ws.onclose = () => { clearTimeout(to); if (LIVE.ws !== ws) return; LIVE.ws = null; clearInterval(LIVE.hb);
     if (LIVE.mode === "ws") { LIVE.mode = "reconnect"; setTimeout(() => { if (!document.hidden && LIVE.mode === "reconnect") wsStart(); }, 3000); } else fail(); };
   return true;
 }
-function pollEvery() { const used = creditsToday(); return used > 700 ? 180000 : onChartPage() ? (used > 450 ? 45000 : 20000) : 90000; }
+// ---- snelle stream: Binance XAUUSDT (goud-perpetual, indexprijs elke seconde), gekalibreerd op Twelve Data ----
+const FAST = { ws: null, live: false, raw: null, rawAt: 0, off: 0, cal: false, lastPaint: 0, retry: null, watchdog: null, fails: 0 };
+function fastCalib(td) {               // td = XAU/USD van Twelve Data; afwijking stream ↔ spot bijhouden
+  if (!isFinite(td) || FAST.raw === null || Date.now() - FAST.rawAt > 4000) return;
+  const o = td - FAST.raw; if (Math.abs(o) > td * 0.006) return;   // onrealistisch verschil: negeren
+  FAST.off = FAST.cal ? FAST.off * 0.6 + o * 0.4 : o; FAST.cal = true;
+}
+function fastStart() {
+  if (DEMO || !("WebSocket" in window) || FAST.ws) return;
+  clearTimeout(FAST.retry);
+  let ws; try { ws = new WebSocket("wss://fstream.binance.com/ws/xauusdt@markPrice@1s"); } catch { return; }
+  FAST.ws = ws;
+  const stop = (again) => { if (FAST.ws !== ws) return; FAST.ws = null; FAST.live = false; clearTimeout(FAST.watchdog); try { ws.close(); } catch {}
+    chartInfo(); if (LIVE.mode === "poll") schedulePoll(0);
+    if (again && !document.hidden) { FAST.fails++; FAST.retry = setTimeout(fastStart, Math.min(60000, 4000 * FAST.fails)); } };
+  const arm = () => { clearTimeout(FAST.watchdog); FAST.watchdog = setTimeout(() => stop(true), 15000); };
+  arm();
+  ws.onmessage = (e) => {
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    const v = Number(m.i) || Number(m.p); if (!isFinite(v) || v <= 0) return;
+    arm(); FAST.raw = v; FAST.rawAt = Date.now(); FAST.fails = 0;
+    if (!marketOpen(new Date())) { if (FAST.live) { FAST.live = false; chartInfo(); } return; }   // goudmarkt dicht: geen ticks
+    if (PX.p !== null && !FAST.cal && tdKey() && Math.abs(v - PX.p) > PX.p * 0.006) return;      // wacht op kalibratie
+    if (!FAST.live) { FAST.live = true; chartInfo(); paintStatusRows(); }
+    const p = Math.round((v + (FAST.cal ? FAST.off : 0)) * 100) / 100;
+    if (Date.now() - FAST.lastPaint < 900 || p === PX.p) return;
+    FAST.lastPaint = Date.now(); applyTick(p, Number(m.E) || Date.now());
+  };
+  ws.onerror = () => stop(true);
+  ws.onclose = () => stop(true);
+}
+function paintStatusRows() { try { const el = $("#statusCard"); if (el && typeof statusCard === "function") el.outerHTML = statusCard(); } catch {} }
+function pollEvery() { const used = creditsToday(); if (FAST.live) return used > 700 ? 300000 : onChartPage() ? 60000 : 120000; return used > 700 ? 180000 : onChartPage() ? (used > 450 ? 45000 : 20000) : 90000; }
 function schedulePoll(delay) { clearTimeout(LIVE.poll); LIVE.poll = setTimeout(async () => { if (LIVE.mode !== "poll") return; if (!document.hidden) await pollOnce(); schedulePoll(); }, delay ?? pollEvery()); }
 async function pollOnce() {
   if (!tdKey()) return;
   if (onChartPage() || PX.prevClose) {
-    try { const r = await fetch(`https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`); credit(); const j = await r.json(); const v = Number(j.price); if (isFinite(v)) applyTick(v); } catch {}
+    try { const r = await fetch(`https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`); credit(); const j = await r.json(); const v = Number(j.price); if (isFinite(v)) { fastCalib(v); if (!FAST.live) applyTick(v); } } catch {}
   } else if (await fetchPrice()) applyTick(PX.p);
 }
 function tickDemo() { const d = DEMO_CANDLES["30"], last = d[d.length - 1]; PX.prevClose = PX.prevClose || d[d.length - 48][4]; const base = PX.p ?? last[4]; const p = Math.round((base + (Math.random() - 0.5) * 1.4 + (last[4] - base) * 0.05) * 100) / 100; applyTick(p, last[0] * 1000 + 60000); }
@@ -930,7 +962,7 @@ async function fetchPrice() {
     const r = await fetch(`https://api.twelvedata.com/quote?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`), j = await r.json();
     const v = Number(j.close); if (!isFinite(v) || j.status === "error") return false;
     credit(); PX.prevClose = isFinite(Number(j.previous_close)) ? Number(j.previous_close) : PX.prevClose; PX.quoteAt = Date.now();
-    PX.prev = PX.p; PX.p = v; PX.chg = isFinite(Number(j.percent_change)) ? Number(j.percent_change) : null; PX.at = Date.now(); return true;
+    fastCalib(v); PX.prev = PX.p; PX.p = v; PX.chg = isFinite(Number(j.percent_change)) ? Number(j.percent_change) : null; PX.at = Date.now(); return true;
   } catch { return false; }
 }
 function floatOf(t, p = PX.p) {
@@ -958,6 +990,7 @@ function paintLive(flash) {
 function startPrice() {
   clearInterval(PX.timer); clearTimeout(LIVE.poll);
   if (DEMO) { LIVE.mode = "demo"; tickDemo(); PX.timer = setInterval(() => { if (!document.hidden) tickDemo(); }, 2500); return; }
+  fastStart();
   if (!tdKey()) { LIVE.mode = "off"; return; }
   fetchPrice().then(ok => { if (ok) applyTick(PX.p); });
   if (!wsStart()) { LIVE.mode = "poll"; schedulePoll(); }
@@ -967,7 +1000,7 @@ function startPrice() {
     if (Date.now() - (PX.quoteAt || 0) > 30 * 6e4) fetchPrice().then(ok => { if (ok) applyTick(PX.p); });
   }, 30000);
 }
-function resumeLive() { if (DEMO || !tdKey()) return; if ((LIVE.mode === "ws" || LIVE.mode === "reconnect") && !LIVE.ws) wsStart(); else if (LIVE.mode === "poll") schedulePoll(0); }
+function resumeLive() { if (DEMO) return; if (!FAST.ws) { FAST.fails = 0; fastStart(); } if (!tdKey()) return; if ((LIVE.mode === "ws" || LIVE.mode === "reconnect") && !LIVE.ws) wsStart(); else if (LIVE.mode === "poll") schedulePoll(0); }
 function liveCard(t) {
   if (t.status === "closed" || t.bt) return "";
   const e = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), tp = n(t.tp2);
@@ -2011,7 +2044,7 @@ function drawChart() {
 function chartInfo() {
   const el = $("#chartInfo"), c = CH.cache[CH.tf]; if (!el || !c || !c.data.length) return;
   const last = c.data[c.data.length - 1];
-  const mode = DEMO ? ["on", "Demo · beweegt live"] : LIVE.mode === "ws" ? ["on", "Realtime"] : LIVE.mode === "poll" ? ["on", `Ververst elke ${Math.round(pollEvery() / 1000)} sec`] : LIVE.mode === "connecting" || LIVE.mode === "reconnect" ? ["off", "Verbinden…"] : ["off", "Geen live koers"];
+  const mode = DEMO ? ["on", "Demo · beweegt live"] : FAST.live ? ["on", "Realtime · elke seconde"] : LIVE.mode === "ws" ? ["on", "Realtime"] : LIVE.mode === "poll" ? ["on", `Ververst elke ${Math.round(pollEvery() / 1000)} sec`] : LIVE.mode === "connecting" || LIVE.mode === "reconnect" ? ["off", "Verbinden…"] : ["off", "Geen live koers"];
   el.innerHTML = `<div style="display:flex;align-items:center;gap:6px;justify-content:flex-end"><span class="live-dot ${mode[0]} ${mode[0] === "on" ? "pulse" : ""}"></span>${mode[1]}</div><div id="chartCd" style="margin-top:3px"></div>`;
   chartCountdown();
 }
