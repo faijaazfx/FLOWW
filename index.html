@@ -499,7 +499,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.9.3";
+const APP_VERSION = "7.9.4";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1773,6 +1773,7 @@ async function loadAll() {
   ]);
   if (tr.error) { toast("Fout bij laden: " + tr.error.message); return false; }
   S.trades = tr.data || []; S.settings = st.data || { ...DEFAULT_SETTINGS };
+  if (st.data && st.data.lang !== LANG) { S.settings.lang = LANG; sb.from("floww_settings").update({ lang: LANG }).eq("id", 1).then(() => {}); }   // taal van de pushmeldingen gelijk houden met de app
   S.strategies = sg.error ? DEFAULT_STRATS.map(s => ({ ...s })) : (sg.data?.length ? sg.data : DEFAULT_STRATS.map(s => ({ ...s })));
   S.stratTableMissing = !!sg.error;
   if (!sg.error) {
