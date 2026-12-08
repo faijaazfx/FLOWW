@@ -5,3 +5,5 @@ d_*.png
 e_*.png
 f_*.png
 g_*.png
+[a-z]_*.png
+*.svg
