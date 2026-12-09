@@ -246,7 +246,7 @@ body.onhome .pxtop{display:none}
 .dzw{position:relative;padding-right:44px!important}.dz{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:.75}.dz:active{transform:scale(.9)}
 .avatar{border-radius:50%;object-fit:cover;flex:none;display:inline-grid;place-items:center;border:2px solid color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 10%,transparent)}.avatar.ini{background:linear-gradient(135deg,#5B5BF0,#22D3EE);color:#fff;font-weight:800;letter-spacing:.02em}
 @media (max-width:420px){body:not(.onhome) header.top .brand .bt{display:none}}
-#gear.avbtn{padding:0;width:40px;height:40px;display:grid;place-items:center;background:none;border:0}
+#gear.avbtn{padding:0;width:40px;height:40px;display:grid;place-items:center;background:none;border:0}body.onhome #gear.avbtn{display:none!important}
 .hello{display:flex;align-items:center;gap:12px}.hello a{display:flex}.gname{color:var(--acc)}
 .dr-prof{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:2px 0 10px;border-radius:14px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px solid var(--line);text-decoration:none;color:inherit}.dr-prof span{display:flex;flex-direction:column;flex:1;min-width:0}.dr-prof b{font-size:15px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dr-prof small{font-size:12px;color:var(--mute)}.dr-prof i{font-style:normal;color:var(--mute);font-size:20px}
 .profcard{display:flex;gap:16px;align-items:center}.pc-av{position:relative;cursor:pointer;flex:none}.pc-cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:13px}.pc-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}.pc-b{display:flex;gap:8px;flex-wrap:wrap}.pc-b .btn{min-height:38px}
@@ -507,7 +507,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.9.7";
+const APP_VERSION = "7.9.8";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
