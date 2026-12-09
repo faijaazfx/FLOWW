@@ -500,7 +500,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.9.5";
+const APP_VERSION = "7.9.6";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -840,7 +840,10 @@ function icsFor(e) {
     "SUMMARY:" + esc2("📰 " + m.name + " (goud)"), "DESCRIPTION:" + esc2(desc), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc2(m.name), "TRIGGER:-PT15M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
 }
 function gcalUrl(e) { const d = new Date(e.at), z = (x) => x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), m = newsMeta(e.title); return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("📰 " + m.name + " (goud)") + "&dates=" + z(d) + "/" + z(new Date(d.getTime() + 30 * 6e4)) + "&details=" + encodeURIComponent(m.what + " Geen nieuwe trades van 45 min ervoor tot 1,5 uur erna."); }
+const ICS_URL = (q) => SUPABASE_URL + "/functions/v1/floww-ics?" + q;
 async function addToCalendar(e) {
+  // iPhone: een echte link met text/calendar opent direct "Zet in agenda" (een bestand delen doet dat niet vanuit een beginscherm-app)
+  if (e.id && !DEMO) { const w = window.open(ICS_URL("id=" + encodeURIComponent(e.id)), "_blank"); if (w) return; location.href = ICS_URL("id=" + encodeURIComponent(e.id)); return; }
   const ics = icsFor(e), name = "FLOWW-" + newsMeta(e.title).name.replace(/[^A-Za-z0-9]+/g, "-").slice(0, 40) + ".ics";
   try { const f = new File([ics], name, { type: "text/calendar" }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: newsMeta(e.title).name }); return; } } catch (err) { if (err && err.name === "AbortError") return; }
   const a = document.createElement("a"); a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -879,7 +882,8 @@ function viewNews() {
   ${banner}
   <div class="card naauto"><div class="row"><b>Meldingen voor al het grote nieuws</b><span class="muted small">automatisch</span></div>
     <div class="qchips" style="margin:8px 0 2px">${NA_OFFS.map(([o, l]) => `<button type="button" data-naauto="${o}" class="${(S.settings?.news_auto || []).includes(o) ? "on" : ""}">${l}${o ? " vooraf" : ""}</button>`).join("")}</div>
-    <div class="small muted">Geldt voor elk groot bericht (rood). Per bericht kun je het ook los aanzetten: tik op het bericht.${pushOn() || DEMO ? "" : " <b>Zet eerst meldingen aan bij Instellingen.</b>"}</div></div>
+    <div class="small muted">Geldt voor elk groot bericht (rood). Per bericht kun je het ook los aanzetten: tik op het bericht.${pushOn() || DEMO ? "" : " <b>Zet eerst meldingen aan bij Instellingen.</b>"}</div>
+    <a class="btn block" style="margin-top:10px" href="${ICS_URL("feed=1").replace(/^https:/, "webcal:")}">📅 Al het grote nieuws in je agenda (automatisch bijgewerkt)</a></div>
   <div class="qchips" style="margin:4px 0 6px"><button type="button" data-nall="0" class="${S.newsAll ? "" : "on"}">Alleen groot nieuws</button><button type="button" data-nall="1" class="${S.newsAll ? "on" : ""}">Ook middelgroot</button><button type="button" id="newsRefresh">Vernieuwen</button></div>
   ${dayBlocks || `<div class="card muted">${S.news ? "Geen berichten in deze selectie." : "Nieuws laden…"}</div>`}
   <p class="muted small" style="margin:14px 2px">Bron: ForexFactory-kalender (verwacht en vorige waarde). De uitslag zelf zit niet in de gratis feed: tik op "bekijk" voor het officiële cijfer. De goudreactie berekent de app zelf uit de koersdata.${S.newsAt ? " Bijgewerkt " + new Date(S.newsAt).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) + "." : ""}</p>`;
@@ -1083,7 +1087,8 @@ async function testPush() {
 }
 function statusCard() {
   const last = S.wlog[0];
-  const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : last.status === 200 ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
+  const tvOk = last && (last.status === 200 || /^geen geldige JSON/.test(last.info || ""));
+  const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : tvOk ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
   const pm = { on: ["ok", "Meldingen staan aan", "Je krijgt een melding bij elk signaal, TP1 en exit."], off: ["bad", "Meldingen staan uit", "Zet ze aan om niets te missen."], denied: ["bad", "Meldingen geblokkeerd", "Zet ze aan in iPhone-instellingen → Meldingen → FLOWW."], homescreen: ["bad", "Meldingen werken nog niet", "Open FLOWW via het icoon op je beginscherm."], unsupported: ["bad", "Meldingen niet beschikbaar", "Deze browser ondersteunt geen pushmeldingen."], demo: ["wait", "Meldingen", "In de demo staan meldingen uit."] }[DEMO ? "demo" : S.push] || ["wait", "Meldingen", "Status wordt gecontroleerd…"];
   const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : FAST.live && MCAL ? ["ok", "Live koers: elke seconde", "Gelijkgezet met je MT5-prijs."] : FAST.live ? ["ok", "Live koers: elke seconde", tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Goudstream (vul je Twelve Data-sleutel in voor exacte spotprijs)."] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
   const ic = (k) => k === "ok" ? `<span class="sti ok">✓</span>` : k === "bad" ? `<span class="sti bad">!</span>` : `<span class="sti">•</span>`;
@@ -3193,6 +3198,15 @@ $("#refresh").addEventListener("click", () => refresh(true));
 // ---- zijmenu ----
 function drawer(open) { const d = $("#drawer"); d.classList.toggle("hide", !open); requestAnimationFrame(() => d.classList.toggle("open", open)); d.setAttribute("aria-hidden", open ? "false" : "true"); if (open) { const h = (location.hash || "#/home").split("/")[1]; $$(".dr-nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + h)); } }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (b && b.dataset.lang !== LANG) { haptic(); setLang(b.dataset.lang); } });
+// ---- automatisch bijwerken: nieuwe versie online? dan herladen (iOS houdt een beginscherm-app anders lang op de oude versie) ----
+let updChecked = 0;
+async function checkUpdate(force) {
+  if (DEMO || (!force && Date.now() - updChecked < 5 * 6e4)) return; updChecked = Date.now();
+  try { const r = await fetch("./index.html?v=" + Date.now(), { cache: "no-store" }); const t = await r.text(); const m = t.match(/const APP_VERSION = "([0-9.]+)"/);
+    if (m && m[1] !== APP_VERSION) { toast(`Nieuwe versie ${m[1]} wordt geladen…`); setTimeout(() => location.reload(), 900); } } catch { /* offline */ }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
+setTimeout(() => checkUpdate(true), 4000); setInterval(() => checkUpdate(), 15 * 6e4);
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-dismiss]"); if (!b) return;
   ev.preventDefault(); ev.stopPropagation(); dismissKey(b.dataset.dismiss); haptic();
