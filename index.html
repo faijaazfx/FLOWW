@@ -582,7 +582,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.5.1";
+const APP_VERSION = "8.5.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2274,7 +2274,7 @@ async function requestMaeLocal(list) {   // backtest-trades: laten berekenen, re
   const todo = list.filter(t => t.status === "closed" && t.result !== "NOT_FILLED" && !maeOf(t) && !maeReq.has(t.trade_id)).slice(0, 8); if (!todo.length || DEMO) return false;
   todo.forEach(t => maeReq.add(t.trade_id));
   const body = { trades: todo.map(t => ({ id: t.trade_id, side: String(t.side || "").toUpperCase(), fill: n(t.fill_price) ?? n(t.entry), start: Date.parse(t.filled_at || t.opened_at), end: Date.parse(t.closed_at), exit: n(t.exit_price) })) };
-  try { const { data } = await sb.functions.invoke("floww-mae", { body }); if (data?.res) { Object.assign(MAEC, data.res); try { localStorage.setItem("floww-maec", JSON.stringify(MAEC)); } catch {} return Object.keys(data.res).length > 0; } } catch { todo.forEach(t => maeReq.delete(t.trade_id)); }
+  try { const { data } = await sb.functions.invoke("floww-mae", { region: MAE_REGION, body }); if (data?.res) { Object.assign(MAEC, data.res); try { localStorage.setItem("floww-maec", JSON.stringify(MAEC)); } catch {} return Object.keys(data.res).length > 0; } } catch { todo.forEach(t => maeReq.delete(t.trade_id)); }
   return false;
 }
 function maeCard(t) {
@@ -2296,7 +2296,7 @@ function maeCard(t) {
 let maeAsked = false;
 async function ensureMAE() {
   if (DEMO || maeAsked) return; const need = S.trades.some(t => !t.bt && t.status === "closed" && t.mae == null && t.result !== "NOT_FILLED"); if (!need) return;
-  maeAsked = true; try { const { data } = await sb.functions.invoke("floww-mae", { body: {} }); if (data?.done) { await loadAll(); rerender(); } } catch { /* later opnieuw */ }
+  maeAsked = true; try { const { data } = await sb.functions.invoke("floww-mae", { region: MAE_REGION, body: {} }); if (data?.done) { await loadAll(); rerender(); } } catch { /* later opnieuw */ }
 }
 
 // ============ GOLDEN ZONE VAN EEN TRADE ============
@@ -2329,11 +2329,13 @@ function demoBars(t) {   // demo: geloofwaardige koersen rond de trade (vast zaa
   path.forEach((c, i) => { const o = i ? path[i - 1] : c, w = rk * (.08 + r() * .2); bars.push([st - pre * step + i * step, o, Math.max(o, c) + w * r(), Math.min(o, c) - w * r(), c]); });
   return { bars, step };
 }
+// Koersen ophalen via de Supabase-server in Ierland: vanaf de server in Frankfurt weigert Binance soms (gezien op 9 dec 2026).
+const MAE_REGION = "eu-west-1";
 async function loadReplay(t) {
   if (RPC[t.trade_id]) return RPC[t.trade_id];
   if (DEMO) return (RPC[t.trade_id] = demoBars(t));
   const fill = n(t.fill_price) ?? n(t.entry), start = Date.parse(t.opened_at), end = Date.parse(t.closed_at || 0) || Date.now();
-  const { data, error } = await sb.functions.invoke("floww-mae", { body: { replay: { start, end, fill, pxOff: n(t.px_off) } } });
+  const { data, error } = await sb.functions.invoke("floww-mae", { region: MAE_REGION, body: { replay: { start, end, fill, pxOff: n(t.px_off) } } });
   if (error || !data?.ok || !data.bars?.length) throw new Error(data?.error || "geen koersen beschikbaar");
   return (RPC[t.trade_id] = { bars: data.bars, step: data.step, interval: data.interval });
 }
