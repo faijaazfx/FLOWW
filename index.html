@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "8.7"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "8.8"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -408,7 +408,7 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .accchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;margin:-4px 0 12px;min-height:36px}
 .meter{height:8px;border-radius:99px;background:var(--line2);overflow:hidden;margin:7px 0 5px}.meter span{display:block;height:100%;border-radius:99px}
 .prow{padding:10px 0;border-top:1px solid var(--line2)}.prow:first-of-type{border-top:0;padding-top:2px}.prow .row span{font-size:14px;color:var(--ink2);display:inline-flex;align-items:center;gap:4px}
-body.ro [data-owner],body.ro #manForm button[type=submit],body.ro a[href^="#/eigen-trade"],body.ro [data-scale],body.ro [data-mt5],body.ro #stratRisk{display:none!important}
+body:not(.admin) [data-admin],body.ro [data-owner],body.ro #manForm button[type=submit],body.ro a[href^="#/eigen-trade"],body.ro [data-scale],body.ro [data-mt5],body.ro #stratRisk{display:none!important}
 .linkbtn{background:none;border:0;color:var(--acc);font-weight:600;font-size:13px;padding:10px 0 0;cursor:pointer;min-height:36px}
 
 .hb > *{position:relative;z-index:1}
@@ -585,7 +585,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.7";
+const APP_VERSION = "8.8";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -791,7 +791,7 @@ async function loadNews(force) {
 }
 // ============ COMPOUNDPLAN ============
 let CP = null; try { CP = JSON.parse(localStorage.getItem("floww-cp") || "null"); } catch {}
-function cpSave() { try { localStorage.setItem("floww-cp", JSON.stringify(CP)); } catch {} if (!DEMO && S.user) { try { sb.from("floww_settings").update({ compound: CP }).eq("id", 1).then(() => {}); } catch {} } }
+function cpSave() { try { localStorage.setItem("floww-cp", JSON.stringify(CP)); } catch {} if (!DEMO && S.user && !S.ro) { try { sb.from("floww_settings").update({ compound: CP }).eq("user_id", S.user.id).then(() => {}); } catch {} } }
 function cpDefaults() { const a = activeAcc(), st = ST(), eq = n(a?.size) || n(st.account_equity) || 10000; return { start: eq, goal: Math.round(eq * 2), risk: n(st.risk_main_pct) || 1, tp: 200, sl: 100, res: [] }; }
 function cpRows(c) {
   const st = ST(), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, cs = n(st.contract_size) || 100, step = n(st.lot_step) || 0.01, pip = pipSize();
@@ -866,7 +866,7 @@ if (LANG === "en") {
   if (document.body) { trNode(document.body); mo.observe(document.body, { childList: true, subtree: true, characterData: true }); }
   const oc = window.confirm.bind(window); window.confirm = (m) => oc(trStr(m));
 }
-function setLang(l) { try { localStorage.setItem("floww-lang", l); } catch {} if (!DEMO && S.user) { try { sb.from("floww_settings").update({ lang: l }).eq("id", 1).then(() => location.reload()); return; } catch {} } location.reload(); }
+function setLang(l) { try { localStorage.setItem("floww-lang", l); } catch {} if (!DEMO && S.user && !S.ro) { try { sb.from("floww_settings").update({ lang: l }).eq("user_id", S.user.id).then(() => location.reload()); return; } catch {} } location.reload(); }
 const langSwitch = () => `<div class="seg langsw">${[["nl", "Nederlands"], ["en", "English"]].map(([k, l]) => `<button type="button" data-lang="${k}" class="${LANG === k ? "on" : ""}" style="flex:1">${l}</button>`).join("")}</div>`;
 // ============ VALUTA-STERKTE ============
 const FLAGS = { USD: "🇺🇸", EUR: "🇪🇺", GBP: "🇬🇧", JPY: "🇯🇵", AUD: "🇦🇺", NZD: "🇳🇿", CAD: "🇨🇦", CHF: "🇨🇭" };
@@ -971,14 +971,14 @@ async function naToggle(e, o) {
   const id = evId(e) + "|" + o, on = naHas(e, o);
   if (!on && new Date(e.at).getTime() - o * 6e4 < Date.now()) { toast("Dat moment is al voorbij."); return false; }
   if (on) { S.newsAlerts = S.newsAlerts.filter(a => a.id !== id); if (!DEMO) await sb.from("floww_news_alerts").delete().eq("id", id); }
-  else { const row = { id, event_id: evId(e), title: newsMeta(e.title).name, at: new Date(e.at).toISOString(), offset_min: o }; S.newsAlerts = [...(S.newsAlerts || []), row]; if (!DEMO) { const { error } = await sb.from("floww_news_alerts").upsert(row, { onConflict: "id" }); if (error) { toast("Opslaan mislukt: " + error.message); return false; } } if (!pushOn()) toast("Zet meldingen aan (Instellingen) om deze herinnering te krijgen."); }
+  else { const row = { id, event_id: evId(e), title: newsMeta(e.title).name, at: new Date(e.at).toISOString(), offset_min: o }; S.newsAlerts = [...(S.newsAlerts || []), row]; if (!DEMO) { const { error } = await sb.from("floww_news_alerts").upsert(row, { onConflict: "user_id,id" }); if (error) { toast("Opslaan mislukt: " + error.message); return false; } } if (!pushOn()) toast("Zet meldingen aan (Instellingen) om deze herinnering te krijgen."); }
   haptic(); return true;
 }
 async function naAuto(o) {
   const cur = Array.isArray(S.settings?.news_auto) ? S.settings.news_auto.slice() : [], on = cur.includes(o), next = on ? cur.filter(x => x !== o) : [...cur, o].sort((a, b) => b - a);
   if (!(await saveSettings({ news_auto: next }))) return;
   if (!on) { const rows = (S.news || []).filter(e => e.impact === "High" && new Date(e.at).getTime() - o * 6e4 > Date.now() && !naHas(e, o)).map(e => ({ id: evId(e) + "|" + o, event_id: evId(e), title: newsMeta(e.title).name, at: new Date(e.at).toISOString(), offset_min: o }));
-    if (rows.length) { S.newsAlerts = [...(S.newsAlerts || []), ...rows]; if (!DEMO) await sb.from("floww_news_alerts").upsert(rows, { onConflict: "id", ignoreDuplicates: true }); }
+    if (rows.length) { S.newsAlerts = [...(S.newsAlerts || []), ...rows]; if (!DEMO) await sb.from("floww_news_alerts").upsert(rows, { onConflict: "user_id,id", ignoreDuplicates: true }); }
     toast(rows.length ? `${rows.length} herinnering${rows.length === 1 ? "" : "en"} gepland` : "Aan voor groot nieuws"); }
   else { const ids = (S.newsAlerts || []).filter(a => a.offset_min === o && !a.sent_at).map(a => a.id); S.newsAlerts = (S.newsAlerts || []).filter(a => !ids.includes(a.id)); if (!DEMO && ids.length) await sb.from("floww_news_alerts").delete().in("id", ids); toast("Uit"); }
   haptic(); rerender();
@@ -1237,7 +1237,7 @@ async function enablePush() {
   try {
     const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToU8(VAPID_PUBLIC) });
     const j = sub.toJSON();
-    const { error } = await sb.from("floww_push_subs").upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_agent: navigator.userAgent.slice(0, 200) });
+    const { error } = await sb.from("floww_push_subs").upsert({ user_id: S.user.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_agent: navigator.userAgent.slice(0, 200) });
     if (error) throw error;
     S.push = "on"; toast("Meldingen staan aan"); rerender();
   } catch (e) { toast("Aanzetten mislukt: " + (e.message || e)); }
@@ -1253,9 +1253,10 @@ async function testPush() {
   toast(data?.sent ? "Testmelding verstuurd" : "Geen melding verstuurd: " + (data?.info || (data?.statuses || []).join(", ")));
 }
 function statusCard() {
-  const last = S.wlog[0];
+  const last = S.wlog[0], adm = DEMO || S.admin;
   const tvOk = last && (last.status === 200 || /^geen geldige JSON/.test(last.info || ""));
   const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : tvOk ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
+  if (!adm) tv.splice(0, 3, "ok", "Signalen van de FLOWW-scanners", "De beheerder koppelt TradingView. Je krijgt elk signaal als je scanner op Kopiëren of Automatisch staat (Scanners).");
   const pm = { on: ["ok", "Meldingen staan aan", "Je krijgt een melding bij elk signaal, TP1 en exit."], off: ["bad", "Meldingen staan uit", "Zet ze aan om niets te missen."], denied: ["bad", "Meldingen geblokkeerd", "Zet ze aan in iPhone-instellingen → Meldingen → FLOWW."], homescreen: ["bad", "Meldingen werken nog niet", "Open FLOWW via het icoon op je beginscherm."], unsupported: ["bad", "Meldingen niet beschikbaar", "Deze browser ondersteunt geen pushmeldingen."], demo: ["wait", "Meldingen", "In de demo staan meldingen uit."] }[DEMO ? "demo" : S.push] || ["wait", "Meldingen", "Status wordt gecontroleerd…"];
   const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : FAST.live && MCAL ? ["ok", "Live koers: elke seconde", "Gelijkgezet met je MT5-prijs."] : FAST.live ? ["ok", "Live koers: elke seconde", tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Goudstream (vul je Twelve Data-sleutel in voor exacte spotprijs)."] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
   const ic = (k) => k === "ok" ? `<span class="sti ok">✓</span>` : k === "bad" ? `<span class="sti bad">!</span>` : `<span class="sti">•</span>`;
@@ -1263,9 +1264,9 @@ function statusCard() {
   const allOk = [tv[0], pm[0], kd[0]].every(k => k === "ok");
   return `<div class="card"><div class="row" style="margin-bottom:6px"><h2>Status</h2><span class="badge ${allOk ? "b-buy" : "b-tp1"}">${allOk ? "Alles werkt" : "Actie nodig"}</span></div>
     ${row(pm, S.push === "off" ? `<button class="btn primary" data-push="on" style="min-height:38px;margin-top:8px">Aanzetten</button>` : S.push === "on" ? `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-push="test" style="min-height:36px;font-size:13px">Testmelding</button><button class="btn" data-push="off" style="min-height:36px;font-size:13px">Uitzetten</button></div>` : "")}
-    ${row(tv, `<button class="btn" id="whPing" style="min-height:36px;font-size:13px;margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>`)}
+    ${row(tv, !adm ? "" : `<button class="btn" id="whPing" style="min-height:36px;font-size:13px;margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>`)}
     ${row(kd)}
-    <details class="fold" data-owner style="margin-top:6px"><summary>Webhook-URL voor TradingView</summary>
+    <details class="fold" data-admin style="margin-top:6px"><summary>Webhook-URL voor TradingView</summary>
       <div style="padding-top:6px">
       <div class="small muted" style="line-height:1.5;margin-bottom:8px">Jouw webhook-URL. Plak deze in TradingView bij elke FLOWW-alert: Alert bewerken → <b>Notifications</b> → <b>Webhook URL</b>. Houd hem geheim.</div>
       <div class="in num small" id="whUrl" style="min-height:0;padding:10px 12px;word-break:break-all;color:var(--mute)">${DEMO ? "In de demo niet beschikbaar" : S.whUrl ? esc(S.whUrl.replace(/key=.+$/, "key=••••••••")) : "Laden…"}</div>
@@ -1719,7 +1720,7 @@ const tdAdj = (p) => isFinite(p) && MCAL ? p + (MCAL.src === "td" ? MCAL.off : F
 function setMcal(off, src = "fast") {
   MCAL = off === null ? null : { off, at: Date.now(), src };
   try { if (MCAL) localStorage.setItem("floww-mcal", JSON.stringify(MCAL)); else localStorage.removeItem("floww-mcal"); } catch {}
-  if (!DEMO && S.user) { try { sb.from("floww_settings").update({ px_off: MCAL ? Math.round(MCAL.off * 100) / 100 : null, px_off_at: MCAL ? new Date().toISOString() : null }).eq("id", 1).then(() => {}); } catch {} }
+  if (!DEMO && S.user && !S.ro) { try { sb.from("floww_settings").update({ px_off: MCAL ? Math.round(MCAL.off * 100) / 100 : null, px_off_at: MCAL ? new Date().toISOString() : null }).eq("user_id", S.user.id).then(() => {}); } catch {} }
   if (FAST.live && FAST.raw !== null) applyTick(Math.round((FAST.raw + effOff()) * 100) / 100); else if (PX.tdRaw) applyTick(Math.round(tdAdj(PX.tdRaw) * 100) / 100);
 }
 function openCalSheet() {
@@ -1746,7 +1747,7 @@ function fastCalib(td) {               // td = XAU/USD van Twelve Data; afwijkin
   if (!isFinite(td) || FAST.raw === null || Date.now() - FAST.rawAt > 4000) return;
   const o = td - FAST.raw; if (Math.abs(o) > td * 0.006) return;   // onrealistisch verschil: negeren
   FAST.off = FAST.cal ? FAST.off * 0.6 + o * 0.4 : o; FAST.cal = true;
-  if (!MCAL && !DEMO && S.user && Date.now() - (FAST.savedAt || 0) > 6e5) { FAST.savedAt = Date.now(); try { sb.from("floww_settings").update({ px_off: Math.round(FAST.off * 100) / 100, px_off_at: new Date().toISOString() }).eq("id", 1).then(() => {}); } catch {} }
+  if (!MCAL && !DEMO && S.user && !S.ro && Date.now() - (FAST.savedAt || 0) > 6e5) { FAST.savedAt = Date.now(); try { sb.from("floww_settings").update({ px_off: Math.round(FAST.off * 100) / 100, px_off_at: new Date().toISOString() }).eq("user_id", S.user.id).then(() => {}); } catch {} }
 }
 function fastStart() {
   if (DEMO || !("WebSocket" in window) || FAST.ws) return;
@@ -2070,20 +2071,25 @@ async function loadAll() {
   sb.from("floww_price_alerts").select("*").order("created_at", { ascending: false }).limit(50).then(({ data }) => { if (data) { S.alerts = data; if ($("#alarmList")) $("#alarmList").innerHTML = alarmList(); } });
   const [tr, st, sg, od] = await Promise.all([
     sb.from("floww_trades").select("*").order("opened_at", { ascending: false, nullsFirst: false }).limit(1000),
-    sb.from("floww_settings").select("*").eq("id", 1).maybeSingle(),
+    sb.from("floww_settings").select("*").eq("user_id", S.dataUid || S.user.id).maybeSingle(),
     sb.from("floww_strategies").select("*").order("sort").order("created_at"),
     sb.from("floww_orders").select("*").order("created_at", { ascending: false }).limit(300),
   ]);
   if (tr.error) { toast("Fout bij laden: " + tr.error.message); return false; }
   S.trades = tr.data || []; S.settings = st.data || { ...DEFAULT_SETTINGS }; prefPull();
-  if (st.data && st.data.lang !== LANG) { S.settings.lang = LANG; sb.from("floww_settings").update({ lang: LANG }).eq("id", 1).then(() => {}); }   // taal van de pushmeldingen gelijk houden met de app
+  if (!st.data && !st.error && !S.ro) { const { id: _i, ...def } = DEFAULT_SETTINGS; sb.from("floww_settings").insert({ ...def, lang: LANG }).then(() => {}); }   // nieuwe gebruiker: eigen instellingen aanmaken
+  if (st.data && st.data.lang !== LANG && !S.ro) { S.settings.lang = LANG; sb.from("floww_settings").update({ lang: LANG }).eq("user_id", S.user.id).then(() => {}); }   // taal van de pushmeldingen gelijk houden met de app
   S.strategies = sg.error ? DEFAULT_STRATS.map(s => ({ ...s })) : (sg.data?.length ? sg.data : DEFAULT_STRATS.map(s => ({ ...s })));
   S.stratTableMissing = !!sg.error;
   if (!sg.error) {
     const have = new Set((sg.data || []).map(x => x.id)), missing = DEFAULT_STRATS.filter(d => !have.has(d.id));
-    if (missing.length) { const ins = await sb.from("floww_strategies").insert(missing.map(d => ({ ...d }))); if (!ins.error) S.strategies = [...(sg.data || []), ...missing.map(d => ({ ...d }))]; }
-    for (const d of DEFAULT_STRATS) { const x = S.strategies.find(y => y.id === d.id); if (x && x.color === "#5B4BDB" && d.color !== "#5B4BDB") { x.color = d.color; x.name = d.name; x.description = d.description; x.sort = d.sort; sb.from("floww_strategies").update({ color: d.color, name: d.name, description: d.description, sort: d.sort }).eq("id", d.id).then(() => {}); } }
+    if (missing.length && S.admin) { const ins = await sb.from("floww_strategies").insert(missing.map(d => ({ ...d }))); if (!ins.error) S.strategies = [...(sg.data || []), ...missing.map(d => ({ ...d }))]; }
+    for (const d of DEFAULT_STRATS) { const x = S.strategies.find(y => y.id === d.id); if (S.admin && x && x.color === "#5B4BDB" && d.color !== "#5B4BDB") { x.color = d.color; x.name = d.name; x.description = d.description; x.sort = d.sort; sb.from("floww_strategies").update({ color: d.color, name: d.name, description: d.description, sort: d.sort }).eq("id", d.id).then(() => {}); } }
     S.strategies.sort((a, b) => (a.sort ?? 100) - (b.sort ?? 100));
+    if (!S.admin) {   // gebruiker/lezer: eigen stand en risico per scanner (zonder keuze: Kopiëren, of Uit als de beheerder hem uit heeft)
+      const us = await sb.from("floww_user_strategies").select("*");
+      for (const x of S.strategies) { const p = (us.data || []).find(u => u.strategy_id === x.id); x.owner_mode = x.mode; x.mode = p ? p.mode : (x.mode === "off" ? "off" : "manual"); x.risk_pct = p ? p.risk_pct : null; }
+    }
   }
   S.orders = od.error ? [] : (od.data || []);
   const ac = await sb.from("floww_accounts").select("*").order("sort").order("created_at");
@@ -2094,6 +2100,12 @@ async function loadAll() {
 }
 async function saveStrategy(id, patch) {
   const s = S.strategies.find(x => x.id === id);
+  if (!DEMO && !S.admin) {   // eigen stand/risico van deze gebruiker
+    if (Object.keys(patch).some(k => k !== "mode" && k !== "risk_pct")) { toast("Alleen de beheerder kan scanners aanpassen."); return false; }
+    const row = { strategy_id: id, mode: patch.mode ?? s?.mode ?? "manual", risk_pct: "risk_pct" in patch ? patch.risk_pct : (s?.risk_pct ?? null), updated_at: new Date().toISOString() };
+    const { error } = await sb.from("floww_user_strategies").upsert(row, { onConflict: "user_id,strategy_id" }); if (error) { toast("Opslaan mislukt: " + error.message); return false; }
+    if (s) Object.assign(s, patch); return true;
+  }
   if (!DEMO) { const { error } = await sb.from("floww_strategies").update(patch).eq("id", id); if (error) { toast("Opslaan mislukt: " + error.message); return false; } }
   if (s) Object.assign(s, patch); return true;
 }
@@ -2135,9 +2147,39 @@ function profileCard() {
     <div class="pc-b"><button type="button" class="btn primary" id="profSave">Opslaan</button>${S.settings?.avatar ? '<button type="button" class="btn" id="avDel">Foto weghalen</button>' : ""}</div></div></div>`;
 }
 async function saveSettings(patch) {
-  if (!DEMO) { const { error } = await sb.from("floww_settings").update(patch).eq("id", 1); if (error) { toast("Opslaan mislukt: " + error.message); return false; } }
+  if (!DEMO) { const { error } = await sb.from("floww_settings").update(patch).eq("user_id", S.user.id); if (error) { toast("Opslaan mislukt: " + error.message); return false; } }
   Object.assign(S.settings, patch); return true;
 }
+
+// ---- SL / TP van een lopende trade aanpassen (eigen trade en de kopieën op je andere accounts) ----
+const raw2 = (v) => n(v) === null ? "" : (Math.round(n(v) * 100) / 100).toFixed(2);
+function slGroup(t) { const root = t.copy_of || t.trade_id; return S.trades.filter(x => x.status !== "closed" && (x.trade_id === root || x.copy_of === root)); }
+function slEditCard(t) {
+  if (t.bt || t.status === "closed" || (DEMO ? false : S.ro)) return "";
+  const man = isManual(t), grp = slGroup(t).filter(x => x.trade_id !== t.trade_id && (x.taken === true || x.copy_of)), auto = !man && stratById(stratOf(t)).mode === "auto";
+  return `<div class="card" data-owner><h2 style="margin-bottom:4px">Stop loss of take profit aanpassen</h2>
+    <p class="small muted" style="margin:0 0 10px;line-height:1.5">Heb je je stop loss of take profit in MetaTrader verplaatst? Zet hem hier ook goed. Dan rekenen de bewaking, meldingen, het risico en het weekendbericht met de juiste prijs.</p>
+    <form id="slEdit" data-id="${esc(t.trade_id)}" class="stack">
+      <div class="grid2"><label class="f">Stop loss<input class="in num" name="sl" inputmode="decimal" value="${raw2(n(t.sl_current) ?? n(t.sl_initial))}" autocomplete="off"></label><label class="f">${man ? "Take profit" : "TP2"}<input class="in num" name="tp" inputmode="decimal" value="${raw2(t.tp2)}" placeholder="geen" autocomplete="off"></label></div>
+      ${grp.length ? `<label class="row small" style="gap:8px;justify-content:flex-start"><input type="checkbox" name="all" checked> Ook op mijn ${grp.length === 1 ? "andere account" : grp.length + " andere accounts"} (${esc(grp.map(x => accOf(x)?.name).filter(Boolean).join(" + ") || "kopie")})</label>` : ""}
+      <button class="btn primary block" type="submit">Opslaan</button></form>
+    <p class="small muted" style="margin:8px 0 0;line-height:1.45">${auto ? "Let op: de EA past je order in MT5 niet aan op basis van deze wijziging. " : ""}${man ? "" : "Komt er daarna een TP1- of SL-signaal van TradingView, dan zet de app de stop loss weer op de waarde uit dat signaal."}</p></div>`;
+}
+document.addEventListener("submit", async (ev) => {
+  const f = ev.target; if (!f || f.id !== "slEdit") return; ev.preventDefault();
+  const t = S.trades.find(x => x.trade_id === f.dataset.id); if (!t) return;
+  const pnum = (v) => { const x = String(v || "").trim().replace(/\s/g, "").replace(",", "."); return x === "" ? null : (isFinite(+x) ? +x : NaN); };
+  const sl = pnum(f.elements.sl.value), tp = pnum(f.elements.tp.value), d = t.side === "SELL" ? -1 : 1;
+  if (sl === null || Number.isNaN(sl) || sl <= 0) { toast("Vul een geldige stop loss in."); return; }
+  if (Number.isNaN(tp) || (tp !== null && tp <= 0)) { toast("Vul een geldige take profit in, of laat hem leeg."); return; }
+  if (tp !== null && (tp - sl) * d <= 0) { toast(d === 1 ? "Bij een BUY moet de take profit boven de stop loss liggen." : "Bij een SELL moet de take profit onder de stop loss liggen."); return; }
+  if (PX.p !== null && t.status !== "pending" && (PX.p - sl) * d <= 0 && !confirm(`De stop loss ligt ${d === 1 ? "boven" : "onder"} de huidige prijs (${px(PX.p)}). De app ziet de trade dan direct als gesloten. Toch opslaan?`)) return;
+  const patch = { sl_current: sl, tp2: tp }; if (n(t.sl_initial) === null) patch.sl_initial = sl;
+  const ids = [t.trade_id, ...(f.elements.all?.checked ? slGroup(t).filter(x => x.trade_id !== t.trade_id && (x.taken === true || x.copy_of)).map(x => x.trade_id) : [])];
+  const b = f.querySelector("button"); b.disabled = true; let ok = true;
+  for (const id of ids) { const x = S.trades.find(y => y.trade_id === id); const p = { ...patch }; if (x && n(x.sl_initial) !== null) delete p.sl_initial; ok = (await saveTrade(id, p)) && ok; }
+  b.disabled = false; if (ok) { haptic(); toast(ids.length > 1 ? `Opgeslagen op ${ids.length} accounts` : "Stop loss en take profit opgeslagen"); rerender(); }
+});
 
 // ============ BOUWSTENEN ============
 function statusBadge(t) {
@@ -2802,6 +2844,7 @@ function viewTrade(id) {
       ${copyLvl("SL (nu)", px(slNow), px(slNow))}
     </div>
   </div>
+  ${slEditCard(t)}
 
   <div class="card">
     <h2 style="margin-bottom:10px">Verloop</h2>
@@ -3562,13 +3605,13 @@ function prefPull() {
 function prefPush() {
   if (DEMO || !S.user || S.ro || PREF_LAST === null) return; const cur = JSON.stringify(prefSnap()); if (cur === PREF_LAST) return;
   PREF_LAST = cur; const at = Date.now(); try { localStorage.setItem("floww-prefs-at", String(at)); } catch {}
-  const prefs = { at, v: JSON.parse(cur) }; if (S.settings) S.settings.prefs = prefs; sb.from("floww_settings").update({ prefs }).eq("id", 1).then(() => {});
+  const prefs = { at, v: JSON.parse(cur) }; if (S.settings) S.settings.prefs = prefs; sb.from("floww_settings").update({ prefs }).eq("user_id", S.user.id).then(() => {});
 }
 setInterval(prefPush, 4000);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { prefPush(); return; }
   if (DEMO || !S.user || PREF_LAST === null) return;
-  sb.from("floww_settings").select("prefs").eq("id", 1).maybeSingle().then(({ data }) => { if (!data?.prefs) return; S.settings.prefs = data.prefs; const before = PREF_LAST; prefPull(); if (PREF_LAST !== before) rerender(); });
+  sb.from("floww_settings").select("prefs").eq("user_id", S.user.id).maybeSingle().then(({ data }) => { if (!data?.prefs) return; S.settings.prefs = data.prefs; const before = PREF_LAST; prefPull(); if (PREF_LAST !== before) rerender(); });
 });
 
 // ============ DOELEN, STREAKS EN BADGES ============
@@ -4023,7 +4066,7 @@ function bind(page, arg) {
     const wk = $("#whCheck"); if (wk) wk.addEventListener("input", () => { const v = wk.value.trim(), o = $("#whCheckOut"); if (!v || !S.whUrl) { o.textContent = ""; return; }
       const ok = v === S.whUrl, keyIn = (v.split("key=")[1] || ""), keyOk = (S.whUrl.split("key=")[1] || "");
       o.innerHTML = ok ? `<b style="color:var(--buy)">✓ Klopt precies.</b> Deze URL werkt.` : !v.includes("/FLOWW-webhook-") ? `<b style="color:var(--sell)">Klopt niet:</b> het adres moet eindigen op <b>/FLOWW-webhook-?key=…</b> (let op het streepje na webhook).` : keyIn !== keyOk ? `<b style="color:var(--sell)">De code na key= klopt niet</b> (${keyIn.length} tekens, moet ${keyOk.length} zijn). Gebruik de knop Kopieer webhook-URL.` : `<b style="color:var(--gold)">Bijna:</b> de code klopt, maar er staat iets extra's in de URL (spatie of teken). Kopieer hem opnieuw.`; });
-    if (!DEMO && !S.whUrl && !S.whLoading) { S.whLoading = true; sb.functions.invoke("floww-webhook-info", { body: {} }).then(({ data, error }) => { S.whLoading = false; const el = $("#whUrl"), b = $("#whCopy");
+    if (!DEMO && S.admin && !S.whUrl && !S.whLoading) { S.whLoading = true; sb.functions.invoke("floww-webhook-info", { body: {} }).then(({ data, error }) => { S.whLoading = false; const el = $("#whUrl"), b = $("#whCopy");
       if (error || !data?.url) { if (el) el.textContent = "Kon de URL niet ophalen: " + (data?.info || error?.message || "onbekend"); return; }
       S.whUrl = data.url; if (el) el.textContent = data.url.replace(/key=.+$/, "key=••••••••"); if (b) b.disabled = false; const pb = $("#whPing"); if (pb) pb.disabled = false; }); }
     $("#setForm").addEventListener("submit", async (e) => {
@@ -4056,16 +4099,21 @@ function guardWrites() {
     for (const m of ["insert", "update", "upsert", "delete"]) { const f = q[m]; if (typeof f !== "function") continue; q[m] = (...a) => S.ro ? roBlocked() : f.apply(q, a); }
     return q; };
 }
+// rollen: beheerder (alles), gebruiker (eigen omgeving, geen beheer), lezer (kijkt alleen mee met de beheerder)
 async function loadRole() {
-  S.role = "beheerder"; S.ro = false; S.noMember = false;
+  S.role = "beheerder"; S.ro = false; S.admin = true; S.noMember = false; S.dataUid = S.user?.id || null;
   if (!DEMO && S.user) {
     const { data, error } = await sb.from("floww_members").select("role,name").eq("user_id", S.user.id).maybeSingle();
-    if (!error) { if (!data) { S.noMember = true; S.ro = true; } else { S.role = data.role; S.ro = data.role !== "beheerder"; S.memberName = data.name; } }
+    if (!error) {
+      if (!data) { S.noMember = true; S.ro = true; S.admin = false; }
+      else { S.role = data.role; S.ro = data.role === "lezer"; S.admin = data.role === "beheerder"; S.memberName = data.name;
+        if (S.ro) { const { data: v } = await sb.rpc("floww_view_uid"); if (v) S.dataUid = v; } }
+    }
   }
-  document.body.classList.toggle("ro", !!S.ro);
+  document.body.classList.toggle("ro", !!S.ro); document.body.classList.toggle("admin", !!S.admin);
   const c = $("#conn"); if (c && S.ro) { c.textContent = "Alleen lezen"; c.className = "pill"; }
 }
-function roCard() { return `<div class="warn gold small" style="margin-bottom:12px;line-height:1.5"><b>Alleen lezen.</b> Je ziet alle trades, scanners en statistieken, maar je kunt niets wijzigen. Vraag de beheerder als er iets aangepast moet worden.</div>`; }
+function roCard() { return `<div class="warn gold small" style="margin-bottom:12px;line-height:1.5"><b>Alleen lezen.</b> Je kijkt mee met de beheerder: je ziet alle trades, scanners en statistieken, maar je kunt niets wijzigen. Wil je zelf trades bijhouden, vraag de beheerder dan om een eigen omgeving.</div>`; }
 function viewNoMember() {
   return `<div class="login-hero">${srLogo(110)}<h1 class="gradtext">FLOWW</h1></div>
   <div class="card"><h2>Account nog niet gekoppeld</h2><p class="small muted" style="line-height:1.55;margin:6px 0 12px">Je bent ingelogd als <b>${esc(S.user?.email || "")}</b>, maar dit account heeft nog geen toegang tot FLOWW. De beheerder kan je uitnodigen via Instellingen → Gebruikers.</p>
@@ -4158,16 +4206,18 @@ async function membersCall(body) {
   return { ok: false, info };
 }
 async function loadMembers() { S.membersBusy = true; const r = await membersCall({ action: "list" }); S.membersBusy = false; S.members = r.ok ? r.members : []; S.membersErr = r.ok ? null : r.info; }
+const ROLE_TXT = { beheerder: "Beheerder", gebruiker: "Gebruiker (eigen omgeving)", lezer: "Meekijker (alleen lezen)" };
 function membersCard() {
-  if (DEMO || S.ro) return "";
+  if (DEMO || !S.admin) return "";
   if (!S.members && !S.membersBusy) loadMembers().then(() => { if ((location.hash || "").startsWith("#/meer")) rerender(); });
   const list = S.members || [];
-  return `<div class="card" id="memCard"><div class="row"><div><h2>Gebruikers</h2><div class="small muted" style="margin-top:2px;line-height:1.45">Nodig iemand uit. Een <b>gebruiker</b> ziet alles maar kan niets wijzigen. Alleen jij als <b>beheerder</b> kunt instellingen en trades aanpassen.</div></div></div>
+  return `<div class="card" id="memCard"><div class="row"><div><h2>Gebruikers</h2><div class="small muted" style="margin-top:2px;line-height:1.45">Nodig iemand uit. Een <b>gebruiker</b> krijgt een eigen omgeving: eigen accounts, trades, journaal, alarmen en meldingen, en kiest per scanner Kopiëren, Automatisch of Uit. Een <b>meekijker</b> ziet jouw gegevens maar kan niets wijzigen. Webhook, scanners en gebruikers beheer jij als <b>beheerder</b>.</div></div></div>
     ${S.membersErr ? `<div class="warn red small" style="margin-top:10px">${esc(S.membersErr)}</div>` : ""}
-    <div style="margin-top:10px">${!S.members ? `<div class="small muted">Laden…</div>` : list.map(m => `<div class="strow"><span class="sti ${m.role === "beheerder" ? "ok" : ""}">${m.role === "beheerder" ? "★" : "•"}</span><div class="grow"><b>${esc(m.name || m.email || "—")}</b>${m.me ? ` <span class="small muted">(jij)</span>` : ""}<div class="small muted">${esc(m.email || "")} · ${m.role === "beheerder" ? "Beheerder" : "Gebruiker (alleen lezen)"}${m.invited ? " · uitnodiging verstuurd" : ""}</div>
-      ${m.me ? "" : `<div style="display:flex;gap:8px;margin-top:6px"><button class="btn" data-memrole="${esc(m.user_id)}" data-to="${m.role === "beheerder" ? "gebruiker" : "beheerder"}" style="min-height:34px;font-size:13px">${m.role === "beheerder" ? "Maak gebruiker" : "Maak beheerder"}</button><button class="btn" data-memdel="${esc(m.user_id)}" style="min-height:34px;font-size:13px;color:var(--sell)">Verwijderen</button></div>`}</div></div>`).join("")}</div>
+    <div style="margin-top:10px">${!S.members ? `<div class="small muted">Laden…</div>` : list.map(m => `<div class="strow"><span class="sti ${m.role === "beheerder" ? "ok" : ""}">${m.role === "beheerder" ? "★" : "•"}</span><div class="grow"><b>${esc(m.name || m.email || "—")}</b>${m.me ? ` <span class="small muted">(jij)</span>` : ""}<div class="small muted">${esc(m.email || "")} · ${ROLE_TXT[m.role] || m.role}${m.invited ? " · uitnodiging verstuurd" : ""}</div>
+      ${m.me ? "" : `<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><select class="in" data-memrole="${esc(m.user_id)}" aria-label="Rol" style="min-height:34px;font-size:13px;width:auto;padding:4px 8px">${["gebruiker", "lezer", "beheerder"].map(r => `<option value="${r}" ${m.role === r ? "selected" : ""}>${ROLE_TXT[r]}</option>`).join("")}</select><button class="btn" data-memdel="${esc(m.user_id)}" style="min-height:34px;font-size:13px;color:var(--sell)">Verwijderen</button></div>`}</div></div>`).join("")}</div>
     <form id="memInvite" class="stack" style="margin-top:12px"><div class="grid2"><label class="f">E-mail<input class="in" type="email" name="email" autocapitalize="off" autocomplete="off" required></label><label class="f">Naam (optioneel)<input class="in" name="name" autocomplete="off"></label></div>
-      <button class="btn primary block" type="submit">Uitnodigen als gebruiker</button></form>
+      <label class="f">Soort toegang<select class="in" name="role"><option value="gebruiker">Gebruiker: eigen omgeving</option><option value="lezer">Meekijker: alleen lezen</option></select></label>
+      <button class="btn primary block" type="submit">Uitnodigen</button></form>
     <p class="small muted" style="margin:8px 0 0;line-height:1.45">Diegene krijgt een mail met een link, kiest een wachtwoord en kan dan inloggen. Zelf aanmelden blijft uit.</p></div>`;
 }
 // ---- foutmeldingen van de telefoon ----
@@ -4183,7 +4233,7 @@ addEventListener("error", (e) => reportErr(e.message, e.error && e.error.stack))
 addEventListener("unhandledrejection", (e) => { const r = e.reason; reportErr(r && r.message ? r.message : r, r && r.stack); });
 async function loadErrors() { const { data } = await sb.from("floww_client_errors").select("*").order("at", { ascending: false }).limit(15); S.cerrs = data || []; }
 function errorsCard() {
-  if (DEMO || S.ro) return "";
+  if (DEMO || !S.admin) return "";
   if (!S.cerrs && !S.cerrsBusy) { S.cerrsBusy = true; loadErrors().then(() => { S.cerrsBusy = false; if ((location.hash || "").startsWith("#/meer")) rerender(); }); }
   const l = S.cerrs || [];
   return `<div class="card"><div class="row"><div><h2>Foutmeldingen</h2><div class="small muted" style="margin-top:2px">Fouten die de app op een telefoon tegenkwam. Zo kunnen ze snel opgelost worden.</div></div><span class="badge ${l.length ? "b-tp1" : "b-buy"}">${S.cerrs ? l.length : "…"}</span></div>
@@ -4226,7 +4276,7 @@ function liveCard(id) {
       ${row("Gem. R per trade", B ? fmtR(B.avgR) : "—", L.avgR === null ? "—" : fmtR(L.avgR))}
       ${row("Profit factor", B ? "≈ " + nl(B.pf) : "—", pfTxt(L.pf))}
     </tbody></table>
-    <div data-owner><button class="linkbtn small" data-livereset="${esc(id)}" type="button">Instellingen gewijzigd? Live opnieuw starten vanaf vandaag</button></div></div>`;
+    <div data-admin><button class="linkbtn small" data-livereset="${esc(id)}" type="button">Instellingen gewijzigd? Live opnieuw starten vanaf vandaag</button></div></div>`;
 }
 // ---- back-up en export: Excel (ook voor Apple Numbers), CSV, volledige back-up ----
 let XLSX_P = null;
@@ -4279,9 +4329,9 @@ function bindSecurity() {
   $("#mfaOff")?.addEventListener("click", async () => { if (!confirm("2FA uitzetten? Dan is je wachtwoord weer genoeg om in te loggen.")) return;
     const { error } = await sb.auth.mfa.unenroll({ factorId: S.mfa.factorId }); if (error) { toast("Uitzetten mislukt: " + error.message); return; } await refreshMfa(); toast("2FA staat uit"); rerender(); });
   $("#memInvite")?.addEventListener("submit", async (e) => { e.preventDefault(); const f = e.target, b = f.querySelector("button"); b.disabled = true;
-    const r = await membersCall({ action: "invite", email: f.elements.email.value, name: f.elements.name.value }); b.disabled = false;
+    const r = await membersCall({ action: "invite", email: f.elements.email.value, name: f.elements.name.value, role: f.elements.role.value }); b.disabled = false;
     if (!r.ok) { toast("Uitnodigen mislukt: " + r.info); return; } toast("Uitnodiging verstuurd"); S.members = null; rerender(); });
-  $$("[data-memrole]").forEach(b => b.addEventListener("click", async () => { const r = await membersCall({ action: "role", user_id: b.dataset.memrole, role: b.dataset.to }); toast(r.ok ? "Rol aangepast" : "Mislukt: " + r.info); S.members = null; rerender(); }));
+  $$("[data-memrole]").forEach(b => b.addEventListener("change", async () => { if (b.value === "beheerder" && !confirm("Deze persoon beheerder maken? Diegene kan dan alles, ook gebruikers en de webhook beheren.")) { b.value = (S.members || []).find(m => m.user_id === b.dataset.memrole)?.role || "gebruiker"; return; } const r = await membersCall({ action: "role", user_id: b.dataset.memrole, role: b.value }); toast(r.ok ? "Rol aangepast" : "Mislukt: " + r.info); S.members = null; rerender(); }));
   $$("[data-memdel]").forEach(b => b.addEventListener("click", async () => { if (!confirm("Deze gebruiker verwijderen? Diegene kan daarna niet meer inloggen.")) return; const r = await membersCall({ action: "remove", user_id: b.dataset.memdel }); toast(r.ok ? "Gebruiker verwijderd" : "Mislukt: " + r.info); S.members = null; rerender(); }));
   $("#errClear")?.addEventListener("click", async () => { const { error } = await sb.from("floww_client_errors").delete().gte("id", 0); if (error) { toast("Wissen mislukt: " + error.message); return; } S.cerrs = []; rerender(); });
 }
