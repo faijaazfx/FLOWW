@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "8.8.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "8.8.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -585,7 +585,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.8.1";
+const APP_VERSION = "8.8.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2155,7 +2155,10 @@ async function saveSettings(patch) {
 const raw2 = (v) => n(v) === null ? "" : (Math.round(n(v) * 100) / 100).toFixed(2);
 function slGroup(t) { const root = t.copy_of || t.trade_id; return S.trades.filter(x => x.status !== "closed" && (x.trade_id === root || x.copy_of === root)); }
 function slEditCard(t) {
-  if (t.bt || t.status === "closed" || (DEMO ? false : S.ro)) return "";
+  if (t.bt || (DEMO ? false : S.ro)) return "";
+  if (t.status === "closed") return t.auto_closed ? `<div class="card" data-owner><h2 style="margin-bottom:4px">Klopt deze sluiting niet?</h2>
+    <p class="small muted" style="margin:0 0 10px;line-height:1.5">De app heeft deze trade zelf gesloten op basis van de goudkoers (er kwam geen exit-signaal). Die koers kan 1 tot 3 dollar afwijken van je broker. Staat de trade in MT5 nog open, heropen hem dan hier. De bewaking gaat verder vanaf nu, en de sluiting blijft in het verloop staan.</p>
+    <button class="btn block" data-reopen="${esc(t.trade_id)}">Trade heropenen</button></div>` : "";
   const man = isManual(t), grp = slGroup(t).filter(x => x.trade_id !== t.trade_id && (x.taken === true || x.copy_of)), auto = !man && stratById(stratOf(t)).mode === "auto";
   return `<div class="card" data-owner><h2 style="margin-bottom:4px">Stop loss of take profit aanpassen</h2>
     <p class="small muted" style="margin:0 0 10px;line-height:1.5">Heb je je stop loss of take profit in MetaTrader verplaatst? Zet hem hier ook goed. Dan rekenen de bewaking, meldingen, het risico en het weekendbericht met de juiste prijs.</p>
@@ -2166,6 +2169,18 @@ function slEditCard(t) {
       <button class="btn primary block" type="submit">Opslaan</button></form>
     <p class="small muted" style="margin:8px 0 0;line-height:1.45">${auto ? "Let op: de EA past je order in MT5 niet aan op basis van deze wijziging. " : ""}${man ? "" : "Komt er daarna een TP1- of SL-signaal van TradingView, dan zet de app de stop loss weer op de waarde uit dat signaal."}</p></div>`;
 }
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("[data-reopen]"); if (!b) return; ev.preventDefault();
+  const t = S.trades.find(x => x.trade_id === b.dataset.reopen); if (!t) return;
+  if (!confirm("Trade heropenen? Doe dit alleen als hij in MT5 nog open staat.")) return;
+  const grp = S.trades.filter(x => x.status === "closed" && x.auto_closed && (x.trade_id === (t.copy_of || t.trade_id) || x.copy_of === (t.copy_of || t.trade_id)));
+  let ok = true;
+  for (const x of grp) {
+    const log = [...(Array.isArray(x.sl_log) ? x.sl_log : []), { at: new Date().toISOString(), reopen: true, exit_from: n(x.exit_price), result_from: x.result }];
+    ok = (await saveTrade(x.trade_id, { status: x.tp1_at ? "tp1" : "open", exit_price: null, result: null, result_r: null, result_pts: null, closed_at: null, auto_closed: false, mon_ms: Date.now(), sl_log: log })) && ok;
+  }
+  if (ok) { haptic(); toast("Trade heropend: de bewaking gaat verder"); rerender(); }
+});
 document.addEventListener("submit", async (ev) => {
   const f = ev.target; if (!f || f.id !== "slEdit") return; ev.preventDefault();
   const t = S.trades.find(x => x.trade_id === f.dataset.id); if (!t) return;
@@ -2858,7 +2873,7 @@ function viewTrade(id) {
     <div class="tl">
       <div class="t"><span class="dot on"></span><span>Entry-signaal op gesloten candle · ${dt(sig)}</span></div>
       <div class="t"><span class="dot ${t.tp1_at || t.status === "tp1" || t.result === "PROTECTED" ? "on" : ""}"></span><span>TP1 bevestigd → SL naar TP1${t.tp1_at ? " · " + dt(t.tp1_at) : ""}</span></div>
-      ${(Array.isArray(t.sl_log) ? t.sl_log : []).map(l => `<div class="t"><span class="dot on"></span><span><b>Zelf aangepast</b> ${l.sl_to !== l.sl_from ? `SL ${px(l.sl_from)} → ${px(l.sl_to)}` : ""}${l.sl_to !== l.sl_from && l.tp_to !== l.tp_from ? " · " : ""}${l.tp_to !== l.tp_from ? `TP ${l.tp_from === null ? "—" : px(l.tp_from)} → ${l.tp_to === null ? "—" : px(l.tp_to)}` : ""} · ${dt(l.at)}</span></div>`).join("")}
+      ${(Array.isArray(t.sl_log) ? t.sl_log : []).map(l => l.reopen ? `<div class="t"><span class="dot on"></span><span><b>Heropend</b> ${esc(l.result_from || "")}${l.exit_from != null ? " " + px(l.exit_from) : ""} · ${dt(l.at)}</span></div>` : `<div class="t"><span class="dot on"></span><span><b>Zelf aangepast</b> ${l.sl_to !== l.sl_from ? `SL ${px(l.sl_from)} → ${px(l.sl_to)}` : ""}${l.sl_to !== l.sl_from && l.tp_to !== l.tp_from ? " · " : ""}${l.tp_to !== l.tp_from ? `TP ${l.tp_from === null ? "—" : px(l.tp_from)} → ${l.tp_to === null ? "—" : px(l.tp_to)}` : ""} · ${dt(l.at)}</span></div>`).join("")}
       <div class="t"><span class="dot ${closed ? "on" : ""}"></span><span>Exit ${closed ? "· " + esc(t.result || "") + " · " + dt(t.closed_at) : "(TP2, beschermd of SL)"}</span></div>
     </div>
   </div>
