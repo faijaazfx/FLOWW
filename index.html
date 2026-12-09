@@ -507,7 +507,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.9.8";
+const APP_VERSION = "7.9.9";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1628,7 +1628,7 @@ function playSplash() {
   let seen = false; try { seen = sessionStorage.getItem("floww-splash") === "1"; sessionStorage.setItem("floww-splash", "1"); } catch {}
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // cinematische intro (vooraf gerenderde video); CSS-animatie alleen als terugval
-  sp.innerHTML = `<video class="vid" src="brand/intro.mp4" poster="brand/intro_poster.jpg" muted playsinline webkit-playsinline autoplay preload="auto" aria-label="FLOWW by SkyRunners"></video>`;
+  sp.innerHTML = `<video class="vid" src="brand/intro_v2.mp4" poster="brand/intro_v2_poster.jpg" muted playsinline webkit-playsinline autoplay preload="auto" aria-label="FLOWW by SkyRunners"></video>`;
   sp.classList.remove("hide", "out"); sp.classList.add("isvid");
   const v = sp.querySelector("video"); let done = false, fb = false;
   const endV = () => { if (done) return; done = true; sp.classList.add("out"); setTimeout(() => { sp.classList.add("hide"); sp.classList.remove("isvid"); sp.innerHTML = ""; }, 600); };
