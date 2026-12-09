@@ -23,16 +23,16 @@
   --grad:linear-gradient(135deg,#6FD9F2 0%,#6E80D4 45%,#5E1EB0 100%); --glow:rgba(94,30,176,.10); --glow2:rgba(111,217,242,.12);
 }
 html[data-theme="dark"]{
-  --bg:#060920; --card:#0F1333; --card2:#151A3E; --line:#232A57; --line2:#1B2148; --ink:#EEF0FA; --ink2:#C7CBE3; --mute:#8C93B8;
-  --acc:#9B8CFF; --accbg:#1F1B4A; --acc-ink:#C9C0FF; --buy:#3DD68C; --buybg:#10291F; --buy-ink:#8BEBBE; --sell:#FF5D6C; --sellbg:#33161E; --sell-ink:#FFB0B8;
-  --gold:#E2B65B; --goldbg:#2A2416; --gold-ink:#F2D594; --neutral:#1C2247; --shadow:none; --brand:#6E5BEA; --onacc:#FFFFFF;
+  --bg:#05071A; --card:#10153A; --card2:#171D48; --line:#28306A; --line2:#1D2452; --ink:#F3F5FF; --ink2:#D0D5EE; --mute:#9BA3CC;
+  --acc:#A99BFF; --accbg:#231E55; --acc-ink:#D4CCFF; --buy:#34D399; --buybg:#0E2B22; --buy-ink:#8DF0C4; --sell:#FF6B78; --sellbg:#361620; --sell-ink:#FFB8BF;
+  --gold:#F2C46B; --goldbg:#2D2614; --gold-ink:#F8DC9E; --neutral:#1E2550; --shadow:inset 0 1px 0 rgba(255,255,255,.04); --brand:#7A66F2; --onacc:#FFFFFF;
   --grad:linear-gradient(135deg,#7FEFFD 0%,#6E80D4 46%,#5E1EB0 100%); --glow:rgba(110,91,234,.22); --glow2:rgba(127,239,253,.10);
 }
 @media (prefers-color-scheme: dark){
   html[data-theme="auto"]{
-  --bg:#060920; --card:#0F1333; --card2:#151A3E; --line:#232A57; --line2:#1B2148; --ink:#EEF0FA; --ink2:#C7CBE3; --mute:#8C93B8;
-  --acc:#9B8CFF; --accbg:#1F1B4A; --acc-ink:#C9C0FF; --buy:#3DD68C; --buybg:#10291F; --buy-ink:#8BEBBE; --sell:#FF5D6C; --sellbg:#33161E; --sell-ink:#FFB0B8;
-  --gold:#E2B65B; --goldbg:#2A2416; --gold-ink:#F2D594; --neutral:#1C2247; --shadow:none; --brand:#6E5BEA; --onacc:#FFFFFF;
+  --bg:#05071A; --card:#10153A; --card2:#171D48; --line:#28306A; --line2:#1D2452; --ink:#F3F5FF; --ink2:#D0D5EE; --mute:#9BA3CC;
+  --acc:#A99BFF; --accbg:#231E55; --acc-ink:#D4CCFF; --buy:#34D399; --buybg:#0E2B22; --buy-ink:#8DF0C4; --sell:#FF6B78; --sellbg:#361620; --sell-ink:#FFB8BF;
+  --gold:#F2C46B; --goldbg:#2D2614; --gold-ink:#F8DC9E; --neutral:#1E2550; --shadow:inset 0 1px 0 rgba(255,255,255,.04); --brand:#7A66F2; --onacc:#FFFFFF;
   --grad:linear-gradient(135deg,#7FEFFD 0%,#6E80D4 46%,#5E1EB0 100%); --glow:rgba(110,91,234,.22); --glow2:rgba(127,239,253,.10);
   }
 }
@@ -286,6 +286,25 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .rpplay{width:60px;height:60px;border-radius:50%;border:0;font-size:22px;color:#fff;background:linear-gradient(135deg,#22D3EE,#7C3AED);box-shadow:0 8px 24px rgba(124,58,237,.35);cursor:pointer;padding-left:4px}
 .rpctl{display:flex;align-items:center;gap:10px;margin-top:10px}.rpctl input{flex:1;accent-color:var(--acc)}.rpctl .iconbtn{width:40px;height:40px;font-size:14px}.rpstat{font-size:13.5px;color:var(--ink2);margin-top:8px;min-height:20px}
 .spin1{display:inline-block;width:14px;height:14px;border:2px solid color-mix(in srgb,var(--acc) 30%,transparent);border-top-color:var(--acc);border-radius:50%;animation:sp1 .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp1{to{transform:rotate(360deg)}}
+.sart{position:relative;margin:-16px -16px 12px;overflow:hidden;background:radial-gradient(120% 140% at 80% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--card2)),var(--card));border-bottom:1px solid var(--line2)}
+.sart svg{position:absolute;inset:8px 0 0;width:100%;height:calc(100% - 8px)}
+.sa-line{stroke-dasharray:100;stroke-dashoffset:100;animation:saDraw 3.6s cubic-bezier(.55,0,.25,1) infinite}
+.sa-fill{opacity:0;animation:saFill 3.6s ease infinite}.sa-dot{opacity:0;animation:saDot 3.6s ease infinite}.sa-ping{opacity:0;transform-box:fill-box;transform-origin:center;animation:saPing 3.6s ease-out infinite}
+.sa-zone{animation:saZone 3.6s ease-in-out infinite}
+@keyframes saDraw{0%{stroke-dashoffset:100}55%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes saFill{0%,30%{opacity:0}60%,88%{opacity:1}100%{opacity:0}}
+@keyframes saDot{0%,40%{opacity:0}48%,88%{opacity:1}100%{opacity:0}}
+@keyframes saPing{0%,46%{opacity:0;transform:scale(1)}50%{opacity:.9}80%{opacity:0;transform:scale(3.4)}100%{opacity:0}}
+@keyframes saZone{0%,100%{opacity:.10}50%{opacity:.26}}
+.sa-lab{position:absolute;left:12px;bottom:8px;font-size:11px;font-weight:700;letter-spacing:.02em;color:color-mix(in srgb,var(--c) 70%,var(--ink));background:color-mix(in srgb,var(--card) 70%,transparent);padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+.scard{overflow:hidden}.scard .bar{z-index:2}
+.shero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin:4px 0 10px;background:var(--card)}.shero .sart{margin:0;border:0}
+.shero-t{position:absolute;left:16px;right:16px;bottom:14px}.shero-t h1{margin:0;font-size:30px;text-shadow:0 2px 16px rgba(0,0,0,.45)}.shero-t .kicker{margin-top:2px;color:var(--ink2);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.shero .sa-lab{left:auto;right:12px;top:10px;bottom:auto}.tfchip{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 75%,transparent);border:1px solid var(--line);backdrop-filter:blur(4px)}
+.shero .sart.big{height:200px!important}
+@media (prefers-reduced-motion: reduce){.sa-line,.sa-fill,.sa-dot,.sa-ping,.sa-zone{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}.sa-ping{opacity:0!important}}
+.tabs{scroll-snap-type:x mandatory}.tabs button{scroll-snap-align:start;flex:1 1 auto;padding-left:6px!important;padding-right:6px!important;font-size:14px!important;white-space:nowrap}
+.shero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--card) 88%,transparent) 55%,var(--card));pointer-events:none}.shero-t{z-index:1}.shero .sart.big{height:230px!important}
 .swapline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:12px;font-size:14px}.swapline b{margin-left:auto;font-variant-numeric:tabular-nums}.swapline small{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.45}.swapline a{color:var(--acc)}
 .nalert{margin:10px 0 4px;display:flex;flex-direction:column;gap:6px}.nalert>small{font-size:11px;color:var(--mute);font-weight:700}.nalert .qchips{margin:0}.nalert button:disabled{opacity:.35}.nal-cal{display:flex;gap:8px;flex-wrap:wrap}.nal-cal .btn{min-height:36px;padding:0 12px;font-size:13px}.nbell{font-size:12px}
 .naauto{padding:12px 14px}
@@ -545,7 +564,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.2";
+const APP_VERSION = "8.3";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2841,10 +2860,32 @@ const lastSignal = (id) => tradesNow().filter(t => stratOf(t) === id && t.opened
 const btShort = (info) => info?.bt ? info.bt.map(b => `${b.tf}: PF ${nl(b.pf)} · ${nl(b.pm, 1)}/mnd`).join("  |  ") : "";
 
 const IC = {"coin": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5\"/></svg>", "stop": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M8 3h8l5 5v8l-5 5H8l-5-5V8z\"/><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"/></svg>", "down": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 7 9 13 13 9 21 17\"/><polyline points=\"15 17 21 17 21 11\"/></svg>", "scale": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"/><path d=\"M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0zM8 21h8\"/></svg>", "up": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 17 9 11 13 15 21 7\"/><polyline points=\"15 7 21 7 21 13\"/></svg>", "half": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 1 0 16z\" fill=\"currentColor\"/></svg>"};
+// ============ SCANNER-ILLUSTRATIES ============
+// Per scanner een kleine geanimeerde tekening van het patroon waar de scanner op let (vector, dus altijd scherp).
+function scanKind(id) { id = String(id || ""); return /omker|reversal|double|hs/.test(id) ? "omk" : /vlag|flag/.test(id) ? "vlag" : /mini/.test(id) ? "mini" : /floww/.test(id) ? "fib" : "gen"; }
+function scanArt(x, big) {
+  const k = scanKind(x.id), c = x.color || "#8B7BFF", H = big ? 170 : 96, uid = "sa" + String(x.id).replace(/\W/g, "") + (big ? "b" : "");
+  const P = {
+    fib: { path: "M0 150 L40 128 L70 140 L110 96 L150 108 L190 58 L230 44 L262 92 L280 104 L300 86 L330 52 L360 30 L400 16", zone: [44, 104, 0.559, 0.702], dot: [280, 104], lab: "Golden Zone" },
+    mini: { path: "M0 140 L30 126 L52 134 L80 104 L104 112 L130 82 L156 70 L180 96 L196 104 L214 90 L240 70 L262 80 L290 50 L320 58 L350 34 L400 22", zone: [70, 104, 0.559, 0.702], dot: [196, 104], lab: "Golden Zone · lager tijdvak" },
+    omk: { path: "M0 150 L50 110 L90 60 L120 92 L160 56 L196 96 L230 100 L262 128 L300 118 L340 150 L400 166", neck: 96, dot: [230, 100], lab: "Dubbele top → omkering" },
+    vlag: { path: "M0 160 L40 150 L80 70 L110 40 L132 56 L150 46 L172 64 L190 54 L212 70 L236 32 L280 16 L330 10 L400 4", flag: [[110, 40], [212, 70]], dot: [212, 70], lab: "Vlag → uitbraak" },
+    gen: { path: "M0 140 L60 120 L110 128 L170 84 L220 96 L280 56 L340 64 L400 30", dot: [220, 96], lab: "" } }[k];
+  let extra = "";
+  if (P.zone) { const [hi, , a, b] = P.zone, lo = 150, y559 = hi + (lo - hi) * a, y702 = hi + (lo - hi) * b;   // band = terugval tussen 55,9% en 70,2% van de swing
+    extra = `<rect class="sa-zone" x="0" y="${y559}" width="400" height="${y702 - y559}" fill="#F2C46B" opacity=".16"/><line x1="0" x2="400" y1="${y559}" y2="${y559}" stroke="#F2C46B" stroke-opacity=".5" stroke-dasharray="4 5"/><line x1="0" x2="400" y1="${y702}" y2="${y702}" stroke="#F2C46B" stroke-opacity=".5" stroke-dasharray="4 5"/>`; }
+  if (P.neck) extra = `<line x1="60" x2="300" y1="${P.neck}" y2="${P.neck}" stroke="${c}" stroke-opacity=".55" stroke-dasharray="5 5"/>`;
+  if (P.flag) { const [[ax, ay], [bx, by]] = P.flag; extra = `<path d="M${ax} ${ay - 8} L${bx} ${by - 22} M${ax} ${ay + 12} L${bx} ${by + 2}" stroke="${c}" stroke-opacity=".55" stroke-dasharray="4 5" fill="none"/>`; }
+  return `<div class="sart ${big ? "big" : ""}" style="--c:${esc(c)};height:${H}px" aria-hidden="true">
+    <svg viewBox="0 0 400 180" preserveAspectRatio="none"><defs><linearGradient id="${uid}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${esc(c)}" stop-opacity=".35"/><stop offset="1" stop-color="${esc(c)}" stop-opacity="0"/></linearGradient></defs>
+      ${extra}<path d="${P.path} L400 180 L0 180 Z" fill="url(#${uid}f)" class="sa-fill"/><path d="${P.path}" fill="none" stroke="${esc(c)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="100" class="sa-line"/>
+      <circle cx="${P.dot[0]}" cy="${P.dot[1]}" r="6" fill="#fff" class="sa-dot"/><circle cx="${P.dot[0]}" cy="${P.dot[1]}" r="6" fill="none" stroke="#fff" class="sa-ping"/></svg>
+    ${P.lab ? `<span class="sa-lab">${P.lab}</span>` : ""}</div>`;
+}
 function scannerCard(x, all) {
   const info = STRAT_INFO[x.id], list = all.filter(t => stratOf(t) === x.id && counts(t)), s = stats(list);
   const act = S.trades.some(t => stratOf(t) === x.id && t.status !== "closed"), lastS = S.trades.filter(t => stratOf(t) === x.id).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
-  return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>
+  return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>${scanArt(x)}
     <div class="row" style="align-items:flex-start"><div class="grow"><div class="status" style="gap:8px"><span class="live-dot ${act || lastS ? "on" : "off"}"></span><b style="font-size:17px">${esc(x.name)}</b>${x.mode === "off" ? `<span class="badge b-closed">Uit</span>` : x.mode === "auto" ? `<span class="badge b-open">Auto</span>` : ""}</div>
       <div class="small muted" style="margin-top:4px">${esc(info ? info.short : (x.description || ""))}</div></div>${sparkline(s.moneyCurve, x.color)}</div>
     <div class="m3"><div><span>Netto</span><b style="color:${s.nMoney ? rColor(s.netMoney) : "var(--mute)"}">${s.nMoney ? fmtMoney(s.netMoney) : "—"}</b></div><div><span>Win rate</span><b>${winTxt(s)}</b></div><div><span>Profit factor</span><b>${pfTxt(s.pf)}</b></div></div>
@@ -2880,7 +2921,7 @@ function viewStrategy(id) {
   const info = STRAT_INFO[id], all = tradesNow().filter(t => stratOf(t) === id && counts(t)), s = stats(all);
   const last = S.trades.filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
   const pend = S.orders.filter(o => o.strategy === id && o.status === "pending").length;
-  const tabs = [["overzicht", "Overzicht"], ...(info ? [["regels", "Regels"], ["backtest", "Backtest"]] : []), ["trades", "Trades"], ...(info ? [["installeren", "Installeren"]] : [])];
+  const tabs = [["overzicht", "Overzicht"], ["trades", "Trades"], ...(info ? [["backtest", "Backtest"], ["regels", "Regels"], ["installeren", "Koppelen"]] : [])];
   const tab = tabs.some(t => t[0] === S.stab) ? S.stab : "overzicht";
   const ul = (arr) => `<ul class="rules small" style="padding-left:18px;margin:6px 0 0">${arr.map(r => `<li>${r}</li>`).join("")}</ul>`;
   let body = "";
@@ -2904,8 +2945,8 @@ function viewStrategy(id) {
   if (tab === "trades") body = all.length ? `<div class="card list" style="padding:4px 14px">${all.slice(0, 60).map(tradeRow).join("")}</div>${all.length > 60 ? `<a class="btn block" href="#/journaal" data-sfgo="${esc(id)}">Alle ${all.length} trades in het journaal</a>` : ""}` : `<div class="empty">${S.src === "live" ? "Nog geen live trades. Ze verschijnen hier zodra de scanner een signaal stuurt." : "Geen trades."}</div>`;
   if (tab === "installeren") body = `<div class="card"><div class="stack" style="font-size:14px;line-height:1.5">${info.install.map((st2, i) => `<div class="step"><span class="stepn ${last ? "ok" : ""}">${i + 1}</span><span>${st2}</span></div>`).join("")}</div>${last ? `<div class="warn green small" style="margin-top:12px">Werkt: laatste signaal ${ago(signalTime(last))}.</div>` : ""}</div>`;
   return `<a class="back" href="#/scanners">‹ Scanners</a>
-  <div class="row" style="align-items:flex-end;margin:2px 0 6px"><div class="grow"><h1 style="display:flex;align-items:center;gap:10px"><span class="sdot" style="width:12px;height:12px;background:${esc(x.color)}"></span>${esc(x.name)}</h1>
-    <div class="kicker">${esc(info ? info.short : (x.description || ""))}${info ? " · " + esc(info.tfs) : ""}</div></div>${srcSwitchMini()}</div>
+  <div class="shero">${scanArt(x, true)}<div class="shero-t"><h1>${esc(x.name)}</h1><div class="kicker">${esc(info ? info.short : (x.description || ""))}</div>${info ? `<span class="tfchip">${esc(info.tfs)}</span>` : ""}</div></div>
+  <div class="row" style="justify-content:flex-end;margin:0 0 6px">${srcSwitchMini()}</div>
   <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${tab === k}" data-stab="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>
   ${body}
   ${BUILTIN.includes(id) ? "" : `<button class="btn block" id="delStrat" style="color:var(--sell);margin-top:12px">Scanner verwijderen</button>`}`;
