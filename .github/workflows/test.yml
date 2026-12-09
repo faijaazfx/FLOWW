@@ -1,0 +1,22 @@
+name: FLOWW rooktest
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-save playwright@1.47.2 && npx playwright install --with-deps chromium
+      - name: Syntaxcontrole
+        run: node -e 'const h=require("fs").readFileSync("index.html","utf8");let i=0;for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)){new Function(m[1]);i++}console.log("scripts ok:",i);for(const f of ["data-en.js","data-bt.js","sw.js"])new Function(require("fs").readFileSync(f,"utf8"));'
+      - name: Alle pagina's in de demo
+        run: |
+          python3 -m http.server 8767 &
+          sleep 2
+          node tests/smoke.mjs
