@@ -243,6 +243,7 @@ body.onhome .pxtop{display:none}
 .scaleup{min-height:34px;padding:0 12px;font-size:13px;margin-left:auto}
 .hamb{display:inline-flex;flex-direction:column;gap:3.5px;margin-right:2px}.hamb i{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink2)}#menuBtn{cursor:pointer}
 .srctag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--tc);background:color-mix(in srgb,var(--tc) 16%,transparent);border:1px solid color-mix(in srgb,var(--tc) 30%,transparent);white-space:nowrap}
+.dzw{position:relative;padding-right:44px!important}.dz{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:.75}.dz:active{transform:scale(.9)}
 .swapline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:12px;font-size:14px}.swapline b{margin-left:auto;font-variant-numeric:tabular-nums}.swapline small{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.45}.swapline a{color:var(--acc)}
 .nalert{margin:10px 0 4px;display:flex;flex-direction:column;gap:6px}.nalert>small{font-size:11px;color:var(--mute);font-weight:700}.nalert .qchips{margin:0}.nalert button:disabled{opacity:.35}.nal-cal{display:flex;gap:8px;flex-wrap:wrap}.nal-cal .btn{min-height:36px;padding:0 12px;font-size:13px}.nbell{font-size:12px}
 .naauto{padding:12px 14px}
@@ -499,7 +500,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.9.4";
+const APP_VERSION = "7.9.5";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1109,10 +1110,16 @@ function pushCard(compact) {
     ${st === "off" ? `<button class="btn primary" data-push="on" style="min-height:42px">Aanzetten</button>` : ""}</div>
     ${st === "on" && !compact ? `<div class="grid2" style="margin-top:12px"><button class="btn" data-push="test">Testmelding</button><button class="btn" data-push="off">Uitzetten</button></div>` : ""}</div>`;
 }
+// ---- meldingen wegklikken (per toestel onthouden) ----
+let DZ = new Set(); try { DZ = new Set(JSON.parse(localStorage.getItem("floww-dismiss") || "[]")); } catch {}
+const isDz = (k) => DZ.has(k);
+const dz = (k) => `<button type="button" class="dz" data-dismiss="${esc(k)}" aria-label="Wegklikken" title="Wegklikken">×</button>`;
+function dismissKey(k) { DZ.add(k); try { localStorage.setItem("floww-dismiss", JSON.stringify([...DZ].slice(-200))); } catch {} }
 function webhookWarning() {
   const last = S.wlog[0]; if (!last || last.status === 200 || /^geen geldige JSON/.test(last.info || "")) return "";   // gewone TradingView-alarmen zijn geen fout
+  const key = "wh:" + last.received_at; if (isDz(key)) return "";
   if (Date.now() - new Date(last.received_at).getTime() > 7 * 864e5) return "";
-  return `<div class="warn red" style="margin-bottom:12px"><b>Laatste TradingView-alert is geweigerd</b> (${ago(new Date(last.received_at))}): ${esc(last.info || "")}. ${last.status === 403 ? "Controleer de webhook-URL in je TradingView-alerts: die moet eindigen op <b>?key=</b> plus je eigen code." : ""} <a href="#/meer">Webhook-URL kopiëren</a></div>`;
+  return `<div class="warn red dzw" style="margin-bottom:12px">${dz(key)}<b>Laatste TradingView-alert is geweigerd</b> (${ago(new Date(last.received_at))}): ${esc(last.info || "")}. ${last.status === 403 ? "Controleer de webhook-URL in je TradingView-alerts: die moet eindigen op <b>?key=</b> plus je eigen code." : ""} <a href="#/meer">Webhook-URL kopiëren</a></div>`;
 }
 // ---------- bibliotheek (ebooks, privé in Supabase Storage) ----------
 async function loadLibrary() {
@@ -1897,7 +1904,7 @@ function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
       ${posGroupLine(t)}
       ${t.status !== "pending" && (isManual(t) || t.taken === true) ? `<div class="row" style="margin-top:10px;gap:8px"><span class="small muted">Zelfde trade nog eens inkopen?</span><span class="btn scaleup" data-scale="${esc(t.trade_id)}">+ Bijkopen</span></div>` : ""}
-      ${t.status === "tp1" ? `<div class="warn gold small" style="margin-top:10px">TP1 bevestigd: zet je SL op <b class="num">${px(t.sl_current)}</b></div>` : ""}</a>`; }
+      ${t.status === "tp1" && !isDz("tp1:" + t.trade_id + ":" + t.sl_current) ? `<div class="warn gold small dzw" style="margin-top:10px">${dz("tp1:" + t.trade_id + ":" + t.sl_current)}TP1 bevestigd: zet je SL op <b class="num">${px(t.sl_current)}</b></div>` : ""}</a>`; }
 function zonedHourToMs(dayStr, h, tz) {   // "YYYY-MM-DD" + uur in tijdzone tz -> epoch ms
   const g = Date.UTC(+dayStr.slice(0, 4), +dayStr.slice(5, 7) - 1, +dayStr.slice(8, 10), h);
   const off = (ms) => { const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms)); const q = (k) => +p.find(x => x.type === k).value; return Date.UTC(q("year"), q("month") - 1, q("day"), q("hour"), q("minute")) - ms; };
@@ -1998,7 +2005,7 @@ function viewVandaag() {
         <div><div class="small muted">TP2</div><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div>
       </div>
       <div class="row small"><span class="muted">Signaal ${ago(signalTime(t))} · lots ${L.lots === null ? "—" : L.lots.toFixed(2)}</span><b style="color:var(--acc)">Open trade-plan ›</b></div>
-      ${t.status === "tp1" ? `<div class="warn gold" style="margin-top:10px">TP1 bevestigd: verplaats je SL naar <b class="num">${px(t.sl_current)}</b>.</div>` : ""}
+      ${t.status === "tp1" && !isDz("tp1:" + t.trade_id + ":" + t.sl_current) ? `<div class="warn gold dzw" style="margin-top:10px">${dz("tp1:" + t.trade_id + ":" + t.sl_current)}TP1 bevestigd: verplaats je SL naar <b class="num">${px(t.sl_current)}</b>.</div>` : ""}
       ${stratById(stratOf(t)).mode === "auto" ? autoBox(t, true) : (t.status === "open" && t.taken == null ? `<div class="warn blue" style="margin-top:10px">Nog niet bevestigd of je deze trade hebt geplaatst.</div>` : "")}
     </div></a>`;
   }).join("") : `
@@ -2090,15 +2097,15 @@ function viewTrade(id) {
   ${!closed && t.status !== "pending" && (isManual(t) || t.taken === true) ? `${posGroupLine(t)}<a class="btn block" href="#/eigen-trade/${encodeURIComponent("+" + t.trade_id)}" style="margin:0 0 12px">+ Bijkopen (zelfde trade opschalen)</a>` : ""}
 
   ${!closed && stratById(stratOf(t)).mode === "auto" ? `
-  ${t.status === "tp1" ? `<div class="warn gold" style="margin-bottom:12px"><b>TP1 bevestigd.</b> De EA verplaatst de SL automatisch naar <b class="num">${px(t.sl_current)}</b>.</div>` : ""}
+  ${t.status === "tp1" && !isDz("tp1:" + t.trade_id + ":" + t.sl_current) ? `<div class="warn gold dzw" style="margin-bottom:12px">${dz("tp1:" + t.trade_id + ":" + t.sl_current)}<b>TP1 bevestigd.</b> De EA verplaatst de SL automatisch naar <b class="num">${px(t.sl_current)}</b>.</div>` : ""}
   <div class="card">
     <div class="row" style="margin-bottom:10px"><h2>Automatisch uitgevoerd</h2><span class="badge b-open">Auto</span></div>
     ${autoBox(t)}
     ${ordersFor(t).filter(o => o.status === "pending").map(o => `<button class="btn block" style="margin-top:10px" data-cancel="${o.id}">Annuleer: ${ACTION_TXT[o.action] || o.action}</button>`).join("")}
     <p class="small muted" style="margin:10px 0 0">Orders worden uitgevoerd door de FLOWW EA in MetaTrader 5. Zonder actieve EA blijven ze op "Wacht op EA" staan. Wil je zelf handelen, zet de strategie dan op <a href="#/strategie/${encodeURIComponent(stratOf(t))}">Kopiëren</a>.</p>
   </div>` : !closed && isManual(t) ? "" : !closed ? `
-  ${t.status === "tp1" ? `<div class="warn gold" style="margin-bottom:12px"><b>TP1 bevestigd.</b> Verplaats je SL naar <b class="num">${px(t.sl_current)}</b> (winstbescherming).<div style="margin-top:8px"><button class="copy" data-copy="${px(t.sl_current)}">Kopieer nieuwe SL</button></div></div>` : ""}
-  ${stale && t.taken == null ? `<div class="warn gold" style="margin-bottom:12px">Dit signaal is ouder dan één candle. Controleer de prijs extra goed voordat je instapt.</div>` : ""}
+  ${t.status === "tp1" && !isDz("tp1:" + t.trade_id + ":" + t.sl_current) ? `<div class="warn gold dzw" style="margin-bottom:12px">${dz("tp1:" + t.trade_id + ":" + t.sl_current)}<b>TP1 bevestigd.</b> Verplaats je SL naar <b class="num">${px(t.sl_current)}</b> (winstbescherming).<div style="margin-top:8px"><button class="copy" data-copy="${px(t.sl_current)}">Kopieer nieuwe SL</button></div></div>` : ""}
+  ${stale && t.taken == null && !isDz("stale:" + t.trade_id) ? `<div class="warn gold dzw" style="margin-bottom:12px">${dz("stale:" + t.trade_id)}Dit signaal is ouder dan één candle. Controleer de prijs extra goed voordat je instapt.</div>` : ""}
 
   <div class="card">
     <div class="step" style="margin-bottom:10px"><span class="stepn">1</span><div class="grow"><h2>Prijscheck</h2><div class="small muted">Vul de huidige prijs uit MetaTrader in</div></div></div>
@@ -3186,6 +3193,11 @@ $("#refresh").addEventListener("click", () => refresh(true));
 // ---- zijmenu ----
 function drawer(open) { const d = $("#drawer"); d.classList.toggle("hide", !open); requestAnimationFrame(() => d.classList.toggle("open", open)); d.setAttribute("aria-hidden", open ? "false" : "true"); if (open) { const h = (location.hash || "#/home").split("/")[1]; $$(".dr-nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + h)); } }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (b && b.dataset.lang !== LANG) { haptic(); setLang(b.dataset.lang); } });
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-dismiss]"); if (!b) return;
+  ev.preventDefault(); ev.stopPropagation(); dismissKey(b.dataset.dismiss); haptic();
+  const box = b.closest(".dzw"); if (box) { box.style.transition = "opacity .18s, transform .18s"; box.style.opacity = "0"; box.style.transform = "scale(.98)"; setTimeout(() => box.remove(), 190); }
+}, true);
 document.addEventListener("click", async (ev) => {
   const b = ev.target.closest("[data-na],[data-naauto],[data-ics]"); if (!b) return;
   ev.preventDefault(); ev.stopPropagation();
