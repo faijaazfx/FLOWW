@@ -219,7 +219,7 @@ body.onhome .pxtop{display:none}
 .tpb{margin-top:10px}.tpb-track{position:relative;height:8px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--sell) 30%,transparent),var(--line2) 40%,var(--line2) 60%,color-mix(in srgb,var(--buy) 30%,transparent))}
 .tpb-fill{position:absolute;top:0;bottom:0;border-radius:8px;opacity:.85;transition:all .4s ease}.tpb-e{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;background:var(--ink2);border-radius:2px}
 .tpb-p{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--card),0 0 12px rgba(255,255,255,.6);transition:left .4s ease}
-.tpb-l{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-top:7px}.tpd{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2);margin-top:6px}
+.tpb-l{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-top:7px}.tpd{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2);margin-top:6px}.tpd>span{white-space:nowrap}.tpd small{display:block;font-size:11px;color:var(--mute);margin-top:1px}
 #ptr{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translate(-50%,-50px);z-index:40;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--mute);display:flex;align-items:center;justify-content:center;opacity:0;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .2s ease,opacity .2s ease;pointer-events:none}
 #ptr svg{width:18px;height:18px}#ptr.ready{color:var(--acc)}#ptr.spin svg{animation:spin .8s linear infinite;color:var(--acc)}@keyframes spin{to{transform:rotate(360deg)}}
 #privBtn.on{color:var(--acc)}
@@ -582,7 +582,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.4";
+const APP_VERSION = "8.4.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2508,8 +2508,8 @@ function tradeProgress(t) {
     bar = `<div class="tpb"><div class="tpb-track"><i class="tpb-fill" style="left:${lo * 100}%;width:${(hi - lo) * 100}%;background:${pts >= 0 ? "var(--buy)" : "var(--sell)"}"></i><b class="tpb-e" style="left:${pe * 100}%"></b><b class="tpb-p" style="left:${pp * 100}%"></b></div>
       <div class="tpb-l"><span style="color:var(--sell)">SL ${px(sl)}${mAt(sl) !== null ? " · " + money(mAt(sl)) : ""}</span><span style="color:var(--buy)">${isManual(t) ? "TP" : "TP2"} ${px(tp)}${mAt(tp) !== null ? " · " + money(mAt(tp)) : ""}</span></div></div>`;
     if (toSl <= 0) alarm = `<div class="warn red small" style="margin-top:8px"><b>Prijs staat voorbij je stop loss.</b> Controleer in MT5 of de trade gesloten is.</div>`;
-    else dist = `<div class="tpd"><span>Nog <b>$${nl(toTp)}</b> (${Math.round(toTp / pip).toLocaleString(LOC)} pips) tot ${isManual(t) ? "TP" : "TP2"}</span><span>$${nl(toSl)} boven SL</span></div>`;
-    if (n(t.tp1) !== null && t.status !== "tp1" && toSl > 0) { const toTp1 = (n(t.tp1) - p) * d; if (toTp1 > 0) dist += `<div class="tpd"><span class="muted">TP1 ${px(t.tp1)}: nog $${nl(toTp1)}</span></div>`; }
+    else dist = `<div class="tpd"><span><b>$${nl(toSl)}</b> ${d === 1 ? "boven" : "onder"} SL<small>${Math.round(toSl / pip).toLocaleString(LOC)} pips</small></span><span style="text-align:right">Nog <b>$${nl(toTp)}</b> tot ${isManual(t) ? "TP" : "TP2"}<small>${Math.round(toTp / pip).toLocaleString(LOC)} pips</small></span></div>`;
+    if (n(t.tp1) !== null && t.status !== "tp1" && toSl > 0) { const toTp1 = (n(t.tp1) - p) * d; if (toTp1 > 0) dist += `<div class="tpd"><span></span><span class="muted" style="text-align:right">TP1 ${px(t.tp1)}: nog $${nl(toTp1)}</span></div>`; }
   }
   return `<div class="tpn"><span class="muted">Nu ${px(p)}</span><span>${m !== null ? `<b style="color:${rColor(m)};font-size:17px">${fmtMoney(m)}</b>` : ""} <b style="color:${rColor(pts)}">${fmtPips(pts / pip)}</b></span></div>
     ${m !== null && !taken ? `<div class="muted small" style="text-align:right;margin-top:-2px">bij ${lots.toFixed(2)} lot (advies)</div>` : ""}${bar}${dist}${alarm}`;
