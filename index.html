@@ -410,6 +410,24 @@ details[open]>:not(summary){animation:dopen .2s ease}
 
 .hb > *{position:relative;z-index:1}
 .phead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}.phead h1{margin:0}
+.sgauge{margin:10px 0 4px}.sgbar{position:relative;display:flex;height:16px;border-radius:9px;overflow:hidden;background:var(--card2)}.sgbar i.l{background:var(--buy)}.sgbar i.s{background:var(--sell)}.sgbar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--bg);opacity:.7}
+.sglab{display:flex;justify-content:space-between;margin-top:7px;font-size:14px}.sglab b{font-size:20px}
+.spark{width:100%;height:70px;display:block}
+.srow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line2);font-size:14px}.srow span{color:var(--mute)}
+.cotbars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:12px 0 6px}.cotbars i{flex:1;border-radius:4px 4px 2px 2px;background:var(--buy);opacity:.55}.cotbars i.neg{background:var(--sell)}.cotbars i.last{opacity:1}
+.goalcard{display:block;text-decoration:none;color:inherit;margin-bottom:12px}
+.gstreak{display:flex;align-items:center;gap:12px}.gstreak b{display:block;font-size:15px}.gstreak small{color:var(--mute);font-size:12.5px}
+.flame{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:20px;background:var(--card2);color:var(--mute);border:1px solid var(--line)}
+.flame.on{background:linear-gradient(150deg,#F2C46B,#FF8A5B 55%,#7A66F2);color:#fff;border:0;box-shadow:0 6px 18px rgba(255,138,91,.28)}
+.gstreak.big .flame{width:64px;height:64px;font-size:28px;border-radius:18px}.gstreak.big b{font-size:17px}
+.gbar{height:10px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:12px}.gbar.big{height:14px}.gbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#7A66F2,#A99BFF 60%,#F2C46B)}
+.gdots{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin:14px 0 6px}.gdots i{aspect-ratio:1;border-radius:5px;background:var(--buy)}.gdots i.bad{background:var(--sell)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.badge2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--card2);border:1px solid var(--line2);position:relative}
+.badge2 b{font-size:12.5px;line-height:1.2}.badge2 small{font-size:10.5px;color:var(--mute);line-height:1.25}.badge2 em{font-style:normal;font-size:11px;font-weight:700;color:var(--acc)}.badge2:not(.got){opacity:.78}.badge2.got{border-color:rgba(169,155,255,.45)}
+.shprev{min-height:200px;display:grid;place-items:center;border-radius:14px;overflow:hidden;background:var(--card2)}.shprev img{width:100%;display:block}
+.shtog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;min-height:40px}.shtog input{width:20px;height:20px;accent-color:var(--brand)}
+.shbtn{display:flex;align-items:center;justify-content:center;gap:8px}
+@media (max-width:420px){.subtabs a{font-size:13px;padding:9px 2px}}
 .subtabs{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:4px;margin:0 0 14px}
 .subtabs a{flex:1;text-align:center;padding:9px 4px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute);text-decoration:none;min-height:38px;display:flex;align-items:center;justify-content:center}
 .subtabs a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.22),inset 0 -2px 0 var(--acc)}
@@ -564,7 +582,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.3";
+const APP_VERSION = "8.4";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -864,6 +882,48 @@ function viewStrength() {
     ${strong && weak ? `<div class="small muted" style="margin-top:10px">Sterkste: <b style="color:var(--buy)">${strong[0]}</b> · zwakste: <b style="color:var(--sell)">${weak[0]}</b> · meeste beweging in <b>${strong[0]}/${weak[0]}</b></div>` : ""}
   </div>
   <p class="muted small" style="margin:12px 2px;line-height:1.5">Sterkte = hoeveel procent elke valuta ${tf === "day" ? "sinds het begin van de dag" : "in het laatste uur"} won of verloor ten opzichte van het gemiddelde van de 8 grote valuta's. Gebaseerd op 7 dollarparen, vertraagd tot ±1 minuut. Ververst elke minuut zolang je hier bent.${d ? " Bijgewerkt " + new Date(d.at).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) + "." : ""}</p>`;
+}
+// ============ MARKTSENTIMENT ============
+async function loadSentiment(force) {
+  if (DEMO) { if (!S.sen) { const now = Date.now(), h = [], c = []; let v = 0.58; for (let i = 47; i >= 0; i--) { v = Math.min(.75, Math.max(.4, v + (Math.sin(i / 5) * .012) + (i % 7 === 0 ? -.015 : .004))); h.push([now - i * 36e5, Math.round(v * 1e4) / 1e4]); }
+    let net = 188000; for (let i = 13; i >= 0; i--) { net += (i % 3 === 0 ? -9000 : 4200) + (i % 5) * 900; const d = new Date(now - i * 7 * 864e5); c.push([d.toISOString().slice(0, 10), net]); }
+    S.sen = { at: new Date().toISOString(), crowd: { src: "Binance XAUUSDT", at: now, long: h[h.length - 1][1], topLong: 0.6409, hist: h }, cot: { src: "CFTC COT (COMEX goud)", date: c[c.length - 1][0], net: c[c.length - 1][1], chg: c[c.length - 1][1] - c[c.length - 2][1], longPct: 0.79, hist: c } }; } return; }
+  try { const r = await fetch(SUPABASE_URL + "/functions/v1/floww-sentiment" + (force ? "?force=1" : ""), { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }); const j = await r.json(); if (j && (j.crowd || j.cot)) { S.sen = j; S.senAt = Date.now(); } } catch {}
+}
+const kNum = (v) => { const a = Math.abs(v); return (v < 0 ? "−" : "") + (a >= 1000 ? nl(a / 1000, a >= 1e5 ? 0 : 1) + "k" : nl(a, 0)); };
+function sparkSVG(vals, { w = 320, h = 70, mid = null, col = "var(--acc)", fill = true } = {}) {
+  if (vals.length < 2) return ""; const lo = Math.min(...vals, mid ?? Infinity), hi = Math.max(...vals, mid ?? -Infinity), r = hi - lo || 1;
+  const P = vals.map((v, i) => [i / (vals.length - 1) * w, 4 + (h - 8) * (1 - (v - lo) / r)]), d = P.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const my = mid !== null ? 4 + (h - 8) * (1 - (mid - lo) / r) : null;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="spark" aria-hidden="true">${my !== null ? `<line x1="0" x2="${w}" y1="${my}" y2="${my}" stroke="var(--line)" stroke-dasharray="3 4"/>` : ""}${fill ? `<path d="${d}L${w} ${h}L0 ${h}Z" fill="${col}" opacity=".12"/>` : ""}<path d="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${P[P.length - 1][0]}" cy="${P[P.length - 1][1]}" r="3.5" fill="${col}"/></svg>`;
+}
+function senVerdict(sen) {
+  const cr = n(sen?.crowd?.long); if (cr === null) return null;
+  if (cr >= 0.65) return ["bad", `Menigte ${Math.round(cr * 100)}% long`, "De meeste kleine traders zitten al long. Dat werkt vaak als tegenwind voor BUY: als zij uitstappen, valt goud. SELL-setups krijgen in de kwaliteitsscore een klein pluspunt."];
+  if (cr <= 0.35) return ["ok", `Menigte ${Math.round((1 - cr) * 100)}% short`, "De meeste kleine traders zitten short. Dat geeft BUY-setups vaak meewind (short squeeze)."];
+  return ["", "Menigte verdeeld", `${Math.round(cr * 100)}% long, ${Math.round((1 - cr) * 100)}% short. Geen duidelijk tegen-signaal: volg gewoon je setup.`];
+}
+function viewSentiment() {
+  const d = S.sen; if (!d) loadSentiment().then(() => { if ((location.hash || "").startsWith("#/sentiment")) rerender(); });
+  const cr = d?.crowd, ct = d?.cot, v = senVerdict(d), L = n(cr?.long);
+  const gauge = L === null ? "" : `<div class="sgauge"><div class="sgbar"><i class="l" style="width:${L * 100}%"></i><i class="s" style="width:${(1 - L) * 100}%"></i><em style="left:65%"></em><em style="left:35%"></em></div>
+    <div class="sglab"><span style="color:var(--buy)"><b>${Math.round(L * 100)}%</b> long</span><span style="color:var(--sell)">short <b>${Math.round((1 - L) * 100)}%</b></span></div></div>`;
+  const hist = (cr?.hist || []).map(x => n(x[1])).filter(x => x !== null), first = hist[0], chg = hist.length > 1 ? (hist[hist.length - 1] - first) * 100 : null;
+  const ch = (ct?.hist || []).map(x => n(x[1])).filter(x => x !== null), cmx = Math.max(...ch.map(Math.abs), 1);
+  return `${phead("Markt", "Hoe andere traders in goud zitten")}${subtabs(MARKT_TABS, "sentiment")}
+  ${v ? `<div class="nbanner ${v[0]}"><b>${v[1]}</b><span>${v[2]}</span></div>` : ""}
+  <section class="card"><div class="row"><h2>Kleine traders</h2><span class="small muted">${cr?.at ? "bijgewerkt " + new Date(cr.at).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) : ""}</span></div>
+    ${d ? (cr ? `${gauge}
+    ${hist.length > 1 ? `<div class="small muted" style="margin:12px 0 4px">Aandeel long, laatste 48 uur${chg !== null ? ` · <b style="color:${chg >= 0 ? "var(--buy)" : "var(--sell)"}">${chg >= 0 ? "+" : "−"}${nl(Math.abs(chg), 1)} procentpunt</b>` : ""}</div>${sparkSVG(hist, { mid: 0.5, col: "var(--acc)" })}` : ""}
+    ${n(cr.topLong) !== null ? `<div class="srow"><span>Grote accounts (top-traders)</span><b>${Math.round(n(cr.topLong) * 100)}% long</b></div>` : ""}` : `<p class="small muted">Nu niet beschikbaar. Probeer het later opnieuw.</p>`) : `<div class="skc">${skLine(100, 26)}${skLine(100, 60, 14)}</div>`}
+    <p class="small muted" style="margin:10px 0 0;line-height:1.5">Bron: ${esc(cr?.src || "Binance XAUUSDT")}, aantal accounts long tegenover short. Dit is een tegen-indicator: zit 65% of meer aan één kant, dan gaat de koers vaak de andere kant op.</p></section>
+  <section class="card"><div class="row"><h2>Grote speculanten (COT)</h2><span class="small muted">${ct?.date ? "week van " + new Date(ct.date + "T12:00:00Z").toLocaleDateString(LOC, { day: "numeric", month: "short" }) : ""}</span></div>
+    ${ct ? `<div class="mtg" style="margin-top:8px"><div><small>Netto long</small><b>${kNum(ct.net)}</b></div><div><small>Verschil met vorige week</small><b style="color:${(ct.chg ?? 0) >= 0 ? "var(--buy)" : "var(--sell)"}">${ct.chg === null ? "—" : (ct.chg >= 0 ? "+" : "") + kNum(ct.chg)}</b></div><div><small>Aandeel long</small><b>${n(ct.longPct) === null ? "—" : Math.round(ct.longPct * 100) + "%"}</b></div><div><small>Contracten</small><b>100 oz</b></div></div>
+    ${ch.length > 1 ? `<div class="cotbars" aria-label="Netto positie per week">${ch.map((x, i) => `<i class="${x >= 0 ? "pos" : "neg"} ${i === ch.length - 1 ? "last" : ""}" style="height:${Math.max(4, Math.abs(x) / cmx * 100)}%" title="${esc(ct.hist[i][0])}: ${kNum(x)}"></i>`).join("")}</div><div class="small muted" style="display:flex;justify-content:space-between"><span>${ch.length} weken geleden</span><span>nu</span></div>` : ""}` : d ? `<p class="small muted">Nu niet beschikbaar.</p>` : `<div class="skc">${skLine(100, 40)}</div>`}
+    <p class="small muted" style="margin:10px 0 0;line-height:1.5">Het COT-rapport van de CFTC (elke vrijdag, over de dinsdag ervoor) toont hoe fondsen en grote speculanten in COMEX-goud zitten. Stijgt hun netto long, dan kopen de grote partijen bij: steun voor een stijgende trend. Een extreem hoge stand kan juist op een top wijzen. Gebruik het voor de richting op weekbasis, niet voor timing.</p></section>
+  <details class="card"><summary style="cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center">Hoe telt sentiment mee in de kwaliteitsscore?</summary>
+    <p class="small" style="line-height:1.55;margin:8px 0 0">Bij elk signaal kijkt FLOWW naar de kleine traders: zit 65% of meer al aan dezelfde kant als jouw trade, dan gaat er 4 punten af (tegenwind). Zit 60% of meer aan de andere kant, dan komt er 4 punten bij (meewind). Het is bewust een kleine factor: je setup blijft het belangrijkst.</p></details>
+  <p class="small muted" style="text-align:center;margin:4px 0 16px">Ververst elk half uur. <button type="button" class="linkbtn" id="senRefresh">Nu verversen</button></p>`;
 }
 // ============ NIEUWSKALENDER ============
 const NEWS_EXPLAIN = [
@@ -1795,9 +1855,9 @@ function viewManual(id) {
 // ---------- vaste paginakop en sub-tabbladen ----------
 const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}</h1>${sub ? `<div class="kicker">${sub}</div>` : ""}</div>${right}</div>`;
 const subtabs = (items, cur) => `<nav class="subtabs" aria-label="Onderdelen">${items.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
-const TRADE_TABS = [["journaal", "Journal"], ["stats", "Statistieken"], ["analyse", "Analyse"], ["tools", "Calculator"]];
+const TRADE_TABS = [["journaal", "Journal"], ["stats", "Stats"], ["analyse", "Analyse"], ["doelen", "Doelen"], ["tools", "Calculator"]];
 const SCAN_TABS = [["scanners", "Scanners"], ["coach", "Risico"]];
-const MARKT_TABS = [["nieuws", "Nieuws"], ["sterkte", "Valuta-sterkte"], ["sessies", "Sessies"]];
+const MARKT_TABS = [["nieuws", "Nieuws"], ["sterkte", "Sterkte"], ["sentiment", "Sentiment"], ["sessies", "Sessies"]];
 const srLogo = (size) => `<div class="srl" style="--s:${size}px" role="img" aria-label="SkyRunners-logo"><img class="ring" src="brand/ring.png" alt=""><div class="sweep"></div><img class="marks" src="brand/marks.png" alt=""><div class="eye"><div class="bw l"><img src="brand/bull.png" alt=""></div><div class="bw r"><img src="brand/bear.png" alt=""></div></div></div>`;
 function playSplash() {
   const sp = $("#splash"); if (!sp) return;
@@ -1989,7 +2049,7 @@ async function loadAll() {
     sb.from("floww_orders").select("*").order("created_at", { ascending: false }).limit(300),
   ]);
   if (tr.error) { toast("Fout bij laden: " + tr.error.message); return false; }
-  S.trades = tr.data || []; S.settings = st.data || { ...DEFAULT_SETTINGS };
+  S.trades = tr.data || []; S.settings = st.data || { ...DEFAULT_SETTINGS }; prefPull();
   if (st.data && st.data.lang !== LANG) { S.settings.lang = LANG; sb.from("floww_settings").update({ lang: LANG }).eq("id", 1).then(() => {}); }   // taal van de pushmeldingen gelijk houden met de app
   S.strategies = sg.error ? DEFAULT_STRATS.map(s => ({ ...s })) : (sg.data?.length ? sg.data : DEFAULT_STRATS.map(s => ({ ...s })));
   S.stratTableMissing = !!sg.error;
@@ -2157,6 +2217,10 @@ function qualityOf(t) {
   // scanner
   const info = STRAT_INFO[stratOf(t)], pf = info ? Math.max(...info.bt.map(b => b.pf || 0)) : null;
   if (pf) { if (pf >= 1.7) add(6, `Scanner met sterke backtest (PF ${nl(pf, 2)})`); else if (pf < 1.3) add(-4, `Scanner met zwakke backtest (PF ${nl(pf, 2)})`); }
+  // sentiment (tegen-indicator, klein gewicht; zelfde regel als de server)
+  const cr = n(S.sen?.crowd?.long);
+  if (cr !== null) { if ((d === 1 && cr >= 0.65) || (d === -1 && cr <= 0.35)) add(-4, `Menigte zit al ${Math.round((d === 1 ? cr : 1 - cr) * 100)}% ${d === 1 ? "long" : "short"}: tegenwind`);
+    else if ((d === 1 && cr <= 0.4) || (d === -1 && cr >= 0.6)) add(4, "Menigte zit vooral de andere kant op: meewind"); }
   // tilt
   const ts = tiltState(ms + 1); if (ts.on && (ts.paused || ts.stopDay)) add(-10, "Tijdens je tilt-pauze");
   const score = Math.max(0, Math.min(100, 50 + items.reduce((a, [p2]) => a + p2, 0))), grade = score >= 70 ? "A" : score >= 50 ? "B" : "C";
@@ -2217,6 +2281,16 @@ async function ensureMAE() {
   maeAsked = true; try { const { data } = await sb.functions.invoke("floww-mae", { body: {} }); if (data?.done) { await loadAll(); rerender(); } } catch { /* later opnieuw */ }
 }
 
+// ============ GOLDEN ZONE VAN EEN TRADE ============
+// fib0 = einde van de swing (0%), fib100 = begin (100%). leg_a/leg_b = tijd (ms) van begin en einde van de swing. Komt mee in de alert vanaf Pine V5.4.1.
+function fibOfTrade(t, demoOK) {
+  let f0 = n(t.fib0), f100 = n(t.fib100), a = n(t.leg_a), b = n(t.leg_b);
+  if ((f0 === null || f100 === null) && DEMO && demoOK && !isManual(t)) { const e = n(t.entry), rk = riskPts(t); if (e === null || !rk) return null; const rng = rk / (0.786 - 0.618) * 0.9, d = dir(t); f0 = e + d * rng * 0.618; f100 = f0 - d * rng; b = Date.parse(t.opened_at) - 12 * 9e5; a = null; }
+  if (f0 === null || f100 === null || f0 === f100) return null;
+  const lvl = (r) => f0 - (f0 - f100) * r;
+  return { f0, f100, a, b, up: f0 > f100, hi: Math.max(f0, f100), lo: Math.min(f0, f100), lvl };
+}
+
 // ============ SETUP-REPLAY ============
 const RPC = {};   // koersen per trade (geheugen)
 function replayCard(t) {
@@ -2255,12 +2329,20 @@ function bindReplay(t) {
   const draw = () => {
     if (!D) return; const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     const B = D.bars, N = B.length, shown = Math.max(1, pos * N), full = Math.floor(shown), frac = shown - full, now = full < N ? B[Math.min(N - 1, full)][0] + frac * D.step : B[N - 1][0] + D.step;
-    const lv = [e, sl, tp1, tp2, x].filter(v => v !== null); let lo = Math.min(...B.map(b => b[3]), ...lv), hi = Math.max(...B.map(b => b[2]), ...lv); const pad = (hi - lo) * .08; lo -= pad; hi += pad;
+    const FZ = fibOfTrade(t, true), legIn = FZ && FZ.a && FZ.a >= D.bars[0][0], lv = [e, sl, tp1, tp2, x, ...(FZ ? [FZ.lvl(0.5), FZ.lvl(0.8)] : []), ...(legIn ? [FZ.f0, FZ.f100] : [])].filter(v => v !== null); let lo = Math.min(...B.map(b => b[3]), ...lv), hi = Math.max(...B.map(b => b[2]), ...lv); const pad = (hi - lo) * .08; lo -= pad; hi += pad;
     const PR = 56, cw = (W - PR) / N, X = (i) => i * cw + cw / 2, Y = (v) => 8 + (H - 30) * (1 - (v - lo) / (hi - lo)), iOf = (ms) => (ms - B[0][0]) / D.step;
     const buy = css("--buy"), sell = css("--sell"), mute = css("--mute"), ink = css("--ink");
     // raster
     g.strokeStyle = css("--line2"); g.lineWidth = 1; g.font = "11px system-ui, sans-serif"; g.fillStyle = mute; g.textAlign = "left";
     for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g.beginPath(); g.moveTo(0, y); g.lineTo(W - PR, y); g.stroke(); g.fillText(v.toFixed(2), W - PR + 6, y + 4); }
+    // Golden Zone van de setup (55,9–70,2%, kern 61,8%, ongeldig 78,6%)
+    if (FZ) { const xb = Math.max(0, FZ.b ? X(iOf(FZ.b)) : 0), gold = css("--gold"), yA = Y(FZ.lvl(0.559)), yB = Y(FZ.lvl(0.702)), xr = W - PR;
+      if (xb < xr) { g.fillStyle = gold + "26"; g.fillRect(xb, Math.min(yA, yB), xr - xb, Math.abs(yB - yA));
+        g.setLineDash([5, 4]); g.strokeStyle = gold; g.lineWidth = 1.2; g.beginPath(); g.moveTo(xb, Y(FZ.lvl(0.618))); g.lineTo(xr, Y(FZ.lvl(0.618))); g.stroke();
+        g.setLineDash([2, 3]); g.strokeStyle = sell; g.beginPath(); g.moveTo(xb, Y(FZ.lvl(0.786))); g.lineTo(xr, Y(FZ.lvl(0.786))); g.stroke(); g.setLineDash([]);
+        if (legIn && FZ.b) { const ia = iOf(FZ.a), ib = iOf(FZ.b); if (ib > -N) { g.strokeStyle = gold; g.globalAlpha = .85; g.lineWidth = 2; g.beginPath(); g.moveTo(X(ia), Y(FZ.f100)); g.lineTo(X(ib), Y(FZ.f0)); g.stroke(); g.globalAlpha = 1; g.lineWidth = 1; } }
+        g.font = "600 10px system-ui, sans-serif"; g.fillStyle = gold; g.textAlign = "left"; const lx = Math.min(xb + 4, xr - 120);
+        g.fillText("Golden Zone", lx, Math.min(yA, yB) - 4); g.fillText("61,8%", lx, Y(FZ.lvl(0.618)) - 3); g.fillStyle = sell; g.fillText("78,6% ongeldig", lx, Y(FZ.lvl(0.786)) + (FZ.up ? 11 : -4)); } }
     // positie-zones zodra de trade actief is
     const iE = iOf(tE), iEnd = tX !== null ? iOf(tX) : N;
     if (now >= tE) { const x0 = X(Math.max(0, iE)) - cw / 2, x1 = Math.min(X(Math.min(iEnd, (now - B[0][0]) / D.step)), W - PR);
@@ -2510,6 +2592,7 @@ function viewHome() {
   </div><div class="hcol">
   ${hsec("check", "Vandaag traden?", (() => { const c = S.src === "bt" ? null : checkin(); return c ? `<b style="color:${c.lvl === "ok" ? "var(--buy)" : c.lvl === "warn" ? "var(--gold-ink,var(--gold))" : "var(--sell)"}">${{ ok: "Ja, je mag traden", warn: "Ja, maar let op", bad: "Nu niet traden" }[c.lvl]}</b>` : ""; })(), checkinCard())}
   ${webhookWarning()}
+  ${S.src !== "bt" ? hsec("goals", "Doelen en streak", (() => { const x = streakInfo(); return `<b>${x.cur ? "🔥 " + x.cur + (x.cur === 1 ? " dag" : " dagen") : "geen streak"}</b> · ${fmtR(x.monthR)}`; })(), goalsHomeBody()) : ""}
   ${hsec("acc", "Account", (() => { const a = activeAcc(); if (!a) return ""; const x = accState(a); const op = PX.p !== null ? openPnl() : 0; return `<b>${money(x.bal)}</b>${op ? ` <span style="color:${rColor(op)}">${fmtMoney(op)}</span>` : ""}${a.kind === "prop" && x.dlAmt ? ` · dagruimte <b style="color:${x.dayRoom < (x.dlAmt * 0.3) ? "var(--sell)" : "inherit"}">${money(Math.max(0, x.dayRoom))}</b>` : ""}`; })(), `<a class="accrow" href="#/account-hub">${(() => { const a = activeAcc(); if (!a) return "<span><b>Account instellen</b></span>"; const x = accState(a); return `<span><b>${esc(a.name)} · ${money(x.bal)}</b><small>${a.kind === "prop" && x.dlAmt ? "dagruimte " + money(Math.max(0, x.dayRoom)) + " · nog " + money(Math.max(0, x.maxRoom)) + " tot max loss" : "saldo, statistieken en compoundplan"}</small></span>`; })()}<b style="color:var(--acc)">›</b></a>`)}
   ${[0, 1].includes(amsParts(now).wd) ? hsec("week", "Weekrapport", "<span>afgelopen 7 dagen</span>", weekReport(true)) : ""}
   </div></div>
@@ -2643,6 +2726,7 @@ function viewTrade(id) {
   ${replayCard(t)}
   ${qualityCard(t)}
   ${maeCard(t)}
+  <button type="button" class="btn block shbtn" id="shareTrade" style="margin:0 0 12px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Deel als afbeelding</button>
   ${!closed && t.status !== "pending" && (isManual(t) || t.taken === true) ? `${posGroupLine(t)}<a class="btn block" href="#/eigen-trade/${encodeURIComponent("+" + t.trade_id)}" style="margin:0 0 12px">+ Bijkopen (zelfde trade opschalen)</a>` : ""}
 
   ${!closed && stratById(stratOf(t)).mode === "auto" ? `
@@ -3168,10 +3252,13 @@ function drawChart() {
   if (c.fib === undefined) c.fib = fibSetup(d);
   const trades = CH.sig ? chartTrades(d) : [], allActive = trades.filter(t => t.status !== "closed").sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at));
   const focus = allActive.find(t => t.trade_id === CH.focus) || allActive[0], active = focus ? [focus] : [];
+  // Golden Zone: van de actieve trade (exact uit de alert) of anders de laatste geldige swing
+  let f = c.fib; const fz = focus ? fibOfTrade(focus) : null;
+  if (fz) { const ia = fz.a ? idxAt(d, fz.a) : -1, ib = fz.b ? idxAt(d, fz.b) : -1; f = { up: fz.up, a: ia < 0 ? 0 : ia, b: ib < 0 ? Math.max(0, idxAt(d, Date.parse(focus.opened_at))) : ib, hi: fz.hi, lo: fz.lo, lvl: fz.lvl, fromTrade: true, noLeg: ia < 0 || ib < 0 }; }
   let lo = Infinity, hi = -Infinity;
   for (let i = i0; i <= i1; i++) { lo = Math.min(lo, d[i].l); hi = Math.max(hi, d[i].h); }
   if (!isFinite(lo)) { const b = d[d.length - 1]; lo = b.l; hi = b.h; }
-  if (CH.fib && c.fib && !c.fib.invalid) [0.5, 0.8].forEach(r => { const v = c.fib.lvl(r); lo = Math.min(lo, v); hi = Math.max(hi, v); });
+  if (CH.fib && f && !f.invalid) [0.5, 0.8].forEach(r => { const v = f.lvl(r); lo = Math.min(lo, v); hi = Math.max(hi, v); });
   active.forEach(t => [t.entry, n(t.sl_current) ?? t.sl_initial, t.tp2].forEach(p => { p = n(p); if (p !== null) { lo = Math.min(lo, p); hi = Math.max(hi, p); } }));
   const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
   { const mid = (lo + hi) / 2 + (v.yo || 0), half = (hi - lo) / 2 / (v.yz || 1); lo = mid - half; hi = mid + half; }
@@ -3196,14 +3283,13 @@ function drawChart() {
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, PW, PH); ctx.clip();
   const tags = [];
   const hline = (p, col, dash, x0 = 0, w = 1) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x0, Math.round(Y(p)) + .5); ctx.lineTo(PW, Math.round(Y(p)) + .5); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1; };
-  // Golden Zone (laatste swing)
-  const f = c.fib;
+  // Golden Zone
   if (CH.fib && f && !f.invalid) {
     const xb = Math.max(X(f.b), -10), y1 = Y(f.lvl(0.559)), y2 = Y(f.lvl(0.702));
     ctx.fillStyle = hexA(C.gold, C.dark ? 0.16 : 0.18); ctx.fillRect(xb, Math.min(y1, y2), PW - xb, Math.abs(y2 - y1));
     hline(f.lvl(0.618), C.gold, [5, 4], xb); hline(f.lvl(0.786), C.sell, [2, 3], xb);
     hline(f.lvl(0), hexA(C.gold, .45), [1, 4], xb); hline(f.lvl(1), hexA(C.gold, .45), [1, 4], xb);
-    ctx.strokeStyle = hexA(C.gold, .9); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(f.a), Y(f.up ? f.lo : f.hi)); ctx.lineTo(X(f.b), Y(f.up ? f.hi : f.lo)); ctx.stroke(); ctx.lineWidth = 1;
+    if (!f.noLeg) { ctx.strokeStyle = hexA(C.gold, .9); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(f.a), Y(f.up ? f.lo : f.hi)); ctx.lineTo(X(f.b), Y(f.up ? f.hi : f.lo)); ctx.stroke(); ctx.lineWidth = 1; }
     ctx.fillStyle = C.gold; ctx.textAlign = "left"; ctx.font = "600 10px Inter, system-ui, sans-serif";
     const gzt = `Golden Zone · ${f.up ? "BUY" : "SELL"}-zone`, gzw = ctx.measureText(gzt).width;
     /* label staat in de legenda bovenaan */
@@ -3409,13 +3495,176 @@ function viewChart() {
   ${hasData() ? `<div class="livebar"><div><div class="lp" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="small" data-livechg></div></div><div class="small muted" id="chartInfo" style="text-align:right"></div></div>` : ""}
   <div class="tfbar">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now class="now">Naar nu ›</button>` : ""}</div>
   <div class="chipscroll">${[["alle", "Alle signalen"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button data-cs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
-  <div class="showing">Je ziet: <b style="color:${CH.strat === "alle" ? "var(--ink)" : esc(stratById(CH.strat).color)}">${CH.strat === "alle" ? "alle scanners" : esc(stratById(CH.strat).name)}</b> op ${(TF_OPTS.find(x => x[0] === CH.tf) || [])[1]}${CH.fib ? " · Fibonacci van de laatste swing" : ""}</div>
+  <div class="showing">Je ziet: <b style="color:${CH.strat === "alle" ? "var(--ink)" : esc(stratById(CH.strat).color)}">${CH.strat === "alle" ? "alle scanners" : esc(stratById(CH.strat).name)}</b> op ${(TF_OPTS.find(x => x[0] === CH.tf) || [])[1]}${CH.fib ? (act.some(t => fibOfTrade(t)) ? " · Golden Zone van de actieve trade" : " · Fibonacci van de laatste swing") : ""}</div>
   ${hasData() ? `<div class="chartbox"><canvas id="chartCanvas" role="img" aria-label="Koersgrafiek XAU/USD met signalen"></canvas><div id="chartMsg" class="chartmsg ${CH.cache[CH.tf] ? "hide" : ""}">Koersen laden…</div></div>
   <div class="chips" style="margin:0 0 10px">${[["ema", "EMA 5/10"], ["fib", "Fibonacci"], ["sig", "Signalen"], ["hist", "Historie (backtest)"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}</div>${chartLegend()}<div class="small muted" style="margin:6px 2px 12px">Sleep, knijp om te zoomen, tik voor de prijs.</div>` : keyCard()}
   ${act.length ? `<div class="card"><h2 style="margin-bottom:4px">Actieve trades</h2>${act.length > 1 ? `<p class="small muted" style="margin:0 0 10px">De grafiek toont de levels van één trade tegelijk. Tik op "Toon in grafiek" om te wisselen.</p>` : `<div style="height:6px"></div>`}${act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)).map((t, i) => `${act.length > 1 ? `<button class="btn block" data-focus="${esc(t.trade_id)}" style="min-height:38px;margin-bottom:8px;${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "border-color:var(--acc);color:var(--acc)" : ""}">${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "✓ In de grafiek" : "Toon in grafiek"}</button>` : ""}<a href="#/trade/${encodeURIComponent(t.trade_id)}" style="text-decoration:none;color:inherit;display:block;margin-bottom:14px">
       <div class="row" style="margin-bottom:8px"><div class="status">${sideBadge(t)}${stratChip(stratOf(t))}</div>${statusBadge(t)}</div>
       <div class="grid3 small"><div><span class="muted">Entry</span><br><b class="num">${px(t.entry)}</b></div><div><span class="muted">SL</span><br><b class="num" style="color:var(--sell)">${px(n(t.sl_current) ?? t.sl_initial)}</b></div><div><span class="muted">TP2</span><br><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div></div></a>`).join("")}</div>` : ""}
   <details class="card" id="tvFold"><summary style="cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center">TradingView-grafiek (zonder FLOWW-levels)</summary><div id="tvBox" class="tv"></div></details>`;
+}
+
+// ============ INSTELLINGEN SYNCHRONISEREN TUSSEN TOESTELLEN ============
+// Weergave-voorkeuren staan per toestel in localStorage. Wijzigingen gaan (gebundeld) naar floww_settings.prefs, zodat iPhone, iPad en computer gelijk lopen.
+const PREF_KEYS = ["floww-dismiss", "floww-hs", "floww-theme", "floww-bt-taken", "floww-mcal", "floww-pip", "floww-src", "floww-priv", "floww-goals"];
+let PREF_LAST = null;
+function prefSnap() { const o = {}; for (const k of PREF_KEYS) { try { const v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch {} } return o; }
+function prefPull() {
+  const p = S.settings?.prefs; let localAt = 0; try { localAt = +localStorage.getItem("floww-prefs-at") || 0; } catch {}
+  if (p && p.v && +p.at > localAt) {
+    for (const k of PREF_KEYS) { try { if (k in p.v) localStorage.setItem(k, p.v[k]); } catch {} }
+    try { localStorage.setItem("floww-prefs-at", String(p.at)); } catch {}
+    try { DZ = new Set(JSON.parse(localStorage.getItem("floww-dismiss") || "[]")); } catch {}
+    try { HS = Object.assign({ compact: false, open: {} }, JSON.parse(localStorage.getItem("floww-hs") || "{}")); } catch {}
+    try { PRIV = localStorage.getItem("floww-priv") === "1"; paintPriv(); } catch {}
+    try { MCAL = JSON.parse(localStorage.getItem("floww-mcal") || "null"); } catch {}
+    try { GOALS = { ...GOAL_DEF, ...JSON.parse(localStorage.getItem("floww-goals") || "{}") }; } catch {}
+    BT_TAKEN = null; try { setTheme(getTheme()); } catch {}
+    try { const v = localStorage.getItem("floww-src"); if (v === "bt" || v === "live") S.src = v; } catch {}
+  }
+  PREF_LAST = JSON.stringify(prefSnap());
+}
+function prefPush() {
+  if (DEMO || !S.user || PREF_LAST === null) return; const cur = JSON.stringify(prefSnap()); if (cur === PREF_LAST) return;
+  PREF_LAST = cur; const at = Date.now(); try { localStorage.setItem("floww-prefs-at", String(at)); } catch {}
+  const prefs = { at, v: JSON.parse(cur) }; if (S.settings) S.settings.prefs = prefs; sb.from("floww_settings").update({ prefs }).eq("id", 1).then(() => {});
+}
+setInterval(prefPush, 4000);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { prefPush(); return; }
+  if (DEMO || !S.user || PREF_LAST === null) return;
+  sb.from("floww_settings").select("prefs").eq("id", 1).maybeSingle().then(({ data }) => { if (!data?.prefs) return; S.settings.prefs = data.prefs; const before = PREF_LAST; prefPull(); if (PREF_LAST !== before) rerender(); });
+});
+
+// ============ DOELEN, STREAKS EN BADGES ============
+const GOAL_DEF = { monthR: 6, maxDay: 3 };
+let GOALS = { ...GOAL_DEF }; try { GOALS = { ...GOAL_DEF, ...JSON.parse(localStorage.getItem("floww-goals") || "{}") }; } catch {}
+function goalsSave() { try { localStorage.setItem("floww-goals", JSON.stringify(GOALS)); } catch {} }
+const isWinT = (t) => !isLossT(t) && ((moneyOf(t) ?? n(t.result_r) ?? n(t.result_pts) ?? 0) > 0);
+function myTaken() { const a = activeAcc(); return S.trades.filter(t => !t.bt && takenOf(t) === true && inAcc(t, a) && t.opened_at && t.result !== "NOT_FILLED"); }
+const inNewsWin = (t) => { const ms = Date.parse(t.opened_at); return (S.news || []).some(e => e.impact === "High" && ms >= Date.parse(e.at) - 45 * 6e4 && ms <= Date.parse(e.at) + 90 * 6e4) || (t.quality_info?.items || []).some(([p2]) => p2 <= -25); };
+function disciplineDays() {
+  const a = activeAcc(), c = tiltCfg(), dl = a && n(a.daily_loss_pct) ? (n(a.size) || 0) * n(a.daily_loss_pct) / 100 : null, by = {};
+  myTaken().forEach(t => (by[dayKey(t.opened_at)] ||= []).push(t));
+  return Object.keys(by).sort().map(k => {
+    const ts = by[k], br = [], closed = ts.filter(t => t.status === "closed");
+    if (ts.length > GOALS.maxDay) br.push(`${ts.length} trades (je maximum is ${GOALS.maxDay})`);
+    if (ts.some(inNewsWin)) br.push("trade in het nieuwsvenster");
+    const losses = closed.filter(isLossT).length; if (c.on && losses > c.losses) br.push(`${losses} verliezers (tilt-grens ${c.losses})`);
+    const pnl = closed.reduce((x, t) => x + (moneyOf(t) ?? 0), 0); if (dl && -pnl >= dl) br.push("dagverlies-limiet geraakt");
+    return { day: k, n: ts.length, ok: !br.length, br, pnl, r: closed.reduce((x, t) => x + (n(t.result_r) ?? 0), 0) };
+  });
+}
+function streakInfo() {
+  const days = disciplineDays(); let cur = 0, best = 0, run = 0;
+  for (const d of days) { run = d.ok ? run + 1 : 0; best = Math.max(best, run); }
+  for (let i = days.length - 1; i >= 0 && days[i].ok; i--) cur++;
+  const closed = myTaken().filter(t => t.status === "closed" && t.closed_at).sort((a, b) => Date.parse(a.closed_at) - Date.parse(b.closed_at));
+  let wCur = 0, wBest = 0, wr = 0; for (const t of closed) { wr = isWinT(t) ? wr + 1 : 0; wBest = Math.max(wBest, wr); }
+  for (let i = closed.length - 1; i >= 0 && isWinT(closed[i]); i--) wCur++;
+  const mk = dayKey(Date.now()).slice(0, 7), month = closed.filter(t => dayKey(t.closed_at).slice(0, 7) === mk);
+  const monthR = month.reduce((x, t) => x + (n(t.result_r) ?? 0), 0), monthM = month.reduce((x, t) => x + (moneyOf(t) ?? 0), 0);
+  const months = {}; closed.forEach(t => { const k = dayKey(t.closed_at).slice(0, 7); (months[k] ||= { n: 0, r: 0, m: 0 }); months[k].n++; months[k].r += n(t.result_r) ?? 0; months[k].m += moneyOf(t) ?? 0; });
+  return { days, cur, best, wCur, wBest, closed, month, monthR, monthM, months };
+}
+const BADGES = [
+  ["first", "Eerste vlucht", "Je eerste afgesloten trade", "✈", (x) => [x.closed.length, 1]],
+  ["ten", "Take-off", "10 afgesloten trades", "▲", (x) => [x.closed.length, 10]],
+  ["fifty", "Kruishoogte", "50 afgesloten trades", "☁", (x) => [x.closed.length, 50]],
+  ["disc5", "Op koers", "5 handelsdagen op rij volgens je regels", "◎", (x) => [x.best, 5]],
+  ["disc20", "Autopiloot", "20 handelsdagen op rij volgens je regels", "⌖", (x) => [x.best, 20]],
+  ["hat", "Hattrick", "3 winnaars op rij", "★", (x) => [x.wBest, 3]],
+  ["aq", "A-piloot", "10 genomen trades met kwaliteit A", "A", (x) => [x.closed.filter(t => t.quality === "A").length, 10]],
+  ["prot", "Veilig geland", "5 trades voorbij TP1 met beschermde winst", "⛨", (x) => [x.closed.filter(t => t.tp1_at || /PROTECTED|TP2/.test(String(t.result))).length, 5]],
+  ["pov", "Logboek", "20 trades met een ingevulde Traders POV", "✎", (x) => [x.closed.filter(t => t.emotion || t.notes || t.review).length, 20]],
+  ["calm", "Stilte voor de storm", "20 trades buiten het nieuwsvenster", "≋", (x) => [x.closed.filter(t => !inNewsWin(t)).length, 20]],
+  ["green", "Groene maand", "Een maand met winst (minimaal 5 trades)", "◆", (x) => [Object.values(x.months).some(m => m.n >= 5 && (m.m || m.r) > 0) ? 1 : 0, 1]],
+  ["goal", "Doel bereikt", "Je maanddoel in R gehaald", "⚑", (x) => [Object.values(x.months).some(m => m.r >= GOALS.monthR) ? 1 : 0, 1]],
+];
+function badgeSVG(glyph, got, pct, size = 64) {
+  const id = "bg" + Math.random().toString(36).slice(2, 7), r = 29, c = 2 * Math.PI * r;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${got ? "#B9A8FF" : "var(--card2)"}"/><stop offset=".55" stop-color="${got ? "#7A66F2" : "var(--card2)"}"/><stop offset="1" stop-color="${got ? "#F2C46B" : "var(--line2)"}"/></linearGradient></defs>
+    <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="3"/>${got ? "" : `<circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(c * pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/>`}
+    <path d="M32 9 L51 20 V44 L32 55 L13 44 V20 Z" fill="url(#${id})" ${got ? "" : 'opacity=".9"'} stroke="${got ? "rgba(255,255,255,.35)" : "var(--line)"}" stroke-width="1.2"/>
+    <text x="32" y="38.5" text-anchor="middle" font-size="${glyph.length > 1 ? 13 : 18}" font-weight="800" fill="${got ? "#fff" : "var(--mute)"}" font-family="system-ui,sans-serif">${glyph}</text></svg>`;
+}
+function badgeList(x) { return BADGES.map(([id, name, desc, gl, fn]) => { const [v, goal] = fn(x); return { id, name, desc, gl, v: Math.min(v, goal), goal, got: v >= goal }; }); }
+function goalsHomeBody() {
+  const x = streakInfo(), pct = Math.max(0, Math.min(100, 100 * x.monthR / (GOALS.monthR || 1))), got = badgeList(x).filter(b => b.got).length;
+  return `<a class="card goalcard" href="#/doelen"><div class="gstreak"><span class="flame ${x.cur ? "on" : ""}">${x.cur}</span><div><b>${x.cur ? `${x.cur} ${x.cur === 1 ? "dag" : "dagen"} op rij volgens je regels` : x.days.length ? "Nieuwe streak begint bij je volgende trade" : "Nog geen handelsdagen"}</b><small>Beste: ${x.best} · ${got}/${BADGES.length} badges</small></div></div>
+    <div class="gbar"><i style="width:${pct}%"></i></div><div class="small muted" style="display:flex;justify-content:space-between;margin-top:6px"><span>Maanddoel ${fmtR(x.monthR)} van ${nl(GOALS.monthR, 0)}R</span><span>${Math.round(pct)}%</span></div></a>`;
+}
+function viewGoals() {
+  const x = streakInfo(), bl = badgeList(x), pct = Math.max(0, Math.min(100, 100 * x.monthR / (GOALS.monthR || 1))), last = x.days.slice(-28);
+  const broken = x.days.filter(d => !d.ok).slice(-4).reverse(), mName = new Date().toLocaleDateString(LOC, { timeZone: TZ, month: "long" });
+  return `${phead("Trades", "Doelen, streaks en badges")}${subtabs(TRADE_TABS, "doelen")}
+  <section class="card ghero"><div class="gstreak big"><span class="flame ${x.cur ? "on" : ""}">${x.cur}</span><div><b>${x.cur === 1 ? "dag" : "dagen"} op rij volgens je regels</b><small>Beste streak: ${x.best} · winnaars op rij: ${x.wCur} (beste ${x.wBest})</small></div></div>
+    ${last.length ? `<div class="gdots" aria-label="Laatste handelsdagen">${last.map(d => `<i class="${d.ok ? "ok" : "bad"}" title="${esc(d.day)}${d.ok ? "" : ": " + esc(d.br.join(", "))}"></i>`).join("")}</div><div class="small muted" style="display:flex;justify-content:space-between"><span>${last.length} handelsdagen</span><span>vandaag</span></div>` : `<p class="small muted" style="margin:8px 0 0">Zodra je trades als genomen markeert, telt de app elke handelsdag mee.</p>`}
+    <p class="small muted" style="margin:10px 0 0;line-height:1.5">Een dag telt als <b style="color:var(--ink)">volgens je regels</b> als je niet meer dan ${GOALS.maxDay} trades nam, niet in het nieuwsvenster instapte, niet boven je tilt-grens verloor en je dagverlies-limiet niet raakte. Dagen zonder trades breken de streak niet.</p></section>
+  <section class="card"><div class="row"><h2>Maanddoel ${esc(mName)}</h2><button type="button" class="cmpbtn" id="shareMonth">Deel maand</button></div>
+    <div class="gbar big"><i style="width:${pct}%"></i></div>
+    <div class="mtg"><div><small>Resultaat</small><b style="color:${rColor(x.monthR)}">${fmtR(x.monthR)}</b></div><div><small>Doel</small><b>${nl(GOALS.monthR, 0)}R</b></div><div><small>Trades deze maand</small><b>${x.month.length}</b></div><div><small>In geld</small><b style="color:${rColor(x.monthM)}">${x.month.some(t => moneyOf(t) !== null) ? fmtMoney(x.monthM) : "—"}</b></div></div>
+    <form id="goalForm" class="grid2" style="margin-top:8px"><label class="f">Maanddoel<input class="in num" inputmode="decimal" name="monthR" value="${nl(GOALS.monthR, 1)}"><small class="muted">in R</small></label>
+      <label class="f">Max trades per dag<input class="in num" inputmode="numeric" name="maxDay" value="${GOALS.maxDay}"><small class="muted">voor je streak</small></label></form>
+    <button class="btn primary block" id="goalSave" type="button" style="margin-top:10px">Opslaan</button></section>
+  <section class="card"><div class="row"><h2>Badges</h2><span class="small muted">${bl.filter(b => b.got).length} van ${bl.length}</span></div>
+    <div class="badges">${bl.map(b => `<div class="badge2 ${b.got ? "got" : ""}">${badgeSVG(b.gl, b.got, b.v / b.goal)}<b>${esc(b.name)}</b><small>${esc(b.desc)}</small>${b.got ? "" : `<em>${b.v}/${b.goal}</em>`}</div>`).join("")}</div></section>
+  ${broken.length ? `<section class="card"><h2>Waar het misging</h2>${broken.map(d => `<div class="srow"><span>${new Date(d.day + "T12:00:00Z").toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short" })}</span><b style="color:var(--sell);font-weight:600;text-align:right">${esc(d.br.join(" · "))}</b></div>`).join("")}</section>` : ""}
+  <p class="small muted" style="text-align:center;margin:4px 0 16px">Alleen echte, genomen trades van ${esc(activeAcc()?.name || "dit account")}. Backtest telt niet mee.</p>`;
+}
+
+// ============ DELEN ALS AFBEELDING ============
+let SHARE = { hide: false, kind: null, ref: null, url: null, blob: null };
+const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+async function shareCanvas(kind, ref, hide) {
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#0B0F2E"); bg.addColorStop(.55, "#05071A"); bg.addColorStop(1, "#140F38"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const glow = g.createRadialGradient(W * .85, 120, 10, W * .85, 120, 620); glow.addColorStop(0, "rgba(122,102,242,.45)"); glow.addColorStop(1, "rgba(122,102,242,0)"); g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  const F = (w, s) => `${w} ${s}px Inter, system-ui, -apple-system, sans-serif`, BUY = "#34D399", SELL = "#FF6B78", GOLD = "#F2C46B", INK = "#F3F5FF", MUTE = "#9BA3CC", ACC = "#A99BFF";
+  try { const lg = await loadImg("icon-192-v4.png"); g.save(); g.beginPath(); g.roundRect(72, 72, 96, 96, 24); g.clip(); g.drawImage(lg, 72, 72, 96, 96); g.restore(); } catch {}
+  g.fillStyle = INK; g.font = F(800, 44); g.fillText("FLOWW", 192, 118); g.fillStyle = MUTE; g.font = F(500, 28); g.fillText("by SkyRunners", 192, 156);
+  const pill = (x, y, txt, col) => { g.font = F(800, 30); const w = g.measureText(txt).width + 44; g.fillStyle = col + "33"; g.beginPath(); g.roundRect(x, y, w, 56, 28); g.fill(); g.fillStyle = col; g.fillText(txt, x + 22, y + 38); return w; };
+  const stat = (x, y, lab, val, col = INK) => { g.fillStyle = MUTE; g.font = F(500, 26); g.fillText(lab, x, y); g.fillStyle = col; g.font = F(800, 44); g.fillText(val, x, y + 54); };
+  const R = (v) => (v >= 0 ? "+" : "−") + nl(Math.abs(v), 2) + "R";
+  const line = (pts, x0, y0, w, h, col) => { if (pts.length < 2) return; const lo = Math.min(...pts), hi = Math.max(...pts), r = hi - lo || 1, X = (i) => x0 + i / (pts.length - 1) * w, Y = (v) => y0 + h - (v - lo) / r * h;
+    const gr = g.createLinearGradient(0, y0, 0, y0 + h); gr.addColorStop(0, col + "55"); gr.addColorStop(1, col + "00"); g.beginPath(); pts.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.lineTo(X(pts.length - 1), y0 + h); g.lineTo(x0, y0 + h); g.closePath(); g.fillStyle = gr; g.fill();
+    g.beginPath(); pts.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.strokeStyle = col; g.lineWidth = 6; g.lineJoin = "round"; g.stroke(); g.fillStyle = col; g.beginPath(); g.arc(X(pts.length - 1), Y(pts[pts.length - 1]), 11, 0, 7); g.fill(); };
+  if (kind === "trade") {
+    const t = ref, d = dir(t), r = n(t.result_r), m = moneyOf(t), win = (m ?? r ?? resPts(t) ?? 0) >= 0, col = t.status !== "closed" ? ACC : win ? BUY : SELL;
+    let x = 72; x += pill(x, 236, d === 1 ? "BUY" : "SELL", d === 1 ? BUY : SELL) + 14; x += pill(x, 236, "XAU/USD", GOLD) + 14; if (t.quality) pill(x, 236, "Kwaliteit " + t.quality, ACC);
+    g.fillStyle = MUTE; g.font = F(500, 30); g.fillText(`${isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name} · ${new Date(t.opened_at).toLocaleDateString(LOC, { timeZone: TZ, day: "numeric", month: "long", year: "numeric" })}`, 72, 350);
+    g.fillStyle = col; g.font = F(900, 170); g.fillText(t.status !== "closed" ? "OPEN" : r !== null ? R(r) : (win ? "+" : "−") + "$" + nl(Math.abs(resPts(t) ?? 0), 2), 66, 530);
+    if (!hide && m !== null && t.status === "closed") { g.fillStyle = INK; g.font = F(700, 52); g.fillText(fmtMoney(m), 76, 610); }
+    const bars = RPC[t.trade_id]?.bars; const pts = bars ? bars.map(b => b[4]) : null;
+    if (pts) line(pts, 72, 660, W - 144, 260, col); else { g.strokeStyle = "rgba(255,255,255,.08)"; g.lineWidth = 2; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(72, 680 + i * 70); g.lineTo(W - 72, 680 + i * 70); g.stroke(); } }
+    const fx = (v) => n(v) === null ? "—" : nl(n(v), 2);
+    stat(72, 1000, "Entry", fx(n(t.fill_price) ?? t.entry)); stat(400, 1000, "Stop loss", fx(t.sl_initial), SELL); stat(728, 1000, isManual(t) ? "Take profit" : "TP2", fx(t.tp2), BUY);
+    stat(72, 1130, "Exit", fx(t.exit_price)); stat(400, 1130, "RR", n(t.rr) ? "1:" + nl(n(t.rr), 1) : "—"); if (!hide && n(t.lots)) stat(728, 1130, "Lots", nl(n(t.lots), 2));
+  } else {
+    const x = streakInfo(), mk = ref || dayKey(Date.now()).slice(0, 7), list = x.closed.filter(t => dayKey(t.closed_at).slice(0, 7) === mk), s2 = stats(list);
+    const rS = list.reduce((a, t) => a + (n(t.result_r) ?? 0), 0), mS = list.reduce((a, t) => a + (moneyOf(t) ?? 0), 0), hasM = list.some(t => moneyOf(t) !== null);
+    const name = new Date(mk + "-15T12:00:00Z").toLocaleDateString(LOC, { month: "long", year: "numeric" });
+    pill(72, 236, "Maandoverzicht", ACC); g.fillStyle = INK; g.font = F(800, 64); g.fillText(name.charAt(0).toUpperCase() + name.slice(1), 72, 380);
+    g.fillStyle = rS >= 0 ? BUY : SELL; g.font = F(900, 170); g.fillText(R(rS), 66, 560); if (!hide && hasM) { g.fillStyle = INK; g.font = F(700, 52); g.fillText(fmtMoney(mS), 76, 640); }
+    let cum = 0; const pts = [0, ...list.map(t => (cum += n(t.result_r) ?? 0))]; line(pts, 72, 690, W - 144, 250, rS >= 0 ? BUY : SELL);
+    stat(72, 1010, "Trades", String(list.length)); stat(400, 1010, "Win rate", s2.win === null ? "—" : Math.round(s2.win) + "%"); stat(728, 1010, "Profit factor", s2.pf === null ? "—" : s2.pf === Infinity ? "∞" : nl(s2.pf, 2));
+    stat(72, 1140, "Discipline-streak", x.cur + " d", GOLD); stat(400, 1140, "Badges", badgeList(x).filter(b => b.got).length + "/" + BADGES.length, ACC); stat(728, 1140, "Doel", nl(GOALS.monthR, 0) + "R");
+  }
+  g.fillStyle = "rgba(255,255,255,.08)"; g.fillRect(72, H - 92, W - 144, 2); g.fillStyle = MUTE; g.font = F(500, 26); g.fillText("XAU/USD · FLOWW strategie", 72, H - 46); g.textAlign = "right"; g.fillText(hide ? "bedragen verborgen" : "geen financieel advies", W - 72, H - 46); g.textAlign = "left";
+  return new Promise(ok => cv.toBlob(b => ok(b), "image/png"));
+}
+async function openShare(kind, ref) {
+  SHARE = { hide: PRIV, kind, ref, url: null, blob: null };
+  openSheet(`<h2 style="margin:0 0 10px">Delen als afbeelding</h2><div class="shprev"><span class="spin1"></span></div>
+    <label class="shtog"><input type="checkbox" id="shHide" ${SHARE.hide ? "checked" : ""}> Bedragen en lots verbergen</label>
+    <div class="grid2" style="margin-top:12px"><button class="btn" id="shSave" type="button">Bewaren</button><button class="btn primary" id="shGo" type="button">Delen</button></div>`);
+  const paint = async () => { const b = await shareCanvas(kind, ref, SHARE.hide); if (SHARE.url) URL.revokeObjectURL(SHARE.url); SHARE.blob = b; SHARE.url = URL.createObjectURL(b); const pv = $(".shprev"); if (pv) pv.innerHTML = `<img src="${SHARE.url}" alt="Voorbeeld van de afbeelding">`; };
+  await paint();
+  $("#shHide")?.addEventListener("change", (e) => { SHARE.hide = e.target.checked; paint(); });
+  const fname = () => kind === "trade" ? `FLOWW-trade-${dayKey(ref.opened_at)}.png` : `FLOWW-maand-${ref || dayKey(Date.now()).slice(0, 7)}.png`;
+  $("#shSave")?.addEventListener("click", () => { const a = document.createElement("a"); a.href = SHARE.url; a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); });
+  $("#shGo")?.addEventListener("click", async () => { const f = new File([SHARE.blob], fname(), { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "FLOWW" }); } catch {} } else { $("#shSave").click(); toast("Afbeelding opgeslagen"); } });
 }
 
 // ============ ROUTER ============
@@ -3429,11 +3678,11 @@ function route() {
   if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
   closeSheet();
   if (!loggedIn) { if (page === "privacy") { $("#view").innerHTML = `<a class="back" href="#/home">‹ Terug</a>` + viewPrivacy(); return; } $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal" }[page] || page;
+  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", doelen: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sentiment: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.trades.filter(t => t.status !== "closed").length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
-  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sessies","accounts","eigen-trade","account","account-hub","compound","privacy","analyse"].includes(page));
+  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sentiment","sessies","accounts","eigen-trade","account","account-hub","compound","privacy","analyse","doelen"].includes(page));
   { const ni = newsInfo(new Date()), cn = $("#cntNews"); if (cn) { cn.textContent = "!"; cn.classList.toggle("hide", !ni.active); } }
   const v = $("#view");
   if (window._lastPage !== undefined && window._lastPage !== page + "/" + (arg || "")) { v.classList.remove("vt"); void v.offsetWidth; v.classList.add("vt"); }
@@ -3450,6 +3699,7 @@ function route() {
   else if (page === "bibliotheek") v.innerHTML = viewLibrary();
   else if (page === "nieuws") v.innerHTML = viewNews();
   else if (page === "sterkte") v.innerHTML = viewStrength();
+  else if (page === "sentiment") v.innerHTML = viewSentiment();
   else if (page === "account-hub") v.innerHTML = viewAccountHub();
   else if (page === "compound") v.innerHTML = viewCompound();
   else if (page === "sessies") v.innerHTML = `${phead("Markt", "Wanneer goud het meest beweegt")}${subtabs(MARKT_TABS, "sessies")}${sessionsCard(new Date())}<div class="card small muted" style="line-height:1.55"><b style="color:var(--ink)">Zo lees je dit</b><br>Goud beweegt het meest als Londen en New York tegelijk open zijn (gestreept). In de Aziatische sessie is de markt meestal rustiger en zijn uitbraken minder betrouwbaar. Tijden staan in Nederlandse tijd; zomer- en wintertijd gaan automatisch.</div>`;
@@ -3458,6 +3708,7 @@ function route() {
   else if (page === "account") v.innerHTML = viewAccount(decodeURIComponent(arg || ""));
   else if (page === "privacy") v.innerHTML = viewPrivacy();
   else if (page === "analyse") v.innerHTML = viewAnalyse();
+  else if (page === "doelen") v.innerHTML = viewGoals();
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   bind(page, arg); paintLive(false);
   if (page === "trade") { const tr = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (tr) bindReplay(tr); }
@@ -3482,6 +3733,13 @@ function route() {
       cpSave(); haptic(); rerender(); }));
     const rs = $("#cpReset"); if (rs) rs.addEventListener("click", () => { if (!confirm("Alle W/L in dit plan wissen?")) return; CP.res = []; cpSave(); rerender(); });
   }
+  if (page === "doelen") {
+    $("#goalSave")?.addEventListener("click", () => { const f = $("#goalForm"), mr = num(f.elements.monthR.value), md = Math.round(num(f.elements.maxDay.value) ?? 0);
+      if (!(mr > 0) || !(md >= 1)) { toast("Vul een positief doel en minimaal 1 trade per dag in."); return; } GOALS = { ...GOALS, monthR: mr, maxDay: Math.min(20, md) }; goalsSave(); prefPush(); toast("Doelen opgeslagen"); haptic(); rerender(); });
+    $("#shareMonth")?.addEventListener("click", () => openShare("month"));
+  }
+  if (page === "trade") { const sh = $("#shareTrade"); if (sh) sh.addEventListener("click", () => { const t = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (t) openShare("trade", t); }); }
+  if (page === "sentiment") { const b = $("#senRefresh"); if (b) b.addEventListener("click", async () => { b.textContent = "Bezig…"; await loadSentiment(true); rerender(); toast("Sentiment bijgewerkt"); }); }
   if (page === "sterkte") {
     $$("[data-strtf]").forEach(b => b.addEventListener("click", () => { S.strTf = b.dataset.strtf; rerender(); }));
     window._strT = setInterval(async () => { if (document.hidden) return; await loadStrength(); if ((location.hash || "").startsWith("#/sterkte")) rerender(); }, 60000);
@@ -3757,12 +4015,12 @@ async function refresh(manual) {
 }
 async function start() {
   const conn = $("#conn");
-  if (DEMO) { conn.textContent = "Demo"; conn.className = "pill demo"; await loadAll(); await loadNews(); await loadStrength().catch(() => {}); await computeQualities(); route(); startPrice(); return; }
+  if (DEMO) { conn.textContent = "Demo"; conn.className = "pill demo"; await loadAll(); await loadNews(); await loadStrength().catch(() => {}); await loadSentiment().catch(() => {}); await computeQualities(); route(); startPrice(); return; }
   if (!S.trades.length && $("#view")) $("#view").innerHTML = skHome();
   await loadAll();
   try { const lk = localStorage.getItem("floww-td-key"); if (lk && S.settings && !S.settings.td_key) saveSettings({ td_key: lk }); } catch {}
   route(); startPrice(); loadNews().then(rerender);
-  Promise.all([loadNews().catch(() => {}), loadStrength().catch(() => {})]).then(async () => { const before = S.trades.filter(t => t.quality).length; await computeQualities(); if (S.trades.filter(t => t.quality).length !== before) rerender(); });
+  Promise.all([loadNews().catch(() => {}), loadStrength().catch(() => {}), loadSentiment().catch(() => {})]).then(async () => { const before = S.trades.filter(t => t.quality).length; await computeQualities(); if (S.trades.filter(t => t.quality).length !== before) rerender(); });
   setTimeout(ensureMAE, 3000);
   refreshPushState().then(rerender);
   conn.textContent = "Live"; conn.className = "pill live";
