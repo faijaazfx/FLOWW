@@ -2159,7 +2159,7 @@ function slEditCard(t) {
   const man = isManual(t), grp = slGroup(t).filter(x => x.trade_id !== t.trade_id && (x.taken === true || x.copy_of)), auto = !man && stratById(stratOf(t)).mode === "auto";
   return `<div class="card" data-owner><h2 style="margin-bottom:4px">Stop loss of take profit aanpassen</h2>
     <p class="small muted" style="margin:0 0 10px;line-height:1.5">Heb je je stop loss of take profit in MetaTrader verplaatst? Zet hem hier ook goed. Dan rekenen de bewaking, meldingen, het risico en het weekendbericht met de juiste prijs.</p>
-    ${n(t.sl_initial) !== null ? `<p class="small muted" style="margin:0 0 10px;line-height:1.5">Je start-SL (${px(t.sl_initial)}) blijft bewaard: je R en risico blijven daarop gebaseerd. Elke wijziging komt in het verloop hieronder.</p>` : ""}
+    ${n(t.sl_initial) !== null ? `<p class="small muted" style="margin:0 0 10px;line-height:1.5">Je start-SL <b>${px(t.sl_initial)}</b> blijft bewaard: je R en risico blijven daarop gebaseerd. Elke wijziging komt in het verloop hieronder.</p>` : ""}
     <form id="slEdit" data-id="${esc(t.trade_id)}" class="stack">
       <div class="grid2"><label class="f">Stop loss<input class="in num" name="sl" inputmode="decimal" value="${raw2(n(t.sl_current) ?? n(t.sl_initial))}" autocomplete="off"></label><label class="f">${man ? "Take profit" : "TP2"}<input class="in num" name="tp" inputmode="decimal" value="${raw2(t.tp2)}" placeholder="geen" autocomplete="off"></label></div>
       ${grp.length ? `<label class="row small" style="gap:8px;justify-content:flex-start"><input type="checkbox" name="all" checked> Ook op mijn ${grp.length === 1 ? "andere account" : grp.length + " andere accounts"} (${esc(grp.map(x => accOf(x)?.name).filter(Boolean).join(" + ") || "kopie")})</label>` : ""}
@@ -2858,7 +2858,7 @@ function viewTrade(id) {
     <div class="tl">
       <div class="t"><span class="dot on"></span><span>Entry-signaal op gesloten candle · ${dt(sig)}</span></div>
       <div class="t"><span class="dot ${t.tp1_at || t.status === "tp1" || t.result === "PROTECTED" ? "on" : ""}"></span><span>TP1 bevestigd → SL naar TP1${t.tp1_at ? " · " + dt(t.tp1_at) : ""}</span></div>
-      ${(Array.isArray(t.sl_log) ? t.sl_log : []).map(l => `<div class="t"><span class="dot on"></span><span>Zelf aangepast: ${l.sl_to !== l.sl_from ? `SL ${px(l.sl_from)} → ${px(l.sl_to)}` : ""}${l.sl_to !== l.sl_from && l.tp_to !== l.tp_from ? " · " : ""}${l.tp_to !== l.tp_from ? `TP ${l.tp_from === null ? "geen" : px(l.tp_from)} → ${l.tp_to === null ? "geen" : px(l.tp_to)}` : ""} · ${dt(l.at)}</span></div>`).join("")}
+      ${(Array.isArray(t.sl_log) ? t.sl_log : []).map(l => `<div class="t"><span class="dot on"></span><span><b>Zelf aangepast</b> ${l.sl_to !== l.sl_from ? `SL ${px(l.sl_from)} → ${px(l.sl_to)}` : ""}${l.sl_to !== l.sl_from && l.tp_to !== l.tp_from ? " · " : ""}${l.tp_to !== l.tp_from ? `TP ${l.tp_from === null ? "—" : px(l.tp_from)} → ${l.tp_to === null ? "—" : px(l.tp_to)}` : ""} · ${dt(l.at)}</span></div>`).join("")}
       <div class="t"><span class="dot ${closed ? "on" : ""}"></span><span>Exit ${closed ? "· " + esc(t.result || "") + " · " + dt(t.closed_at) : "(TP2, beschermd of SL)"}</span></div>
     </div>
   </div>
