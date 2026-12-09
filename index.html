@@ -280,6 +280,12 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .anar{position:relative;padding:9px 0 12px;border-top:1px solid var(--line2);font-size:13.5px}.anar.few{opacity:.5}.ak{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .abar{position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 5%,transparent);overflow:hidden}.abar em{display:block;height:100%;border-radius:2px}.abar .pos{background:var(--buy)}.abar .neg{background:var(--sell)}
 .ins{display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.5}.ins p{margin:0;font-size:12.5px}.ins .ok{color:var(--buy);margin-right:6px}.ins .bad{color:var(--sell);margin-right:6px}.ins2 p{margin:8px 0 0;font-size:13.5px;line-height:1.5}
+.rpwrap{position:relative;height:250px;margin-top:8px;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--ink) 3%,transparent)}.rpwrap canvas{width:100%;height:100%;display:block}
+@media (min-width:760px){.rpwrap{height:340px}}
+.rpov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink2);font-size:13.5px;text-align:center;padding:16px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.rpplay{width:60px;height:60px;border-radius:50%;border:0;font-size:22px;color:#fff;background:linear-gradient(135deg,#22D3EE,#7C3AED);box-shadow:0 8px 24px rgba(124,58,237,.35);cursor:pointer;padding-left:4px}
+.rpctl{display:flex;align-items:center;gap:10px;margin-top:10px}.rpctl input{flex:1;accent-color:var(--acc)}.rpctl .iconbtn{width:40px;height:40px;font-size:14px}.rpstat{font-size:13.5px;color:var(--ink2);margin-top:8px;min-height:20px}
+.spin1{display:inline-block;width:14px;height:14px;border:2px solid color-mix(in srgb,var(--acc) 30%,transparent);border-top-color:var(--acc);border-radius:50%;animation:sp1 .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp1{to{transform:rotate(360deg)}}
 .swapline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:12px;font-size:14px}.swapline b{margin-left:auto;font-variant-numeric:tabular-nums}.swapline small{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.45}.swapline a{color:var(--acc)}
 .nalert{margin:10px 0 4px;display:flex;flex-direction:column;gap:6px}.nalert>small{font-size:11px;color:var(--mute);font-weight:700}.nalert .qchips{margin:0}.nalert button:disabled{opacity:.35}.nal-cal{display:flex;gap:8px;flex-wrap:wrap}.nal-cal .btn{min-height:36px;padding:0 12px;font-size:13px}.nbell{font-size:12px}
 .naauto{padding:12px 14px}
@@ -539,7 +545,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.1";
+const APP_VERSION = "8.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2160,13 +2166,24 @@ function qualityCard(t) {
 const resPts = (t) => { const r = n(t.result_pts); if (r !== null) return r; const e = n(t.fill_price) ?? n(t.entry), x = n(t.exit_price); return e !== null && x !== null ? (x - e) * dir(t) : null; };
 const riskPts = (t) => { const e = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_initial); return e !== null && sl !== null && e !== sl ? Math.abs(e - sl) : null; };
 const ptsMoney = (t, pts) => { const lots = n(t.lots); if (!lots) return null; const st = stFor(accOf(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1; return pts * lots * (n(st.contract_size) || 100) / toUsd; };
+let MAEC = {}; try { MAEC = JSON.parse(localStorage.getItem("floww-maec") || "{}"); } catch {}
+const maeOf = (t) => n(t.mae) !== null ? { mae: n(t.mae), mfe: n(t.mfe) } : MAEC[t.trade_id] || null;
+const maeReq = new Set();
+async function requestMaeLocal(list) {   // backtest-trades: laten berekenen, resultaat bewaren op dit toestel
+  const todo = list.filter(t => t.status === "closed" && t.result !== "NOT_FILLED" && !maeOf(t) && !maeReq.has(t.trade_id)).slice(0, 8); if (!todo.length || DEMO) return false;
+  todo.forEach(t => maeReq.add(t.trade_id));
+  const body = { trades: todo.map(t => ({ id: t.trade_id, side: String(t.side || "").toUpperCase(), fill: n(t.fill_price) ?? n(t.entry), start: Date.parse(t.filled_at || t.opened_at), end: Date.parse(t.closed_at), exit: n(t.exit_price) })) };
+  try { const { data } = await sb.functions.invoke("floww-mae", { body }); if (data?.res) { Object.assign(MAEC, data.res); try { localStorage.setItem("floww-maec", JSON.stringify(MAEC)); } catch {} return Object.keys(data.res).length > 0; } } catch { todo.forEach(t => maeReq.delete(t.trade_id)); }
+  return false;
+}
 function maeCard(t) {
   if (t.status !== "closed" || t.result === "NOT_FILLED") return "";
-  const mae = n(t.mae), mfe = n(t.mfe), rk = riskPts(t), res = resPts(t);
+  const mm = maeOf(t), mae = mm ? mm.mae : null, mfe = mm ? mm.mfe : null, rk = riskPts(t), res = resPts(t);
+  if (!mm && t.bt && !DEMO) setTimeout(() => requestMaeLocal([t]).then(ok => { if (ok && location.hash.includes(encodeURIComponent(t.trade_id))) rerender(); }), 50);
   const explain = `<details class="maeex"><summary>Wat is MAE en MFE?</summary><p><b>MAE</b> (Maximum Adverse Excursion) is hoe ver de koers maximaal <b>tegen</b> je in ging terwijl de trade openstond. <b>MFE</b> (Maximum Favorable Excursion) is hoe ver de koers maximaal <b>in je voordeel</b> ging.</p>
     <p>Waarom handig? Gaan je winnaars bijna nooit ver tegen je in, dan staat je stop loss misschien ruimer dan nodig. Stonden je verliezers eerst flink in de plus, dan kun je eerder winst veiligstellen (TP1 of break-even). En vergelijk je MFE met je resultaat, dan zie je hoeveel je liet liggen.</p>
     <p class="muted">Berekend uit 1-minuutkoersen, gelijkgezet met je instapprijs. Kan enkele tienden afwijken van je broker.</p></details>`;
-  if (mae === null || mfe === null) return `<div class="card maecard"><h2>MAE en MFE</h2><p class="small muted" style="margin:6px 0 0">${DEMO ? "In de demo niet beschikbaar." : "Wordt berekend uit de koersgeschiedenis. Kom zo terug."}</p>${explain}</div>`;
+  if (mae === null || mfe === null) return `<div class="card maecard"><h2>MAE en MFE</h2><p class="small muted" style="margin:6px 0 0">${DEMO ? "In de demo niet beschikbaar." : `<span class="spin1"></span> Wordt berekend uit de koersgeschiedenis…`}</p>${explain}</div>`;
   const mx = Math.max(mae, mfe, Math.abs(res ?? 0), 0.01), R = (x) => rk ? ` · ${nl(x / rk, 2)}R` : "", M = (x, sg) => { const v = ptsMoney(t, x); return v === null ? "" : ` · ${sg}${money(Math.abs(v), 2)}`; };
   const cap = res !== null && mfe > 0 && res > 0 ? Math.round(100 * res / mfe) : null;
   return `<div class="card maecard"><h2>MAE en MFE</h2>
@@ -2177,8 +2194,90 @@ function maeCard(t) {
 }
 let maeAsked = false;
 async function ensureMAE() {
-  if (DEMO || maeAsked) return; const need = S.trades.some(t => !t.bt && t.taken === true && t.status === "closed" && t.mae == null && t.result !== "NOT_FILLED"); if (!need) return;
+  if (DEMO || maeAsked) return; const need = S.trades.some(t => !t.bt && t.status === "closed" && t.mae == null && t.result !== "NOT_FILLED"); if (!need) return;
   maeAsked = true; try { const { data } = await sb.functions.invoke("floww-mae", { body: {} }); if (data?.done) { await loadAll(); rerender(); } } catch { /* later opnieuw */ }
+}
+
+// ============ SETUP-REPLAY ============
+const RPC = {};   // koersen per trade (geheugen)
+function replayCard(t) {
+  const e = n(t.fill_price) ?? n(t.entry); if (e === null || !t.opened_at) return "";
+  return `<section class="card rpcard" data-rp="${esc(t.trade_id)}"><div class="row"><h2>Setup-replay</h2><span class="small muted" data-rpinfo></span></div>
+    <div class="rpwrap"><canvas data-rpc></canvas><div class="rpov" data-rpov><button type="button" class="rpplay" data-rpgo aria-label="Afspelen">▶</button><span>Speel de trade opnieuw af</span></div></div>
+    <div class="rpctl"><button type="button" class="iconbtn" data-rptog aria-label="Afspelen of pauzeren">▶</button><input type="range" min="0" max="1000" value="0" data-rpscrub aria-label="Tijdlijn"><button type="button" class="cmpbtn" data-rpspd>1×</button></div>
+    <div class="rpstat" data-rpstat>Entry, stop loss en doelen verschijnen op het moment dat ze actief worden.</div></section>`;
+}
+function demoBars(t) {   // demo: geloofwaardige koersen rond de trade (vast zaad)
+  let sd = 0; for (const ch of String(t.trade_id)) sd = (sd * 31 + ch.charCodeAt(0)) % 2147483647; sd = sd || 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const e = n(t.entry), d = dir(t), x = n(t.exit_price) ?? e + d * 4, rk = Math.abs(e - (n(t.sl_initial) ?? e - 5)) || 5, step = 9e5;
+  const st = Date.parse(t.opened_at), en = Date.parse(t.closed_at || 0) || st + 40 * step, nIn = Math.max(12, Math.min(90, Math.round((en - st) / step))), pre = 45, post = 14, bars = [];
+  let p = e - d * rk * (0.6 + r() * 0.5); const path = [];
+  for (let i = 0; i < pre; i++) path.push(p += (e - p) / (pre - i) + (r() - .5) * rk * .25);
+  for (let i = 0; i < nIn; i++) { const tgt = e + (x - e) * ((i + 1) / nIn); path.push(p += (tgt - p) * .35 + (r() - .5) * rk * .3); }
+  for (let i = 0; i < post; i++) path.push(p += (r() - .5) * rk * .3);
+  path.forEach((c, i) => { const o = i ? path[i - 1] : c, w = rk * (.08 + r() * .2); bars.push([st - pre * step + i * step, o, Math.max(o, c) + w * r(), Math.min(o, c) - w * r(), c]); });
+  return { bars, step };
+}
+async function loadReplay(t) {
+  if (RPC[t.trade_id]) return RPC[t.trade_id];
+  if (DEMO) return (RPC[t.trade_id] = demoBars(t));
+  const fill = n(t.fill_price) ?? n(t.entry), start = Date.parse(t.opened_at), end = Date.parse(t.closed_at || 0) || Date.now();
+  const { data, error } = await sb.functions.invoke("floww-mae", { body: { replay: { start, end, fill, pxOff: n(t.px_off) } } });
+  if (error || !data?.ok || !data.bars?.length) throw new Error(data?.error || "geen koersen beschikbaar");
+  return (RPC[t.trade_id] = { bars: data.bars, step: data.step, interval: data.interval });
+}
+function bindReplay(t) {
+  const box = $(`[data-rp="${CSS.escape(t.trade_id)}"]`); if (!box) return;
+  const cv = $("[data-rpc]", box), ov = $("[data-rpov]", box), tog = $("[data-rptog]", box), scrub = $("[data-rpscrub]", box), spdB = $("[data-rpspd]", box), stat = $("[data-rpstat]", box), info = $("[data-rpinfo]", box);
+  let D = null, pos = 0, playing = false, spd = 1, raf = 0, last = 0;
+  const e = n(t.fill_price) ?? n(t.entry), d = dir(t), sl = n(t.sl_initial), slNow = n(t.sl_current), tp1 = n(t.tp1), tp2 = n(t.tp2), x = n(t.exit_price);
+  const tE = Date.parse(t.filled_at || t.opened_at), tX = t.status === "closed" ? Date.parse(t.closed_at) : null, tTP1 = t.tp1_at ? Date.parse(t.tp1_at) : null;
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#888";
+  const draw = () => {
+    if (!D) return; const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const B = D.bars, N = B.length, shown = Math.max(1, pos * N), full = Math.floor(shown), frac = shown - full, now = full < N ? B[Math.min(N - 1, full)][0] + frac * D.step : B[N - 1][0] + D.step;
+    const lv = [e, sl, tp1, tp2, x].filter(v => v !== null); let lo = Math.min(...B.map(b => b[3]), ...lv), hi = Math.max(...B.map(b => b[2]), ...lv); const pad = (hi - lo) * .08; lo -= pad; hi += pad;
+    const PR = 56, cw = (W - PR) / N, X = (i) => i * cw + cw / 2, Y = (v) => 8 + (H - 30) * (1 - (v - lo) / (hi - lo)), iOf = (ms) => (ms - B[0][0]) / D.step;
+    const buy = css("--buy"), sell = css("--sell"), mute = css("--mute"), ink = css("--ink");
+    // raster
+    g.strokeStyle = css("--line2"); g.lineWidth = 1; g.font = "11px system-ui, sans-serif"; g.fillStyle = mute; g.textAlign = "left";
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g.beginPath(); g.moveTo(0, y); g.lineTo(W - PR, y); g.stroke(); g.fillText(v.toFixed(2), W - PR + 6, y + 4); }
+    // positie-zones zodra de trade actief is
+    const iE = iOf(tE), iEnd = tX !== null ? iOf(tX) : N;
+    if (now >= tE) { const x0 = X(Math.max(0, iE)) - cw / 2, x1 = Math.min(X(Math.min(iEnd, (now - B[0][0]) / D.step)), W - PR);
+      if (sl !== null) { g.fillStyle = sell + "22"; g.fillRect(x0, Math.min(Y(e), Y(sl)), Math.max(0, x1 - x0), Math.abs(Y(sl) - Y(e))); }
+      if (tp2 !== null) { g.fillStyle = buy + "22"; g.fillRect(x0, Math.min(Y(e), Y(tp2)), Math.max(0, x1 - x0), Math.abs(Y(tp2) - Y(e))); } }
+    // candles
+    for (let i = 0; i < Math.min(N, full + 1); i++) { let [, o, h, l, c] = B[i]; if (i === full) { if (frac <= 0) break; c = o + (c - o) * frac; h = Math.max(o, c, o + (h - o) * frac); l = Math.min(o, c, o + (l - o) * frac); }
+      const up = c >= o, col = up ? buy : sell, xx = X(i); g.strokeStyle = col; g.fillStyle = col; g.globalAlpha = i < iE ? .55 : 1;
+      g.beginPath(); g.moveTo(xx, Y(h)); g.lineTo(xx, Y(l)); g.stroke(); const bw = Math.max(1, cw * .62); g.fillRect(xx - bw / 2, Math.min(Y(o), Y(c)), bw, Math.max(1, Math.abs(Y(c) - Y(o)))); }
+    g.globalAlpha = 1;
+    // niveaus
+    const line = (v, col, lab, dash) => { if (v === null || now < tE) return; const y = Y(v); g.setLineDash(dash ? [5, 4] : []); g.strokeStyle = col; g.lineWidth = 1.4; g.beginPath(); g.moveTo(X(Math.max(0, iE)) - cw / 2, y); g.lineTo(W - PR, y); g.stroke(); g.setLineDash([]);
+      g.fillStyle = col; g.fillRect(W - PR + 2, y - 9, PR - 4, 18); g.fillStyle = col === ink ? css("--card") : "#fff"; g.font = "bold 10px system-ui, sans-serif"; g.textAlign = "center"; g.fillText(lab, W - PR / 2, y + 3.5); g.textAlign = "left"; };
+    line(tp2, buy, isManual(t) ? "TP" : "TP2"); if (!isManual(t)) line(tp1, buy, "TP1", true); line(sl, sell, "SL"); if (slNow !== null && slNow !== sl && tTP1 && now >= tTP1) line(slNow, css("--gold"), "SL→", true); line(e, ink, "ENTRY", true);
+    // markers
+    const mark = (i, v, col, txt) => { const xx = X(i), y = Y(v); g.fillStyle = col; g.beginPath(); g.arc(xx, y, 5.5, 0, 6.283); g.fill(); g.strokeStyle = css("--card"); g.lineWidth = 2; g.stroke(); g.font = "bold 11px system-ui, sans-serif"; g.fillText(txt, Math.min(xx + 9, W - PR - 60), y - 9); };
+    if (now >= tE) mark(Math.max(0, iE), e, ink, d === 1 ? "BUY" : "SELL");
+    if (tX !== null && now >= tX && x !== null) mark(Math.min(N - 1, iEnd), x, (x - e) * d >= 0 ? buy : sell, "EXIT");
+    // status
+    const curBar = B[Math.min(N - 1, full)], cp = curBar ? (full < N && frac > 0 ? curBar[1] + (curBar[4] - curBar[1]) * frac : curBar[4]) : e;
+    stat.innerHTML = now < tE ? `<b>Voor de instap</b> · ${new Date(now).toLocaleString(LOC, { timeZone: TZ, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`
+      : tX !== null && now >= tX ? `<b>Gesloten</b> op ${px(x)} · <b style="color:${rColor((x - e) * d)}">${(x - e) * d >= 0 ? "+" : "−"}$${nl(Math.abs((x - e) * d), 2)}</b>${riskPts(t) ? ` (${fmtR((x - e) * d / riskPts(t))})` : ""}`
+      : `<b>In de trade</b> · ${new Date(now).toLocaleString(LOC, { timeZone: TZ, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · <b style="color:${rColor((cp - e) * d)}">${(cp - e) * d >= 0 ? "+" : "−"}$${nl(Math.abs((cp - e) * d), 2)}</b>`;
+    scrub.value = Math.round(pos * 1000);
+  };
+  const tick = (ts) => { if (!playing) return; const dt = last ? (ts - last) / 1000 : 0; last = ts; pos = Math.min(1, pos + dt * spd / 9); draw(); if (pos >= 1) { playing = false; tog.textContent = "↺"; return; } raf = requestAnimationFrame(tick); };
+  const play = () => { if (pos >= 1) pos = 0; playing = true; last = 0; tog.textContent = "❚❚"; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+  const pause = () => { playing = false; tog.textContent = "▶"; cancelAnimationFrame(raf); };
+  const start = async () => { ov.innerHTML = `<span class="spin1"></span><span>Koersen laden…</span>`;
+    try { D = await loadReplay(t); ov.classList.add("hide"); info.textContent = D.interval ? `${D.interval}-candles` : DEMO ? "demo" : ""; pos = 0; draw(); play(); }
+    catch (err) { ov.innerHTML = `<span>Replay niet beschikbaar: ${esc(err.message)}</span>`; } };
+  $("[data-rpgo]", box).addEventListener("click", start);
+  tog.addEventListener("click", () => { if (!D) return start(); playing ? pause() : play(); });
+  scrub.addEventListener("input", () => { if (!D) return; pause(); pos = scrub.value / 1000; draw(); });
+  spdB.addEventListener("click", () => { spd = spd === 1 ? 2 : spd === 2 ? 4 : 1; spdB.textContent = spd + "×"; });
+  new ResizeObserver(() => draw()).observe(cv);
 }
 
 // ============ ANALYSE ============
@@ -2211,7 +2310,8 @@ function anaInsights(groups, total) {
   return out.length ? `<div class="card ins"><b>Wat valt op</b>${out.join("")}<p class="muted">Groepen met minder dan 3 trades tellen niet mee. Kleine aantallen kunnen toeval zijn.</p></div>` : "";
 }
 function maeSummary(list) {
-  const L = list.filter(t => n(t.mae) !== null && n(t.mfe) !== null && riskPts(t)); if (L.length < 3) return `<section class="card ana"><h2>MAE en MFE</h2><p class="small muted" style="margin:6px 0 0">${L.length ? `Pas ${L.length} trade${L.length === 1 ? "" : "s"} met MAE/MFE.` : "Nog geen trades met MAE/MFE."} Vanaf 3 trades zie je hier patronen. Bij elke afgesloten trade wordt het automatisch berekend.</p></section>`;
+  const L = list.filter(t => maeOf(t) && riskPts(t)).map(t => ({ ...t, mae: maeOf(t).mae, mfe: maeOf(t).mfe }));
+  if (list.some(t => t.bt && !maeOf(t)) && !DEMO) setTimeout(() => requestMaeLocal(list.filter(t => t.bt)).then(ok => { if (ok && location.hash.startsWith("#/analyse")) rerender(); }), 400); if (L.length < 3) return `<section class="card ana"><h2>MAE en MFE</h2><p class="small muted" style="margin:6px 0 0">${L.length ? `Pas ${L.length} trade${L.length === 1 ? "" : "s"} met MAE/MFE.` : "Nog geen trades met MAE/MFE."} Vanaf 3 trades zie je hier patronen. Bij elke afgesloten trade wordt het automatisch berekend.</p></section>`;
   const W = L.filter(t => (resPts(t) ?? 0) > 0), Ls = L.filter(t => (resPts(t) ?? 0) < 0), avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
   const wMae = avg(W.map(t => n(t.mae) / riskPts(t))), lMfe = avg(Ls.map(t => n(t.mfe) / riskPts(t))), cap = avg(W.filter(t => n(t.mfe) > 0).map(t => resPts(t) / n(t.mfe)));
   const tight = W.length >= 3 ? W.filter(t => n(t.mae) / riskPts(t) < 0.5).length / W.length : null;
@@ -2521,6 +2621,7 @@ function viewTrade(id) {
   ${t.status === "pending" ? `<div class="warn gold small" style="margin-bottom:12px"><b>Nog niet actief.</b> De order staat op ${px(t.entry)}; de trade telt pas mee zodra de prijs daar komt. Raakt de prijs eerst de stop loss, dan vervalt de trade ("niet gevuld").</div>` : ""}
   ${liveCard(t)}
   ${swapLine(t)}
+  ${replayCard(t)}
   ${qualityCard(t)}
   ${maeCard(t)}
   ${!closed && t.status !== "pending" && (isManual(t) || t.taken === true) ? `${posGroupLine(t)}<a class="btn block" href="#/eigen-trade/${encodeURIComponent("+" + t.trade_id)}" style="margin:0 0 12px">+ Bijkopen (zelfde trade opschalen)</a>` : ""}
@@ -3318,6 +3419,7 @@ function route() {
   else if (page === "analyse") v.innerHTML = viewAnalyse();
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   bind(page, arg); paintLive(false);
+  if (page === "trade") { const tr = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (tr) bindReplay(tr); }
   if (page === "coach") {
     $$("[data-tilton]").forEach(b => b.addEventListener("click", () => { $$("[data-tilton]").forEach(x => x.classList.toggle("on", x === b)); }));
     $("#tiltSave")?.addEventListener("click", async () => { const f = $("#tiltForm"), g = (k, lo, hi) => Math.min(hi, Math.max(lo, Math.round(num(f.elements[k].value) ?? TILT_DEF[k])));
