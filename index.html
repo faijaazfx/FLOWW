@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="FLOWW">
-<link rel="apple-touch-icon" href="icon-180-v3.png">
-<link rel="icon" type="image/png" href="icon-192-v3.png">
+<link rel="apple-touch-icon" href="icon-180-v4.png">
+<link rel="icon" type="image/png" href="icon-192-v4.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -250,6 +250,21 @@ body.onhome .pxtop{display:none}
 .hello{display:flex;align-items:center;gap:12px}.hello a{display:flex}.gname{color:var(--acc)}
 .dr-prof{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:2px 0 10px;border-radius:14px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px solid var(--line);text-decoration:none;color:inherit}.dr-prof span{display:flex;flex-direction:column;flex:1;min-width:0}.dr-prof b{font-size:15px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dr-prof small{font-size:12px;color:var(--mute)}.dr-prof i{font-style:normal;color:var(--mute);font-size:20px}
 .profcard{display:flex;gap:16px;align-items:center}.pc-av{position:relative;cursor:pointer;flex:none}.pc-cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:13px}.pc-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}.pc-b{display:flex;gap:8px;flex-wrap:wrap}.pc-b .btn{min-height:38px}
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 0%,color-mix(in srgb,var(--ink) 13%,transparent) 50%,color-mix(in srgb,var(--ink) 7%,transparent) 100%);background-size:220% 100%;animation:skm 1.3s ease-in-out infinite}
+.skc .skr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line2)}.skc .skr:first-child{border-top:0}.skc .skr .sk:nth-child(2){flex:1}
+@keyframes skm{0%{background-position:100% 0}100%{background-position:-120% 0}}
+#view.vt{animation:vtin .26s cubic-bezier(.2,.7,.2,1)}
+@keyframes vtin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn,.iconbtn,.qchips button,.seg button,a.card,.cmpbtn,nav.bottom a,.dr-nav a,.srctag{transition:transform .12s ease,background-color .15s ease,border-color .15s ease,opacity .15s ease}
+.btn:active,.iconbtn:active,.qchips button:active,.seg button:active,a.card:active,.cmpbtn:active,.dr-nav a:active{transform:scale(.97)}
+nav.bottom a:active{transform:scale(.92)}
+details[open]>:not(summary){animation:dopen .2s ease}
+@keyframes dopen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){#view.vt,details[open]>:not(summary),.sk{animation:none!important}}
+.mt5card{display:flex;align-items:center;gap:12px;font:inherit;color:inherit;cursor:pointer}.mt5card span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}.mt5card small{color:var(--mute);font-size:12.5px;margin-top:2px}.mt5card i{font-style:normal;color:var(--mute);font-size:20px}
+.mt5ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#2C6BEF,#22D3EE);flex:none}
+.mtg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}.mtg div{display:flex;flex-direction:column}.mtg small{font-size:11.5px;color:var(--mute)}.mtg b{font-size:16px;font-variant-numeric:tabular-nums}
+.legal h2{margin-bottom:8px}.legal ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;line-height:1.55;font-size:14px;color:var(--ink2)}.legal p{margin:10px 0 0;line-height:1.55;font-size:14px;color:var(--ink2)}
 .swapline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:12px;font-size:14px}.swapline b{margin-left:auto;font-variant-numeric:tabular-nums}.swapline small{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.45}.swapline a{color:var(--acc)}
 .nalert{margin:10px 0 4px;display:flex;flex-direction:column;gap:6px}.nalert>small{font-size:11px;color:var(--mute);font-weight:700}.nalert .qchips{margin:0}.nalert button:disabled{opacity:.35}.nal-cal{display:flex;gap:8px;flex-wrap:wrap}.nal-cal .btn{min-height:36px;padding:0 12px;font-size:13px}.nbell{font-size:12px}
 .naauto{padding:12px 14px}
@@ -381,6 +396,8 @@ body.onhome .pxtop{display:none}
 @keyframes srRing{0%{opacity:.22;transform:scale(.9);filter:none}55%{opacity:1;transform:scale(1.03);filter:drop-shadow(0 0 calc(var(--s,160px)*.05) #86F2FF) drop-shadow(0 0 calc(var(--s,160px)*.1) #6A3BE0)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 calc(var(--s,160px)*.025) rgba(134,242,255,.7)) drop-shadow(0 0 calc(var(--s,160px)*.06) rgba(106,59,224,.75))}}
 @keyframes srBreathe{0%,100%{filter:drop-shadow(0 0 calc(var(--s,160px)*.025) rgba(134,242,255,.7)) drop-shadow(0 0 calc(var(--s,160px)*.06) rgba(106,59,224,.75))}50%{filter:drop-shadow(0 0 calc(var(--s,160px)*.04) rgba(134,242,255,.95)) drop-shadow(0 0 calc(var(--s,160px)*.09) rgba(106,59,224,1))}}
 @keyframes srSweep{0%{opacity:1;transform:rotate(-40deg)}85%{opacity:1}100%{opacity:0;transform:rotate(320deg)}}
+.flip{position:fixed;z-index:60;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}.flip img{position:absolute;inset:0;width:100%;height:100%}
+#splash.fastout{transition:opacity .42s ease .08s!important}
 #splash{position:fixed;inset:0;z-index:50;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#151d5c 0%,#070a26 46%,#020311 100%);transition:opacity .55s ease}
 #splash.out{opacity:0;pointer-events:none}#splash.out .stage{transform:scale(1.08);filter:blur(6px);transition:transform .55s ease,filter .55s ease}
 #splash canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -470,7 +487,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand" id="menuBtn" role="button" tabindex="0" aria-label="Menu openen"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><img class="logo" src="icon-96-v3.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
+    <div class="brand" id="menuBtn" role="button" tabindex="0" aria-label="Menu openen"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><img class="logo" src="icon-96-v4.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
     <div class="hright">
       <a class="pxtop" id="pxTop" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><span id="conn" class="pill"></span><span class="pxt"><small data-pxtopc>Goud</small><b data-pxtop>—</b></span></a>
       <button class="iconbtn hide" id="privBtn" type="button" aria-label="Bedragen verbergen"></button>
@@ -483,7 +500,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 <label id="hapL" aria-hidden="true" style="position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg></div>
 <div id="drawer" class="drawer hide" aria-hidden="true"><div class="dr-bg" data-drclose></div><aside class="dr-panel" role="dialog" aria-label="Menu">
-  <div class="dr-head"><span class="dr-brand"><img src="icon-96-v3.png" alt="" width="30" height="30"><span><b>FLOWW</b><small>BY SKYRUNNERS</small></span></span><button type="button" class="iconbtn" data-drclose aria-label="Menu sluiten">✕</button></div>
+  <div class="dr-head"><span class="dr-brand"><img src="icon-96-v4.png" alt="" width="30" height="30"><span><b>FLOWW</b><small>BY SKYRUNNERS</small></span></span><button type="button" class="iconbtn" data-drclose aria-label="Menu sluiten">✕</button></div>
   <a class="dr-prof" id="drProf" href="#/meer"></a>
   <nav class="dr-nav">
     <a href="#/home"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Home</a>
@@ -507,7 +524,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "7.9.9";
+const APP_VERSION = "8.0";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -782,6 +799,15 @@ async function loadStrength() {
   if (DEMO) { const r = () => Math.round((Math.random() - 0.5) * 60) / 100; S.str = { at: new Date().toISOString(), day: { USD: 0.31, EUR: -0.12, GBP: 0.08, JPY: -0.22, AUD: -0.05, NZD: 0.02, CAD: 0.1, CHF: -0.12 }, h1: { USD: r(), EUR: r(), GBP: r(), JPY: r(), AUD: r(), NZD: r(), CAD: r(), CHF: r() }, gold: { pct: -0.42, pct1h: 0.08 } }; return; }
   try { const r = await fetch(SUPABASE_URL + "/functions/v1/floww-strength", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }); const j = await r.json(); if (j && j.day) { S.str = j; S.strAt = Date.now(); } } catch {}
 }
+// ---- laadschermen (skeleton) ----
+const skLine = (w = 100, h = 14, mt = 0) => `<i class="sk" style="width:${w}%;height:${h}px;margin-top:${mt}px"></i>`;
+const skRows = (n = 4) => `<div class="card skc">${[...Array(n)].map((_, i) => `<div class="skr">${skLine(18, 14)}${skLine(52 - (i % 3) * 8, 14)}${skLine(16, 14)}</div>`).join("")}</div>`;
+function skHome() {
+  return `<div class="skwrap"><div class="row" style="margin-bottom:14px"><div style="flex:1">${skLine(56, 30)}${skLine(34, 14, 10)}</div></div>
+    <div class="card skc" style="height:150px">${skLine(30, 12)}${skLine(60, 42, 14)}${skLine(24, 14, 12)}</div>
+    <div class="grid3" style="margin-bottom:12px">${[0, 1, 2].map(() => `<div class="card skc" style="margin:0">${skLine(50, 11)}${skLine(80, 18, 10)}</div>`).join("")}</div>
+    ${skRows(2)}<div class="card skc" style="height:210px">${skLine(40, 16)}${skLine(100, 60, 16)}${skLine(70, 12, 14)}${skLine(90, 12, 10)}</div></div>`;
+}
 function viewStrength() {
   const d = S.str, tf = S.strTf || "day";
   if (!d) { loadStrength().then(() => { if ((location.hash || "").startsWith("#/sterkte")) rerender(); }); }
@@ -794,7 +820,7 @@ function viewStrength() {
   ${verdict ? `<div class="nbanner ${verdict[0] === "sell" ? "bad" : verdict[0] === "buy" ? "ok" : ""}"><b>${verdict[1]}${gp !== null ? ` · goud ${gp >= 0 ? "▲" : "▼"} ${nl(Math.abs(gp))}%` : ""}</b><span>${verdict[2]}</span></div>` : ""}
   <div class="card">${list.length ? list.map(([c, x]) => `<div class="strrow"><span class="strc">${FLAGS[c] || ""} <b>${c}</b></span>
       <div class="strbar"><i style="${x >= 0 ? "left:50%" : "right:50%"};width:${Math.abs(x) / mx * 50}%;background:${x >= 0 ? "var(--buy)" : "var(--sell)"}"></i><em></em></div>
-      <span class="strv" style="color:${x >= 0 ? "var(--buy)" : "var(--sell)"}">${x >= 0 ? "+" : "−"}${nl(Math.abs(x), 2)}</span></div>`).join("") : `<p class="muted small" style="margin:4px 0">Koersen laden…</p>`}
+      <span class="strv" style="color:${x >= 0 ? "var(--buy)" : "var(--sell)"}">${x >= 0 ? "+" : "−"}${nl(Math.abs(x), 2)}</span></div>`).join("") : `<div class="skc">${[0, 1, 2, 3, 4, 5].map(i => `<div class="skr">${skLine(14, 14)}${skLine(60 - i * 7, 10)}${skLine(12, 14)}</div>`).join("")}</div>`}
     ${strong && weak ? `<div class="small muted" style="margin-top:10px">Sterkste: <b style="color:var(--buy)">${strong[0]}</b> · zwakste: <b style="color:var(--sell)">${weak[0]}</b> · meeste beweging in <b>${strong[0]}/${weak[0]}</b></div>` : ""}
   </div>
   <p class="muted small" style="margin:12px 2px;line-height:1.5">Sterkte = hoeveel procent elke valuta ${tf === "day" ? "sinds het begin van de dag" : "in het laatste uur"} won of verloor ten opzichte van het gemiddelde van de 8 grote valuta's. Gebaseerd op 7 dollarparen, vertraagd tot ±1 minuut. Ververst elke minuut zolang je hier bent.${d ? " Bijgewerkt " + new Date(d.at).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) + "." : ""}</p>`;
@@ -893,7 +919,7 @@ function viewNews() {
     <div class="small muted">Geldt voor elk groot bericht (rood). Per bericht kun je het ook los aanzetten: tik op het bericht.${pushOn() || DEMO ? "" : " <b>Zet eerst meldingen aan bij Instellingen.</b>"}</div>
     <a class="btn block" style="margin-top:10px" href="${ICS_URL("feed=1").replace(/^https:/, "webcal:")}">📅 Al het grote nieuws in je agenda (automatisch bijgewerkt)</a></div>
   <div class="qchips" style="margin:4px 0 6px"><button type="button" data-nall="0" class="${S.newsAll ? "" : "on"}">Alleen groot nieuws</button><button type="button" data-nall="1" class="${S.newsAll ? "on" : ""}">Ook middelgroot</button><button type="button" id="newsRefresh">Vernieuwen</button></div>
-  ${dayBlocks || `<div class="card muted">${S.news ? "Geen berichten in deze selectie." : "Nieuws laden…"}</div>`}
+  ${dayBlocks || (S.news ? `<div class="card muted">Geen berichten in deze selectie.</div>` : skRows(5))}
   <p class="muted small" style="margin:14px 2px">Bron: ForexFactory-kalender (verwacht en vorige waarde). De uitslag zelf zit niet in de gratis feed: tik op "bekijk" voor het officiële cijfer. De goudreactie berekent de app zelf uit de koersdata.${S.newsAt ? " Bijgewerkt " + new Date(S.newsAt).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) + "." : ""}</p>`;
 }
 // ============ DATA ============
@@ -1007,6 +1033,8 @@ function swapOf(t, end) {
   return { nights, rate, est: c.est, auto: c.auto, m: nights * rate * lots * (n(st.contract_size) || 100) / 100 / toUsd };
 }
 function swapLine(t) {
+  if (t.ticket && n(t.profit) !== null) { const sw = n(t.swap_amt) ?? 0, cm = n(t.commission) ?? 0, gross = n(t.profit) - sw - cm;
+    return `<div class="swapline"><span>Uit MT5 · ticket ${esc(t.ticket)}</span><b style="color:${rColor(n(t.profit))}">${fmtMoney(n(t.profit), 2)}</b><small>Resultaat ${fmtMoney(gross, 2)} · swap ${fmtMoney(sw, 2)} · commissie ${fmtMoney(cm, 2)}. Netto, precies zoals in MT5.</small></div>`; }
   const sw = swapOf(t); if (!sw || !sw.nights) return "";
   return `<div class="swapline"><span>Swap · ${sw.nights} ${sw.nights === 1 ? "swapdag" : "swapdagen"}</span><b style="color:${rColor(sw.m)}">${fmtMoney(sw.m, 2)}</b><small>${nl(Math.abs(sw.rate), 2)} ${sw.rate < 0 ? "kosten" : "vergoeding"} per lot per nacht × ${nl(n(t.lots), 2)} lot${sw.auto ? " · FTMO-tarief" : ""}${sw.est ? " · <a href='#/account/" + encodeURIComponent(accOf(t).id) + "'>schatting, vul je MT5-swap in</a>" : ""}. Al meegeteld in je resultaat.</small></div>`;
 }
@@ -1145,7 +1173,7 @@ function viewLibrary() {
   const files = S.lib || [];
   return `${phead("Bibliotheek", "Je ebooks, privé opgeslagen")}
   <label class="btn primary block" style="margin-bottom:12px;cursor:pointer">Ebook toevoegen (PDF of EPUB)<input type="file" id="libUp" accept=".pdf,.epub,application/pdf,application/epub+zip" multiple hidden></label>
-  <div class="card list" style="padding:2px 14px">${S.lib === null ? `<div class="empty">Laden…</div>` : files.length ? files.map(f => `<div class="trow"><a class="item" href="#" data-libopen="${esc(f.name)}"><span class="side" style="background:var(--accbg);color:var(--acc);border-radius:10px">${/\.epub$/i.test(f.name) ? "EPUB" : "PDF"}</span><span class="grow"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name.replace(/\.(pdf|epub)$/i, ""))}</b><span class="small muted">${f.metadata?.size ? nl(f.metadata.size / 1048576, 1) + " MB" : f.demo ? "voorbeeld" : ""}</span></span></a>${f.demo ? "" : `<button class="take" data-libdel="${esc(f.name)}" aria-label="Verwijderen">✕</button>`}</div>`).join("") : `<div class="empty" style="line-height:1.55"><b style="color:var(--ink)">Nog geen boeken in de app</b><br>Sla je Forex Academie-PDF's op in de Bestanden-app en tik hierboven op <b>Ebook toevoegen</b>. Je kunt er meerdere tegelijk kiezen.</div>`}</div>
+  <div class="card list" style="padding:2px 14px">${S.lib === null ? `<div class="skc" style="padding:10px 0">${[0, 1, 2].map(() => `<div class="skr">${skLine(70, 14)}${skLine(14, 14)}</div>`).join("")}</div>` : files.length ? files.map(f => `<div class="trow"><a class="item" href="#" data-libopen="${esc(f.name)}"><span class="side" style="background:var(--accbg);color:var(--acc);border-radius:10px">${/\.epub$/i.test(f.name) ? "EPUB" : "PDF"}</span><span class="grow"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name.replace(/\.(pdf|epub)$/i, ""))}</b><span class="small muted">${f.metadata?.size ? nl(f.metadata.size / 1048576, 1) + " MB" : f.demo ? "voorbeeld" : ""}</span></span></a>${f.demo ? "" : `<button class="take" data-libdel="${esc(f.name)}" aria-label="Verwijderen">✕</button>`}</div>`).join("") : `<div class="empty" style="line-height:1.55"><b style="color:var(--ink)">Nog geen boeken in de app</b><br>Sla je Forex Academie-PDF's op in de Bestanden-app en tik hierboven op <b>Ebook toevoegen</b>. Je kunt er meerdere tegelijk kiezen.</div>`}</div>
   <p class="small muted" style="margin:10px 2px;line-height:1.5">Bestanden staan in je eigen Supabase-opslag (niet op GitHub), alleen bereikbaar als je bent ingelogd.</p>`;
 }
 
@@ -1235,12 +1263,112 @@ function mt5Grid() {
     <div><small>Vandaag gesloten</small><b ${c(today)}>${fmtMoney(today, 2)}</b></div>
     <div class="wide"><small>Totaal resultaat sinds start (${money(start)})</small><b ${c(total)}>${fmtMoney(total, 2)}${pct(total)}</b></div>`;
 }
+// ============ MT5-GESCHIEDENIS IMPORTEREN ============
+// Leest het MT5-rapport (HTML, ook UTF-16) of een CSV, koppelt posities aan bestaande trades en neemt winst, swap en commissie over.
+function tzOffAt(ms, tz) { const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(ms)); const g = k => +p.find(x => x.type === k).value; return Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"), g("second")) - Math.floor(ms / 1000) * 1000; }
+const MT5_DT = /(\d{4})[.\-\/](\d{2})[.\-\/](\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/;
+function mt5Time(str, mode) {
+  const m = String(str || "").match(MT5_DT); if (!m) return null; const w = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+  if (mode === "utc") return w; if (mode === "ams") return w - tzOffAt(w, "Europe/Amsterdam");
+  const ny = w - 7 * 36e5; return ny - tzOffAt(ny, "America/New_York");   // servertijd van FTMO en de meeste brokers = New York + 7 uur
+}
+function mnum(x) { let t = String(x ?? "").replace(/[\s\u00a0]/g, "").replace(/[^\d,.\-]/g, ""); if (!t || t === "-") return null;
+  if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, "").replace(",", "."); else t = t.replace(/,/g, ""); const v = parseFloat(t); return isFinite(v) ? v : null; }
+function mt5Row(c, mode) {   // c = celteksten van één positie-rij
+  const di = c.map((x, i) => MT5_DT.test(x) && x.length < 24 ? i : -1).filter(i => i >= 0); if (di.length < 2) return null;
+  const d1 = di[0], d2 = di[1], type = String(c[d1 + 3] || "").toLowerCase().trim(); if (type !== "buy" && type !== "sell") return null;
+  const tail = c.slice(d2 + 1).map(mnum).filter(v => v !== null); if (tail.length < 3) return null;
+  const r = { ticket: String(c[d1 + 1] || "").replace(/\D/g, ""), symbol: String(c[d1 + 2] || "").toUpperCase(), side: type === "buy" ? "BUY" : "SELL", volume: mnum(c[d1 + 4]), openPrice: mnum(c[d1 + 5]), sl: mnum(c[d1 + 6]) || null, tp: mnum(c[d1 + 7]) || null,
+    open: mt5Time(c[d1], mode), close: mt5Time(c[d2], mode), closePrice: tail[0], profit: tail[tail.length - 1], swap: tail[tail.length - 2], commission: tail.length >= 4 ? tail[tail.length - 3] : 0 };
+  return r.ticket && r.volume && r.openPrice && r.open && r.close ? r : null;
+}
+function parseMT5(text, mode) {
+  const out = [];
+  if (/<tr[\s>]/i.test(text)) {
+    const doc = new DOMParser().parseFromString(text, "text/html"); let sec = null, anySec = false;
+    for (const tr of doc.querySelectorAll("tr")) {
+      const cells = [...tr.children].filter(td => !td.classList.contains("hidden")).map(td => td.textContent.replace(/\s+/g, " ").trim()), joined = cells.join(" ").trim();
+      if (cells.filter(Boolean).length === 1 && joined.length < 40) { const h = joined.toLowerCase(); if (/^(posit|posic|positionen)/.test(h)) { sec = "pos"; anySec = true; continue; } if (/^(orders?|ordres|deals?|transacties|trades|open|results?|resultaten|summary|samenvatting)/.test(h)) { sec = "other"; anySec = true; continue; } }
+      if (anySec && sec !== "pos") continue;
+      const r = mt5Row(cells, mode); if (r) out.push(r);
+    }
+  } else {
+    const lines = text.split(/\r?\n/).filter(l => l.trim()); if (lines.length < 2) return out;
+    const dl = [";", "\t", ","].sort((a, b) => lines[0].split(b).length - lines[0].split(a).length)[0];
+    for (const l of lines.slice(1)) { const r = mt5Row(l.split(dl).map(x => x.replace(/^"|"$/g, "").trim()), mode); if (r) out.push(r); }
+  }
+  const seen = new Set(); return out.filter(r => !seen.has(r.ticket) && seen.add(r.ticket));
+}
+function mt5Plan(rows, acc) {
+  const gold = rows.filter(r => /XAU|GOLD/.test(r.symbol)), used = new Set(), plan = [];
+  for (const r of gold) {
+    const tk = S.trades.find(t => t.ticket && String(t.ticket) === r.ticket);
+    if (tk) { plan.push({ r, t: tk, kind: "update" }); used.add(tk.trade_id); continue; }
+    const c = S.trades.filter(t => !t.bt && !t.ticket && !used.has(t.trade_id) && inAcc(t, acc) && String(t.side || "").toUpperCase() === r.side && takenOf(t) !== false
+      && Math.abs(Date.parse(t.filled_at || t.opened_at || 0) - r.open) < 30 * 6e4 && Math.abs((n(t.fill_price) ?? n(t.entry) ?? 0) - r.openPrice) < 6)
+      .sort((a, b) => Math.abs(Date.parse(a.filled_at || a.opened_at) - r.open) - Math.abs(Date.parse(b.filled_at || b.opened_at) - r.open))[0];
+    if (c) { used.add(c.trade_id); plan.push({ r, t: c, kind: "match" }); } else plan.push({ r, kind: "new" });
+  }
+  return { plan, other: rows.length - gold.length };
+}
+async function mt5Apply(P, acc) {
+  const now = new Date().toISOString(), ins = [], upd = [];
+  for (const { r, t, kind } of P.plan) {
+    const d = r.side === "SELL" ? -1 : 1, net = Math.round(100 * (r.profit + (r.swap || 0) + (r.commission || 0))) / 100, pts = (r.closePrice - r.openPrice) * d;
+    const sl0 = t ? n(t.sl_initial) : r.sl, risk = sl0 !== null && sl0 !== undefined ? Math.abs((t ? (n(t.entry) ?? r.openPrice) : r.openPrice) - sl0) : null;
+    const f = { ticket: r.ticket, lots: r.volume, fill_price: r.openPrice, exit_price: r.closePrice, closed_at: new Date(r.close).toISOString(), status: "closed", profit: net, swap_amt: r.swap || 0, commission: r.commission || 0,
+      result: net > 0 ? "WIN" : net < 0 ? "LOSS" : "BE", result_pts: pts, result_r: risk ? Math.round(100 * pts / risk) / 100 : (t ? n(t.result_r) : null), taken: true, account_id: acc?.id || null, updated_at: now };
+    if (kind === "new") ins.push({ trade_id: "manual_mt5_" + r.ticket, source: "manual", strategy: "eigen", side: r.side, symbol: "XAUUSD", entry: r.openPrice, sl_initial: r.sl, sl_current: r.sl, tp2: r.tp, tp1: null,
+      rr: r.sl && r.tp ? Math.round(100 * Math.abs(r.tp - r.openPrice) / Math.abs(r.openPrice - r.sl)) / 100 : null, opened_at: new Date(r.open).toISOString(), filled_at: new Date(r.open).toISOString(), ...f });
+    else upd.push([t.trade_id, f]);
+  }
+  if (DEMO) { for (const [id, f] of upd) Object.assign(S.trades.find(x => x.trade_id === id), f); S.trades.push(...ins); return { ok: true, ins: ins.length, upd: upd.length }; }
+  if (ins.length) { const { error } = await sb.from("floww_trades").upsert(ins, { onConflict: "trade_id" }); if (error) return { ok: false, msg: error.message }; }
+  for (const [id, f] of upd) { const { error } = await sb.from("floww_trades").update(f).eq("trade_id", id); if (error) return { ok: false, msg: error.message }; }
+  return { ok: true, ins: ins.length, upd: upd.length };
+}
+async function readTextSmart(file) { const buf = await file.arrayBuffer(), b = new Uint8Array(buf);
+  const enc = b[0] === 0xFF && b[1] === 0xFE ? "utf-16le" : b[0] === 0xFE && b[1] === 0xFF ? "utf-16be" : (b.length > 3 && b[1] === 0 && b[3] === 0) ? "utf-16le" : "utf-8";
+  return new TextDecoder(enc).decode(buf); }
+function openMT5Sheet() {
+  const a = activeAcc();
+  openSheet(`<h2 style="margin-bottom:6px">MT5-geschiedenis importeren</h2>
+    <p class="small muted" style="margin:0 0 12px;line-height:1.5">Haalt je echte resultaten uit MetaTrader 5: winst, swap en commissie tot op de cent. Bestaande trades worden aangevuld, ontbrekende trades toegevoegd als eigen trade.</p>
+    <details class="card" style="padding:12px 14px;margin-bottom:12px"><summary><b>Hoe maak ik het bestand?</b></summary>
+      <ol class="small" style="margin:10px 0 0;padding-left:18px;line-height:1.6;color:var(--ink2)"><li>Open MT5 op je <b>computer</b> (Windows of Mac). De iPhone-app kan geen rapport maken.</li><li>Onderin: <b>Toolbox → Geschiedenis</b>. Kies bovenaan de periode (bv. "Alle geschiedenis").</li><li>Rechtsklik in de lijst → <b>Rapport → HTML</b> en sla het op.</li><li>Zet het bestand op je telefoon (AirDrop, iCloud Drive of mail) en kies het hieronder.</li></ol></details>
+    <div class="stack"><label class="f">Account<select class="in" id="mtAcc">${S.accounts.map(x => `<option value="${esc(x.id)}" ${a && x.id === a.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+    <label class="f">Tijd in het rapport<select class="in" id="mtTz"><option value="srv">Servertijd broker (FTMO e.a.)</option><option value="ams">Nederlandse tijd</option><option value="utc">UTC</option></select></label>
+    <label class="btn primary block" style="cursor:pointer">📄 Kies MT5-rapport (.html of .csv)<input type="file" id="mtFile" accept=".html,.htm,.csv,.txt,text/html,text/csv" hidden></label>
+    <div id="mtOut"></div></div>`);
+  let P = null, acc = () => S.accounts.find(x => x.id === $("#mtAcc").value) || a, rows = [];
+  const show = () => {
+    const box = $("#mtOut"); if (!rows.length) { box.innerHTML = `<div class="warn red">Geen gesloten posities gevonden. Kies het HTML-rapport uit MT5 (Geschiedenis → Rapport → HTML).</div>`; return; }
+    P = mt5Plan(rows, acc()); const c = k => P.plan.filter(x => x.kind === k).length, tot = P.plan.reduce((s, x) => s + x.r.profit + (x.r.swap || 0) + (x.r.commission || 0), 0);
+    const sw = P.plan.reduce((s, x) => s + (x.r.swap || 0), 0), cm = P.plan.reduce((s, x) => s + (x.r.commission || 0), 0), first = Math.min(...P.plan.map(x => x.r.open)), last = Math.max(...P.plan.map(x => x.r.close));
+    box.innerHTML = `<div class="card" style="margin:4px 0 0"><div class="row"><b>${P.plan.length} goudtrades gevonden</b><span class="muted small">${P.plan.length ? new Date(first).toLocaleDateString(LOC) + " – " + new Date(last).toLocaleDateString(LOC) : ""}</span></div>
+      <div class="mtg"><div><small>Gekoppeld aan bestaande</small><b>${c("match") + c("update")}</b></div><div><small>Nieuw toegevoegd</small><b>${c("new")}</b></div><div><small>Netto resultaat</small><b style="color:${rColor(tot)}">${fmtMoney(tot, 2)}</b></div><div><small>Swap · commissie</small><b>${fmtMoney(sw, 2)} · ${fmtMoney(cm, 2)}</b></div></div>
+      ${P.other ? `<div class="small muted">${P.other} trade${P.other === 1 ? "" : "s"} in andere symbolen overgeslagen.</div>` : ""}
+      <div class="small muted" style="margin-top:6px">Bedragen in de valuta van je MT5-account.</div></div>
+      <button class="btn primary block" id="mtGo" type="button" ${P.plan.length ? "" : "disabled"}>Importeren</button>`;
+    $("#mtGo")?.addEventListener("click", async () => { const b = $("#mtGo"); b.disabled = true; b.textContent = "Bezig…"; const r = await mt5Apply(P, acc());
+      if (!r.ok) { toast("Importeren mislukt: " + r.msg); b.disabled = false; b.textContent = "Importeren"; return; }
+      closeSheet(); haptic(); toast(`Klaar: ${r.upd} bijgewerkt, ${r.ins} toegevoegd`); if (!DEMO) await loadAll(); rerender(); });
+  };
+  $("#mtFile").addEventListener("change", async (e) => { const f = e.target.files?.[0]; if (!f) return; try { rows = parseMT5(await readTextSmart(f), $("#mtTz").value); show(); } catch (err) { $("#mtOut").innerHTML = `<div class="warn red">Kan dit bestand niet lezen: ${esc(err.message)}</div>`; } });
+  $("#mtTz").addEventListener("change", () => { if (rows.length) { const f = $("#mtFile").files?.[0]; if (f) readTextSmart(f).then(t => { rows = parseMT5(t, $("#mtTz").value); show(); }); } });
+  $("#mtAcc").addEventListener("change", () => { if (rows.length) show(); });
+}
+function mt5Card() {
+  const imp = S.trades.filter(t => t.ticket && !t.bt), lastTs = imp.length ? Math.max(...imp.map(t => Date.parse(t.closed_at || 0))) : null;
+  return `<button type="button" class="card mt5card" data-mt5 style="width:100%;text-align:left"><span class="mt5ic">MT5</span><span><b>MT5-geschiedenis importeren</b><small>${imp.length ? `${imp.length} trades gekoppeld · laatste ${new Date(lastTs).toLocaleDateString(LOC)}` : "Echte winst, swap en commissie uit MetaTrader"}</small></span><i>›</i></button>`;
+}
 function viewAccountHub() {
   const a = activeAcc();
   return `${phead("Account", a ? esc(a.name) : "Je trading-account")}
   ${accChip()}
   ${saldoCard()}
   ${propCard(a)}
+  ${mt5Card()}
   <div class="quick">
     <a href="#/coach"><span>%</span><b>Risico</b><small>past je inzet?</small></a>
     <a href="#/accounts"><span>⚙︎</span><b>Accounts beheren</b><small>${S.accounts.length} account${S.accounts.length === 1 ? "" : "s"}</small></a>
@@ -1631,13 +1759,34 @@ function playSplash() {
   sp.innerHTML = `<video class="vid" src="brand/intro_v2.mp4" poster="brand/intro_v2_poster.jpg" muted playsinline webkit-playsinline autoplay preload="auto" aria-label="FLOWW by SkyRunners"></video>`;
   sp.classList.remove("hide", "out"); sp.classList.add("isvid");
   const v = sp.querySelector("video"); let done = false, fb = false;
-  const endV = () => { if (done) return; done = true; sp.classList.add("out"); setTimeout(() => { sp.classList.add("hide"); sp.classList.remove("isvid"); sp.innerHTML = ""; }, 600); };
+  // logo-lagen alvast laden voor de overgang
+  const LAY = ["ring", "marks", "bull", "bear"], pre = LAY.map(n => { const i = new Image(); i.src = `brand/${n}.png`; return i; });
+  const endV = (flip) => { if (done) return; done = true;
+    if (flip && !matchMedia("(prefers-reduced-motion: reduce)").matches) flipLogo(); else sp.classList.add("out");
+    setTimeout(() => { sp.classList.add("hide"); sp.classList.remove("isvid", "out"); sp.innerHTML = ""; }, 700); };
+  // naadloze overgang: het logo uit de video krimpt naar het logo linksboven terwijl de intro wegvaagt
+  const flipLogo = () => {
+    const W = innerWidth, H = innerHeight, sc = Math.max(W / 1290, H / 2796), ox = (W - 1290 * sc) / 2, oy = (H - 2796 * sc) / 2;
+    const from = { x: ox + 215 * sc, y: oy + 775 * sc, w: 860 * sc };
+    const tgt = [...document.querySelectorAll("#menuBtn .logo, .dr-brand img")].map(e => e.getBoundingClientRect()).find(r => r.width > 0 && r.top >= 0 && r.top < H);
+    if (!tgt) { sp.classList.add("out"); return; }
+    const f = document.createElement("div"); f.className = "flip";
+    f.style.cssText = `left:${from.x}px;top:${from.y}px;width:${from.w}px;height:${from.w}px`;
+    f.innerHTML = LAY.map(n => `<img src="brand/${n}.png" alt="">`).join("");
+    document.body.appendChild(f);
+    sp.classList.add("fastout");
+    requestAnimationFrame(() => sp.classList.add("out"));
+    const k = tgt.width / from.w, dx = tgt.left - from.x, dy = tgt.top - from.y;
+    const a = f.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(${k})`, opacity: 1, offset: .86 }, { transform: `translate(${dx}px,${dy}px) scale(${k})`, opacity: 0 }],
+      { duration: 820, easing: "cubic-bezier(.7,0,.25,1)", fill: "forwards" });
+    a.onfinish = () => f.remove(); setTimeout(() => f.remove(), 1500);
+  };
   const fallback = () => { if (fb || done || v.currentTime > 0.2) return; fb = true; sp.classList.remove("isvid"); cssSplash(sp); };
-  v.addEventListener("ended", () => setTimeout(endV, 250));
+  v.addEventListener("ended", () => endV(true));
   v.addEventListener("error", fallback);
   const pr = v.play(); if (pr && pr.catch) pr.catch(fallback);
   const guard = setTimeout(() => { if (v.currentTime < 0.05) fallback(); }, 1500);
-  const hard = setTimeout(() => { if (!fb) endV(); }, 6500);
+  const hard = setTimeout(() => { if (!fb) endV(true); }, 6500);
   sp.onclick = () => { clearTimeout(guard); clearTimeout(hard); if (fb) return; endV(); };
 }
 function cssSplash(sp) {
@@ -1891,6 +2040,37 @@ function tradeRow(t) {
 }
 
 // ============ VIEWS ============
+// ============ PRIVACY EN DISCLAIMER ============
+function viewPrivacy() {
+  const sec = (t, body) => `<section class="card legal"><h2>${t}</h2>${body}</section>`;
+  return `${DEMO || S.user ? `<a class="back" href="#/meer">‹ Instellingen</a>` : ""}${phead("Privacy en disclaimer", "Wat de app opslaat en wat je moet weten over risico")}
+  <div class="warn gold" style="margin-bottom:12px"><b>Geen financieel advies.</b> FLOWW is een hulpmiddel om je eigen trading te plannen en bij te houden. Jij beslist en draagt zelf het risico.</div>
+  ${sec("Disclaimer", `<ul>
+    <li><b>Geen advies.</b> Signalen, scanners, risico-adviezen, het compoundplan en alle andere informatie in FLOWW zijn geen beleggings-, financieel of juridisch advies en geen aanbeveling om te kopen of te verkopen.</li>
+    <li><b>Hoog risico.</b> Handelen in goud (XAU/USD), CFD's en forex met hefboom is risicovol. Je kunt je hele inleg verliezen, en de meeste particuliere traders verliezen geld met CFD's. Handel alleen met geld dat je kunt missen.</li>
+    <li><b>Resultaten uit het verleden</b> en backtests zijn geen garantie voor de toekomst. Backtests bevatten aannames (spread, slippage, uitvoering) die live anders kunnen uitvallen.</li>
+    <li><b>Prijzen en signalen kunnen afwijken of vertraagd zijn.</b> De koers in de app komt uit openbare bronnen en kan afwijken van die van je broker. Controleer elke order in MetaTrader. Meldingen kunnen te laat of niet aankomen.</li>
+    <li><b>Prop-firmregels</b> (zoals FTMO) worden zo goed mogelijk nagebootst, maar de regels en berekening van je prop firm zelf zijn altijd leidend.</li>
+    <li><b>Swap en commissie</b> zijn schattingen op basis van gepubliceerde tarieven, tot je je MT5-geschiedenis importeert.</li>
+    <li>Gebruik is op eigen risico. SkyRunners is niet aansprakelijk voor verlies of schade door het gebruik van FLOWW.</li>
+    <li>FLOWW is niet verbonden aan FTMO, TradingView, MetaQuotes (MetaTrader) of een broker. Merknamen zijn van hun eigenaren.</li></ul>`)}
+  ${sec("Privacy: wat wordt opgeslagen", `<ul>
+    <li><b>Je account:</b> e-mailadres en wachtwoord (versleuteld), voor het inloggen.</li>
+    <li><b>Je tradingdata:</b> trades, journal-notities, scanner-instellingen, accounts en hun regels, het compoundplan, prijs- en nieuwsalarmen.</li>
+    <li><b>Je profiel:</b> naam en profielfoto, als je die invult.</li>
+    <li><b>Meldingen:</b> een technisch adres van je toestel om pushmeldingen te kunnen sturen. Geen telefoonnummer.</li>
+    <li><b>Geïmporteerde MT5-gegevens:</b> ticketnummer, lots, prijzen, winst, swap en commissie. Geen inloggegevens van je broker.</li></ul>
+    <p>Dit staat in een beveiligde database van <b>Supabase</b> in de EU (Ierland). Alleen ingelogde gebruikers van deze app kunnen erbij. Op je toestel zelf bewaart de app alleen weergave-instellingen (taal, compacte weergave, weggeklikte meldingen).</p>`)}
+  ${sec("Diensten die de app gebruikt", `<ul>
+    <li><b>GitHub Pages</b>: host de app.</li><li><b>Supabase</b>: database, inloggen, opslag van je bibliotheek en het versturen van meldingen.</li>
+    <li><b>TradingView</b>: stuurt signalen naar de app via een webhook.</li>
+    <li><b>Binance, Twelve Data, Yahoo Finance</b>: openbare koersen. Daarbij worden geen persoonsgegevens gedeeld, alleen een gewoon internetverzoek.</li>
+    <li><b>ForexFactory (faireconomy.media)</b>: de economische kalender.</li>
+    <li><b>Apple / de pushdienst van je browser</b>: bezorgt meldingen op je toestel.</li></ul>
+    <p>Er zit geen reclame, geen tracking en geen analytics in de app. Je gegevens worden niet verkocht of gedeeld voor marketing.</p>`)}
+  ${sec("Jouw rechten", `<p>Je kunt je gegevens altijd inzien, laten aanpassen of laten verwijderen. Neem daarvoor contact op met de beheerder van deze FLOWW-app (SkyRunners). Trades en journal-notities kun je ook zelf in de app wijzigen of verwijderen.</p>`)}
+  <p class="small muted" style="text-align:center;margin:6px 0 18px">FLOWW v${APP_VERSION} · laatst bijgewerkt 9 december 2026</p>`;
+}
 function viewLogin() {
   return `<div class="login-hero" id="loginLogo">${srLogo(150)}<h1 class="gradtext">FLOWW</h1><div class="by">BY SKYRUNNERS</div></div>
   <p class="sub" style="text-align:center">Log in met je FLOWW-account.</p>
@@ -1899,7 +2079,8 @@ function viewLogin() {
     <label class="f">Wachtwoord<input class="in" type="password" name="password" autocomplete="current-password" required></label>
     <button class="btn primary block" type="submit">Inloggen</button>
   </form></div>
-  <a class="btn block" href="?demo=1">Bekijk de demo (voorbeelddata)</a>`;
+  <a class="btn block" href="?demo=1">Bekijk de demo (voorbeelddata)</a>
+  <p class="small muted" style="text-align:center;margin-top:14px;line-height:1.5">Door in te loggen ga je akkoord met de <a href="#/privacy">privacy en disclaimer</a>.<br>FLOWW geeft geen financieel advies. Traden is risicovol.</p>`;
 }
 
 function tradeProgress(t) {
@@ -2540,6 +2721,7 @@ function viewMeer() {
     <details class="fold"><summary>Na de entry</summary><ul class="rules small"><li>Sluit een candle voorbij TP1: SL naar TP1 (winstbescherming).</li><li>Laat de trade lopen tot TP2 of de stop. Niet handmatig ingrijpen.</li><li>Vul het journaal in.</li></ul></details>
   </div>
   <div class="card"><h2 style="margin-bottom:10px">Export</h2><button class="btn block" id="exportCsv">Download trades (CSV)</button></div>
+  <a class="card" href="#/privacy" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Privacy en disclaimer</h2><div class="small muted" style="margin-top:2px">Wat de app opslaat · geen financieel advies</div></div><b style="color:var(--acc)">›</b></div></a>
   <div class="card"><div class="row"><div><b>${DEMO ? "Demo-modus" : esc(S.user?.email || "")}</b><div class="small muted">${DEMO ? "Voorbeelddata uit de backtest, niets wordt opgeslagen" : "Verbonden met Supabase"} · v${APP_VERSION}</div></div>
     ${DEMO ? `<a class="btn" href="./">Inloggen</a>` : `<button class="btn" id="logout">Uitloggen</button>`}</div></div>`;
 }
@@ -2891,14 +3073,16 @@ function route() {
   document.body.classList.toggle("ongrafiek", page === "grafiek");
   if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
   closeSheet();
-  if (!loggedIn) { $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", accounts: "meer", account: "meer", "eigen-trade": "journaal" }[page] || page;
+  if (!loggedIn) { if (page === "privacy") { $("#view").innerHTML = `<a class="back" href="#/home">‹ Terug</a>` + viewPrivacy(); return; } $("#view").innerHTML = viewLogin(); bindLogin(); return; }
+  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", accounts: "meer", account: "meer", privacy: "meer", "eigen-trade": "journaal" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.trades.filter(t => t.status !== "closed").length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
-  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sessies","accounts","eigen-trade","account","account-hub","compound"].includes(page));
+  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sessies","accounts","eigen-trade","account","account-hub","compound","privacy"].includes(page));
   { const ni = newsInfo(new Date()), cn = $("#cntNews"); if (cn) { cn.textContent = "!"; cn.classList.toggle("hide", !ni.active); } }
   const v = $("#view");
+  if (window._lastPage !== undefined && window._lastPage !== page + "/" + (arg || "")) { v.classList.remove("vt"); void v.offsetWidth; v.classList.add("vt"); }
+  window._lastPage = page + "/" + (arg || "");
   if (page === "trade") v.innerHTML = viewTrade(decodeURIComponent(arg || ""));
   else if (page === "journaal") v.innerHTML = viewJournal();
   else if (page === "stats") v.innerHTML = viewDashboard();
@@ -2917,6 +3101,7 @@ function route() {
   else if (page === "accounts") v.innerHTML = viewAccounts();
   else if (page === "eigen-trade") v.innerHTML = viewManual(arg ? decodeURIComponent(arg) : null);
   else if (page === "account") v.innerHTML = viewAccount(decodeURIComponent(arg || ""));
+  else if (page === "privacy") v.innerHTML = viewPrivacy();
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   bind(page, arg); paintLive(false);
   const cb = $("#calBtn"); if (cb) cb.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openCalSheet(); });
@@ -3210,6 +3395,7 @@ async function refresh(manual) {
 async function start() {
   const conn = $("#conn");
   if (DEMO) { conn.textContent = "Demo"; conn.className = "pill demo"; await loadAll(); await loadNews(); route(); startPrice(); return; }
+  if (!S.trades.length && $("#view")) $("#view").innerHTML = skHome();
   await loadAll();
   try { const lk = localStorage.getItem("floww-td-key"); if (lk && S.settings && !S.settings.td_key) saveSettings({ td_key: lk }); } catch {}
   route(); startPrice(); loadNews().then(rerender);
@@ -3243,6 +3429,7 @@ async function checkUpdate(force) {
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
 setTimeout(() => checkUpdate(true), 4000); setInterval(() => checkUpdate(), 15 * 6e4);
+document.addEventListener("click", (ev) => { if (ev.target.closest("[data-mt5]")) { ev.preventDefault(); openMT5Sheet(); } });
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-dismiss]"); if (!b) return;
   ev.preventDefault(); ev.stopPropagation(); dismissKey(b.dataset.dismiss); haptic();
