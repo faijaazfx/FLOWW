@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "8.9.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "8.9.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -588,7 +588,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.9.1";
+const APP_VERSION = "8.9.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2750,7 +2750,7 @@ function viewHome() {
   </div><div class="hcol">
   ${hsec("check", "Vandaag traden?", (() => { const c = S.src === "bt" ? null : checkin(); return c ? `<b style="color:${c.lvl === "ok" ? "var(--buy)" : c.lvl === "warn" ? "var(--gold-ink,var(--gold))" : "var(--sell)"}">${{ ok: "Ja, je mag traden", warn: "Ja, maar let op", bad: "Nu niet traden" }[c.lvl]}</b>` : ""; })(), checkinCard())}
   ${webhookWarning()}
-  ${S.src !== "bt" ? hsec("goals", "Doelen en streak", (() => { const x = streakInfo(); return `<b>${x.cur ? "🔥 " + x.cur + (x.cur === 1 ? " dag" : " dagen") : "geen streak"}</b> · ${fmtR(x.monthR)}`; })(), goalsHomeBody()) : ""}
+  ${S.src !== "bt" ? hsec("goals", "Doelen en streak", (() => { const x = streakInfo(); return `<b>${x.cur ? "🔥 " + x.cur + (x.cur === 1 ? " dag" : " dagen") : "geen streak"}</b> · ${fmtMoney(x.monthM)}`; })(), goalsHomeBody()) : ""}
   ${hsec("acc", "Account", (() => { const a = activeAcc(); if (!a) return ""; const x = accState(a); const op = PX.p !== null ? openPnl() : 0; return `<b>${money(x.bal)}</b>${op ? ` <span style="color:${rColor(op)}">${fmtMoney(op)}</span>` : ""}${a.kind === "prop" && x.dlAmt ? ` · dagruimte <b style="color:${x.dayRoom < (x.dlAmt * 0.3) ? "var(--sell)" : "inherit"}">${money(Math.max(0, x.dayRoom))}</b>` : ""}`; })(), `<a class="accrow" href="#/account-hub">${(() => { const a = activeAcc(); if (!a) return "<span><b>Account instellen</b></span>"; const x = accState(a); return `<span><b>${esc(a.name)} · ${money(x.bal)}</b><small>${a.kind === "prop" && x.dlAmt ? "dagruimte " + money(Math.max(0, x.dayRoom)) + " · nog " + money(Math.max(0, x.maxRoom)) + " tot max loss" : "saldo, statistieken en compoundplan"}</small></span>`; })()}<b style="color:var(--acc)">›</b></a>`)}
   ${[0, 1].includes(amsParts(now).wd) ? hsec("week", "Weekrapport", "<span>afgelopen 7 dagen</span>", weekReport(true)) : ""}
   </div></div>
@@ -3698,8 +3698,9 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // ============ DOELEN, STREAKS EN BADGES ============
-const GOAL_DEF = { monthR: 6, maxDay: 3 };
+const GOAL_DEF = { monthR: 5, maxDay: 3, unit: "pct" };   // maanddoel in % van het account
 let GOALS = { ...GOAL_DEF }; try { GOALS = { ...GOAL_DEF, ...JSON.parse(localStorage.getItem("floww-goals") || "{}") }; } catch {}
+if (GOALS.unit !== "pct") GOALS = { ...GOALS, monthR: GOAL_DEF.monthR, unit: "pct" };
 function goalsSave() { try { localStorage.setItem("floww-goals", JSON.stringify(GOALS)); } catch {} }
 const isWinT = (t) => !isLossT(t) && ((moneyOf(t) ?? n(t.result_r) ?? n(t.result_pts) ?? 0) > 0);
 function myTaken() { const a = activeAcc(); return S.trades.filter(t => !t.bt && takenOf(t) === true && inAcc(t, a) && t.opened_at && t.result !== "NOT_FILLED"); }
@@ -3726,7 +3727,8 @@ function streakInfo() {
   const mk = dayKey(Date.now()).slice(0, 7), month = closed.filter(t => dayKey(t.closed_at).slice(0, 7) === mk);
   const monthR = month.reduce((x, t) => x + (n(t.result_r) ?? 0), 0), monthM = month.reduce((x, t) => x + (moneyOf(t) ?? 0), 0);
   const months = {}; closed.forEach(t => { const k = dayKey(t.closed_at).slice(0, 7); (months[k] ||= { n: 0, r: 0, m: 0 }); months[k].n++; months[k].r += n(t.result_r) ?? 0; months[k].m += moneyOf(t) ?? 0; });
-  return { days, cur, best, wCur, wBest, closed, month, monthR, monthM, months };
+  const accSz = n(activeAcc()?.size) || n(ST().account_equity) || 10000, monthPct = 100 * monthM / accSz;
+  return { days, cur, best, wCur, wBest, closed, month, monthR, monthM, monthPct, accSz, months };
 }
 const BADGES = [
   ["first", "Eerste vlucht", "Je eerste afgesloten trade", "✈", (x) => [x.closed.length, 1]],
@@ -3740,7 +3742,7 @@ const BADGES = [
   ["pov", "Logboek", "20 trades met een ingevulde Traders POV", "✎", (x) => [x.closed.filter(t => t.emotion || t.notes || t.review).length, 20]],
   ["calm", "Stilte voor de storm", "20 trades buiten het nieuwsvenster", "≋", (x) => [x.closed.filter(t => !inNewsWin(t)).length, 20]],
   ["green", "Groene maand", "Een maand met winst (minimaal 5 trades)", "◆", (x) => [Object.values(x.months).some(m => m.n >= 5 && (m.m || m.r) > 0) ? 1 : 0, 1]],
-  ["goal", "Doel bereikt", "Je maanddoel in R gehaald", "⚑", (x) => [Object.values(x.months).some(m => m.r >= GOALS.monthR) ? 1 : 0, 1]],
+  ["goal", "Doel bereikt", "Je maanddoel gehaald", "⚑", (x) => [x.monthPct >= GOALS.monthR ? 1 : 0, 1]],
 ];
 function badgeSVG(glyph, got, pct, size = 64) {
   const id = "bg" + Math.random().toString(36).slice(2, 7), r = 29, c = 2 * Math.PI * r;
@@ -3751,12 +3753,12 @@ function badgeSVG(glyph, got, pct, size = 64) {
 }
 function badgeList(x) { return BADGES.map(([id, name, desc, gl, fn]) => { const [v, goal] = fn(x); return { id, name, desc, gl, v: Math.min(v, goal), goal, got: v >= goal }; }); }
 function goalsHomeBody() {
-  const x = streakInfo(), pct = Math.max(0, Math.min(100, 100 * x.monthR / (GOALS.monthR || 1))), got = badgeList(x).filter(b => b.got).length;
+  const x = streakInfo(), pct = Math.max(0, Math.min(100, 100 * x.monthPct / (GOALS.monthR || 1))), got = badgeList(x).filter(b => b.got).length;
   return `<a class="card goalcard" href="#/doelen"><div class="gstreak"><span class="flame ${x.cur ? "on" : ""}">${x.cur}</span><div><b>${x.cur ? `${x.cur} ${x.cur === 1 ? "dag" : "dagen"} op rij volgens je regels` : x.days.length ? "Nieuwe streak begint bij je volgende trade" : "Nog geen handelsdagen"}</b><small>Beste: ${x.best} · ${got}/${BADGES.length} badges</small></div></div>
-    <div class="gbar"><i style="width:${pct}%"></i></div><div class="small muted" style="display:flex;justify-content:space-between;margin-top:6px"><span>Maanddoel ${fmtR(x.monthR)} van ${nl(GOALS.monthR, 0)}R</span><span>${Math.round(pct)}%</span></div></a>`;
+    <div class="gbar"><i style="width:${pct}%"></i></div><div class="small muted" style="display:flex;justify-content:space-between;margin-top:6px"><span>Maanddoel ${fmtMoney(x.monthM)} van ${money(x.accSz * GOALS.monthR / 100)} (${nl(GOALS.monthR, 1)}%)</span><span>${Math.round(pct)}%</span></div></a>`;
 }
 function viewGoals() {
-  const x = streakInfo(), bl = badgeList(x), pct = Math.max(0, Math.min(100, 100 * x.monthR / (GOALS.monthR || 1))), last = x.days.slice(-28);
+  const x = streakInfo(), bl = badgeList(x), pct = Math.max(0, Math.min(100, 100 * x.monthPct / (GOALS.monthR || 1))), last = x.days.slice(-28);
   const broken = x.days.filter(d => !d.ok).slice(-4).reverse(), mName = new Date().toLocaleDateString(LOC, { timeZone: TZ, month: "long" });
   return `${phead("Trades", "Doelen, streaks en badges")}${subtabs(TRADE_TABS, "doelen")}
   <section class="card ghero"><div class="gstreak big"><span class="flame ${x.cur ? "on" : ""}">${x.cur}</span><div><b>${x.cur === 1 ? "dag" : "dagen"} op rij volgens je regels</b><small>Beste streak: ${x.best} · winnaars op rij: ${x.wCur} (beste ${x.wBest})</small></div></div>
@@ -3764,8 +3766,8 @@ function viewGoals() {
     <p class="small muted" style="margin:10px 0 0;line-height:1.5">Een dag telt als <b style="color:var(--ink)">volgens je regels</b> als je niet meer dan ${GOALS.maxDay} trades nam, niet in het nieuwsvenster instapte, niet boven je tilt-grens verloor en je dagverlies-limiet niet raakte. Dagen zonder trades breken de streak niet.</p></section>
   <section class="card"><div class="row"><h2>Maanddoel ${esc(mName)}</h2><button type="button" class="cmpbtn" id="shareMonth">Deel maand</button></div>
     <div class="gbar big"><i style="width:${pct}%"></i></div>
-    <div class="mtg"><div><small>Resultaat</small><b style="color:${rColor(x.monthR)}">${fmtR(x.monthR)}</b></div><div><small>Doel</small><b>${nl(GOALS.monthR, 0)}R</b></div><div><small>Trades deze maand</small><b>${x.month.length}</b></div><div><small>In geld</small><b style="color:${rColor(x.monthM)}">${x.month.some(t => moneyOf(t) !== null) ? fmtMoney(x.monthM) : "—"}</b></div></div>
-    <form id="goalForm" class="grid2" style="margin-top:8px"><label class="f">Maanddoel<input class="in num" inputmode="decimal" name="monthR" value="${nl(GOALS.monthR, 1)}"><small class="muted">in R</small></label>
+    <div class="mtg"><div><small>Resultaat</small><b style="color:${rColor(x.monthM)}">${fmtMoney(x.monthM)} <small>(${x.monthPct >= 0 ? "+" : "−"}${nl(Math.abs(x.monthPct), 2)}%)</small></b></div><div><small>Doel</small><b>${nl(GOALS.monthR, 1)}% <small>(${money(x.accSz * GOALS.monthR / 100)})</small></b></div><div><small>Trades deze maand</small><b>${x.month.length}</b></div><div><small>In geld</small><b style="color:${rColor(x.monthM)}">${x.month.some(t => moneyOf(t) !== null) ? fmtMoney(x.monthM) : "—"}</b></div></div>
+    <form id="goalForm" class="grid2" style="margin-top:8px"><label class="f">Maanddoel<input class="in num" inputmode="decimal" name="monthR" value="${nl(GOALS.monthR, 1)}"><small class="muted">in % van je account</small></label>
       <label class="f">Max trades per dag<input class="in num" inputmode="numeric" name="maxDay" value="${GOALS.maxDay}"><small class="muted">voor je streak</small></label></form>
     <button class="btn primary block" id="goalSave" type="button" style="margin-top:10px">Opslaan</button></section>
   <section class="card"><div class="row"><h2>Badges</h2><span class="small muted">${bl.filter(b => b.got).length} van ${bl.length}</span></div>
@@ -3809,7 +3811,7 @@ async function shareCanvas(kind, ref, hide) {
     g.fillStyle = rS >= 0 ? BUY : SELL; g.font = F(900, 170); g.fillText(R(rS), 66, 560); if (!hide && hasM) { g.fillStyle = INK; g.font = F(700, 52); g.fillText(fmtMoney(mS), 76, 640); }
     let cum = 0; const pts = [0, ...list.map(t => (cum += n(t.result_r) ?? 0))]; line(pts, 72, 690, W - 144, 250, rS >= 0 ? BUY : SELL);
     stat(72, 1010, "Trades", String(list.length)); stat(400, 1010, "Win rate", s2.win === null ? "—" : Math.round(s2.win) + "%"); stat(728, 1010, "Profit factor", s2.pf === null ? "—" : s2.pf === Infinity ? "∞" : nl(s2.pf, 2));
-    stat(72, 1140, "Discipline-streak", x.cur + " d", GOLD); stat(400, 1140, "Badges", badgeList(x).filter(b => b.got).length + "/" + BADGES.length, ACC); stat(728, 1140, "Doel", nl(GOALS.monthR, 0) + "R");
+    stat(72, 1140, "Discipline-streak", x.cur + " d", GOLD); stat(400, 1140, "Badges", badgeList(x).filter(b => b.got).length + "/" + BADGES.length, ACC); stat(728, 1140, "Doel", nl(GOALS.monthR, 1) + "%");
   }
   g.fillStyle = "rgba(255,255,255,.08)"; g.fillRect(72, H - 92, W - 144, 2); g.fillStyle = MUTE; g.font = F(500, 26); g.fillText("XAU/USD · FLOWW strategie", 72, H - 46); g.textAlign = "right"; g.fillText(hide ? "bedragen verborgen" : "geen financieel advies", W - 72, H - 46); g.textAlign = "left";
   return new Promise(ok => cv.toBlob(b => ok(b), "image/png"));
@@ -3898,7 +3900,7 @@ function route() {
   }
   if (page === "doelen") {
     $("#goalSave")?.addEventListener("click", () => { const f = $("#goalForm"), mr = num(f.elements.monthR.value), md = Math.round(num(f.elements.maxDay.value) ?? 0);
-      if (!(mr > 0) || !(md >= 1)) { toast("Vul een positief doel en minimaal 1 trade per dag in."); return; } GOALS = { ...GOALS, monthR: mr, maxDay: Math.min(20, md) }; goalsSave(); prefPush(); toast("Doelen opgeslagen"); haptic(); rerender(); });
+      if (!(mr > 0) || !(md >= 1)) { toast("Vul een positief doel en minimaal 1 trade per dag in."); return; } GOALS = { ...GOALS, monthR: mr, unit: "pct", maxDay: Math.min(20, md) }; goalsSave(); prefPush(); toast("Doelen opgeslagen"); haptic(); rerender(); });
     $("#shareMonth")?.addEventListener("click", () => openShare("month"));
   }
   if (page === "trade") { const sh = $("#shareTrade"); if (sh) sh.addEventListener("click", () => { const t = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (t) openShare("trade", t); }); }
