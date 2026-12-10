@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "8.9.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "9.0"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -588,7 +588,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.9.2";
+const APP_VERSION = "9.0";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -3310,6 +3310,7 @@ function viewMeer() {
   ${mfaCard()}
   ${membersCard()}
   ${errorsCard()}
+  ${widgetCard()}
   <div class="grp">App</div>
   <div class="card"><h2 style="margin-bottom:10px">Taal</h2>${langSwitch()}</div>
   <div class="card"><h2 style="margin-bottom:10px">Weergave</h2>
@@ -4509,6 +4510,35 @@ async function maybeBalanceFromShot(o) {
   const cur = accState(a).bal; if (Math.abs(cur - o.balance) < 0.5) return;
   if (confirm(`De screenshot toont een saldo van ${money(o.balance, 2)} (app: ${money(cur, 2)}). Saldo van ${a.name} bijwerken?`)) { if (await saveAccount(a.id, { balance_now: o.balance, balance_at: new Date().toISOString() })) toast("Saldo bijgewerkt"); }
 }
+
+// ---- iPhone-widget (Scriptable): persoonlijke sleutel + script om te kopiëren ----
+function widgetCard() {
+  if (DEMO || S.ro) return "";
+  widgetPrefetch(); const has = !!S.settings?.widget_key;
+  return `<div class="card" id="widgetCard"><div class="row"><div><h2>iPhone-widget</h2><div class="small muted" style="margin-top:2px;line-height:1.45">Equity, open trades, vandaag, maand en je FTMO-dagruimte op je beginscherm en vergrendelscherm. Met privé-modus voor als anderen meekijken.</div></div><span class="badge ${has ? "b-buy" : "b-closed"}">${has ? "Actief" : "Uit"}</span></div>
+    <ol class="small" style="line-height:1.6;padding-left:18px;margin:12px 0">
+      <li>Installeer de gratis app <b>Scriptable</b> uit de App Store.</li>
+      <li>Tik hieronder op <b>Kopieer widget-script</b>.</li>
+      <li>Open Scriptable, tik op <b>+</b>, plak het script en noem het <b>FLOWW</b>.</li>
+      <li>Houd je beginscherm ingedrukt → <b>+</b> → <b>Scriptable</b> → kies klein, middel of groot → tik op de widget → Script: <b>FLOWW</b>.</li>
+      <li>Privé: zet bij <b>Parameter</b> het woord <b>prive</b>. Bedragen worden dan •••, percentages blijven staan. Maak er gerust twee: één normaal en één privé.</li>
+    </ol>
+    <button class="btn primary block" id="widgetCopy">${has ? "Kopieer widget-script" : "Widget aanzetten en script kopiëren"}</button>
+    ${has ? `<button class="linkbtn small" id="widgetNew" type="button" style="margin-top:8px">Nieuwe sleutel maken (oude widgets stoppen)</button>` : ""}
+    <p class="small muted" style="margin:8px 0 0">Het script bevat een persoonlijke sleutel die alleen je cijfers kan lezen, niets wijzigen. Deel het niet.</p></div>`;
+}
+let WIDGET_JS = null;
+function widgetPrefetch() { if (!WIDGET_JS) fetch("widget/floww-widget.js?v=" + APP_VERSION, { cache: "no-store" }).then(r => r.text()).then(t => { WIDGET_JS = t; }).catch(() => {}); }
+document.addEventListener("click", async (ev) => {
+  const c = ev.target.closest("#widgetCopy,#widgetNew"); if (!c) return; ev.preventDefault();
+  if (c.id === "widgetNew" && !confirm("Nieuwe sleutel maken? Je huidige widgets stoppen tot je het nieuwe script plakt.")) return;
+  if (!WIDGET_JS) { widgetPrefetch(); toast("Script wordt geladen, tik nog een keer."); return; }
+  let k = S.settings?.widget_key, isNew = false;
+  if (!k || c.id === "widgetNew") { const b = crypto.getRandomValues(new Uint8Array(24)); k = "fw_" + [...b].map(x => x.toString(16).padStart(2, "0")).join(""); isNew = true; }
+  const save = isNew ? saveSettings({ widget_key: k }) : Promise.resolve(true);
+  try { await navigator.clipboard.writeText(WIDGET_JS.replace("__FLOWW_WIDGET_KEY__", k)); } catch (e) { toast("Kopiëren mislukt: " + (e.message || e)); return; }
+  if (await save) { toast("Script gekopieerd. Plak het in Scriptable."); haptic(); rerender(); }
+});
 
 // ============ START ============
 async function refresh(manual) {
