@@ -8,7 +8,7 @@ const APP = "https://faijaazfx.github.io/FLOWW/";
 
 const C = { bg1: new Color("#0B1030"), bg2: new Color("#05071A"), card: new Color("#10153A"), line: new Color("#28306A"),
   ink: new Color("#F3F5FF"), ink2: new Color("#D0D5EE"), mute: new Color("#9BA3CC"), acc: new Color("#A99BFF"), cyan: new Color("#86F2FF"),
-  buy: new Color("#34D399"), sell: new Color("#FF6B78"), gold: new Color("#F2C46B") };
+  buy: new Color("#34D399"), sell: new Color("#FF6B78"), gold: new Color("#F2C46B"), price: new Color("#FFD60A") };
 const param = String(args.widgetParameter || "").toLowerCase();
 const PRIV = /priv|blur|hide|verberg/.test(param);
 const fam = config.widgetFamily || "medium";
@@ -42,12 +42,14 @@ function header(w, d, small) {
   const h = w.addStack(); h.centerAlignContent();
   const dot = h.addStack(); dot.size = new Size(6, 6); dot.cornerRadius = 3; dot.backgroundColor = d.stale ? C.gold : C.buy; h.addSpacer(5);
   txt(h, "FLOWW", small ? 10 : 11, C.acc, "heavy"); h.addSpacer();
+  const nOpen = (d.open || []).length;
+  const o = h.addStack(); o.setPadding(1, 6, 1, 6); o.cornerRadius = 6; o.backgroundColor = nOpen ? new Color("#0E2B22") : C.card; txt(o, nOpen + " open", 8, nOpen ? C.buy : C.mute, "bold"); h.addSpacer(4);
   const a = h.addStack(); a.setPadding(1, 6, 1, 6); a.cornerRadius = 6; a.backgroundColor = C.card; txt(a, shortAcc(d.account), 8, C.mute, "semibold");
 }
 function goldBlock(w, d, size) {
   txt(w, "XAU/USD", 9, C.mute, "semibold");
   const r = w.addStack(); r.bottomAlignContent();
-  txt(r, d.gold ? d.gold.toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—", size, C.gold, "heavy"); r.addSpacer(6);
+  txt(r, d.gold ? d.gold.toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—", size, C.price, "heavy"); r.addSpacer(6);
   if (d.gold_pct !== null && d.gold_pct !== undefined) { const p = r.addStack(); p.setPadding(0, 0, 4, 0); txt(p, (d.gold_pct >= 0 ? "▲ " : "▼ ") + pct(d.gold_pct), 10, col(d.gold_pct), "bold"); }
 }
 // balkje van SL naar TP met de huidige koers, zoals bij een actieve trade in de app
@@ -81,11 +83,11 @@ async function build() {
   if (d.error) { const w = base(); txt(w, "FLOWW", 11, C.acc, "heavy"); w.addSpacer(); txt(w, d.error, 12, C.sell, "semibold"); w.addSpacer(4); txt(w, "Open FLOWW → Instellingen → iPhone-widget", 9, C.mute, "reg"); return w; }
 
   if (fam === "accessoryCircular") { const w = new ListWidget(); w.addAccessoryWidgetBackground = true; const s = w.addStack(); s.layoutVertically(); s.centerAlignContent();
-    txt(s, "XAU", 8, Color.white(), "heavy"); txt(s, d.gold ? Math.round(d.gold).toString() : "—", 12, Color.white(), "bold"); w.url = APP; return w; }
-  if (fam === "accessoryInline") { const w = new ListWidget(); const n0 = todayNews(d); txt(w, `XAU ${d.gold ? d.gold.toFixed(2) : "—"}${n0 ? " · " + shortNews(n0.title) + " " + hm(n0.at) : ""}`, 12, Color.white()); w.url = APP; return w; }
+    txt(s, "XAU", 8, Color.white(), "heavy"); txt(s, d.gold ? Math.round(d.gold).toString() : "—", 12, Color.white(), "bold"); txt(s, d.open.length + " open", 7, Color.white(), "semibold"); w.url = APP; return w; }
+  if (fam === "accessoryInline") { const w = new ListWidget(); const n0 = todayNews(d); txt(w, `XAU ${d.gold ? d.gold.toFixed(2) : "—"} · ${d.open.length} open${n0 ? " · " + shortNews(n0.title) + " " + hm(n0.at) : ""}`, 12, Color.white()); w.url = APP; return w; }
   if (fam === "accessoryRectangular") { const w = new ListWidget(); w.url = APP; const n0 = todayNews(d);
     txt(w, "XAU/USD " + (d.gold ? d.gold.toFixed(2) : "—"), 13, Color.white(), "bold");
-    txt(w, "Equity " + money(d, d.equity, 0), 10, Color.white(), "reg");
+    txt(w, "Equity " + money(d, d.equity, 0) + " · " + d.open.length + " open", 10, Color.white(), "reg");
     txt(w, n0 ? "📰 " + shortNews(n0.title) + " " + hm(n0.at) : (d.open.length ? d.open.length + " open trade" + (d.open.length > 1 ? "s" : "") : "Geen nieuws vandaag"), 10, Color.white(), "reg"); return w; }
 
   const w = base(), small = fam === "small", W = small ? 128 : 300; w.setPadding(small ? 12 : 14, 14, small ? 8 : 10, 14);
