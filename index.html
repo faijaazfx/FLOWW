@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "8.8.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "8.8.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -585,7 +585,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.8.2";
+const APP_VERSION = "8.8.3";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1437,8 +1437,8 @@ function mt5Plan(rows, acc) {
     const tk = S.trades.find(t => t.ticket && String(t.ticket) === r.ticket);
     if (tk) { plan.push({ r, t: tk, kind: "update" }); used.add(tk.trade_id); continue; }
     const c = S.trades.filter(t => !t.bt && !t.ticket && !used.has(t.trade_id) && inAcc(t, acc) && String(t.side || "").toUpperCase() === r.side && takenOf(t) !== false
-      && Math.abs(Date.parse(t.filled_at || t.opened_at || 0) - r.open) < 30 * 6e4 && Math.abs((n(t.fill_price) ?? n(t.entry) ?? 0) - r.openPrice) < 6)
-      .sort((a, b) => Math.abs(Date.parse(a.filled_at || a.opened_at) - r.open) - Math.abs(Date.parse(b.filled_at || b.opened_at) - r.open))[0];
+      && Math.abs(Date.parse(t.fill_at || t.filled_at || t.opened_at || 0) - r.open) < 30 * 6e4 && Math.abs((n(t.fill_price) ?? n(t.entry) ?? 0) - r.openPrice) < 6)
+      .sort((a, b) => Math.abs(Date.parse(a.fill_at || a.filled_at || a.opened_at) - r.open) - Math.abs(Date.parse(b.fill_at || b.filled_at || b.opened_at) - r.open))[0];
     if (c) { used.add(c.trade_id); plan.push({ r, t: c, kind: "match" }); } else plan.push({ r, kind: "new" });
   }
   return { plan, other: rows.length - gold.length };
@@ -1448,7 +1448,7 @@ async function mt5Apply(P, acc) {
   for (const { r, t, kind } of P.plan) {
     const d = r.side === "SELL" ? -1 : 1, net = Math.round(100 * (r.profit + (r.swap || 0) + (r.commission || 0))) / 100, pts = (r.closePrice - r.openPrice) * d;
     const sl0 = t ? n(t.sl_initial) : r.sl, risk = sl0 !== null && sl0 !== undefined ? Math.abs((t ? (n(t.entry) ?? r.openPrice) : r.openPrice) - sl0) : null;
-    const f = { ticket: r.ticket, lots: r.volume, fill_price: r.openPrice, exit_price: r.closePrice, closed_at: new Date(r.close).toISOString(), status: "closed", profit: net, swap_amt: r.swap || 0, commission: r.commission || 0,
+    const f = { ticket: r.ticket, lots: r.volume, fill_price: r.openPrice, fill_at: new Date(r.open).toISOString(), exit_price: r.closePrice, closed_at: new Date(r.close).toISOString(), status: "closed", profit: net, swap_amt: r.swap || 0, commission: r.commission || 0,
       result: net > 0 ? "WIN" : net < 0 ? "LOSS" : "BE", result_pts: pts, result_r: risk ? Math.round(100 * pts / risk) / 100 : (t ? n(t.result_r) : null), taken: true, account_id: acc?.id || null, updated_at: now };
     if (kind === "new") ins.push({ trade_id: "manual_mt5_" + r.ticket, source: "manual", strategy: "eigen", side: r.side, symbol: "XAUUSD", entry: r.openPrice, sl_initial: r.sl, sl_current: r.sl, tp2: r.tp, tp1: null,
       rr: r.sl && r.tp ? Math.round(100 * Math.abs(r.tp - r.openPrice) / Math.abs(r.openPrice - r.sl)) / 100 : null, opened_at: new Date(r.open).toISOString(), filled_at: new Date(r.open).toISOString(), ...f });
@@ -2151,6 +2151,35 @@ async function saveSettings(patch) {
   Object.assign(S.settings, patch); return true;
 }
 
+// ---- jouw eigen uitvoering in MT5 (instapprijs, -tijd, lots, account). Het signaal zelf (entry, opened_at) blijft ongewijzigd:
+// scannerstatistiek en later de EA rekenen met het signaal, jouw geld en pips met je eigen uitvoering.
+function execCard(t) {
+  if (t.bt || isManual(t) || (t.taken !== true && !t.copy_of) || (DEMO ? false : S.ro)) return "";
+  const lots = n(t.lots), fill = n(t.fill_price) ?? n(t.entry), sig = n(t.entry), slip = fill !== null && sig !== null ? (fill - sig) * dir(t) : 0;
+  return `<div class="card" data-owner><div class="row" style="margin-bottom:4px"><h2>Jouw uitvoering in MT5</h2>${!lots ? `<span class="badge b-tp1">Lots ontbreken</span>` : ""}</div>
+    <p class="small muted" style="margin:0 0 10px;line-height:1.5">Ben je anders ingestapt dan het signaal? Vul hier je eigen instap in. Het signaal (${px(sig)}) blijft bewaard voor de scannerstatistiek en later de EA. Je winst, pips en risico rekenen met jouw instap.</p>
+    <form id="execForm" data-id="${esc(t.trade_id)}" class="stack">
+      <div class="grid2"><label class="f">Instapprijs<input class="in num" inputmode="decimal" name="fill_price" value="${fill === null ? "" : fill.toFixed(2)}" autocomplete="off"></label>
+        <label class="f">Lots<input class="in num" inputmode="decimal" name="lots" value="${lots ? lots.toFixed(2) : ""}" placeholder="0.01" autocomplete="off"></label></div>
+      <label class="f">Instaptijd<input class="in" type="datetime-local" name="fill_at" value="${esc(localDT(t.fill_at || t.filled_at || t.opened_at))}"></label>
+      ${S.accounts.length ? `<label class="f">Account<select class="in" name="account_id">${S.accounts.map(a => `<option value="${esc(a.id)}" ${(t.account_id || (accOf(t) || {}).id) === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>` : ""}
+      <button class="btn primary block" type="submit">Uitvoering opslaan</button></form>
+    ${Math.abs(slip) >= 0.01 ? `<p class="small muted" style="margin:8px 0 0">Verschil met het signaal: <b style="color:${slip >= 0 ? "var(--buy)" : "var(--sell)"}">${slip >= 0 ? "+" : "−"}${nl(Math.abs(slip), 2)}</b> (${slip >= 0 ? "beter" : "slechter"} dan het signaal).</p>` : ""}</div>`;
+}
+document.addEventListener("submit", async (ev) => {
+  const f = ev.target; if (!f || f.id !== "execForm") return; ev.preventDefault();
+  const t = S.trades.find(x => x.trade_id === f.dataset.id); if (!t) return;
+  const pnum = (v) => { const x = String(v || "").trim().replace(/\s/g, "").replace(",", "."); return x === "" ? null : (isFinite(+x) ? +x : NaN); };
+  const fill = pnum(f.elements.fill_price.value), lots = pnum(f.elements.lots.value), at = f.elements.fill_at.value;
+  if (fill === null || Number.isNaN(fill) || fill <= 0) { toast("Vul een geldige instapprijs in."); return; }
+  if (lots !== null && (Number.isNaN(lots) || lots <= 0)) { toast("Vul geldige lots in, bijvoorbeeld 0.02."); return; }
+  const sig = n(t.entry); if (sig !== null && Math.abs(fill - sig) > sig * 0.02 && !confirm(`Je instap (${px(fill)}) ligt ver van het signaal (${px(sig)}). Klopt dat?`)) return;
+  const when = at ? new Date(at) : null; if (when && (isNaN(+when) || +when > Date.now() + 6e4)) { toast("De instaptijd ligt in de toekomst."); return; }
+  const patch = { fill_price: fill, lots, fill_at: when ? when.toISOString() : null, taken: true, ...(f.elements.account_id ? { account_id: f.elements.account_id.value } : {}) };
+  const b = f.querySelector("button"); b.disabled = true; const ok = await saveTrade(t.trade_id, patch); b.disabled = false;
+  if (ok) { haptic(); toast("Uitvoering opgeslagen"); rerender(); }
+});
+
 // ---- SL / TP van een lopende trade aanpassen (eigen trade en de kopieën op je andere accounts) ----
 const raw2 = (v) => n(v) === null ? "" : (Math.round(n(v) * 100) / 100).toFixed(2);
 function slGroup(t) { const root = t.copy_of || t.trade_id; return S.trades.filter(x => x.status !== "closed" && (x.trade_id === root || x.copy_of === root)); }
@@ -2345,7 +2374,7 @@ const maeReq = new Set();
 async function requestMaeLocal(list) {   // backtest-trades: laten berekenen, resultaat bewaren op dit toestel
   const todo = list.filter(t => t.status === "closed" && t.result !== "NOT_FILLED" && !maeOf(t) && !maeReq.has(t.trade_id)).slice(0, 8); if (!todo.length || DEMO) return false;
   todo.forEach(t => maeReq.add(t.trade_id));
-  const body = { trades: todo.map(t => ({ id: t.trade_id, side: String(t.side || "").toUpperCase(), fill: n(t.fill_price) ?? n(t.entry), start: Date.parse(t.filled_at || t.opened_at), end: Date.parse(t.closed_at), exit: n(t.exit_price) })) };
+  const body = { trades: todo.map(t => ({ id: t.trade_id, side: String(t.side || "").toUpperCase(), fill: n(t.fill_price) ?? n(t.entry), start: Date.parse(t.fill_at || t.filled_at || t.opened_at), end: Date.parse(t.closed_at), exit: n(t.exit_price) })) };
   try { const { data } = await sb.functions.invoke("floww-mae", { region: MAE_REGION, body }); if (data?.res) { Object.assign(MAEC, data.res); try { localStorage.setItem("floww-maec", JSON.stringify(MAEC)); } catch {} return Object.keys(data.res).length > 0; } } catch { todo.forEach(t => maeReq.delete(t.trade_id)); }
   return false;
 }
@@ -2866,6 +2895,7 @@ function viewTrade(id) {
       ${copyLvl("SL (nu)", px(slNow), px(slNow))}
     </div>
   </div>
+  ${execCard(t)}
   ${slEditCard(t)}
 
   <div class="card">
@@ -2908,14 +2938,6 @@ function povCard(t, L) {
       <div class="f pf">Screenshot
         <div id="shotBox">${t.screenshot_url ? `<img id="shotImg" alt="Screenshot van deze trade" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block;min-height:60px;background:var(--card2)" data-path="${esc(t.screenshot_url)}">` : ""}</div>
         <label class="btn block" style="cursor:pointer">${t.screenshot_url ? "Screenshot vervangen" : "Screenshot toevoegen"}<input type="file" id="shotUp" accept="image/*" hidden></label></div>
-      <details class="fold"><summary>Uitvoering aanpassen (lots, instapprijs, account)</summary>
-        <div class="grid2" style="margin-top:10px">
-          <label class="f">Lots<input class="in num" inputmode="decimal" name="lots" value="${esc(lots === null ? "" : lots.toFixed(2))}"></label>
-          <label class="f">Instapprijs (fill)<input class="in num" inputmode="decimal" name="fill_price" value="${esc(fill === null ? "" : fill.toFixed(2))}"></label>
-        </div>
-        ${S.accounts.length ? `<label class="f" style="margin-top:10px">Account<select class="in" name="account_id">${S.accounts.map(a => `<option value="${esc(a.id)}" ${(t.account_id || (accOf(t) || {}).id) === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>` : ""}
-        <p class="small muted" style="margin:8px 0 0">Standaard staat hier de entry van het signaal en je advies-lots. Pas het alleen aan als je in MT5 anders bent ingestapt.</p>
-      </details>
       <button class="btn primary block" type="submit">Traders POV opslaan</button>
     </form>
   </div>`;
@@ -4040,8 +4062,7 @@ function bind(page, arg) {
       });
       jf.addEventListener("submit", async (e) => {
         e.preventDefault(); const fd = new FormData(jf);
-        const patch = { lots: num(fd.get("lots")), fill_price: num(fd.get("fill_price")), emotion: emo, notes: fd.get("notes") || null, review: fd.get("review") || null, rating, tags: tags.length ? tags : null, ...(fd.get("account_id") ? { account_id: fd.get("account_id") } : {}) };
-        if (t.taken !== true && (num(fd.get("lots")) !== (n(t.lots) ?? null))) patch.taken = true;
+        const patch = { emotion: emo, notes: fd.get("notes") || null, review: fd.get("review") || null, rating, tags: tags.length ? tags : null };
         if (await saveTrade(jf.dataset.id, patch)) { toast("Traders POV opgeslagen"); rerender(); }
       });
     }
