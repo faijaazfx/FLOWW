@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "8.9"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "8.9.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -588,7 +588,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.9";
+const APP_VERSION = "8.9.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -3971,6 +3971,7 @@ function bind(page, arg) {
       e.preventDefault(); if (!mf.dataset.id && !tiltOk()) return; const fd = new FormData(mf), nn = (k) => num(fd.get(k)), side = fd.get("side"), d = side === "SELL" ? -1 : 1;
       const entry = nn("entry"), sl = nn("sl"), tp = nn("tp"), lots = nn("lots"), closedNow = fd.get("status") === "closed", exit = nn("exit_price");
       if (entry === null) { toast("Vul de entry in."); return; }
+      if (closedNow && fd.get("opened_at") && fd.get("closed_at") && fd.get("opened_at") >= fd.get("closed_at") && !confirm("De openingstijd is gelijk aan (of later dan) de sluitingstijd. Dan klopt de replay niet. Vul bij 'Geopend op' in wanneer je de trade echt opende. Toch opslaan?")) { mf.elements.opened_at.focus(); return; }
       if (!(lots > 0) && !confirm("Je hebt geen lots ingevuld. Zonder lots kan de app je winst, equity en saldo niet uitrekenen. Toch opslaan?")) { mf.elements.lots.focus(); return; }
       if (sl !== null && (sl - entry) * d >= 0) { toast("De stop loss ligt aan de verkeerde kant voor een " + (d === 1 ? "Buy" : "Sell") + "."); return; }
       if (closedNow && exit === null && nn("profit") === null) { toast("Vul de slotprijs of het resultaat in."); return; }
