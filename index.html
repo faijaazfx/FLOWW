@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "8.8.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "8.9"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -83,7 +83,7 @@ h2{font-size:15px;margin:0}
 .side{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
 .grow{flex:1;min-width:0}
 .big{font-size:26px;font-weight:700}
-.lvl{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px;background:var(--card)}
+.lvl{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px;background:var(--card)}
 .lvl .k{font-size:11px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
 .lvl .v{font-size:19px;font-weight:700}
 .copy{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;min-height:44px;font-size:13px;font-weight:600;color:var(--acc);cursor:pointer;flex:none}
@@ -93,7 +93,7 @@ h2{font-size:15px;margin:0}
 .btn.good{background:var(--buy);border-color:var(--buy);color:#fff}
 .btn.block{width:100%}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
-html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;overflow-x:hidden;overscroll-behavior-x:none}
 button,a,.tile,.card{-webkit-tap-highlight-color:transparent}
 input,select,textarea{font-size:16px}
 .in{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--card);min-height:46px;width:100%;font-size:16px;color:var(--ink)}
@@ -108,6 +108,8 @@ textarea.in{min-height:84px;resize:vertical}
 .dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;border:2px solid var(--mute);opacity:.6}
 .dot.on{background:var(--buy);border-color:var(--buy);opacity:1}
 .tl{display:flex;flex-direction:column;gap:10px}.tl .t{display:flex;gap:10px;font-size:14px}
+#sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:16;pointer-events:none}
+#sbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(var(--bg),transparent)}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
 nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px;min-height:48px;justify-content:center;font-size:11px;color:var(--mute);text-decoration:none;position:relative}
 nav.bottom a.on{color:var(--acc)}
@@ -322,7 +324,7 @@ details[open]>:not(summary){animation:dopen .2s ease}
   .quick{grid-template-columns:repeat(4,1fr)}
   .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.hcol{display:block;min-width:0}
   .sheet-bg{align-items:center}.sheet{max-width:560px;border-radius:22px;max-height:86vh}
-  .levels{grid-template-columns:repeat(4,1fr)}
+  .levels{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (min-width:1400px){.scgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){
@@ -408,7 +410,7 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .accchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;margin:-4px 0 12px;min-height:36px}
 .meter{height:8px;border-radius:99px;background:var(--line2);overflow:hidden;margin:7px 0 5px}.meter span{display:block;height:100%;border-radius:99px}
 .prow{padding:10px 0;border-top:1px solid var(--line2)}.prow:first-of-type{border-top:0;padding-top:2px}.prow .row span{font-size:14px;color:var(--ink2);display:inline-flex;align-items:center;gap:4px}
-body:not(.admin) [data-admin],body.ro [data-owner],body.ro #manForm button[type=submit],body.ro a[href^="#/eigen-trade"],body.ro [data-scale],body.ro [data-mt5],body.ro #stratRisk{display:none!important}
+body:not(.admin) [data-admin],body.ro [data-owner],body.ro #manForm button[type=submit],body.ro a[href^="#/eigen-trade"],body.ro [data-scale],body.ro [data-mt5imp],body.ro #stratRisk{display:none!important}
 .linkbtn{background:none;border:0;color:var(--acc);font-weight:600;font-size:13px;padding:10px 0 0;cursor:pointer;min-height:36px}
 
 .hb > *{position:relative;z-index:1}
@@ -558,6 +560,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
   </header>
   <main id="view"></main>
 </div>
+<div id="sbar" aria-hidden="true"></div>
 <label id="hapL" aria-hidden="true" style="position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg></div>
 <div id="drawer" class="drawer hide" aria-hidden="true"><div class="dr-bg" data-drclose></div><aside class="dr-panel" role="dialog" aria-label="Menu">
@@ -585,7 +588,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "8.8.3";
+const APP_VERSION = "8.9";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -792,21 +795,32 @@ async function loadNews(force) {
 // ============ COMPOUNDPLAN ============
 let CP = null; try { CP = JSON.parse(localStorage.getItem("floww-cp") || "null"); } catch {}
 function cpSave() { try { localStorage.setItem("floww-cp", JSON.stringify(CP)); } catch {} if (!DEMO && S.user && !S.ro) { try { sb.from("floww_settings").update({ compound: CP }).eq("user_id", S.user.id).then(() => {}); } catch {} } }
-function cpDefaults() { const a = activeAcc(), st = ST(), eq = n(a?.size) || n(st.account_equity) || 10000; return { start: eq, goal: Math.round(eq * 2), risk: n(st.risk_main_pct) || 1, tp: 200, sl: 100, res: [] }; }
+function cpDefaults() { const a = activeAcc(), st = ST(), eq = n(a?.size) || n(st.account_equity) || 10000; return { v: 2, start: eq, goal: Math.round(eq * 2), risk: n(st.risk_main_pct) || 1, tp: 200, sl: 100, res: [], sync: true, since: new Date(a ? accStart(a) : Date.now()).toISOString() }; }
+function cpMigrate(c) { if (c && c.v !== 2) { const a = activeAcc(); c.v = 2; c.sync = true; c.since = new Date(a ? accStart(a) : Date.now()).toISOString(); c.res = []; } return c; }
+// echte gesloten trades van het actieve account (vanaf de startdatum van het plan) vullen het plan automatisch, met het echte bedrag
+function cpAuto(c) {
+  if (!c.sync || S.src === "bt") return [];
+  const a = activeAcc(), since = Date.parse(c.since || 0) || 0;
+  return S.trades.filter(t => !t.bt && takenOf(t) === true && t.status === "closed" && t.result !== "NOT_FILLED" && inAcc(t, a) && Date.parse(t.closed_at || 0) >= since)
+    .sort((x, y) => Date.parse(x.closed_at) - Date.parse(y.closed_at)).map(t => ({ t, m: moneyOf(t) })).filter(x => x.m !== null && Math.abs(x.m) >= 0.01);
+}
+const cpMoney = (v) => { const x = String(v ?? "").trim().replace(/[€$\s]/g, ""); return /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(x) ? n(x.replace(/\./g, "").replace(",", ".")) : num(x); };
 function cpRows(c) {
   const st = ST(), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, cs = n(st.contract_size) || 100, step = n(st.lot_step) || 0.01, pip = pipSize();
-  const perLotPerPip = cs * pip / toUsd;
+  const perLotPerPip = cs * pip / toUsd, auto = cpAuto(c);
   const rows = []; let bal = c.start, i = 0;
-  while (i < 500 && bal > 0 && (bal < c.goal || i < c.res.length)) {
-    const risk = bal * c.risk / 100, lots = Math.max(step, Math.floor(risk / (c.sl * perLotPerPip) / step + 1e-9) * step);
-    const win = lots * c.tp * perLotPerPip, loss = lots * c.sl * perLotPerPip, r = c.res[i] ?? null;
-    const after = r === "L" ? bal - loss : bal + win;
-    rows.push({ i, bal, lots, risk, win, loss, r, after }); bal = after; i++;
+  const plan = (b) => { const risk = b * c.risk / 100, lots = Math.max(step, Math.floor(risk / (c.sl * perLotPerPip) / step + 1e-9) * step); return { risk, lots, win: lots * c.tp * perLotPerPip, loss: lots * c.sl * perLotPerPip }; };
+  for (const x of auto) { const p0 = plan(bal); rows.push({ i, bal, ...p0, lots: n(x.t.lots) || p0.lots, r: x.m > 0 ? "W" : "L", after: bal + x.m, auto: true, m: x.m, tid: x.t.trade_id }); bal += x.m; i++; }
+  const A = auto.length;
+  while (i < 500 && bal > 0 && (bal < c.goal || i - A < c.res.length)) {
+    const p0 = plan(bal), r = c.res[i - A] ?? null;
+    const after = r === "L" ? bal - p0.loss : bal + p0.win;
+    rows.push({ i, bal, ...p0, r, after }); bal = after; i++;
   }
-  return { rows, perLotPerPip };
+  return { rows, perLotPerPip, A };
 }
 function viewCompound() {
-  const c = CP || cpDefaults(), { rows } = cpRows(c), done = rows.filter(r => r.r), cur = rows.find(r => !r.r);
+  const c = cpMigrate(CP || cpDefaults()), { rows, A } = cpRows(c), done = rows.filter(r => r.r), cur = rows.find(r => !r.r);
   const rr = c.tp / c.sl, wins = done.filter(r => r.r === "W").length, losses = done.length - wins;
   const balNow = cur ? cur.bal : rows.length ? rows[rows.length - 1].after : c.start, left = rows.filter(r => !r.r).length;
   const prog = Math.max(0, Math.min(1, (balNow - c.start) / Math.max(1, c.goal - c.start)));
@@ -817,18 +831,23 @@ function viewCompound() {
   return `${phead("Compoundplan", "Groei je account trade voor trade")}
   <div class="card"><div class="grid2">${fld("start", "Startbedrag", c.start, ccySym())}${fld("goal", "Doel", c.goal, ccySym())}</div>
     <div class="grid3" style="margin-top:10px">${fld("risk", "Risico", c.risk, "%")}${fld("tp", "Winst", c.tp, "pips")}${fld("sl", "Verlies", c.sl, "pips")}</div>
-    <p class="small muted" style="margin:10px 0 0">RR 1:${nl(rr, 2)} · 1 pip = $${nl(pipSize())} · ${nl(n(ST().contract_size) || 100, 0)} oz per lot</p></div>
+    <p class="small muted" style="margin:10px 0 0">RR 1:${nl(rr, 2)} · 1 pip = $${nl(pipSize())} · ${nl(n(ST().contract_size) || 100, 0)} oz per lot</p>
+    <div class="row" style="margin-top:12px;gap:10px;align-items:center"><div class="grow"><b class="small">Koppelen aan mijn trades</b><div class="small muted" style="line-height:1.45">Gesloten trades van ${esc(activeAcc()?.name || "je account")} vanaf ${new Date(c.since || Date.now()).toLocaleDateString(LOC, { timeZone: TZ, day: "numeric", month: "short", year: "numeric" })} komen automatisch in het plan, met het echte bedrag.</div></div>
+      <div class="seg" style="flex:none"><button type="button" data-cpsync="1" class="${c.sync ? "on" : ""}">Aan</button><button type="button" data-cpsync="0" class="${c.sync ? "" : "on"}">Uit</button></div></div></div>
   <section class="hb cp-hero"><div class="kicker">${balNow >= c.goal ? "Doel bereikt 🎯" : "Nu"}</div><div class="hb-amt">${money(balNow)}</div>
     <div class="cp-bar"><i style="width:${prog * 100}%"></i></div>
     <div class="cp-stats"><div><small>Doel</small><b>${money(c.goal)}</b></div><div><small>Nog nodig</small><b>${balNow >= c.goal ? "0" : left} winst${left === 1 ? "" : "en"}</b></div><div><small>Verwacht</small><b>${expN === null ? "—" : "±" + expN + " trades"}</b></div><div><small>Gespeeld</small><b><span style="color:var(--buy)">${wins}W</span> / <span style="color:var(--sell)">${losses}L</span></b></div></div>
     <p class="small muted" style="margin:8px 0 0">"Nog nodig" = als alle volgende trades winnen. "Verwacht" rekent met ${done.length >= 5 ? "jouw winrate in dit plan (" + nl(wr * 100, 0) + "%)" : "50% winrate"}.${g <= 0 ? " <b style='color:var(--sell)'>Met deze RR en winrate groeit het account niet.</b>" : ""}</p></section>
   <div class="sec"><h2>Trades</h2><button type="button" class="btn" id="cpReset" style="min-height:34px;padding:0 12px">Opnieuw beginnen</button></div>
-  <div class="card cp-list">${rows.slice(0, shown).map(r => `<div class="cp-r ${r.r ? "done " + r.r : ""} ${cur && r.i === cur.i ? "cur" : ""}">
+  <div class="card cp-list">${rows.slice(0, shown).map(r => r.auto ? `<a class="cp-r done ${r.r}" href="#/trade/${encodeURIComponent(r.tid)}" style="color:inherit;text-decoration:none">
+      <span class="cp-n">${r.i + 1}</span>
+      <div class="cp-m"><b>${money(r.bal)}</b><small>${r.lots.toFixed(2)} lot · uit je journaal · <b style="color:${rColor(r.m)}">${fmtMoney(r.m, 2)}</b></small></div>
+      <div class="cp-btns"><span class="badge ${r.r === "W" ? "b-buy" : "b-sell"}">${r.r}</span></div></a>` : `<div class="cp-r ${r.r ? "done " + r.r : ""} ${cur && r.i === cur.i ? "cur" : ""}">
       <span class="cp-n">${r.i + 1}</span>
       <div class="cp-m"><b>${money(r.bal)}</b><small>${r.lots.toFixed(2)} lot · risico ${money(r.loss)} · winst ${money(r.win)}</small></div>
-      <div class="cp-btns"><button type="button" data-cpw="${r.i}" class="${r.r === "W" ? "on w" : ""}" aria-label="Winst">W</button><button type="button" data-cpl="${r.i}" class="${r.r === "L" ? "on l" : ""}" aria-label="Verlies">L</button></div></div>`).join("")}
+      <div class="cp-btns"><button type="button" data-cpw="${r.i - A}" class="${r.r === "W" ? "on w" : ""}" aria-label="Winst">W</button><button type="button" data-cpl="${r.i - A}" class="${r.r === "L" ? "on l" : ""}" aria-label="Verlies">L</button></div></div>`).join("")}
     ${rows.length > shown ? `<p class="small muted" style="margin:8px 0">+ ${rows.length - shown} trades verder tot je doel</p>` : ""}</div>
-  <p class="muted small" style="margin:10px 2px;line-height:1.5">Tik per trade op <b>W</b> (winst) of <b>L</b> (verlies). Het plan rekent de volgende trades direct opnieuw uit met je nieuwe saldo: na winst worden de lots groter, na verlies kleiner. Nogmaals tikken haalt de uitkomst weg.</p>`;
+  <p class="muted small" style="margin:10px 2px;line-height:1.5">${c.sync ? "Je gesloten trades staan er automatisch in (met het echte bedrag). Voor de volgende trades kun je" : "Tik per trade op"} <b>W</b> (winst) of <b>L</b> (verlies) ${c.sync ? "tikken om vooruit te rekenen." : "."} Het plan rekent de volgende trades direct opnieuw uit met je nieuwe saldo: na winst worden de lots groter, na verlies kleiner. Nogmaals tikken haalt de uitkomst weg.</p>`;
 }
 // ============ TAAL (NL/EN) ============
 const I18N_EN = Object.assign({}, window.FLOWW_EN || {});   // vertalingen staan in data-en.js
@@ -1198,7 +1217,8 @@ async function shrinkImage(file, max = 1400) {
   } catch { return file; }
 }
 function infoBtn(k) { return `<button class="i" type="button" data-info="${k}" aria-label="Uitleg ${esc(INFO[k] ? INFO[k][0] : "")}">i</button>`; }
-function openSheet(html) { $("#sheetBody").innerHTML = html; $("#sheet").classList.remove("hide"); }
+function openSheet_(html) { $("#sheetBody").innerHTML = html; $("#sheet").classList.remove("hide"); }
+function openSheet(html) { openSheet_(html); setTimeout(() => restoreDrafts($("#sheetBody")), 0); }
 function closeSheet() { $("#sheet").classList.add("hide"); }
 const srcSwitch = () => `<div class="srcsw" role="group" aria-label="Bron"><button data-src="live" class="${S.src === "live" ? "on" : ""}">Live</button><button data-src="bt" class="${S.src === "bt" ? "on" : ""}">Backtest</button></div>${S.src === "bt" ? `<div class="btnote">Gesimuleerde historie, geen echte trades ${infoBtn("backtest")}</div>` : ""}`;
 function ringSvg(pct, col) {
@@ -1492,7 +1512,7 @@ function openMT5Sheet() {
 }
 function mt5Card() {
   const imp = S.trades.filter(t => t.ticket && !t.bt), lastTs = imp.length ? Math.max(...imp.map(t => Date.parse(t.closed_at || 0))) : null;
-  return `<button type="button" class="card mt5card" data-mt5 style="width:100%;text-align:left"><span class="mt5ic">MT5</span><span><b>MT5-geschiedenis importeren</b><small>${imp.length ? `${imp.length} trades gekoppeld · laatste ${new Date(lastTs).toLocaleDateString(LOC)}` : "Echte winst, swap en commissie uit MetaTrader"}</small></span><i>›</i></button>`;
+  return `<button type="button" class="card mt5card" data-mt5imp style="width:100%;text-align:left"><span class="mt5ic">MT5</span><span><b>MT5-geschiedenis importeren</b><small>${imp.length ? `${imp.length} trades gekoppeld · laatste ${new Date(lastTs).toLocaleDateString(LOC)}` : "Echte winst, swap en commissie uit MetaTrader"}</small></span><i>›</i></button>`;
 }
 function viewAccountHub() {
   const a = activeAcc();
@@ -1856,6 +1876,7 @@ function viewManual(id) {
   return `<a class="back" href="${isNew ? "#/journaal" : "#/trade/" + encodeURIComponent(t.trade_id)}">‹ ${isNew ? "Journal" : "Trade"}</a><h1>${src ? "Bijkopen" : isNew ? "Eigen trade toevoegen" : "Trade bijwerken"}</h1><div class="kicker" style="margin-bottom:14px">${src ? `Zelfde ${src.side === "SELL" ? "sell" : "buy"} als je trade op ${px(n(src.fill_price) ?? src.entry)}. Entry staat op de huidige prijs; pas aan wat afwijkt.` : "Voor trades die je zelf in MetaTrader hebt gezet"}</div>
   ${t ? "" : tiltBanner(true)}
   <form id="manForm" data-id="${esc(t?.trade_id || "")}" data-parent="${esc(v.parent_id || "")}" class="stack">
+    ${src ? "" : `<label class="card shotbtn" style="cursor:pointer;display:flex;gap:12px;align-items:center;margin:0"><span class="mt5ic">📷</span><span class="grow"><b>Automatisch invullen vanaf screenshot</b><small class="muted" style="display:block;margin-top:2px">Maak in MT5 een screenshot van je positie. De app leest richting, lots, entry, SL, TP en tijd. De foto blijft op je telefoon.</small></span><input type="file" id="shotFill" accept="image/*" hidden></label>`}
     <div class="card stack">
       <div class="seg" id="sideSeg">${[["BUY", "Buy"], ["SELL", "Sell"]].map(([k, l]) => `<button type="button" data-mside="${k}" class="${v.side === k ? "on" : ""}" style="flex:1">${l}</button>`).join("")}</div><input type="hidden" name="side" value="${esc(v.side)}">
       <div class="grid2"><label class="f">Account<select class="in" name="account_id">${S.accounts.map(x => `<option value="${esc(x.id)}" ${v.account_id === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("") || `<option value="">—</option>`}</select></label>
@@ -2158,6 +2179,7 @@ function execCard(t) {
   const lots = n(t.lots), fill = n(t.fill_price) ?? n(t.entry), sig = n(t.entry), slip = fill !== null && sig !== null ? (fill - sig) * dir(t) : 0;
   return `<div class="card" data-owner><div class="row" style="margin-bottom:4px"><h2>Jouw uitvoering in MT5</h2>${!lots ? `<span class="badge b-tp1">Lots ontbreken</span>` : ""}</div>
     <p class="small muted" style="margin:0 0 10px;line-height:1.5">Ben je anders ingestapt dan het signaal? Vul hier je eigen instap in. Het signaal (${px(sig)}) blijft bewaard voor de scannerstatistiek en later de EA. Je winst, pips en risico rekenen met jouw instap.</p>
+    <label class="btn block" style="cursor:pointer;margin-bottom:10px">📷 Invullen vanaf MT5-screenshot<input type="file" id="shotExec" accept="image/*" hidden></label>
     <form id="execForm" data-id="${esc(t.trade_id)}" class="stack">
       <div class="grid2"><label class="f">Instapprijs<input class="in num" inputmode="decimal" name="fill_price" value="${fill === null ? "" : fill.toFixed(2)}" autocomplete="off"></label>
         <label class="f">Lots<input class="in num" inputmode="decimal" name="lots" value="${lots ? lots.toFixed(2) : ""}" placeholder="0.01" autocomplete="off"></label></div>
@@ -2166,6 +2188,15 @@ function execCard(t) {
       <button class="btn primary block" type="submit">Uitvoering opslaan</button></form>
     ${Math.abs(slip) >= 0.01 ? `<p class="small muted" style="margin:8px 0 0">Verschil met het signaal: <b style="color:${slip >= 0 ? "var(--buy)" : "var(--sell)"}">${slip >= 0 ? "+" : "−"}${nl(Math.abs(slip), 2)}</b> (${slip >= 0 ? "beter" : "slechter"} dan het signaal).</p>` : ""}</div>`;
 }
+document.addEventListener("change", async (ev) => {
+  if (!ev.target || ev.target.id !== "shotExec") return; const fl = ev.target.files?.[0]; ev.target.value = ""; const f = $("#execForm"); if (!fl || !f) return;
+  try { const o = await fillFromShot(fl, f); if (!o) return;
+    const setV = (k, v) => { const el = f.elements[k]; if (el && v != null && !Number.isNaN(v)) { el.value = typeof v === "number" ? v.toFixed(2) : v; el.dispatchEvent(new Event("input", { bubbles: true })); } };
+    setV("fill_price", o.entry); setV("lots", o.lots); if (o.opened) setV("fill_at", localDT(o.opened));
+    const t = S.trades.find(x => x.trade_id === f.dataset.id); if (t && o.side && o.side !== t.side) toast("Let op: de screenshot is een " + o.side + ", het signaal een " + t.side + ".");
+    else toast("Ingevuld: " + shotSummary(o)); haptic(); await maybeBalanceFromShot(o);
+  } catch (er) { toast("Lezen mislukt: " + (er.message || er)); }
+});
 document.addEventListener("submit", async (ev) => {
   const f = ev.target; if (!f || f.id !== "execForm") return; ev.preventDefault();
   const t = S.trades.find(x => x.trade_id === f.dataset.id); if (!t) return;
@@ -2256,13 +2287,19 @@ const resultTxt = (t, style = "") => n(t.result_r) !== null
   : n(t.result_pts) !== null ? `<b class="num" style="color:${rColor(n(t.result_pts))};${style}">${n(t.result_pts) > 0 ? "+" : ""}${nl(n(t.result_pts))} pt</b>` : `<b class="num muted" style="${style}">—</b>`;
 const miniBadge = (t) => t.is_mini ? ` <span class="badge b-mini">MINI</span>` : "";
 const copyLvl = (k, v, raw, extra = "") => `<div class="lvl"><div><div class="k">${k}</div><div class="v num" ${extra}>${v}</div></div>${raw ? `<button class="copy" data-copy="${esc(raw)}">Kopieer</button>` : ""}</div>`;
+// resultaat in de lijst: het bedrag (genomen trades) met pips eronder; R staat alleen in de trade zelf
+function rowResult(t, pp) {
+  const m = (t.bt || takenOf(t) === true) ? moneyOf(t) : null, exact = t.bt || n(t.lots) || n(t.profit) !== null;
+  if (m !== null) return `<span class="rescol"><b class="num" style="color:${rColor(m)}">${exact ? "" : "≈ "}${fmtMoney(m, 2)}</b><div class="small num" style="color:${exact ? rColor(pp) : "var(--gold)"}">${exact ? fmtPips(pp) : "geen lots ingevuld"}</div></span>`;
+  return `<span class="rescol"><b class="num" style="color:${rColor(pp)}">${fmtPips(pp)}</b></span>`;
+}
 function tradeRow(t) {
   const pp = pipsOf(t);
   return `<div class="trow"><a class="item" href="#/trade/${encodeURIComponent(t.trade_id)}">
     <span class="side ${t.side === "SELL" ? "b-sell" : "b-buy"}">${esc(t.side || "?")}</span>
     <span class="grow"><span class="row"><b class="num">${px(t.entry)}</b>${statusBadge(t)}</span>
       <span class="small muted"><span style="color:${esc(stratById(stratOf(t)).color)};font-weight:600">${esc(stratById(stratOf(t)).name)}</span>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${dt(signalTime(t))}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) && !t.bt ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span></span>
-    ${t.status === "closed" ? `<span class="rescol">${resultTxt(t)}<div class="small num" style="color:${rColor(pp)}">${fmtPips(pp)}</div></span>` : t.bt ? "" : `<span class="rescol small" data-floatmini="${esc(t.trade_id)}"></span>`}
+    ${t.status === "closed" ? rowResult(t, pp) : t.bt ? "" : `<span class="rescol small" data-floatmini="${esc(t.trade_id)}"></span>`}
   </a>${isManual(t) ? `<span class="take yes" title="Eigen trade">Eigen</span>` : takeBtn(t)}</div>`;
 }
 
@@ -2648,7 +2685,7 @@ function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
       <div class="row"><div class="status">${sideBadge(t)}<b>${esc(symOf(t))}</b>${srcTag(t)}${qBadge(t)}</div>${statusBadge(t)}</div>
       <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
-      <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
+      <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(takenOf(t) === true || isManual(t)) && !n(t.lots) ? `<b style="color:var(--gold)">lots ontbreken</b>` : (n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
       ${posGroupLine(t)}
       ${t.status !== "pending" && (isManual(t) || t.taken === true) ? `<div class="row" style="margin-top:10px;gap:8px"><span class="small muted">Zelfde trade nog eens inkopen?</span><span class="btn scaleup" data-scale="${esc(t.trade_id)}">+ Bijkopen</span></div>` : ""}
@@ -2881,7 +2918,8 @@ function viewTrade(id) {
     <div class="step" style="margin-bottom:10px"><span class="stepn ${t.taken != null ? "ok" : ""}">3</span><div class="grow"><h2>Bevestigen</h2><div class="small muted">${t.taken === true ? "Geplaatst ✓" : t.taken === false ? "Overgeslagen" : "Heb je de trade geplaatst?"}</div></div></div>
     <div class="grid2"><button class="btn good" id="btnTaken">Ik heb hem geplaatst</button><button class="btn" id="btnSkip">Overgeslagen</button></div>
   </div>` : `
-  <div class="warn ${(n(t.result_r) ?? n(t.result_pts)) > 0 ? "green" : (n(t.result_r) ?? n(t.result_pts)) < 0 ? "red" : "gold"}" style="margin-bottom:12px">Gesloten op <b class="num">${px(t.exit_price)}</b> · ${esc({ TP2: "TP2 geraakt", PROTECTED: "beschermd gesloten", SL: "stop loss", WIN: "winst", LOSS: "verlies" }[t.result] || t.result || "")} · ${resultTxt(t)} · <b class="num">${fmtPips(pipsOf(t))}</b><br><span class="small">${dt(t.closed_at)}</span></div>
+  <div class="warn ${(n(t.result_r) ?? n(t.result_pts)) > 0 ? "green" : (n(t.result_r) ?? n(t.result_pts)) < 0 ? "red" : "gold"}" style="margin-bottom:12px">Gesloten op <b class="num">${px(t.exit_price)}</b> · ${esc({ TP2: "TP2 geraakt", PROTECTED: "beschermd gesloten", SL: "stop loss", WIN: "winst", LOSS: "verlies" }[t.result] || t.result || "")} ${(() => { const m = (t.bt || takenOf(t) === true) ? moneyOf(t) : null; return m !== null ? ` · <b class="num">${fmtMoney(m, 2)}</b>` : ""; })()} · <b class="num">${fmtPips(pipsOf(t))}</b> · ${resultTxt(t)}<br><span class="small">${dt(t.closed_at)}</span>
+    ${n(t.result_r) !== null ? `<details class="fold" style="margin-top:6px"><summary class="small">Wat betekent ${fmtR(n(t.result_r))}?</summary><p class="small" style="margin:6px 0 0;line-height:1.5">R is je resultaat gedeeld door je risico bij de start (afstand van je instap tot je eerste stop loss). −1R betekent: je verloor precies wat je riskeerde. +2R: je won twee keer je risico. Zo kun je trades eerlijk vergelijken, ook als je met andere lots of een andere stop handelde.</p></details>` : ""}</div>
   ${S.accounts.length > 1 && !t.bt && !isManual(t) ? `<button type="button" class="btn block" id="takeAccBtn" style="margin-bottom:12px">Accounts: ${esc([t, ...S.trades.filter(c => c.copy_of === (t.copy_of || t.trade_id)), ...(t.copy_of ? S.trades.filter(c => c.trade_id === t.copy_of) : [])].filter(x => x.taken === true).map(x => accOf(x)?.name).filter(Boolean).join(" + ") || "nog geen")} · wijzigen</button>` : ""}
   <div class="card"><div class="row"><div><h2>Heb je deze trade genomen?</h2><div class="small muted">Telt mee bij "Alleen genomen"${t.bt ? " (bewaard op dit toestel)" : ""}</div></div>${takeBtn(t)}</div></div>`}
 
@@ -3799,7 +3837,7 @@ function route() {
   $("#nav").classList.toggle("hide", !loggedIn); if (loggedIn) { $$(".dr-nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + (page || "home"))); if ($("#drFoot") && !$("#drFoot").innerHTML.trim()) $("#drFoot").innerHTML = langSwitch(); } $("#refresh").classList.toggle("hide", !loggedIn); $("#gear").classList.toggle("hide", !loggedIn); if (loggedIn) paintProfile(); $("#privBtn").classList.toggle("hide", !loggedIn);
   document.body.classList.toggle("ongrafiek", page === "grafiek");
   if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
-  closeSheet();
+  if (window._lastPage !== (ALIAS[page ?? ""] ?? page) + "/" + (arg || "") || !loggedIn) closeSheet();   // zelfde pagina opnieuw tekenen: open venster laten staan
   if (!loggedIn) { if (page === "privacy") { $("#view").innerHTML = `<a class="back" href="#/home">‹ Terug</a>` + viewPrivacy(); return; } $("#view").innerHTML = viewLogin(); bindLogin(); return; }
   const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", doelen: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sentiment: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
@@ -3833,7 +3871,7 @@ function route() {
   else if (page === "analyse") v.innerHTML = viewAnalyse();
   else if (page === "doelen") v.innerHTML = viewGoals();
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
-  bind(page, arg); paintLive(false);
+  bind(page, arg); paintLive(false); restoreDrafts();
   if (page === "trade") { const tr = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (tr) bindReplay(tr); }
   if (page === "coach") {
     $$("[data-tilton]").forEach(b => b.addEventListener("click", () => { $$("[data-tilton]").forEach(x => x.classList.toggle("on", x === b)); }));
@@ -3848,13 +3886,15 @@ function route() {
   const ab = $("#alarmBtn"); if (ab) ab.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openAlarmSheet(); });
   clearInterval(window._newsT); clearInterval(window._strT);
   if (page === "compound") {
-    if (!CP) CP = S.settings?.compound || cpDefaults();
-    $$("[data-cp]").forEach(el => el.addEventListener("change", () => { const v = num(el.value); if (v === null || v <= 0) { toast("Vul een positief getal in."); return; } CP[el.dataset.cp] = v; cpSave(); rerender(); }));
+    if (!CP) CP = S.settings?.compound || cpDefaults(); cpMigrate(CP);
+    $$("[data-cpsync]").forEach(b => b.addEventListener("click", () => { CP.sync = b.dataset.cpsync === "1"; CP.res = []; cpSave(); haptic(); rerender(); }));
+    $$("[data-cp]").forEach(el => el.addEventListener("change", () => { const v = cpMoney(el.value); if (v === null || v <= 0) { toast("Vul een positief getal in."); return; } CP[el.dataset.cp] = v; cpSave(); rerender(); }));
     $$("[data-cpw],[data-cpl]").forEach(b => b.addEventListener("click", () => { const i = Number(b.dataset.cpw ?? b.dataset.cpl), r = b.dataset.cpw !== undefined ? "W" : "L", was = CP.res[i];
       for (let k = 0; k < i; k++) if (!CP.res[k]) CP.res[k] = "W";
       if (was === r) CP.res.length = i; else { CP.res[i] = r; }
       cpSave(); haptic(); rerender(); }));
-    const rs = $("#cpReset"); if (rs) rs.addEventListener("click", () => { if (!confirm("Alle W/L in dit plan wissen?")) return; CP.res = []; cpSave(); rerender(); });
+    const rs = $("#cpReset"); if (rs) rs.addEventListener("click", () => { const a = activeAcc(); if (!confirm(CP.sync ? "Opnieuw beginnen vanaf nu? Je huidige saldo wordt het startbedrag en alleen nieuwe trades tellen mee." : "Alle W/L in dit plan wissen?")) return;
+      CP.res = []; if (CP.sync) { CP.since = new Date().toISOString(); if (a) CP.start = Math.round(accState(a).bal * 100) / 100; } cpSave(); rerender(); });
   }
   if (page === "doelen") {
     $("#goalSave")?.addEventListener("click", () => { const f = $("#goalForm"), mr = num(f.elements.monthR.value), md = Math.round(num(f.elements.maxDay.value) ?? 0);
@@ -3875,7 +3915,30 @@ function route() {
     if (DEMO && !CH.cache["30"]) loadChart("30").then(() => rerender());
   }
 }
-function rerender() { const y = window.scrollY; route(); window.scrollTo(0, y); }
+function rerender() {
+  // niet opnieuw tekenen terwijl je in een veld typt: pas als je het veld verlaat (anders verdwijnt wat je invult)
+  const ae = document.activeElement;
+  if (ae && ae.matches && ae.matches("input,textarea,select") && ae.closest("#view,#sheet") && ae.type !== "checkbox") { if (!window._rrWait) { window._rrWait = true; ae.addEventListener("blur", () => { window._rrWait = false; setTimeout(rerender, 50); }, { once: true }); } return; }
+  const y = window.scrollY; route(); window.scrollTo(0, y);
+}
+// ---- concepten bewaren: wat je invult blijft staan als je even naar MT5 gaat (ook als iOS de app herstart) ----
+const DRAFT_KEY = "floww-drafts", DRAFT_TTL = 12 * 36e5;
+let DRAFTS = {}; try { DRAFTS = JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}"); const now = Date.now(); for (const k in DRAFTS) if (now - DRAFTS[k].at > DRAFT_TTL) delete DRAFTS[k]; } catch { DRAFTS = {}; }
+const draftSave = () => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(DRAFTS)); } catch {} };
+function draftKeyOf(el) {
+  if (!el || !el.matches || !el.matches("input,textarea,select") || el.matches("[type=password],[type=file],[type=hidden],[type=checkbox],[type=radio],[data-cp],[data-nodraft]")) return null;
+  const f = el.closest("form"); if (f && /^(loginForm|mfaForm|pwForm|mfaVerify)$/.test(f.id)) return null;
+  if (!el.closest("#view,#sheet")) return null;
+  const nm = el.name || el.id; if (!nm) return null;
+  return (location.hash || "#/home") + "|" + (el.closest("#sheet") ? "sheet:" : "") + (f?.id || f?.dataset.id || "") + "|" + nm;
+}
+["input", "change"].forEach(ev => document.addEventListener(ev, (e) => { const k = draftKeyOf(e.target); if (!k) return; DRAFTS[k] = { v: e.target.value, at: Date.now() }; draftSave(); }, true));
+document.addEventListener("submit", (e) => { const f = e.target, pre = (location.hash || "#/home") + "|" + (f.closest("#sheet") ? "sheet:" : "") + (f.id || f.dataset.id || "") + "|";
+  setTimeout(() => { if (!f.isConnected || location.hash + "|" !== pre.split("|")[0] + "|") { for (const k in DRAFTS) if (k.startsWith(pre)) delete DRAFTS[k]; draftSave(); } }, 1500); }, true);
+function restoreDrafts(root) {
+  const h = location.hash || "#/home"; if (!Object.keys(DRAFTS).some(k => k.startsWith(h + "|"))) return;
+  $$("input,textarea,select", root || document).forEach(el => { const k = draftKeyOf(el); const d = k && DRAFTS[k]; if (d && el.value !== d.v) { el.value = d.v; el.dispatchEvent(new Event("input", { bubbles: true })); } });
+}
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 
 // ============ INTERACTIE ============
@@ -3900,12 +3963,15 @@ function bind(page, arg) {
   const cu = $("[data-countup]"); if (cu && !S.counted && !matchMedia("(prefers-reduced-motion: reduce)").matches) { S.counted = true; const to = Number(cu.dataset.countup), from = to * 0.94, t0 = performance.now(); const stepF = (now) => { const k = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - k, 3); cu.textContent = money(from + (to - from) * e); if (k < 1) requestAnimationFrame(stepF); }; requestAnimationFrame(stepF); } else if (cu) S.counted = true;
   const ul = $("#useLive"); if (ul) ul.addEventListener("click", () => { const i = $("#nowPrice"); if (i && PX.p !== null) { i.value = PX.p.toFixed(2); i.dispatchEvent(new Event("input")); } });
   const mf = $("#manForm"); if (mf) {
+    $("#shotFill")?.addEventListener("change", async (e) => { const fl = e.target.files?.[0]; e.target.value = ""; if (!fl) return;
+      try { const o = await fillFromShot(fl, mf); if (!o) return; applyShotToManual(o, mf); toast("Ingevuld: " + shotSummary(o)); haptic(); await maybeBalanceFromShot(o); } catch (er) { toast("Lezen mislukt: " + (er.message || er)); } });
     $$("[data-mside]", mf).forEach(b => b.addEventListener("click", () => { mf.elements.side.value = b.dataset.mside; $$("[data-mside]", mf).forEach(x => x.classList.toggle("on", x === b)); }));
     $$("[data-mstat]", mf).forEach(b => b.addEventListener("click", () => { mf.elements.status.value = b.dataset.mstat; $$("[data-mstat]", mf).forEach(x => x.classList.toggle("on", x === b)); $("#closeBox").classList.toggle("hide", b.dataset.mstat !== "closed"); if (b.dataset.mstat === "closed" && !mf.elements.exit_price.value && PX.p !== null) mf.elements.exit_price.value = PX.p.toFixed(2); }));
     mf.addEventListener("submit", async (e) => {
       e.preventDefault(); if (!mf.dataset.id && !tiltOk()) return; const fd = new FormData(mf), nn = (k) => num(fd.get(k)), side = fd.get("side"), d = side === "SELL" ? -1 : 1;
       const entry = nn("entry"), sl = nn("sl"), tp = nn("tp"), lots = nn("lots"), closedNow = fd.get("status") === "closed", exit = nn("exit_price");
       if (entry === null) { toast("Vul de entry in."); return; }
+      if (!(lots > 0) && !confirm("Je hebt geen lots ingevuld. Zonder lots kan de app je winst, equity en saldo niet uitrekenen. Toch opslaan?")) { mf.elements.lots.focus(); return; }
       if (sl !== null && (sl - entry) * d >= 0) { toast("De stop loss ligt aan de verkeerde kant voor een " + (d === 1 ? "Buy" : "Sell") + "."); return; }
       if (closedNow && exit === null && nn("profit") === null) { toast("Vul de slotprijs of het resultaat in."); return; }
       const row = { side, symbol: String(fd.get("symbol") || "XAUUSD").toUpperCase(), strategy: fd.get("strategy") || "eigen", account_id: fd.get("account_id") || null, lots, entry, fill_price: entry, sl_initial: sl, sl_current: sl, tp2: tp, tp1: null,
@@ -3913,6 +3979,7 @@ function bind(page, arg) {
       if (closedNow) { const pts = exit !== null ? (exit - entry) * d : null, pr = nn("profit"); Object.assign(row, { status: "closed", exit_price: exit, closed_at: fromLocalDT(fd.get("closed_at")) || new Date().toISOString(), profit: pr, result_pts: pts,
           result_r: pts !== null && sl !== null ? Math.round(100 * pts / Math.abs(entry - sl)) / 100 : null, result: (pr ?? pts) > 0 ? "WIN" : (pr ?? pts) < 0 ? "LOSS" : "BE" }); }
       else Object.assign(row, { status: "open", exit_price: null, closed_at: null, profit: null, result: null, result_r: null, result_pts: null });
+      if (mf.dataset.ticket) row.ticket = mf.dataset.ticket;   // MT5-ticket uit de screenshot: koppelt later bij de MT5-import
       const id = mf.dataset.id;
       if (id) { if (await saveTrade(id, row)) { toast("Trade bijgewerkt"); location.hash = "#/trade/" + encodeURIComponent(id); } return; }
       const nid = "manual_" + Date.now().toString(36), ins = { trade_id: nid, ...row };
@@ -4387,6 +4454,59 @@ document.addEventListener("click", async (ev) => {
   if (error) { toast("Mislukt: " + error.message); return; } await loadAll(); rerender(); toast("Live-meting opnieuw gestart");
 });
 
+// ---- trade invullen vanaf een MT5-screenshot (tekstherkenning op je eigen toestel met Tesseract; de foto verlaat je telefoon niet) ----
+let TESS_P = null;
+function loadTess() { if (window.Tesseract) return Promise.resolve(window.Tesseract); if (!TESS_P) TESS_P = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; s.onload = () => res(window.Tesseract); s.onerror = () => { TESS_P = null; rej(new Error("tekstherkenning laden mislukt (geen internet?)")); }; document.head.appendChild(s); }); return TESS_P; }
+async function shotToCanvas(file) {
+  const img = await createImageBitmap(file), k = Math.min(1, 1600 / img.width), c = document.createElement("canvas");
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const x = c.getContext("2d"); x.filter = "grayscale(1) contrast(1.15)"; x.drawImage(img, 0, 0, c.width, c.height); return c;
+}
+// leest de tekst van een MT5-positie of -geschiedenisregel (iPhone, iPad, desktop)
+function parseMt5Text(raw) {
+  const t = String(raw || "").replace(/[‚,](\d{2})\b/g, ".$1").replace(/(\d) (\d{3}[.,]\d{2})\b/g, "$1$2"), o = {};
+  const P = "(\\d{3,5}\\.\\d{1,3})";
+  const sym = t.match(/\b(XAU\s*\/?\s*USD|XAGUSD|[A-Z]{6})(?:[.\-_]?[a-z]{0,4})?\b/); if (sym) o.symbol = sym[1].replace(/[\s\/]/g, "").toUpperCase();
+  const sl = t.match(/\b(buy|sell)(?:\s+(?:limit|stop))?\s+(\d{1,3}[.,]\d{1,2})\b/i); if (sl) { o.side = sl[1].toUpperCase(); o.lots = +sl[2].replace(",", "."); }
+  const pr = t.match(new RegExp(P + "\\s*(?:→|->|—>|–>|=>|—|–|>|»|\\u2192)\\s*" + P)); if (pr) { o.entry = +pr[1]; o.now = +pr[2]; }
+  const s = t.match(new RegExp("S\\s*[\\/|]?\\s*L\\s*[:;]?\\s*" + P, "i")); if (s) o.sl = +s[1];
+  const tp = t.match(new RegExp("T\\s*[\\/|]?\\s*P\\s*[:;]?\\s*" + P, "i")); if (tp) o.tp = +tp[1];
+  const dt = t.match(MT5_DT); if (dt) o.opened = mt5Time(dt[0]);
+  const tk = t.match(/#\s?(\d{6,12})\b/); if (tk) o.ticket = tk[1];
+  const bal = t.match(/Balance\s*[:;]?\s*([\d\s]+[.,]\d{2})/i); if (bal) o.balance = +bal[1].replace(/\s/g, "").replace(",", ".");
+  const eq = t.match(/Equity\s*[:;]?\s*([\d\s]+[.,]\d{2})/i); if (eq) o.equity = +eq[1].replace(/\s/g, "").replace(",", ".");
+  if (pr) { const after = t.slice(t.indexOf(pr[0]) + pr[0].length).match(/^\s*(-?\d{1,6}[.,]\d{2})\b/); if (after) o.profit = +after[1].replace(",", "."); }
+  o.closedView = /\b(Profit|Commission)\b/i.test(t) && !/Close position|Modify position/i.test(t);
+  return o;
+}
+async function fillFromShot(file, form) {
+  const f = form, setV = (k, v) => { const el = f.elements[k]; if (el && v !== undefined && v !== null && !Number.isNaN(v)) { el.value = typeof v === "number" ? (k === "lots" ? v.toFixed(2) : v.toFixed(2)) : v; el.dispatchEvent(new Event("input", { bubbles: true })); } };
+  toast("Screenshot lezen…");
+  const T = await loadTess(), cv = await shotToCanvas(file), { data } = await T.recognize(cv, "eng");
+  const o = parseMt5Text(data.text || "");
+  if (!o.entry && !o.side) { toast("Geen trade herkend. Gebruik een screenshot van de positie in MT5 (met buy/sell, prijzen en S/L)."); return null; }
+  return o;
+}
+function applyShotToManual(o, mf) {
+  const setV = (k, v, dec = 2) => { const el = mf.elements[k]; if (el && v !== undefined && v !== null && !Number.isNaN(v)) { el.value = typeof v === "number" ? v.toFixed(dec) : v; el.dispatchEvent(new Event("input", { bubbles: true })); } };
+  if (o.side) { mf.elements.side.value = o.side; $$("[data-mside]", mf).forEach(x => x.classList.toggle("on", x.dataset.mside === o.side)); }
+  if (o.symbol) setV("symbol", o.symbol); setV("lots", o.lots); setV("entry", o.entry); setV("sl", o.sl); setV("tp", o.tp);
+  if (o.opened) setV("opened_at", localDT(o.opened));
+  if (o.now !== undefined) setV("exit_price", o.now); if (o.profit !== undefined && o.closedView) setV("profit", o.profit);
+  if (o.closedView) { const b = $("[data-mstat=closed]", mf); if (b) b.click(); }
+  if (o.ticket) mf.dataset.ticket = o.ticket;
+}
+function shotSummary(o) {
+  const L = [o.side && o.lots ? `${o.side} ${o.lots.toFixed(2)} lot` : o.side, o.entry ? "entry " + px(o.entry) : "", o.sl ? "SL " + px(o.sl) : "", o.tp ? "TP " + px(o.tp) : ""].filter(Boolean).join(" · ");
+  const miss = [!o.side && "richting", !o.lots && "lots", !o.entry && "entry", !o.sl && "stop loss"].filter(Boolean);
+  return L + (miss.length ? `. Niet gevonden: ${miss.join(", ")}. Vul dat zelf aan.` : ". Controleer en sla op.");
+}
+async function maybeBalanceFromShot(o) {
+  const a = activeAcc(); if (!a || !o.balance || S.ro) return;
+  const cur = accState(a).bal; if (Math.abs(cur - o.balance) < 0.5) return;
+  if (confirm(`De screenshot toont een saldo van ${money(o.balance, 2)} (app: ${money(cur, 2)}). Saldo van ${a.name} bijwerken?`)) { if (await saveAccount(a.id, { balance_now: o.balance, balance_at: new Date().toISOString() })) toast("Saldo bijgewerkt"); }
+}
+
 // ============ START ============
 async function refresh(manual) {
   const b = $("#refresh"); b.classList.add("spin");
@@ -4437,7 +4557,7 @@ async function checkUpdate(force) {
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
 setTimeout(() => checkUpdate(true), 4000); setInterval(() => checkUpdate(), 15 * 6e4);
-document.addEventListener("click", (ev) => { if (ev.target.closest("[data-mt5]")) { ev.preventDefault(); openMT5Sheet(); } });
+document.addEventListener("click", (ev) => { if (ev.target.closest("[data-mt5imp]")) { ev.preventDefault(); openMT5Sheet(); } });
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-dismiss]"); if (!b) return;
   ev.preventDefault(); ev.stopPropagation(); dismissKey(b.dataset.dismiss); haptic();
