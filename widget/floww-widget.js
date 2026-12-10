@@ -35,72 +35,74 @@ function txt(stack, s, size, color, weight = "semibold", mono = false) {
   t.font = mono ? Font.semiboldMonospacedSystemFont(size) : weight === "bold" ? Font.boldRoundedSystemFont(size) : weight === "heavy" ? Font.heavyRoundedSystemFont(size) : weight === "reg" ? Font.regularRoundedSystemFont(size) : Font.semiboldRoundedSystemFont(size);
   t.lineLimit = 1; t.minimumScaleFactor = 0.6; return t;
 }
+const shortAcc = (n) => String(n || "").split(/\s+/)[0].slice(0, 8);   // alleen het eerste woord, bv. "FTMO"
+const shortNews = (t) => String(t || "").replace(/\s+(m\/m|y\/y|q\/q)$/i, "").replace(/^Core /, "Core ").slice(0, 14);
+const todayNews = (d) => d.news && new Date(d.news.at).toDateString() === new Date().toDateString() ? d.news : null;
 function header(w, d, small) {
   const h = w.addStack(); h.centerAlignContent();
-  const dot = h.addStack(); dot.size = new Size(7, 7); dot.cornerRadius = 4; dot.backgroundColor = d.stale ? C.gold : C.buy; h.addSpacer(5);
-  txt(h, "FLOWW", small ? 11 : 12, C.acc, "heavy"); h.addSpacer(); if (!small) txt(h, d.account || "", 10, C.mute, "reg");
+  const dot = h.addStack(); dot.size = new Size(6, 6); dot.cornerRadius = 3; dot.backgroundColor = d.stale ? C.gold : C.buy; h.addSpacer(5);
+  txt(h, "FLOWW", small ? 10 : 11, C.acc, "heavy"); h.addSpacer();
+  const a = h.addStack(); a.setPadding(1, 6, 1, 6); a.cornerRadius = 6; a.backgroundColor = C.card; txt(a, shortAcc(d.account), 8, C.mute, "semibold");
 }
-function bar(w, frac, color, width) {
-  const s = w.addStack(); s.size = new Size(width, 5); s.cornerRadius = 3; s.backgroundColor = C.line; s.layoutHorizontally();
-  const f = s.addStack(); f.size = new Size(Math.max(2, Math.min(1, Math.max(0, frac)) * width), 5); f.cornerRadius = 3; f.backgroundColor = color; s.addSpacer();
+function goldBlock(w, d, size) {
+  txt(w, "XAU/USD", 9, C.mute, "semibold");
+  const r = w.addStack(); r.bottomAlignContent();
+  txt(r, d.gold ? d.gold.toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—", size, C.gold, "heavy"); r.addSpacer(6);
+  if (d.gold_pct !== null && d.gold_pct !== undefined) { const p = r.addStack(); p.setPadding(0, 0, 4, 0); txt(p, (d.gold_pct >= 0 ? "▲ " : "▼ ") + pct(d.gold_pct), 10, col(d.gold_pct), "bold"); }
+}
+// balkje van SL naar TP met de huidige koers, zoals bij een actieve trade in de app
+function tradeBar(w, d, o, width) {
+  const px = d.gold, sl = o.sl, tp = o.tp, dir = o.side === "SELL" ? -1 : 1;
+  const top = w.addStack(); top.centerAlignContent();
+  const b = top.addStack(); b.setPadding(1, 5, 1, 5); b.cornerRadius = 5; b.backgroundColor = o.side === "SELL" ? new Color("#361620") : new Color("#0E2B22");
+  txt(b, o.side || "?", 8, o.side === "SELL" ? C.sell : C.buy, "heavy"); top.addSpacer(5);
+  txt(top, (o.entry ? o.entry.toFixed(2) : "—") + (o.tp1 ? " · TP1 ✓" : ""), 9, C.ink2, "semibold", true); top.addSpacer();
+  txt(top, o.pips === null ? "" : (o.pips > 0 ? "+" : "") + o.pips + " pips" + (o.pnl !== null && !PRIV ? " · " + money(d, o.pnl, 0, true) : ""), 9, col(o.pips ?? 0), "bold");
+  w.addSpacer(4);
+  let f = null; if (px && sl && tp && tp !== sl) f = Math.max(0, Math.min(1, (px - sl) * dir / ((tp - sl) * dir)));
+  const e = o.entry && sl && tp ? Math.max(0, Math.min(1, (o.entry - sl) * dir / ((tp - sl) * dir))) : 0.4;
+  const t = w.addStack(); t.size = new Size(width, 7); t.layoutHorizontally(); t.centerAlignContent(); t.cornerRadius = 4; t.backgroundColor = C.line;
+  if (f !== null) { const fill = t.addStack(); fill.size = new Size(Math.max(3, f * width - 3), 7); fill.cornerRadius = 4; fill.backgroundColor = f >= e ? C.buy : C.sell;
+    const k = t.addStack(); k.size = new Size(7, 7); k.cornerRadius = 4; k.backgroundColor = C.ink; }
+  t.addSpacer();
+  const lb = w.addStack(); txt(lb, "SL " + (sl ? sl.toFixed(2) : "—"), 7, C.sell, "semibold", true); lb.addSpacer(); txt(lb, "TP " + (tp ? tp.toFixed(2) : "—"), 7, C.buy, "semibold", true);
 }
 function kv(stack, k, v, vc, size = 13) { const s = stack.addStack(); s.layoutVertically(); txt(s, k, 9, C.mute, "reg"); txt(s, v, size, vc, "bold"); return s; }
-function tradeLine(w, d, o, size = 11) {
-  const s = w.addStack(); s.centerAlignContent(); s.setPadding(5, 8, 5, 8); s.cornerRadius = 9; s.backgroundColor = C.card;
-  const b = s.addStack(); b.setPadding(1, 5, 1, 5); b.cornerRadius = 5; b.backgroundColor = o.side === "SELL" ? new Color("#361620") : new Color("#0E2B22");
-  txt(b, o.side || "?", size - 2, o.side === "SELL" ? C.sell : C.buy, "heavy"); s.addSpacer(6);
-  txt(s, (o.entry ? o.entry.toFixed(2) : "—") + (o.tp1 ? " · TP1 ✓" : ""), size, C.ink2, "semibold", true); s.addSpacer();
-  txt(s, o.pnl === null || PRIV ? (o.pips === null ? "—" : (o.pips > 0 ? "+" : "") + o.pips + " pips") : money(d, o.pnl, 2, true), size, col(o.pnl ?? o.pips ?? 0), "bold");
+function infoRow(w, d) {
+  const r = w.addStack();
+  kv(r, "EQUITY", money(d, d.equity, 0), C.ink, 12); r.addSpacer();
+  const n0 = todayNews(d); const nv = r.addStack(); nv.layoutVertically(); txt(nv, "NIEUWS", 9, C.mute, "reg");
+  txt(nv, n0 ? shortNews(n0.title) + " " + hm(n0.at) : "Geen vandaag", 12, n0 ? C.gold : C.mute, "bold");
 }
+function mark(w) { const m = w.addStack(); m.addSpacer(); const t = txt(m, "made by SkyRunners", 6, new Color("#9BA3CC", 0.35), "reg"); }
 
 async function build() {
   const d = await load();
-  if (d.error) { const w = base(); header(w, { account: "" }, true); w.addSpacer(); txt(w, d.error, 12, C.sell, "semibold"); w.addSpacer(4); txt(w, "Open FLOWW → Instellingen → Widget", 9, C.mute, "reg"); return w; }
+  if (d.error) { const w = base(); txt(w, "FLOWW", 11, C.acc, "heavy"); w.addSpacer(); txt(w, d.error, 12, C.sell, "semibold"); w.addSpacer(4); txt(w, "Open FLOWW → Instellingen → iPhone-widget", 9, C.mute, "reg"); return w; }
 
   if (fam === "accessoryCircular") { const w = new ListWidget(); w.addAccessoryWidgetBackground = true; const s = w.addStack(); s.layoutVertically(); s.centerAlignContent();
-    txt(s, "FLOWW", 8, Color.white(), "heavy"); txt(s, pct(d.month_pct), 11, Color.white(), "bold"); w.url = APP; return w; }
-  if (fam === "accessoryInline") { const w = new ListWidget(); txt(w, `FLOWW ${PRIV ? pct(d.total_pct) : money(d, d.equity, 0)} · vandaag ${PRIV ? pct(100 * d.today / d.size) : money(d, d.today, 0, true)}`, 12, Color.white()); w.url = APP; return w; }
-  if (fam === "accessoryRectangular") { const w = new ListWidget(); w.url = APP; txt(w, "FLOWW · " + (d.account || ""), 10, Color.white(), "heavy");
-    txt(w, PRIV ? "Equity " + sym(d) + "•••" : "Equity " + money(d, d.equity, 0), 13, Color.white(), "bold");
-    txt(w, `Vandaag ${PRIV ? pct(100 * d.today / d.size) : money(d, d.today, 0, true)} · ${d.open.length} open`, 10, Color.white(), "reg"); return w; }
+    txt(s, "XAU", 8, Color.white(), "heavy"); txt(s, d.gold ? Math.round(d.gold).toString() : "—", 12, Color.white(), "bold"); w.url = APP; return w; }
+  if (fam === "accessoryInline") { const w = new ListWidget(); const n0 = todayNews(d); txt(w, `XAU ${d.gold ? d.gold.toFixed(2) : "—"}${n0 ? " · " + shortNews(n0.title) + " " + hm(n0.at) : ""}`, 12, Color.white()); w.url = APP; return w; }
+  if (fam === "accessoryRectangular") { const w = new ListWidget(); w.url = APP; const n0 = todayNews(d);
+    txt(w, "XAU/USD " + (d.gold ? d.gold.toFixed(2) : "—"), 13, Color.white(), "bold");
+    txt(w, "Equity " + money(d, d.equity, 0), 10, Color.white(), "reg");
+    txt(w, n0 ? "📰 " + shortNews(n0.title) + " " + hm(n0.at) : (d.open.length ? d.open.length + " open trade" + (d.open.length > 1 ? "s" : "") : "Geen nieuws vandaag"), 10, Color.white(), "reg"); return w; }
 
-  const w = base(), small = fam === "small"; w.setPadding(small ? 12 : 14, 14, small ? 12 : 14, 14);
+  const w = base(), small = fam === "small", W = small ? 128 : 300; w.setPadding(small ? 12 : 14, 14, small ? 8 : 10, 14);
   header(w, d, small); w.addSpacer(small ? 6 : 8);
-  txt(w, "EQUITY", 9, C.mute, "semibold");
-  txt(w, money(d, d.equity, small ? 0 : 2), small ? 24 : 28, C.ink, "heavy");
-  const r1 = w.addStack(); r1.centerAlignContent();
-  txt(r1, (d.open_pnl >= 0 ? "▲ " : "▼ ") + (PRIV ? pct(100 * d.open_pnl / d.size) : money(d, d.open_pnl, 2, true)), 11, col(d.open_pnl), "bold"); r1.addSpacer(6);
-  txt(r1, d.open.length ? `${d.open.length} open` : "geen open trade", 10, C.mute, "reg");
-
-  if (small) { w.addSpacer();
-    const r = w.addStack(); kv(r, "VANDAAG", PRIV ? pct(100 * d.today / d.size) : money(d, d.today, 0, true), col(d.today), 12); r.addSpacer(); kv(r, "MAAND", pct(d.month_pct), col(d.month_pct), 12);
-    return w; }
-
-  w.addSpacer(10);
-  const r2 = w.addStack();
-  kv(r2, "BALANS", money(d, d.balance, 0), C.ink2); r2.addSpacer();
-  kv(r2, "VANDAAG", PRIV ? pct(100 * d.today / d.size) : money(d, d.today, 0, true), col(d.today)); r2.addSpacer();
-  kv(r2, "MAAND", pct(d.month_pct), col(d.month_pct)); r2.addSpacer();
-  if (d.day_room !== null) kv(r2, "DAGRUIMTE", PRIV ? sym(d) + "•••" : money(d, d.day_room, 0), d.day_room < d.size * 0.01 ? C.sell : C.gold);
-  else kv(r2, "WIN", d.month_trades ? `${d.month_wins}/${d.month_trades}` : "—", C.ink2);
-
+  goldBlock(w, d, small ? 24 : 28);
+  w.addSpacer(small ? 6 : 10);
+  if (small) { const r = w.addStack(); txt(r, "Equity ", 9, C.mute, "reg"); txt(r, money(d, d.equity, 0), 9, C.ink, "bold"); w.addSpacer(); if (d.open[0]) tradeBar(w, d, d.open[0], W); else { const n0 = todayNews(d); txt(w, n0 ? "📰 " + shortNews(n0.title) + " " + hm(n0.at) : "Geen open trade", 9, n0 ? C.gold : C.mute, "semibold"); } w.addSpacer(3); mark(w); return w; }
+  infoRow(w, d);
+  w.addSpacer();
   if (fam === "large") {
-    w.addSpacer(12);
-    if (d.target_pct) { const t = w.addStack(); txt(t, `Doel ${d.target_pct}%`, 9, C.mute, "reg"); t.addSpacer(); txt(t, pct(d.total_pct), 9, col(d.total_pct), "bold"); w.addSpacer(4); bar(w, d.total_pct / d.target_pct, C.acc, 300); w.addSpacer(10); }
-    txt(w, "OPEN TRADES", 9, C.mute, "semibold"); w.addSpacer(4);
+    txt(w, "OPEN TRADES", 9, C.mute, "semibold"); w.addSpacer(6);
     if (!d.open.length) txt(w, "Geen open trades · wacht op een FLOWW-signaal", 11, C.mute, "reg");
-    for (const o of d.open.slice(0, 3)) { tradeLine(w, d, o); w.addSpacer(4); }
+    for (const o of d.open.slice(0, 3)) { tradeBar(w, d, o, W); w.addSpacer(10); }
     w.addSpacer();
-    const f = w.addStack(); f.centerAlignContent();
-    if (d.gold) { txt(f, "XAU/USD " + d.gold.toFixed(2), 10, C.gold, "bold", true); if (d.gold_pct !== null) { f.addSpacer(4); txt(f, pct(d.gold_pct), 10, col(d.gold_pct), "semibold"); } }
-    f.addSpacer(); if (d.news) txt(f, "📰 " + hm(d.news.at) + " " + d.news.title, 9, C.mute, "reg");
-  } else {
-    w.addSpacer();
-    const f = w.addStack(); f.centerAlignContent();
-    if (d.open[0]) { const o = d.open[0]; txt(f, `${o.side} ${o.entry ? o.entry.toFixed(2) : ""}`, 10, o.side === "SELL" ? C.sell : C.buy, "bold", true); f.addSpacer(4); txt(f, o.pips === null ? "" : (o.pips > 0 ? "+" : "") + o.pips + " pips", 10, col(o.pips ?? 0), "semibold"); }
-    else if (d.gold) txt(f, "XAU/USD " + d.gold.toFixed(2), 10, C.gold, "bold", true);
-    f.addSpacer(); txt(f, (d.stale ? "offline · " : "") + hm(d.at), 9, C.mute, "reg");
-  }
+  } else if (d.open[0]) tradeBar(w, d, d.open[0], W);
+  else txt(w, "Geen open trade · wacht op een FLOWW-signaal", 10, C.mute, "reg");
+  w.addSpacer(4); mark(w);
   return w;
 }
 
