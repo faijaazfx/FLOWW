@@ -76,6 +76,26 @@ function tradeBar(w, d, o, width) {
   w.addSpacer(2);
   const lb = w.addStack(); lb.size = new Size(width, 0); txt(lb, "SL " + (sl ? sl.toFixed(2) : "—"), 7, C.sell, "semibold", true); lb.addSpacer(); txt(lb, "TP " + (tp ? tp.toFixed(2) : "—"), 7, C.buy, "semibold", true);
 }
+// rustige statistiekregel (vandaag, maand, FTMO-dagruimte, winrate) + voortgang naar het FTMO-doel
+function statsBlock(w, d, width, withGoal) {
+  const card = w.addStack(); card.layoutVertically(); card.setPadding(8, 10, 8, 10); card.cornerRadius = 10; card.backgroundColor = new Color("#10153A", 0.75); card.size = new Size(width, 0);
+  const r = card.addStack();
+  const cell = (k, v, c) => { const s2 = r.addStack(); s2.layoutVertically(); txt(s2, k, 7, C.mute, "semibold"); txt(s2, v, 11, c, "bold"); };
+  const todayPct = 100 * d.today / d.size;
+  cell("VANDAAG", PRIV ? pct(todayPct) : money(d, d.today, 0, true), col(d.today)); r.addSpacer();
+  cell("MAAND", pct(d.month_pct), col(d.month_pct)); r.addSpacer();
+  if (d.day_room !== null) { cell("DAGRUIMTE", PRIV ? nf(100 * d.day_room / d.size) + "%" : money(d, d.day_room, 0), d.day_room < d.size * 0.01 ? C.sell : C.ink2); r.addSpacer(); }
+  cell("WINRATE", d.month_trades ? Math.round(100 * d.month_wins / d.month_trades) + "%" : "—", C.ink2);
+  if (withGoal && d.target_pct) {
+    card.addSpacer(8);
+    const g = card.addStack(); txt(g, "FTMO-doel " + d.target_pct + "%", 7, C.mute, "semibold"); g.addSpacer(); txt(g, pct(d.total_pct), 7, col(d.total_pct), "bold");
+    card.addSpacer(3);
+    const bw = width - 20, fr = Math.max(0, Math.min(1, d.total_pct / d.target_pct));
+    const t = card.addStack(); t.size = new Size(bw, 4); t.cornerRadius = 2; t.backgroundColor = C.line; t.layoutHorizontally();
+    if (fr > 0) { const f = t.addStack(); f.size = new Size(Math.max(3, fr * bw), 4); f.cornerRadius = 2; f.backgroundColor = C.acc; } t.addSpacer();
+    if (d.max_room !== null) { card.addSpacer(3); txt(card, "Nog " + (PRIV ? nf(100 * d.max_room / d.size) + "%" : money(d, d.max_room, 0)) + " boven max loss", 7, C.mute, "reg"); }
+  }
+}
 // onderregel: equity links, nieuws van vandaag rechts (rustig), watermerk eronder
 function footer(w, d, small) {
   const n0 = todayNews(d), f = w.addStack(); f.centerAlignContent();
@@ -106,6 +126,8 @@ async function build() {
   if (!show.length) txt(w, "Geen open trade · wacht op een FLOWW-signaal", small ? 9 : 10, C.mute, "reg");
   show.forEach((o, i) => { if (i) w.addSpacer(large ? 12 : 8); tradeBar(w, d, o, W); });
   if (d.open.length > show.length) { w.addSpacer(3); txt(w, `+${d.open.length - show.length} meer open`, 8, C.mute, "semibold"); }
+  if (large) { w.addSpacer(); statsBlock(w, d, W, true); }
+  else if (!small && !show.length) { w.addSpacer(6); statsBlock(w, d, W, false); }
   w.addSpacer();
   footer(w, d, small);
   return w;
