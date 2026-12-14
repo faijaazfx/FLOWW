@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "11.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "11.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -46,7 +46,7 @@ a{color:var(--acc)}
 .wrap{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 24px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1em;font-size:18px}
-.logo{width:34px;height:34px;border-radius:50%;display:block;filter:drop-shadow(0 2px 8px rgba(110,91,234,.45))}
+.logo{width:34px;height:34px;border-radius:50%;display:block;box-shadow:0 0 14px -3px rgba(124,104,255,.65),0 0 0 .5px rgba(169,155,255,.25)}
 .brand .bt{display:flex;flex-direction:column;line-height:1}.brand .bt b{font-weight:800;letter-spacing:.14em;font-size:17px}.brand .bt small{font-size:9.5px;letter-spacing:.16em;color:var(--mute);font-weight:700;margin-top:3px}
 body{background:radial-gradient(900px 420px at 50% -240px,var(--glow),transparent 70%),var(--bg);background-repeat:no-repeat}
 .hright{display:flex;align-items:center;gap:8px}
@@ -748,7 +748,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand" id="menuBtn" role="button" tabindex="0" aria-label="Menu openen"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><img class="logo" src="brand/logo-round-192.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
+    <div class="brand" id="menuBtn" role="button" tabindex="0" aria-label="Menu openen"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><img class="logo" src="brand/logo-r102.png" srcset="brand/logo-r34.png 1x, brand/logo-r68.png 2x, brand/logo-r102.png 3x" alt="FLOWW" width="34" height="34" decoding="async"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
     <div class="hright">
       <a class="pxtop" id="pxTop" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><span id="conn" class="pill"></span><span class="pxt"><small data-pxtopc>Goud</small><b data-pxtop>—</b></span></a>
       <button class="iconbtn hide" id="privBtn" type="button" aria-label="Bedragen verbergen"></button>
@@ -762,7 +762,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 <label id="hapL" aria-hidden="true" style="position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg></div>
 <div id="drawer" class="drawer hide" aria-hidden="true"><div class="dr-bg" data-drclose></div><aside class="dr-panel" role="dialog" aria-label="Menu">
-  <div class="dr-head"><span class="dr-brand"><img src="brand/logo-round-192.png" alt="" width="30" height="30"><span><b>FLOWW</b><small>BY SKYRUNNERS</small></span></span><button type="button" class="iconbtn" data-drclose aria-label="Menu sluiten">✕</button></div>
+  <div class="dr-head"><span class="dr-brand"><img src="brand/logo-r90.png" srcset="brand/logo-r30.png 1x, brand/logo-r60.png 2x, brand/logo-r90.png 3x" alt="" width="30" height="30" decoding="async"><span><b>FLOWW</b><small>BY SKYRUNNERS</small></span></span><button type="button" class="iconbtn" data-drclose aria-label="Menu sluiten">✕</button></div>
   <a class="dr-prof" id="drProf" href="#/meer"></a>
   <nav class="dr-nav">
     <a href="#/home"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Home</a>
@@ -786,7 +786,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "11.1";
+const APP_VERSION = "11.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2175,7 +2175,7 @@ function playSplash() {
     const from = logo.getBoundingClientRect(), tgtEl = [...document.querySelectorAll("#menuBtn .logo, .dr-brand img")].find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.top < H; });
     sp.style.transition = "opacity .45s ease .05s"; requestAnimationFrame(() => sp.classList.add("out"));
     if (!tgtEl) return; const tgt = tgtEl.getBoundingClientRect();
-    const f = document.createElement("img"); f.className = "flip2"; f.src = "brand/logo-round-512.png"; f.alt = "";
+    const f = document.createElement("img"); f.className = "flip2"; f.src = "brand/logo-r512.png"; f.alt = "";
     f.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`; document.body.appendChild(f);
     tgtEl.style.visibility = "hidden";
     const k = tgt.width / from.width, a = f.animate([{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${tgt.left - from.left}px,${tgt.top - from.top}px) scale(${k})` }], { duration: 760, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
