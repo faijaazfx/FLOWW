@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "11.0"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "11.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -727,6 +727,22 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 .cal .d.pos{background:color-mix(in srgb,var(--buy) calc(var(--hv,.5) * 30%),transparent)}.cal .d.neg{background:color-mix(in srgb,var(--sell) calc(var(--hv,.5) * 30%),transparent)}
 .rpday{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);font-size:13px;font-weight:700;color:var(--acc);text-decoration:none}
 .atrade>.row:first-child{flex-wrap:wrap;row-gap:6px}.atrade>.row:first-child .status{min-width:0;flex-wrap:wrap;row-gap:6px}
+
+/* navigatie Trades: 4 hoofdtabs + rustige tweede regel */
+.subtabs.tn{overflow:visible}.subtabs.tn a{flex:1 1 0;padding-left:4px;padding-right:4px}
+.tn2{display:flex;gap:18px;margin:-4px 4px 14px;padding:0 2px;border-bottom:1px solid var(--line2)}
+.tn2 a{position:relative;padding:4px 0 10px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none;white-space:nowrap}
+.tn2 a.on{color:var(--ink)}.tn2 a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--acc)}
+.addbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),var(--grad);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 8px 20px -10px var(--glow),inset 0 1px 0 rgba(255,255,255,.25);white-space:nowrap}
+.addbtn:active{transform:scale(.97)}
+.fbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--cardfx),var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;margin-bottom:12px;cursor:pointer;text-align:left}
+.fbtn svg{color:var(--mute);flex:none}.fsum{font-weight:600;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}.fbtn .fchev{color:var(--mute);transition:transform .2s ease}.fbtn.open .fchev{transform:rotate(90deg)}
+.fbtn.open{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0;border-bottom-color:transparent}
+.fpanel{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--card);padding:6px 14px 14px;margin-bottom:12px}.fpanel small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin:4px 0 6px}
+.btnote .btlive{margin-left:auto;border:0;background:var(--card);color:var(--acc-ink);font:inherit;font-weight:700;font-size:12px;padding:6px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}
+
+.nafold summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:30px}.nafold summary::-webkit-details-marker{display:none}
+.nafold summary small{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:500}.nafold .fchev{color:var(--mute);transition:transform .2s ease}.nafold[open] .fchev{transform:rotate(90deg)}.nafold[open] summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -770,7 +786,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "11.0";
+const APP_VERSION = "11.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1232,10 +1248,10 @@ function viewNews() {
     return `<div class="sec"><h2 style="text-transform:capitalize">${lbl}</h2><span class="muted small">${list.length} ${list.length === 1 ? "bericht" : "berichten"}</span></div><div class="card ncard">${list.map(row).join("")}</div>`; }).join("");
   return `${phead("Markt", "Amerikaanse cijfers van deze week")}${subtabs(MARKT_TABS, "nieuws")}
   ${banner}
-  <div class="card naauto"><div class="row"><b>Meldingen voor al het grote nieuws</b><span class="muted small">automatisch</span></div>
+  <details class="card naauto nafold"><summary><span class="grow"><b>Nieuwsmeldingen</b><small>${(S.settings?.news_auto || []).length ? NA_OFFS.filter(([o]) => (S.settings?.news_auto || []).includes(o)).map(([o, l]) => `<span>${l}${o ? " vooraf" : ""}</span>`).join(", ") : "<span>Uit</span>"} · <span>agenda-koppeling</span></small></span><span class="fchev" aria-hidden="true">›</span></summary>
     <div class="qchips" style="margin:8px 0 2px">${NA_OFFS.map(([o, l]) => `<button type="button" data-naauto="${o}" class="${(S.settings?.news_auto || []).includes(o) ? "on" : ""}">${l}${o ? " vooraf" : ""}</button>`).join("")}</div>
     <div class="small muted">Geldt voor elk groot bericht (rood). Per bericht kun je het ook los aanzetten: tik op het bericht.${pushOn() || DEMO ? "" : " <b>Zet eerst meldingen aan bij Instellingen.</b>"}</div>
-    <a class="btn block" style="margin-top:10px" href="${ICS_URL("feed=1").replace(/^https:/, "webcal:")}">📅 Al het grote nieuws in je agenda (automatisch bijgewerkt)</a></div>
+    <a class="btn block" style="margin-top:10px" href="${ICS_URL("feed=1").replace(/^https:/, "webcal:")}">📅 Al het grote nieuws in je agenda (automatisch bijgewerkt)</a></details>
   <div class="qchips" style="margin:4px 0 6px"><button type="button" data-nall="0" class="${S.newsAll ? "" : "on"}">Alleen groot nieuws</button><button type="button" data-nall="1" class="${S.newsAll ? "on" : ""}">Ook middelgroot</button><button type="button" id="newsRefresh">Vernieuwen</button></div>
   ${dayBlocks || (S.news ? `<div class="card muted">Geen berichten in deze selectie.</div>` : skRows(5))}
   <p class="muted small" style="margin:14px 2px">Bron: ForexFactory-kalender (verwacht en vorige waarde). De uitslag zelf zit niet in de gratis feed: tik op "bekijk" voor het officiële cijfer. De goudreactie berekent de app zelf uit de koersdata.${S.newsAt ? " Bijgewerkt " + new Date(S.newsAt).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) + "." : ""}</p>`;
@@ -2089,6 +2105,12 @@ function viewManual(id) {
 const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}</h1>${sub ? `<div class="kicker">${sub}</div>` : ""}</div>${right}</div>`;
 const subtabs = (items, cur) => `<nav class="subtabs" aria-label="Onderdelen">${items.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
 const TRADE_TABS = [["journaal", "Journal"], ["tradecoach", "Coach"], ["stats", "Stats"], ["analyse", "Analyse"], ["simulatie", "Simulatie"], ["doelen", "Doelen"], ["tools", "Lots"]];
+const TRADE_NAV = [["journaal", "Journal", [["journaal", "Journal"]]], ["stats", "Inzicht", [["stats", "Overzicht"], ["analyse", "Analyse"], ["rapport", "Maandrapport"]]], ["tradecoach", "Coach", [["tradecoach", "Coach"], ["doelen", "Doelen"], ["simulatie", "Simulatie"]]], ["tools", "Lots", [["tools", "Lots"]]]];
+function tradeNav(cur) {
+  const g = TRADE_NAV.find(x => x[2].some(y => y[0] === cur)) || TRADE_NAV[0];
+  return `<nav class="subtabs tn" aria-label="Trades">${TRADE_NAV.map(([k, l, sub]) => `<a href="#/${k}" class="${g[0] === k ? "on" : ""}" ${g[0] === k ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
+    ${g[2].length > 1 ? `<nav class="tn2" aria-label="${g[1]}">${g[2].map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>` : ""}`;
+}
 const SCAN_TABS = [["scanners", "Scanners"], ["coach", "Risico"]];
 const MARKT_TABS = [["nieuws", "Nieuws"], ["sterkte", "Sterkte"], ["sentiment", "Sentiment"], ["sessies", "Sessies"]];
 const srLogo = (size) => `<div class="srl" style="--s:${size}px" role="img" aria-label="SkyRunners-logo"><img class="ring" src="brand/ring.png" alt=""><div class="sweep"></div><img class="marks" src="brand/marks.png" alt=""><div class="eye"><div class="bw l"><img src="brand/bull.png" alt=""></div><div class="bw r"><img src="brand/bear.png" alt=""></div></div></div>`;
@@ -3006,7 +3028,7 @@ function wiCard() {
   </section>`;
 }
 function viewSimulatie() {
-  return `${phead("Trades", "Simulatie: je kansen en wat-als")}${subtabs(TRADE_TABS, "simulatie")}${mcCard()}${wiCard()}`;
+  return `${phead("Trades", "Simulatie: je kansen en wat-als")}${tradeNav("simulatie")}${mcCard()}${wiCard()}`;
 }
 function bindSimulatie() {
   $$("[data-mco]").forEach(b => b.addEventListener("click", () => { const [t2, m2] = b.dataset.mco.split(",").map(Number); MCO = { target: t2, maxLoss: m2 }; haptic(); rerender(); }));
@@ -3071,8 +3093,8 @@ function viewRapport(ym) {
   const I = monthInfo(ym), [y, m] = ym.split("-").map(Number), prev = new Date(y, m - 2, 1), next = new Date(y, m, 1), ymOf = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
   const M = (v) => RPHIDE ? "•••" : fmtMoney(v, 0), P = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + nl(Math.abs(v), 1) + "%", cap = I.label.charAt(0).toUpperCase() + I.label.slice(1);
   const wall = "MONEY TALKS, WE TRANSLATE. ".repeat(40);
-  return `<a class="back noprint" href="#/stats">‹ Stats</a>
-  <div class="dayhd noprint"><a class="iconbtn" href="#/rapport/${ymOf(prev)}" aria-label="Vorige maand">‹</a><div class="grow" style="text-align:center"><div class="kicker">Maandrapport</div><h1 style="font-size:22px;margin:2px 0 0">${cap}</h1></div>${ymOf(next) <= dayKey(Date.now()).slice(0, 7) ? `<a class="iconbtn" href="#/rapport/${ymOf(next)}" aria-label="Volgende maand">›</a>` : `<span style="width:40px"></span>`}</div>
+  return `<div class="noprint">${phead("Trades", "Maandrapport")}${tradeNav("rapport")}</div>
+  <div class="dayhd noprint"><a class="iconbtn" href="#/rapport/${ymOf(prev)}" aria-label="Vorige maand">‹</a><div class="grow" style="text-align:center"><h1 style="font-size:22px;margin:0">${cap}</h1></div>${ymOf(next) <= dayKey(Date.now()).slice(0, 7) ? `<a class="iconbtn" href="#/rapport/${ymOf(next)}" aria-label="Volgende maand">›</a>` : `<span style="width:40px"></span>`}</div>
   ${!I.n ? `<div class="card empty">Geen afgesloten trades in deze maand.</div>` : `
   <section class="rphero"><div class="rpwall" aria-hidden="true">${wall}</div><div class="rpin">
     <div class="rpk">SKYRUNNERS · ${esc(cap.toUpperCase())}</div>
@@ -3254,7 +3276,7 @@ function coachRing(score, size = 112) {
 function viewTradeCoach() {
   const R = coachReport(), c = R.cur, p = R.prev, d = c.score !== null && p.score !== null ? c.score - p.score : null;
   const M = (v) => fmtMoney(v, 0);
-  const head = `${phead("Trades", "Tradecoach: je gedrag, niet alleen je resultaat")}${subtabs(TRADE_TABS, "tradecoach")}`;
+  const head = `${phead("Trades", "Tradecoach: je gedrag, niet alleen je resultaat")}${tradeNav("tradecoach")}`;
   if (!R.all.length) return head + `<div class="card"><h2 style="margin-bottom:6px">Nog geen trades om te beoordelen</h2><p class="small muted" style="margin:0;line-height:1.55">Markeer trades als genomen (of voeg je eigen trades toe). De coach beoordeelt dan elke trade en maakt elke week een rapport.</p></div>`;
   const pw = R.span === 7 ? "week" : "periode";
   const verdict = c.score === null ? "Nog geen trades in deze periode." : c.score >= 90 ? `Sterke ${pw}. Je handelt als een professional: precies volgens je regels.` : c.score >= 75 ? `Goede ${pw}, met een paar slordigheden. Kijk naar het lek hieronder.` : c.score >= 55 ? "Wisselend. Je regels lekken op meerdere plekken: dat kost je geld." : `Deze ${pw} ging je vaak buiten je regels. Rem af en neem alleen A-setups.`;
@@ -3299,7 +3321,7 @@ function viewAnalyse() {
     ["Emotie en tags", bucketize(list, t => [t.emotion, ...(Array.isArray(t.tags) ? t.tags : [])].filter(Boolean))],
   ];
   const exp = s2.nMoney ? s2.netMoney / s2.nMoney : null;
-  return `${phead("Trades", `Analyse van ${list.length} afgesloten trades`, srcSwitchMini())}${subtabs(TRADE_TABS, "analyse")}
+  return `${phead("Trades", `Analyse van ${list.length} afgesloten trades`, srcSwitchMini())}${tradeNav("analyse")}
   <div class="tiles" style="margin-bottom:12px"><div class="tile"><small>Trades</small><b>${list.length}</b></div><div class="tile"><small>Win rate</small><b>${s2.win === null ? "—" : Math.round(s2.win) + "%"}</b></div>
     <div class="tile"><small>Profit factor</small><b>${s2.pf === null ? "—" : s2.pf === Infinity ? "∞" : nl(s2.pf, 2)}</b></div><div class="tile"><small>Gem. per trade</small><b style="color:${rColor(exp ?? s2.avg)}">${exp !== null ? fmtMoney(exp) : fmtR(s2.avg)}</b></div></div>
   ${anaInsights(G.map(([a, b]) => [a, b]), list.length)}
@@ -3535,13 +3557,15 @@ function viewJournal() {
   const ps = stats(counted), key = (t) => new Date(t.closed_at || t.opened_at).toLocaleDateString("sv-SE", { timeZone: TZ });
   const groups = []; list.forEach(t => { const k = key(t), g = groups[groups.length - 1]; if (g && g.k === k) g.items.push(t); else groups.push({ k, items: [t] }); });
   const sel = (name, opts, cur) => `<select data-sel="${name}" aria-label="${name}">${opts.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select>`;
-  return `${phead("Trades", `${list.length} trades ${infoBtn("genomen")}`, srcSwitchMini())}${tiltBanner(true)}${subtabs(TRADE_TABS, "journaal")}
-  ${S.src === "live" ? `<a class="btn primary block fab" href="#/eigen-trade" style="margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Eigen trade toevoegen</a>` : ""}
-  ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}${liveEmpty()}
+  const fOn = [sf !== "alle" ? (sf === "eigen" ? "Eigen trades" : stratById(sf).name) : "", S.period !== "alles" ? (PERIODS.find(x => x[0] === S.period) || [])[1] : "", S.takenFilter !== "alle" ? (S.takenFilter === "genomen" ? "Genomen" : "Niet genomen") : "", f !== "alle" ? (f === "actief" ? "Actief" : "Gesloten") : ""].filter(Boolean);
+  return `${phead("Trades", `${list.length} trades ${infoBtn("genomen")}`, S.src === "live" && !S.ro ? `<a class="addbtn" href="#/eigen-trade" aria-label="Eigen trade toevoegen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Trade</a>` : "")}${tiltBanner(true)}${tradeNav("journaal")}
+  ${S.src === "bt" ? `<div class="btnote">Je bekijkt de backtest ${infoBtn("backtest")}<button type="button" class="btlive" data-src="live">Terug naar live</button></div>` : ""}${liveEmpty()}
   ${S.src === "live" && S.accounts.length > 1 ? `<div class="chipscroll accf">${[["alle", "Alle accounts"], ...S.accounts.map(a => [a.id, a.name])].map(([k, l]) => `<button data-accf="${esc(k)}" class="${(S.accFilter || activeAcc()?.id) === k ? "on" : ""}">${k === "alle" ? "" : `<span class="sdot" style="display:inline-block;background:${S.accounts.find(a => a.id === k)?.kind === "prop" ? "var(--acc)" : "var(--buy)"};margin-right:6px"></span>`}${esc(l)}</button>`).join("")}</div>` : ""}
   ${S.src === "live" && S.trades.some(t => t.status !== "closed" && accMatch(t)) ? `<div class="sec"><h2>Nu actief</h2><span class="muted small">live</span></div><div class="card list" style="padding:2px 14px;margin-bottom:14px">${S.trades.filter(t => t.status !== "closed" && accMatch(t)).map(tradeRow).join("")}</div><div class="sec"><h2>Alle trades</h2></div>` : ""}
-  <div class="chipscroll">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name]), ...(S.src === "live" && S.trades.some(t => stratOf(t) === "eigen") ? [["eigen", "Eigen trades"]] : [])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
-  <div class="fbar">${sel("period", PERIODS.map(p => [p[0], p[1]]), S.period)}${sel("taken", [["alle", "Alle trades"], ["genomen", "Genomen"], ["niet", "Niet genomen"]], S.takenFilter)}${sel("status", [["alle", "Alle"], ["actief", "Actief"], ["gesloten", "Gesloten"]], f)}</div>
+  <button type="button" class="fbtn ${S.fOpen ? "open" : ""}" data-ftog aria-expanded="${S.fOpen ? "true" : "false"}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg><span class="grow">Filters</span><span class="fsum">${fOn.length ? fOn.map(esc).join(" · ") : "Alles"}</span><span class="fchev" aria-hidden="true">›</span></button>
+  ${S.fOpen ? `<div class="fpanel"><small>Scanner</small><div class="chipscroll" style="margin-bottom:12px">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name]), ...(S.src === "live" && S.trades.some(t => stratOf(t) === "eigen") ? [["eigen", "Eigen trades"]] : [])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+    <div class="fbar" style="margin:0">${sel("period", PERIODS.map(p => [p[0], p[1]]), S.period)}${sel("taken", [["alle", "Alle trades"], ["genomen", "Genomen"], ["niet", "Niet genomen"]], S.takenFilter)}${sel("status", [["alle", "Alle"], ["actief", "Actief"], ["gesloten", "Gesloten"]], f)}</div>
+    ${fOn.length ? `<button type="button" class="cmpbtn" data-freset style="margin-top:10px">Filters wissen</button>` : ""}</div>` : ""}
   <div class="card" style="padding:12px 16px"><div class="m3" style="margin:0"><div><span>Netto</span><b style="color:${ps.nMoney ? rColor(ps.netMoney) : "var(--mute)"}">${ps.nMoney ? fmtMoney(ps.netMoney) : "—"}</b></div><div><span>Win / verlies</span><b><span style="color:var(--buy)">${ps.wins}</span> / <span style="color:var(--sell)">${ps.losses}</span></b></div><div><span>Pips</span><b style="color:${rColor(ps.netPips)}">${ps.nPips ? fmtPips(ps.netPips).replace(" pips", "") : "—"}</b></div></div>${notCounted && S.src === "live" ? `<div class="small muted" style="margin-top:8px">Alleen genomen trades tellen mee. ${notCounted} niet genomen ${notCounted === 1 ? "trade telt" : "trades tellen"} niet mee.</div>` : ""}</div>
   ${groups.length ? groups.map(g => { const dm = g.items.filter(counts).map(moneyOf).filter(v => v !== null).reduce((a, b) => a + b, 0), d = new Date(g.k + "T12:00:00");
     return `<div class="dayhead"><span>${d.toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short", year: d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined })}</span><span style="color:${rColor(dm)}">${g.items.some(t => t.status === "closed" && counts(t)) ? fmtMoney(dm) : ""}</span></div>
@@ -3750,11 +3774,14 @@ function viewDashboard() {
   const slip = taken.filter(t => n(t.fill_price) !== null).map(t => (n(t.fill_price) - n(t.entry)) * dir(t));
   const avgSlip = slip.length ? slip.reduce((a, b) => a + b, 0) / slip.length : null;
   const emo = closed.filter(t => t.emotion), plan = emo.filter(t => t.emotion === "Volgens plan").length;
-  return `${phead("Trades", "Alle cijfers in R en " + ccySym(), srcSwitchMini())}${subtabs(TRADE_TABS, "stats")}
+  return `${phead("Trades", "Alle cijfers in R en " + ccySym(), srcSwitchMini())}${tradeNav("stats")}
   ${S.src === "live" ? weekReport(false) : ""}
   ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}${liveEmpty()}
-  <div class="chipscroll">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name]), ...(S.src === "live" && S.trades.some(t => stratOf(t) === "eigen") ? [["eigen", "Eigen trades"]] : [])].map(([k, l]) => `<button data-dash="${esc(k)}" class="${f === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
-  <div class="fbar" style="grid-template-columns:1fr 1fr">${[["period", PERIODS.map(p => [p[0], p[1]]), S.period], ["taken", [["alle", "Alle trades"], ["genomen", "Genomen"], ["niet", "Niet genomen"]], S.takenFilter]].map(([name, opts, cur]) => `<select data-sel="${name}" aria-label="${name}">${opts.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select>`).join("")}</div>
+  ${(() => { const fOn = [f !== "alle" ? (f === "eigen" ? "Eigen trades" : stratById(f).name) : "", S.period !== "alles" ? (PERIODS.find(x => x[0] === S.period) || [])[1] : "", S.takenFilter !== "alle" ? (S.takenFilter === "genomen" ? "Genomen" : "Niet genomen") : ""].filter(Boolean);
+    return `<button type="button" class="fbtn ${S.fOpen ? "open" : ""}" data-ftog aria-expanded="${S.fOpen ? "true" : "false"}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg><span class="grow">Filters</span><span class="fsum">${fOn.length ? fOn.map(esc).join(" · ") : "Alles"}</span><span class="fchev" aria-hidden="true">›</span></button>
+    ${S.fOpen ? `<div class="fpanel"><small>Scanner</small><div class="chipscroll" style="margin-bottom:12px">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name]), ...(S.src === "live" && S.trades.some(t => stratOf(t) === "eigen") ? [["eigen", "Eigen trades"]] : [])].map(([k, l]) => `<button data-dash="${esc(k)}" class="${f === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+    <div class="fbar" style="grid-template-columns:1fr 1fr;margin:0">${[["period", PERIODS.map(p => [p[0], p[1]]), S.period], ["taken", [["alle", "Alle trades"], ["genomen", "Genomen"], ["niet", "Niet genomen"]], S.takenFilter]].map(([name, opts, cur]) => `<select data-sel="${name}" aria-label="${name}">${opts.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select>`).join("")}</div>
+    ${fOn.length ? `<button type="button" class="cmpbtn" data-freset2 style="margin-top:10px">Filters wissen</button>` : ""}</div>` : ""}`; })()}
   ${wlCard(stratList)}
   <div class="grid2" style="margin-bottom:12px">
     ${kpi("Netto resultaat", s.n ? fmtR(s.net) : "—", rColor(s.net))}
@@ -3985,7 +4012,7 @@ function viewCoach() {
 
 function viewTools() {
   const st = ST(), c = S.calc;
-  return `${phead("Trades", "Lots en risico voor XAU/USD")}${subtabs(TRADE_TABS, "tools")}
+  return `${phead("Trades", "Lots en risico voor XAU/USD")}${tradeNav("tools")}
   ${calcCard()}
   <div class="card small muted" style="line-height:1.5">Rekent met prijsafstand in $ (geen pips; bij goud verschilt de pip-definitie per broker). 1 lot = ${nl(st.contract_size, 0)} oz, dus $${nl(st.contract_size, 0)} per $1 koersbeweging per lot. Controleer de contractgrootte bij je broker${st.account_ccy === "EUR" ? `; omrekening tegen EUR/USD ${nl(st.eurusd, 4)}` : ""}.</div>`;
 }
@@ -4581,7 +4608,7 @@ function goalsHomeBody() {
 function viewGoals() {
   const x = streakInfo(), bl = badgeList(x), pct = Math.max(0, Math.min(100, 100 * x.monthPct / (GOALS.monthR || 1))), last = x.days.slice(-28);
   const broken = x.days.filter(d => !d.ok).slice(-4).reverse(), mName = new Date().toLocaleDateString(LOC, { timeZone: TZ, month: "long" });
-  return `${phead("Trades", "Doelen, streaks en badges")}${subtabs(TRADE_TABS, "doelen")}
+  return `${phead("Trades", "Doelen, streaks en badges")}${tradeNav("doelen")}
   <section class="card ghero"><div class="gstreak big"><span class="flame ${x.cur ? "on" : ""}">${x.cur}</span><div><b>${x.cur === 1 ? "dag" : "dagen"} op rij volgens je regels</b><small>Beste streak: ${x.best} · winnaars op rij: ${x.wCur} (beste ${x.wBest})</small></div></div>
     ${last.length ? `<div class="gdots" aria-label="Laatste handelsdagen">${last.map(d => `<i class="${d.ok ? "ok" : "bad"}" title="${esc(d.day)}${d.ok ? "" : ": " + esc(d.br.join(", "))}"></i>`).join("")}</div><div class="small muted" style="display:flex;justify-content:space-between"><span>${last.length} handelsdagen</span><span>vandaag</span></div>` : `<p class="small muted" style="margin:8px 0 0">Zodra je trades als genomen markeert, telt de app elke handelsdag mee.</p>`}
     <p class="small muted" style="margin:10px 0 0;line-height:1.5">Een dag telt als <b style="color:var(--ink)">volgens je regels</b> als je niet meer dan ${GOALS.maxDay} trades nam, niet in het nieuwsvenster instapte, niet boven je tilt-grens verloor en je dagverlies-limiet niet raakte. Dagen zonder trades breken de streak niet.</p></section>
@@ -4906,6 +4933,9 @@ function bind(page, arg) {
   $$("[data-sfgo]").forEach(b => b.addEventListener("click", () => { S.stratFilter = b.dataset.sfgo; S.filter = "alle"; }));
   $$("[data-sf]").forEach(b => b.addEventListener("click", () => { S.stratFilter = b.dataset.sf; rerender(); }));
   $$("[data-accf]").forEach(b => b.addEventListener("click", () => { S.accFilter = b.dataset.accf; rerender(); }));
+  $$("[data-ftog]").forEach(b => b.addEventListener("click", () => { S.fOpen = !S.fOpen; haptic(); rerender(); }));
+  $$("[data-freset2]").forEach(b => b.addEventListener("click", () => { S.dashFilter = "alle"; S.period = "alles"; S.takenFilter = "alle"; S.calMonth = null; S.calDay = null; haptic(); rerender(); }));
+  $$("[data-freset]").forEach(b => b.addEventListener("click", () => { S.stratFilter = "alle"; S.period = "alles"; S.takenFilter = "alle"; S.filter = "alle"; haptic(); rerender(); }));
   $$("[data-mode]").forEach(b => b.addEventListener("click", async () => {
     const id = b.dataset.sid, mode = b.dataset.mode, x = stratById(id); if (x.mode === mode) return;
     if (mode === "auto" && !confirm(`${x.name} op Automatisch zetten?\n\nNieuwe signalen worden dan als order klaargezet voor de FLOWW EA in MetaTrader 5. Gebruik dit eerst op een demo-account.`)) return;
