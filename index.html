@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>FLOWW</title>
-<meta name="theme-color" content="#060920">
+<meta name="theme-color" content="#050615">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,10 +13,10 @@
 <link rel="icon" type="image/png" href="icon-192-v4.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "9.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "10.0"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -560,6 +560,58 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* ================= FLOWW 10 — nieuwe vormgeving ================= */
+:root{--disp:Sora,Manrope,system-ui,sans-serif;--cardfx:none;--elev:0 1px 2px rgba(18,20,46,.05),0 10px 28px -18px rgba(18,20,46,.22);--navbg:rgba(255,255,255,.78);--r:20px;--hl:rgba(255,255,255,.7)}
+html[data-theme="dark"]{--bg:#050615;--card:#0C1030;--card2:#12163F;--line:#1F2658;--line2:#171D47;--neutral:#191F4A;--accbg:#1E1A4E;
+  --cardfx:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 42%);--elev:inset 0 1px 0 rgba(255,255,255,.06),0 16px 36px -22px rgba(0,0,0,.95);--navbg:rgba(14,18,52,.72);--hl:rgba(255,255,255,.06)}
+@media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#050615;--card:#0C1030;--card2:#12163F;--line:#1F2658;--line2:#171D47;--neutral:#191F4A;--accbg:#1E1A4E;
+  --cardfx:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 42%);--elev:inset 0 1px 0 rgba(255,255,255,.06),0 16px 36px -22px rgba(0,0,0,.95);--navbg:rgba(14,18,52,.72);--hl:rgba(255,255,255,.06)}}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(720px 380px at 12% -140px,var(--glow),transparent 70%),radial-gradient(620px 340px at 105% -80px,var(--glow2),transparent 72%)}
+/* typografie */
+h1,.phead h1{font-family:var(--disp);font-size:30px;font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.sec h2,.hs-t,.card>h2,.card .row>h2,.sheet h2{font-family:var(--disp);font-weight:600;letter-spacing:-.015em}
+.sec h2{font-size:18px}
+.gh-p,.hb-amt,.big,.big2,.kpi .v,.lvl .v,.ck-px,.livebar .lp,.tile b,.lvmv b{font-family:var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.gh-p .pd,.ck-px .pd,.livebar .lp .pd{color:var(--acc)}
+.lvl .k{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
+body,.num,td{font-variant-numeric:tabular-nums}
+/* oppervlakken */
+.card,.kpi,.tile,.lvl,.sess,.livebar,.chartbox,.goldhero,.hb,.hsec:not(.open) .hs-head{background:var(--cardfx),var(--card);box-shadow:var(--elev);border-color:var(--line)}
+.card{border-radius:var(--r);padding:17px}
+.hb,.goldhero{border-radius:24px}
+.kpi,.tile,.lvl{border-radius:16px}
+a.card{transition:transform .14s ease,border-color .2s ease}a.card:active{transform:scale(.985)}
+/* knoppen en invoer */
+.btn{border-radius:14px;font-weight:700;letter-spacing:-.005em}
+.btn.primary{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),var(--grad);box-shadow:0 10px 26px -12px var(--glow),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn:active,.iconbtn:active{transform:scale(.97)}
+.in{border-radius:12px;background:var(--card2);border-color:var(--line)}
+.in:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.iconbtn{border-radius:13px;background:var(--cardfx),var(--card)}
+.badge{border:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.seg button{border-radius:12px}.seg button.on{box-shadow:inset 0 0 0 1px var(--acc)}
+.subtabs{border-radius:16px;padding:4px;background:var(--card2)}
+.subtabs a{border-radius:12px}.subtabs a.on{background:var(--accbg);color:var(--acc-ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent)}
+.tfbar{border-radius:14px}.tfbar button.on{background:var(--accbg);color:var(--acc-ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent)}
+.sheet{border-radius:26px 26px 0 0;background:var(--cardfx),var(--card);box-shadow:0 -20px 50px -20px rgba(0,0,0,.6)}
+.sheet-bg{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.toast{border-radius:16px;background:rgba(22,26,64,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);font-weight:600}
+/* zwevende tabbalk */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+nav.bottom{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;border-radius:26px;border:1px solid var(--line);background:var(--navbg);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);padding:6px;gap:2px;box-shadow:0 18px 44px -16px rgba(0,0,0,.7),inset 0 1px 0 var(--hl)}
+nav.bottom a{flex:1;min-width:0;border-radius:20px;min-height:54px;font-weight:600;font-size:10.5px;transition:background-color .2s ease,color .2s ease,transform .12s ease}
+nav.bottom a.on{background:var(--accbg);color:var(--acc-ink)}
+nav.bottom a.on svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--acc) 60%,transparent))}
+nav.bottom .cnt{right:calc(50% - 20px);top:4px}
+/* goud-skyline op home */
+.goldhero{position:relative;overflow:hidden;isolation:isolate}
+.gh-spark{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:-1;pointer-events:none;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
+.gh-p{font-size:44px;font-weight:700}
+.goldhero.small .gh-spark{height:70%;opacity:.6}
+@media (prefers-reduced-motion:reduce){nav.bottom a,.btn,a.card{transition:none}}
 </style>
 </head>
 <body>
@@ -603,7 +655,7 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "9.1";
+const APP_VERSION = "10.0";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1851,6 +1903,8 @@ function paintLive(flash) {
   $$("[data-pxtop]").forEach(el => { el.textContent = PX.p === null ? (tdKey() || DEMO ? "laden…" : "—") : nl(PX.p); const a = el.closest(".pxtop"); if (a && flash && PX.prev !== null && PX.p !== PX.prev) { a.classList.remove("flash-up", "flash-dn"); void a.offsetWidth; a.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("flash-up", "flash-dn"), 900); } });
   $$("[data-pxtopc]").forEach(el => { if (PX.chg === null) { el.textContent = "Goud"; return; } const up = PX.chg >= 0; el.innerHTML = `Goud <span style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>`; });
   $$("[data-livebig]").forEach(el => { el.textContent = PX.p === null ? "—" : nl(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
+  $$("[data-livesplit]").forEach(el => { el.innerHTML = pxSplit(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
+  $$("[data-ghspark]").forEach(el => { el.innerHTML = heroSpark(); });
   $$("[data-ckpx]").forEach(el => { el.innerHTML = pxSplit(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
   $$("[data-ckacc]").forEach(el => { el.innerHTML = ckAccTxt(); });
   $$("[data-ckfl]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.ckfl); if (t) el.innerHTML = ckFloat(t); });
@@ -2767,9 +2821,9 @@ function viewHome() {
   return `
   <div class="row" style="align-items:flex-end;margin-bottom:12px"><div class="hello">${profName() || S.settings?.avatar ? `<a href="#/meer" aria-label="Profiel">${avatarHTML(46)}</a>` : ""}<div><h1>${greet}${profName() ? `<span class="gname">, ${esc(profName().split(/\s+/)[0])}</span>` : ""}</h1><div class="kicker">${now.toLocaleDateString(LOC, { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })}</div></div></div><button type="button" class="cmpbtn" id="cmpToggle" aria-pressed="${HS.compact}">${HS.compact ? "Uitgebreid" : "Compact"}</button></div>
   ${tiltBanner()}
-  <a class="goldhero ${HS.compact ? "small" : ""}" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek">
+  <a class="goldhero ${HS.compact ? "small" : ""}" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><svg class="gh-spark" data-ghspark viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">${heroSpark()}</svg>
     <div><div class="gh-k"><span class="live-dot ${open ? "on" : "off"}"></span>XAU/USD · ${open ? "live" : "markt dicht"}</div>
-      <div class="gh-p" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="gh-c" data-livechg></div><button type="button" class="gh-cal" id="calBtn">${MCAL ? "✓ gelijk met MT5" : "Klopt niet met MT5? Gelijkzetten"}</button></div>
+      <div class="gh-p" data-livesplit>${pxSplit(PX.p)}</div><div class="gh-c" data-livechg></div><button type="button" class="gh-cal" id="calBtn">${MCAL ? "✓ gelijk met MT5" : "Klopt niet met MT5? Gelijkzetten"}</button></div>
     <span class="gh-side"><button type="button" class="gh-bell" id="alarmBtn" aria-label="Prijsalarm">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'}${(S.alerts || []).filter(a => !a.triggered_at).length ? `<i>${(S.alerts || []).filter(a => !a.triggered_at).length}</i>` : ""}</button><span class="gh-go">Grafiek ›</span></span></a>
   ${activeAcc() && S.src !== "bt" ? `<a class="eqbar" href="#/account-hub" data-eqbar>${eqBar()}</a>` : ""}
   <div class="hgrid"><div class="hcol">
@@ -3762,6 +3816,15 @@ function keyCard() {
     <a class="btn block" href="?demo=1#/grafiek" style="margin-top:10px">Eerst de demo-grafiek bekijken</a></div>`;
 }
 function pxSplit(p) { if (p === null || p === undefined) return "—"; const [a, b] = nl(p).split(/([,.]\d+)$/); return `<span class="pi">${a}</span><span class="pd">${b || ""}</span>`; }
+function heroSpark() {   // koerslijn van de laatste 24 uur achter de goudprijs
+  const c = CH.cache["60"] || CH.cache["30"]; if (!c || !c.data.length) return "";
+  const end = c.data[c.data.length - 1].t, pts = c.data.filter(b => b.t > end - 864e5); if (pts.length < 4) return "";
+  let lo = Infinity, hi = -Infinity; pts.forEach(b => { lo = Math.min(lo, b.c); hi = Math.max(hi, b.c); }); const rg = hi - lo || 1;
+  const xy = pts.map((b, i) => [(i / (pts.length - 1)) * 300, 72 - ((b.c - lo) / rg) * 58]), line = xy.map(([x, y], i) => (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join(" ");
+  const up = pts[pts.length - 1].c >= pts[0].c, col = up ? "var(--buy)" : "var(--sell)", [lx, ly] = xy[xy.length - 1];
+  return `<defs><linearGradient id="ghg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".32"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient><linearGradient id="ghl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--acc)" stop-opacity=".15"/><stop offset=".7" stop-color="var(--acc)" stop-opacity=".8"/><stop offset="1" stop-color="${col}"/></linearGradient></defs>
+    <path d="${line} L300 80 L0 80 Z" fill="url(#ghg)"/><path d="${line}" fill="none" stroke="url(#ghl)" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${lx}" cy="${ly}" r="2.4" fill="${col}" vector-effect="non-scaling-stroke"/>`;
+}
 function ckAccTxt() {
   const a = activeAcc(); if (!a) return ""; const x = accState(a), op = PX.p !== null ? openPnl() : 0, has = S.trades.some(t => t.status !== "closed" && takenOf(t) === true && inAcc(t, a));
   return `${has ? `<div>Open <b style="color:${rColor(op)}">${fmtMoney(op, 2)}</b></div>` : `<div>Geen open positie</div>`}${a.kind === "prop" && x.dlAmt ? `<div>Dagruimte <b style="color:${x.dayRoom < x.dlAmt * 0.3 ? "var(--sell)" : "inherit"}">${money(Math.max(0, x.dayRoom))}</b></div>` : `<div>Saldo <b>${money(x.bal)}</b></div>`}`;
@@ -4005,6 +4068,7 @@ function route() {
   else if (page === "doelen") v.innerHTML = viewGoals();
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   bind(page, arg); paintLive(false); restoreDrafts();
+  if ($("[data-ghspark]") && !CH.cache["60"] && hasData()) loadChart("60").then(() => paintLive(false)).catch(() => {});
   if (page === "trade") { const tr = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (tr) bindReplay(tr); }
   if (page === "coach") {
     $$("[data-tilton]").forEach(b => b.addEventListener("click", () => { $$("[data-tilton]").forEach(x => x.classList.toggle("on", x === b)); }));
