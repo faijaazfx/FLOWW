@@ -13,10 +13,10 @@
 <link rel="icon" type="image/png" href="icon-192-v4.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "10.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "10.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -46,7 +46,7 @@ a{color:var(--acc)}
 .wrap{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 24px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1em;font-size:18px}
-.logo{width:34px;height:34px;border-radius:10px;display:block;box-shadow:0 4px 14px -4px var(--glow),0 0 0 1px rgba(255,255,255,.06)}
+.logo{width:34px;height:34px;border-radius:50%;display:block;filter:drop-shadow(0 2px 8px rgba(110,91,234,.45))}
 .brand .bt{display:flex;flex-direction:column;line-height:1}.brand .bt b{font-weight:800;letter-spacing:.14em;font-size:17px}.brand .bt small{font-size:9.5px;letter-spacing:.16em;color:var(--mute);font-weight:700;margin-top:3px}
 body{background:radial-gradient(900px 420px at 50% -240px,var(--glow),transparent 70%),var(--bg);background-repeat:no-repeat}
 .hright{display:flex;align-items:center;gap:8px}
@@ -359,7 +359,7 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .dr-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.dr-head b{letter-spacing:.16em}
 .dr-nav{display:flex;flex-direction:column}.dr-nav a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .dri{width:30px;height:30px;border-radius:9px;background:var(--accbg);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}.dri svg{width:17px;height:17px}.dr-nav a.on .dri{background:var(--acc);color:#fff}
-.dr-brand{display:flex;align-items:center;gap:10px}.dr-brand img{border-radius:8px}.dr-brand span{display:flex;flex-direction:column;line-height:1.05}.dr-brand b{letter-spacing:.16em;font-size:15px}.dr-brand small{font-size:9px;letter-spacing:.16em;color:var(--mute);font-weight:700;margin-top:3px}
+.dr-brand{display:flex;align-items:center;gap:10px}.dr-brand img{border-radius:50%}.dr-brand span{display:flex;flex-direction:column;line-height:1.05}.dr-brand b{letter-spacing:.16em;font-size:15px}.dr-brand small{font-size:9px;letter-spacing:.16em;color:var(--mute);font-weight:700;margin-top:3px}
 .dr-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}.langsw button{min-height:40px}.dr-nav a.on{background:var(--accbg);color:var(--acc)}
 .dr-grp{font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin:14px 10px 4px}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.quick a{display:flex;flex-direction:column;gap:2px;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
@@ -628,12 +628,30 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 .cchecks{display:grid;gap:7px;margin-top:12px}.cchecks div{display:flex;gap:9px;align-items:center;font-size:13.5px}.cchecks i{flex:none;width:20px;height:20px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800}
 .cchecks .ok i{background:var(--buybg);color:var(--buy)}.cchecks .bad i{background:var(--sellbg);color:var(--sell)}.cchecks .bad span{color:var(--ink);font-weight:600}
 .subtabs{overflow-x:auto;scrollbar-width:none}.subtabs::-webkit-scrollbar{display:none}.subtabs a{flex:1 0 auto;padding-left:8px;padding-right:8px}
+
+/* live intro (vector, geen video) */
+#splash.lv{display:flex;align-items:center;justify-content:center;background:#04061a}
+#splash .lvbg{position:absolute;inset:0}
+#splash .lvst{position:relative;flex:none;width:1290px;height:1500px}
+.lvst .L{position:absolute;left:215px;top:135px;width:860px;height:860px;transform-origin:50% 50%}
+.lvst .L>img,.lvst .L>svg,.lvst .L>div{position:absolute;inset:0;width:100%;height:100%}
+.lvst .rays{inset:-60%!important;width:220%!important;height:220%!important;background:repeating-conic-gradient(from 0deg,rgba(140,170,255,0) 0deg,rgba(150,180,255,.085) 3.5deg,rgba(140,170,255,0) 7deg);-webkit-mask:radial-gradient(circle closest-side,#000 30%,transparent 100%);mask:radial-gradient(circle closest-side,#000 30%,transparent 100%);opacity:0}
+.lvst .halo{inset:-23%!important;width:146%!important;height:146%!important;border-radius:50%;background:radial-gradient(circle closest-side,rgba(110,150,255,.5) 0%,rgba(120,80,240,.2) 45%,rgba(60,40,180,0) 100%);opacity:0}
+.lvst .gring{inset:-9%!important;width:118%!important;height:118%!important;border-radius:50%;background:radial-gradient(circle closest-side,rgba(134,220,255,0) 60%,rgba(150,225,255,.55) 81%,rgba(130,100,250,.32) 88%,rgba(110,70,240,0) 100%);opacity:0}
+.lvst .shine{-webkit-mask:url(brand/ring.png) center/100% 100% no-repeat;mask:url(brand/ring.png) center/100% 100% no-repeat;overflow:hidden;opacity:0}
+.lvst .shine i{position:absolute;top:-30%;width:26%;height:160%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(235,250,255,.55),rgba(255,255,255,0));transform:rotate(24deg)}
+.lvst .wm2{position:absolute;left:0;right:0;top:1140px;text-align:center;font-family:Montserrat,Manrope,sans-serif}
+.lvst .w2{font-weight:800;font-size:212px;letter-spacing:.14em;line-height:1;padding-left:.14em;display:inline-flex}
+.lvst .w2 span{display:inline-block;opacity:0;background:linear-gradient(90deg,#8CEBFF 0%,#8AA2F2 45%,#9A5BE6 100%);background-size:1050px 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.lvst .by2{margin-top:44px;font-weight:600;font-size:44px;letter-spacing:.62em;padding-left:.62em;color:#9AA6D8;opacity:0}
+.lvst img{will-change:transform,opacity}
+.flip2{position:fixed;z-index:60;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand" id="menuBtn" role="button" tabindex="0" aria-label="Menu openen"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><img class="logo" src="icon-96-v4.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
+    <div class="brand" id="menuBtn" role="button" tabindex="0" aria-label="Menu openen"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><img class="logo" src="brand/logo-round-192.png" alt="FLOWW" width="34" height="34"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
     <div class="hright">
       <a class="pxtop" id="pxTop" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><span id="conn" class="pill"></span><span class="pxt"><small data-pxtopc>Goud</small><b data-pxtop>—</b></span></a>
       <button class="iconbtn hide" id="privBtn" type="button" aria-label="Bedragen verbergen"></button>
@@ -647,7 +665,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 <label id="hapL" aria-hidden="true" style="position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg></div>
 <div id="drawer" class="drawer hide" aria-hidden="true"><div class="dr-bg" data-drclose></div><aside class="dr-panel" role="dialog" aria-label="Menu">
-  <div class="dr-head"><span class="dr-brand"><img src="icon-96-v4.png" alt="" width="30" height="30"><span><b>FLOWW</b><small>BY SKYRUNNERS</small></span></span><button type="button" class="iconbtn" data-drclose aria-label="Menu sluiten">✕</button></div>
+  <div class="dr-head"><span class="dr-brand"><img src="brand/logo-round-192.png" alt="" width="30" height="30"><span><b>FLOWW</b><small>BY SKYRUNNERS</small></span></span><button type="button" class="iconbtn" data-drclose aria-label="Menu sluiten">✕</button></div>
   <a class="dr-prof" id="drProf" href="#/meer"></a>
   <nav class="dr-nav">
     <a href="#/home"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Home</a>
@@ -671,7 +689,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "10.1";
+const APP_VERSION = "10.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1993,43 +2011,77 @@ const TRADE_TABS = [["journaal", "Journal"], ["tradecoach", "Coach"], ["stats", 
 const SCAN_TABS = [["scanners", "Scanners"], ["coach", "Risico"]];
 const MARKT_TABS = [["nieuws", "Nieuws"], ["sterkte", "Sterkte"], ["sentiment", "Sentiment"], ["sessies", "Sessies"]];
 const srLogo = (size) => `<div class="srl" style="--s:${size}px" role="img" aria-label="SkyRunners-logo"><img class="ring" src="brand/ring.png" alt=""><div class="sweep"></div><img class="marks" src="brand/marks.png" alt=""><div class="eye"><div class="bw l"><img src="brand/bull.png" alt=""></div><div class="bw r"><img src="brand/bear.png" alt=""></div></div></div>`;
+const TRACE_D = "M425.3 10.0C421.0 10.5 408.9 11.9 399.8 13.0C390.8 14.2 380.4 15.1 370.8 16.8C361.2 18.5 351.6 20.9 342.1 23.4C332.6 25.9 323.2 28.9 313.8 31.9C304.5 34.9 295.0 37.8 285.9 41.4C276.8 45.0 268.1 49.2 259.3 53.6C250.6 57.9 242.0 62.5 233.5 67.4C225.0 72.3 216.7 77.5 208.4 82.9C200.2 88.2 191.9 93.7 184.0 99.6C176.2 105.6 168.5 111.8 161.1 118.4C153.7 124.9 146.5 131.9 139.6 138.8C132.8 145.6 126.1 152.5 120.0 159.5C113.8 166.6 108.5 173.3 102.7 180.8C96.9 188.3 90.7 196.5 85.1 204.7C79.6 212.8 74.3 221.2 69.4 229.7C64.4 238.2 59.6 247.3 55.4 255.9C51.2 264.5 47.8 272.6 44.2 281.5C40.6 290.3 37.1 299.8 33.9 309.0C30.7 318.2 27.6 327.4 24.9 336.8C22.2 346.1 19.7 355.5 17.9 365.0C16.1 374.5 15.2 384.2 14.0 393.8C12.9 403.4 11.9 413.1 11.0 422.6C10.2 432.0 9.1 441.1 8.9 450.5C8.7 459.8 9.3 469.2 10.0 478.5C10.6 487.9 11.8 497.2 13.0 506.7C14.1 516.1 15.3 525.8 17.0 535.3C18.7 544.8 20.8 554.3 23.3 563.6C25.7 573.0 28.7 582.1 31.8 591.4C34.9 600.6 38.2 610.0 41.9 619.2C45.5 628.3 49.7 637.6 53.8 646.3C57.8 655.0 61.7 663.4 66.3 671.6C70.9 679.7 76.0 687.4 81.3 695.4C86.6 703.4 92.2 711.9 98.0 719.7C103.8 727.6 109.9 735.1 116.2 742.5C122.4 749.9 128.8 757.0 135.6 764.0C142.4 770.9 149.9 777.8 157.0 784.2C164.0 790.6 170.8 796.5 178.0 802.3C185.2 808.0 192.4 813.3 200.2 818.7C208.0 824.1 216.5 829.6 224.9 834.6C233.4 839.6 242.6 844.5 251.0 848.8C259.4 853.1 266.6 856.7 275.1 860.4C283.7 864.2 293.0 868.0 302.2 871.3C311.4 874.5 320.9 877.3 330.3 879.9C339.7 882.5 349.2 884.7 358.7 886.8C368.2 889.0 377.7 891.3 387.3 892.6C397.0 893.9 406.9 894.0 416.5 894.7C426.1 895.4 435.2 896.7 444.7 896.9C454.2 897.0 463.7 896.3 473.3 895.8C482.8 895.2 492.7 894.7 502.3 893.5C511.9 892.4 521.4 890.8 531.0 889.1C540.6 887.4 550.3 885.5 559.8 883.1C569.3 880.7 578.6 877.7 587.9 874.7C597.2 871.6 606.8 868.1 615.6 864.6C624.3 861.1 632.0 857.6 640.5 853.5C649.1 849.4 658.4 844.8 666.9 839.9C675.5 835.0 683.7 829.5 691.9 824.0C700.0 818.6 708.2 813.0 716.0 807.1C723.8 801.2 731.3 794.9 738.6 788.5C745.9 782.2 752.8 775.7 759.7 768.9C766.7 762.1 773.9 755.0 780.4 747.6C786.8 740.3 792.4 732.6 798.3 724.9C804.2 717.1 810.4 709.3 816.0 701.1C821.5 692.9 826.5 684.0 831.3 675.8C836.2 667.5 840.7 660.1 845.0 651.5C849.2 643.0 853.3 633.5 857.0 624.5C860.7 615.4 864.1 606.3 867.2 597.1C870.3 587.9 873.0 578.5 875.5 569.1C878.0 559.7 880.6 550.3 882.4 540.9C884.3 531.4 885.5 521.7 886.7 512.2C887.9 502.6 889.0 492.4 889.7 483.4C890.4 474.5 890.7 467.5 890.9 458.4C891.1 449.2 891.2 437.7 890.8 428.7C890.4 419.6 889.6 412.8 888.5 404.0C887.4 395.1 885.8 385.0 884.1 375.5C882.3 366.0 880.0 356.5 877.8 347.0C875.6 337.6 873.5 328.2 870.7 318.8C867.9 309.5 864.5 300.2 860.8 291.1C857.2 282.0 853.0 272.8 848.9 264.0C844.7 255.2 840.7 246.8 836.0 238.4C831.3 230.0 826.0 221.7 820.7 213.5C815.4 205.3 809.9 197.1 804.1 189.1C798.3 181.1 792.1 173.0 786.0 165.7C779.8 158.4 774.0 152.0 767.4 145.1C760.8 138.2 753.6 130.9 746.3 124.3C739.0 117.6 731.4 111.3 723.6 105.2C715.9 99.1 707.9 93.1 699.9 87.5C691.8 81.9 683.6 76.6 675.2 71.7C666.8 66.7 658.2 62.1 649.5 57.7C640.8 53.4 631.9 49.5 622.9 45.6C613.9 41.7 604.8 37.8 595.5 34.6C586.3 31.3 576.7 28.7 567.3 26.0C557.8 23.3 548.4 20.7 538.8 18.7C529.2 16.6 519.5 15.1 509.8 13.8C500.1 12.5 489.9 11.7 480.8 11.0C471.7 10.4 464.2 10.0 454.9 9.9C445.7 9.7 430.2 10.0 425.3 10.0";
 function playSplash() {
   const sp = $("#splash"); if (!sp) return;
   let seen = false; try { seen = sessionStorage.getItem("floww-splash") === "1"; sessionStorage.setItem("floww-splash", "1"); } catch {}
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // cinematische intro (vooraf gerenderde video); CSS-animatie alleen als terugval
-  sp.innerHTML = `<video class="vid" src="brand/intro_v2.mp4" poster="brand/intro_v2_poster.jpg" muted playsinline webkit-playsinline autoplay preload="auto" aria-label="FLOWW by SkyRunners"></video>`;
-  sp.classList.remove("hide", "out"); sp.classList.add("isvid");
-  const v = sp.querySelector("video"); let done = false, fb = false;
-  // logo-lagen alvast laden voor de overgang
-  const LAY = ["ring", "marks", "bull", "bear"], pre = LAY.map(n => { const i = new Image(); i.src = `brand/${n}.png`; return i; });
-  const endV = (flip) => { if (done) return; done = true;
-    if (flip && !matchMedia("(prefers-reduced-motion: reduce)").matches) flipLogo(); else sp.classList.add("out");
-    setTimeout(() => { sp.classList.add("hide"); sp.classList.remove("isvid", "out"); sp.innerHTML = ""; }, 700); };
-  // naadloze overgang: het logo uit de video krimpt naar het logo linksboven terwijl de intro wegvaagt
-  const flipLogo = () => {
-    const W = innerWidth, H = innerHeight, sc = Math.max(W / 1290, H / 2796), ox = (W - 1290 * sc) / 2, oy = (H - 2796 * sc) / 2;
-    const from = { x: ox + 215 * sc, y: oy + 775 * sc, w: 860 * sc };
-    const tgt = [...document.querySelectorAll("#menuBtn .logo, .dr-brand img")].map(e => e.getBoundingClientRect()).find(r => r.width > 0 && r.top >= 0 && r.top < H);
-    if (!tgt) { sp.classList.add("out"); return; }
-    const f = document.createElement("div"); f.className = "flip";
-    f.style.cssText = `left:${from.x}px;top:${from.y}px;width:${from.w}px;height:${from.w}px`;
-    f.innerHTML = LAY.map(n => `<img src="brand/${n}.png" alt="">`).join("");
-    document.body.appendChild(f);
-    sp.classList.add("fastout");
-    requestAnimationFrame(() => sp.classList.add("out"));
-    const k = tgt.width / from.w, dx = tgt.left - from.x, dy = tgt.top - from.y;
-    const a = f.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(${k})`, opacity: 1, offset: .86 }, { transform: `translate(${dx}px,${dy}px) scale(${k})`, opacity: 0 }],
-      { duration: 820, easing: "cubic-bezier(.7,0,.25,1)", fill: "forwards" });
-    a.onfinish = () => f.remove(); setTimeout(() => f.remove(), 1500);
+  // live intro: het logo wordt op de resolutie van het scherm getekend (scherp, geen videocompressie)
+  const W = innerWidth, H = innerHeight, z = Math.min(W / 1290, H / 1500), dpr = Math.min(3, devicePixelRatio || 1);
+  sp.className = "lv"; sp.innerHTML = `<div class="lvbg"></div><canvas class="lvsky"></canvas>
+    <div class="lvst" style="zoom:${z}"><div class="L" id="lvLogo"><div class="rays"></div><div class="halo"></div><div class="gring"></div>
+      <svg viewBox="0 0 900 900" class="trace"><defs><linearGradient id="lvtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6F4FF"/><stop offset=".55" stop-color="#8C9CFF"/><stop offset="1" stop-color="#B07CFF"/></linearGradient>
+        <radialGradient id="lvhd"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#BFF6FF" stop-opacity=".7"/><stop offset="1" stop-color="#86F2FF" stop-opacity="0"/></radialGradient></defs>
+        <path class="tp" d="${TRACE_D}" fill="none" stroke="url(#lvtg)" stroke-width="34" stroke-linecap="round" opacity=".12"/>
+        <path class="tp" d="${TRACE_D}" fill="none" stroke="url(#lvtg)" stroke-width="14" stroke-linecap="round" opacity=".32"/>
+        <path class="tp" d="${TRACE_D}" fill="none" stroke="url(#lvtg)" stroke-width="4.5" stroke-linecap="round"/>
+        <circle class="hd" r="40" fill="url(#lvhd)"/><circle class="hd" r="7" fill="#fff"/></svg>
+      <img class="ring" src="brand/ring.png" alt=""><div class="shine"><i></i></div>
+      <img class="marks" src="brand/marks.png" alt=""><img class="bull" src="brand/bull.png" alt=""><img class="bear" src="brand/bear.png" alt=""></div>
+      <div class="wm2"><div class="w2">${"FLOWW".split("").map(c => `<span>${c}</span>`).join("")}</div><div class="by2">BY SKYRUNNERS</div></div></div>`;
+  sp.classList.remove("hide", "out");
+  const q = (c) => sp.querySelector(c), qa = (c) => [...sp.querySelectorAll(c)];
+  const logo = q("#lvLogo"), rays = q(".rays"), halo = q(".halo"), gring = q(".gring"), trace = q(".trace"), tps = qa(".tp"), hds = qa(".hd"), ring = q(".ring"), shine = q(".shine"), shi = q(".shine i"), marks = q(".marks"), bull = q(".bull"), bear = q(".bear"), sps = qa(".w2 span"), w2 = q(".w2"), by2 = q(".by2"), bg = q(".lvbg");
+  // achtergrond: gloed precies achter het logo
+  { const r = logo.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = Math.max(W, H);
+    bg.style.background = `radial-gradient(${R * 0.75}px ${R * 0.62}px at ${cx}px ${cy}px,#18226a 0%,#0b0f3a 42%,#04061a 78%)`; }
+  const L = tps[0].getTotalLength(); tps.forEach(p => { p.style.strokeDasharray = L + " " + L; });
+  const cv = q(".lvsky"), cx = cv.getContext("2d"); cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
+  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const stars = [...Array(Math.round(140 * W * H / (390 * 844)))].map(() => ({ x: rnd() * W, y: rnd() * H, r: rnd() < .9 ? 0.35 + rnd() * 0.5 : 0.8 + rnd() * 0.6, a: .25 + rnd() * .6, p: rnd() * 6.28, s: .4 + rnd() * 1.6, z: .3 + rnd() }));
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => cl((t - a) / (b - a));
+  const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eback = x => { const c = 1.4, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const render = (t) => {
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+    for (const st of stars) { const tw = .65 + .35 * Math.sin(st.p + t * st.s * 2.2), y = (st.y - t * 3 * st.z + H) % H; cx.globalAlpha = st.a * tw * cl(t / 0.6); cx.fillStyle = st.r > .8 ? "#cfe0ff" : "#a9b8ff"; cx.beginPath(); cx.arc(st.x, y, st.r, 0, 6.283); cx.fill(); }
+    cx.globalAlpha = 1; bg.style.opacity = .55 + .45 * eo(seg(t, 0, 1.2));
+    const k = eio(seg(t, 0.2, 1.25)), fadeTr = 1 - seg(t, 1.25, 1.75);
+    tps.forEach(p => { p.style.strokeDashoffset = L * (1 - k); }); trace.style.opacity = k > 0 ? fadeTr : 0;
+    const pt = tps[2].getPointAtLength(L * k); hds.forEach(h => { h.setAttribute("cx", pt.x); h.setAttribute("cy", pt.y); h.style.opacity = k > 0 && k < 1 ? 1 : cl(1 - seg(t, 1.25, 1.45)); });
+    const rf = eo(seg(t, 0.95, 1.5)), rs = 0.94 + 0.06 * eback(seg(t, 0.95, 1.6));
+    ring.style.opacity = rf; ring.style.transform = shine.style.transform = `scale(${rs})`;
+    const sh = seg(t, 1.45, 2.1); shi.style.left = (-40 + sh * 150) + "%"; shine.style.opacity = sh > 0 && sh < 1 ? 1 : 0;
+    const pulse = Math.exp(-Math.pow((t - 2.05) / 0.35, 2)), base = eo(seg(t, 1.0, 2.0));
+    gring.style.opacity = .55 * base + .45 * pulse; gring.style.transform = `scale(${1 + 0.03 * pulse})`;
+    halo.style.opacity = .35 * base + .5 * pulse; halo.style.transform = `scale(${0.85 + 0.15 * base + 0.06 * pulse})`;
+    rays.style.opacity = .6 * base * (0.75 + 0.25 * pulse); rays.style.transform = `rotate(${t * 4}deg) scale(${0.9 + 0.1 * base})`;
+    const b1 = seg(t, 1.15, 1.8), b2 = seg(t, 1.3, 1.95);
+    bull.style.opacity = eo(b1); bull.style.transform = `translate(${-70 * (1 - eback(b1))}px,${-90 * (1 - eback(b1))}px)`;
+    bear.style.opacity = eo(b2); bear.style.transform = `translate(${70 * (1 - eback(b2))}px,${90 * (1 - eback(b2))}px)`;
+    const m = seg(t, 1.45, 2.05); marks.style.opacity = eo(m); marks.style.transform = `rotate(${-10 * (1 - eo(m))}deg)`;
+    logo.style.transform = `scale(${1 + 0.012 * Math.sin(Math.max(0, t - 2.3) * 2.2) * seg(t, 2.3, 2.8)})`;
+    sps.forEach((el, i) => { const u = seg(t, 2.0 + i * 0.075, 2.55 + i * 0.075); el.style.opacity = eo(u); el.style.transform = `translateY(${46 * (1 - eo(u))}px)`; el.style.backgroundPosition = `${-i * 190}px 0`; });
+    w2.style.letterSpacing = (0.24 - 0.10 * eo(seg(t, 2.0, 2.9))) + "em";
+    const by = seg(t, 2.6, 3.15); by2.style.opacity = eo(by); by2.style.letterSpacing = (0.9 - 0.28 * eo(by)) + "em";
   };
-  const fallback = () => { if (fb || done || v.currentTime > 0.2) return; fb = true; sp.classList.remove("isvid"); cssSplash(sp); };
-  v.addEventListener("ended", () => endV(true));
-  v.addEventListener("error", fallback);
-  const pr = v.play(); if (pr && pr.catch) pr.catch(fallback);
-  const guard = setTimeout(() => { if (v.currentTime < 0.05) fallback(); }, 1500);
-  const hard = setTimeout(() => { if (!fb) endV(true); }, 6500);
-  sp.onclick = () => { clearTimeout(guard); clearTimeout(hard); if (fb) return; endV(); };
+  render(0);
+  let t0 = null, raf = 0, done = false; const END = 3.45;
+  const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); flyHome(); setTimeout(() => { sp.classList.add("hide"); sp.classList.remove("lv", "out"); sp.className = "hide"; sp.innerHTML = ""; }, 620); };
+  // het logo vliegt naar het (ronde) logo linksboven, terwijl de intro wegvaagt
+  const flyHome = () => {
+    const from = logo.getBoundingClientRect(), tgtEl = [...document.querySelectorAll("#menuBtn .logo, .dr-brand img")].find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.top < H; });
+    sp.style.transition = "opacity .45s ease .05s"; requestAnimationFrame(() => sp.classList.add("out"));
+    if (!tgtEl) return; const tgt = tgtEl.getBoundingClientRect();
+    const f = document.createElement("img"); f.className = "flip2"; f.src = "brand/logo-round-512.png"; f.alt = "";
+    f.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`; document.body.appendChild(f);
+    tgtEl.style.visibility = "hidden";
+    const k = tgt.width / from.width, a = f.animate([{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${tgt.left - from.left}px,${tgt.top - from.top}px) scale(${k})` }], { duration: 760, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
+    const land = () => { tgtEl.style.visibility = ""; f.remove(); }; a.onfinish = land; setTimeout(land, 1400);
+  };
+  const imgs = qa("img"), ready = Promise.race([Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : Promise.resolve())), new Promise(r => setTimeout(r, 900))]);
+  ready.then(() => { const loop = (now) => { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, END)); if (t >= END) return finish(); raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); });
+  sp.onclick = () => finish();
+  setTimeout(finish, 6500);
 }
 function cssSplash(sp) {
   let draw = true; try { CSS.registerProperty({ name: "--sa", syntax: "<angle>", inherits: false, initialValue: "0deg" }); } catch (e) { draw = !!(window.CSS && CSS.registerProperty) && /already/i.test(String(e)); }
