@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "10.0"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "10.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -612,6 +612,22 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 .gh-p{font-size:44px;font-weight:700}
 .goldhero.small .gh-spark{height:70%;opacity:.6}
 @media (prefers-reduced-motion:reduce){nav.bottom a,.btn,a.card{transition:none}}
+
+/* tradecoach */
+.coach-hero{display:flex;gap:16px;align-items:center;background:radial-gradient(120% 120% at 0% 0%,var(--glow),transparent 60%),var(--cardfx),var(--card)}
+.ch-ring{flex:none}.cring-n{font-family:var(--disp);font-size:30px;font-weight:700;letter-spacing:-.03em}.cring-s{font-size:10.5px;font-weight:600}
+.ch-txt{min-width:0}.ch-v{font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin:4px 0 8px}
+.ch-m{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute)}.ch-m b{color:var(--ink);font-variant-numeric:tabular-nums}
+.coach-act{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),var(--card)}
+.ca-t{font-family:var(--disp);font-size:18px;font-weight:600;letter-spacing:-.015em;margin-top:4px;line-height:1.3}
+.leak{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line2)}.leak:first-child{border-top:0}.leak b.num{font-family:var(--disp);font-size:16px}
+.coach-ev .card{margin-bottom:0}.ce-k{display:block;font-family:var(--disp);font-size:16px;margin:4px 0 2px}.ce-m{font-family:var(--disp);font-size:22px;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums}
+.crow{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line2);text-decoration:none;color:inherit}.crow:first-child{border-top:0}.crow small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cgrade{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:16px;color:var(--g);background:color-mix(in srgb,var(--g) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 35%,transparent)}
+.cgrade.big{width:48px;height:48px;border-radius:15px;font-size:24px}
+.cchecks{display:grid;gap:7px;margin-top:12px}.cchecks div{display:flex;gap:9px;align-items:center;font-size:13.5px}.cchecks i{flex:none;width:20px;height:20px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800}
+.cchecks .ok i{background:var(--buybg);color:var(--buy)}.cchecks .bad i{background:var(--sellbg);color:var(--sell)}.cchecks .bad span{color:var(--ink);font-weight:600}
+.subtabs{overflow-x:auto;scrollbar-width:none}.subtabs::-webkit-scrollbar{display:none}.subtabs a{flex:1 0 auto;padding-left:8px;padding-right:8px}
 </style>
 </head>
 <body>
@@ -636,7 +652,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
   <nav class="dr-nav">
     <a href="#/home"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Home</a>
     <div class="dr-grp">Trading</div><a href="#/grafiek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="20"/><rect x="4" y="8" width="4" height="7" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><rect x="10" y="6" width="4" height="9" rx="1"/><line x1="18" y1="5" x2="18" y2="19"/><rect x="16" y="10" width="4" height="6" rx="1"/></svg></span>Grafiek</a><a href="#/scanners"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>Scanners</a><a href="#/coach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>Risico</a>
-    <div class="dr-grp">Trades</div><a href="#/journaal"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Journal</a><a href="#/stats"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>Statistieken</a><a href="#/tools"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="16" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></span>Calculator</a><a href="#/eigen-trade"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>Eigen trade toevoegen</a>
+    <div class="dr-grp">Trades</div><a href="#/journaal"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Journal</a><a href="#/tradecoach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>Tradecoach</a><a href="#/stats"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>Statistieken</a><a href="#/tools"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="16" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></span>Calculator</a><a href="#/eigen-trade"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>Eigen trade toevoegen</a>
     <div class="dr-grp">Markt</div><a href="#/nieuws"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><line x1="3.5" y1="10" x2="20.5" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg></span>Nieuws</a><a href="#/sterkte"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/></svg></span>Valuta-sterkte</a><a href="#/sessies"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Sessies</a>
     <div class="dr-grp">Groei</div><a href="#/compound"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Compoundplan</a><a href="#/bibliotheek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h5v15H4z"/><path d="M9 5h5v15H9z"/><path d="M14 6l4-1 3 14-4 1z"/></svg></span>Bibliotheek</a>
     <div class="dr-grp">Account</div><a href="#/account-hub"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Mijn account</a><a href="#/accounts"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>Accounts beheren</a><a href="#/meer"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Instellingen</a>
@@ -655,7 +671,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "10.0";
+const APP_VERSION = "10.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1973,7 +1989,7 @@ function viewManual(id) {
 // ---------- vaste paginakop en sub-tabbladen ----------
 const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}</h1>${sub ? `<div class="kicker">${sub}</div>` : ""}</div>${right}</div>`;
 const subtabs = (items, cur) => `<nav class="subtabs" aria-label="Onderdelen">${items.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
-const TRADE_TABS = [["journaal", "Journal"], ["stats", "Stats"], ["analyse", "Analyse"], ["doelen", "Doelen"], ["tools", "Calculator"]];
+const TRADE_TABS = [["journaal", "Journal"], ["tradecoach", "Coach"], ["stats", "Stats"], ["analyse", "Analyse"], ["doelen", "Doelen"], ["tools", "Lots"]];
 const SCAN_TABS = [["scanners", "Scanners"], ["coach", "Risico"]];
 const MARKT_TABS = [["nieuws", "Nieuws"], ["sterkte", "Sterkte"], ["sentiment", "Sentiment"], ["sessies", "Sessies"]];
 const srLogo = (size) => `<div class="srl" style="--s:${size}px" role="img" aria-label="SkyRunners-logo"><img class="ring" src="brand/ring.png" alt=""><div class="sweep"></div><img class="marks" src="brand/marks.png" alt=""><div class="eye"><div class="bw l"><img src="brand/bull.png" alt=""></div><div class="bw r"><img src="brand/bear.png" alt=""></div></div></div>`;
@@ -2665,6 +2681,90 @@ function maeSummary(list) {
     ${tips.length ? `<div class="ins2">${tips.map(x => `<p>💡 ${x}</p>`).join("")}</div>` : `<p class="small muted" style="margin:6px 0 0">Geen opvallende patronen. Je stops en doelen lijken in balans.</p>`}
     <details class="maeex"><summary>Wat is MAE en MFE?</summary><p><b>MAE</b> is hoe ver een trade maximaal tegen je in ging, <b>MFE</b> hoe ver maximaal in je voordeel. In R: 1R is je risico (afstand entry tot stop loss). Een MAE van 0,3R betekent dat de koers maar 30% van de weg naar je stop liep.</p></details></section>`;
 }
+
+// ============ TRADECOACH ============
+// Beoordeelt je gedrag per trade (regels, geen extern AI-model) en vat het samen per week. Alles wordt lokaal berekend uit je eigen trades.
+const COACH_CHECKS = {
+  plan:    ["Volgens een signaal", "Eigen trade buiten de scanners", "Neem vooral trades die je scanners geven: die zijn getest.", "Neem alleen trades die je scanners geven"],
+  news:    ["Buiten het nieuwsvenster", "Geopend rond groot nieuws", "Rond groot nieuws springt goud alle kanten op. Wacht tot 90 minuten erna.", "Geen trades van 45 min vóór tot 90 min na groot nieuws"],
+  revenge: ["Rustig na een verlies", "Binnen een uur na een verlies geopend (wraaktrade)", "Na een verlies eerst een uur afstand nemen.", "Na een verlies 60 minuten niets openen"],
+  widen:   ["Stop loss niet verruimd", "Stop loss verder weg gezet", "Zet je stop loss nooit verder weg. Dichterbij of op break-even mag wel.", "Zet je stop loss nooit verder weg"],
+  risk:    ["Risico binnen je plan", "Meer risico dan je plan", "Houd je lots op je vaste risico per trade, ook als je zeker bent.", "Houd elke trade op je vaste risico (gebruik de lots-calculator)"],
+  over:    ["Niet te veel trades die dag", "Meer dan 3 trades op één dag", "Meer trades betekent niet meer winst. Maximaal 3 per dag.", "Maximaal 3 trades per dag"],
+  exit:    ["Gesloten op TP of SL", "Zelf eerder gesloten", "Laat de trade lopen tot TP of SL. Eerder sluiten kost je de winnaars.", "Laat signaaltrades lopen tot TP of SL"],
+};
+function coachEval(t, all) {
+  const res = {}, d = dir(t), ms = Date.parse(t.opened_at);
+  res.plan = !isManual(t) && stratOf(t) !== "eigen";
+  res.news = !inNewsWin(t);
+  const lossBefore = all.some(x => x !== t && x.status === "closed" && x.closed_at && (n(moneyOf(x)) ?? n(x.result_r) ?? 0) < 0 && ms - Date.parse(x.closed_at) >= 0 && ms - Date.parse(x.closed_at) < 36e5 && (x.account_id || null) === (t.account_id || null) && x.trade_id !== t.copy_of && x.copy_of !== t.trade_id);
+  res.revenge = !lossBefore;
+  const log = Array.isArray(t.sl_log) ? t.sl_log : [];
+  res.widen = !log.some(l => !l.reopen && n(l.sl_from) !== null && n(l.sl_to) !== null && (l.sl_to - l.sl_from) * d < -0.009);
+  const a = accOf(t), st = stFor(a), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, fill = n(t.fill_price) ?? n(t.entry), s0 = n(t.sl_initial), lots = n(t.lots);
+  if (lots && fill !== null && s0 !== null && n(a?.size)) { const rm = Math.abs(fill - s0) * lots * (n(st.contract_size) || 100) / toUsd, plan = n(a.size) * (n(a.risk_pct) ?? riskPctFor(t)) / 100; res.risk = !(plan > 0) || rm <= plan * 1.3; }
+  const dk = dayKey(ms); res.over = all.filter(x => dayKey(x.opened_at) === dk && (x.account_id || null) === (t.account_id || null) && !x.copy_of).length <= 3 || all.filter(x => dayKey(x.opened_at) === dk && (x.account_id || null) === (t.account_id || null) && !x.copy_of).sort((x, y) => Date.parse(x.opened_at) - Date.parse(y.opened_at)).indexOf(t) < 3;
+  if (t.status === "closed" && !isManual(t) && t.result !== "NOT_FILLED") res.exit = ["TP", "TP2", "SL", "PROTECTED", "BE"].includes(t.result);
+  const keys = Object.keys(res), ok = keys.filter(k => res[k]).length, score = keys.length ? Math.round(100 * ok / keys.length) : null;
+  const grade = score === null ? "—" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 55 ? "C" : "D";
+  return { res, score, grade, fails: keys.filter(k => !res[k]) };
+}
+function coachTrades() { return S.trades.filter(t => !t.bt && takenOf(t) === true && t.result !== "NOT_FILLED" && t.opened_at && (!S.accounts.length || S.accFilter === "alle" || accMatch(t))); }
+function coachReport() {
+  const all = coachTrades(), now = Date.now(), wk = 7 * 864e5;
+  const ev = new Map(all.map(t => [t.trade_id, coachEval(t, all)]));
+  const win = (a, b) => all.filter(t => { const m = Date.parse(t.opened_at); return m >= now - a && m < now - b; });
+  const sum = (L) => { const c = L.filter(t => t.status === "closed"), m = c.map(moneyOf).filter(v => v !== null), sc = L.map(t => ev.get(t.trade_id).score).filter(v => v !== null);
+    return { n: L.length, closed: c.length, money: m.reduce((x, y) => x + y, 0), hasM: m.length > 0, wins: c.filter(t => (n(moneyOf(t)) ?? n(t.result_r) ?? 0) > 0).length, score: sc.length ? Math.round(sc.reduce((x, y) => x + y, 0) / sc.length) : null }; };
+  let span = 7, cur = sum(win(wk, 0)), prev = sum(win(2 * wk, wk)); const q = win(90 * 864e5, 0).filter(t => t.status === "closed");
+  if (!cur.n) { span = 30; cur = sum(win(30 * 864e5, 0)); prev = sum(win(60 * 864e5, 30 * 864e5)); }
+  const leaks = Object.keys(COACH_CHECKS).map(k => { const bad = q.filter(t => ev.get(t.trade_id).res[k] === false), good = q.filter(t => ev.get(t.trade_id).res[k] === true);
+    const mb = bad.map(moneyOf).filter(v => v !== null), mg = good.map(moneyOf).filter(v => v !== null);
+    return { k, n: bad.length, money: mb.reduce((x, y) => x + y, 0), avgBad: mb.length ? mb.reduce((x, y) => x + y, 0) / mb.length : null, avgGood: mg.length ? mg.reduce((x, y) => x + y, 0) / mg.length : null }; })
+    .filter(l => l.n > 0 && l.money < 0).sort((a, b) => a.money - b.money);
+  const buck = (fn) => { const m = new Map(); q.forEach(t => { const k = fn(t); if (!k) return; const v = moneyOf(t); if (v === null) return; const o = m.get(k) || { k, n: 0, money: 0, w: 0 }; o.n++; o.money += v; if (v > 0) o.w++; m.set(k, o); }); return [...m.values()].filter(o => o.n >= 3); };
+  const sess = buck(t => SESS(amsParts(new Date(t.opened_at)).min / 60)), days = buck(t => ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"][amsParts(new Date(t.opened_at)).wd]);
+  const best = [...sess, ...days].sort((a, b) => b.money - a.money)[0] || null, worst = [...sess, ...days].sort((a, b) => a.money - b.money)[0] || null;
+  const topLeak = leaks.find(l => l.money < 0) || null;
+  return { all, ev, cur, prev, span, leaks, best: best && best.money > 0 ? best : null, worst: worst && worst.money < 0 ? worst : null, topLeak, nq: q.length, recent: [...all].sort((a, b) => Date.parse(b.opened_at) - Date.parse(a.opened_at)).slice(0, 8) };
+}
+const GRADE_COL = { A: "var(--buy)", B: "var(--acc)", C: "var(--gold)", D: "var(--sell)", "—": "var(--mute)" };
+function coachRing(score, size = 112) {
+  const r = (size - 12) / 2, c = 2 * Math.PI * r, v = score === null ? 0 : score / 100, g = score === null ? "—" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 55 ? "C" : "D";
+  return `<svg class="cring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Disciplinescore ${score ?? "onbekend"}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${GRADE_COL[g]}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="47%" text-anchor="middle" dominant-baseline="middle" class="cring-n" fill="var(--ink)">${score ?? "—"}</text><text x="50%" y="70%" text-anchor="middle" class="cring-s" fill="var(--mute)">van 100</text></svg>`;
+}
+function viewTradeCoach() {
+  const R = coachReport(), c = R.cur, p = R.prev, d = c.score !== null && p.score !== null ? c.score - p.score : null;
+  const M = (v) => fmtMoney(v, 0);
+  const head = `${phead("Trades", "Tradecoach: je gedrag, niet alleen je resultaat")}${subtabs(TRADE_TABS, "tradecoach")}`;
+  if (!R.all.length) return head + `<div class="card"><h2 style="margin-bottom:6px">Nog geen trades om te beoordelen</h2><p class="small muted" style="margin:0;line-height:1.55">Markeer trades als genomen (of voeg je eigen trades toe). De coach beoordeelt dan elke trade en maakt elke week een rapport.</p></div>`;
+  const pw = R.span === 7 ? "week" : "periode";
+  const verdict = c.score === null ? "Nog geen trades in deze periode." : c.score >= 90 ? `Sterke ${pw}. Je handelt als een professional: precies volgens je regels.` : c.score >= 75 ? `Goede ${pw}, met een paar slordigheden. Kijk naar het lek hieronder.` : c.score >= 55 ? "Wisselend. Je regels lekken op meerdere plekken: dat kost je geld." : `Deze ${pw} ging je vaak buiten je regels. Rem af en neem alleen A-setups.`;
+  const nuance = c.score !== null && c.score >= 75 && c.hasM && c.money < 0 ? `<div class="warn blue small" style="margin-top:12px">Je volgt je regels, maar staat toch in de min. Dat ligt dan aan de markt of de strategie, niet aan jou. Houd vol en kijk bij Scanners welke strategie nu minder loopt dan in de backtest.</div>` : "";
+  const nm = (k) => k.replace(/\s*\(.*\)/, ""), isS = (k) => k.includes("(");
+  const action = R.topLeak ? COACH_CHECKS[R.topLeak.k][3] : R.worst ? (isS(R.worst.k) ? `Sla de sessie ${nm(R.worst.k)} over: daar verlies je structureel` : `Handel niet op ${R.worst.k}: daar verlies je structureel`) : R.best ? `Focus op ${isS(R.best.k) ? "de sessie " + nm(R.best.k) : R.best.k}: daar zit je voordeel` : "Blijf doen wat je doet: volg je scanners en je risico";
+  return head + `
+  <section class="card coach-hero">
+    <div class="ch-ring">${coachRing(c.score)}</div>
+    <div class="ch-txt"><div class="kicker">Disciplinescore · afgelopen ${R.span} dagen</div>
+      <div class="ch-v">${verdict}</div>
+      <div class="ch-m"><span>${c.n} trade${c.n === 1 ? "" : "s"}</span>${c.hasM ? `<span>Resultaat <b style="color:${rColor(c.money)}">${M(c.money)}</b></span>` : ""}${c.closed ? `<span>Win rate <b>${Math.round(100 * c.wins / c.closed)}%</b></span>` : ""}${d !== null ? `<span>${d >= 0 ? "▲" : "▼"} <b style="color:${d >= 0 ? "var(--buy)" : "var(--sell)"}">${Math.abs(d)}</b> ${R.span === 7 ? "t.o.v. vorige week" : "t.o.v. de 30 dagen ervoor"}</span>` : ""}</div>${nuance}</div>
+  </section>
+  <section class="card coach-act"><div class="kicker">Je opdracht voor volgende week</div><div class="ca-t">${esc(action)}.</div>${R.topLeak ? `<div class="small muted" style="margin-top:4px;line-height:1.5">${COACH_CHECKS[R.topLeak.k][2]}</div>` : ""}</section>
+  <div class="sec"><h2>Waar je geld lekt</h2><span class="small muted">laatste 90 dagen</span></div>
+  ${R.leaks.length ? `<div class="card" style="padding:6px 16px">${R.leaks.slice(0, 5).map(l => `<div class="leak"><div class="grow"><b>${COACH_CHECKS[l.k][1]}</b><div class="small muted">${l.n}× ${l.avgBad !== null && l.avgGood !== null ? `· gemiddeld ${M(l.avgBad)} per trade, tegen ${M(l.avgGood)} als je het wél goed doet` : ""}</div></div><b class="num" style="color:${rColor(l.money)}">${M(l.money)}</b></div>`).join("")}</div>` : `<div class="card"><b style="color:var(--buy)">Geen lekken gevonden.</b> <span class="small muted">In de laatste 90 dagen kostte geen enkele regelovertreding je geld.</span></div>`}
+  ${R.best || R.worst ? `<div class="sec"><h2>Je voordeel en je valkuil</h2></div><div class="grid2 coach-ev">${R.best ? `<div class="card"><div class="kicker">Hier verdien je</div><b class="ce-k">${esc(R.best.k.replace(/\s*\(.*\)/, ""))}</b><div class="small muted">${R.best.n} trades · ${Math.round(100 * R.best.w / R.best.n)}% winst</div><div class="ce-m" style="color:var(--buy)">${M(R.best.money)}</div></div>` : "<div></div>"}${R.worst ? `<div class="card"><div class="kicker">Hier verlies je</div><b class="ce-k">${esc(R.worst.k.replace(/\s*\(.*\)/, ""))}</b><div class="small muted">${R.worst.n} trades · ${Math.round(100 * R.worst.w / R.worst.n)}% winst</div><div class="ce-m" style="color:var(--sell)">${M(R.worst.money)}</div></div>` : "<div></div>"}</div>` : ""}
+  <div class="sec"><h2>Laatste trades beoordeeld</h2></div>
+  <div class="card" style="padding:4px 16px">${R.recent.map(t => { const e = R.ev.get(t.trade_id), m = moneyOf(t); return `<a class="crow" href="#/trade/${encodeURIComponent(t.trade_id)}"><span class="cgrade" style="--g:${GRADE_COL[e.grade]}">${e.grade}</span><span class="grow"><b>${dir(t) === 1 ? "BUY" : "SELL"} ${px(n(t.fill_price) ?? t.entry)}</b><small>${dt(t.opened_at)}<span>${e.fails.length ? " · " + COACH_CHECKS[e.fails[0]][1].toLowerCase() : " · alles volgens je regels"}</span></small></span><b class="num" style="color:${rColor(m ?? 0)}">${t.status !== "closed" ? '<span class="muted">open</span>' : m !== null ? M(m) : fmtR(n(t.result_r))}</b></a>`; }).join("")}</div>
+  <p class="small muted" style="text-align:center;margin:6px 8px 16px;line-height:1.5">De coach rekent met vaste regels op je eigen trades (${R.nq} afgesloten in 90 dagen). Er gaat niets naar buiten. Hoe meer trades je bijhoudt, hoe scherper het advies.</p>`;
+}
+function coachCard(t) {
+  if (t.bt || takenOf(t) !== true) return "";
+  const e = coachEval(t, coachTrades()); if (e.score === null) return "";
+  return `<section class="card coach-tc"><div class="row" style="align-items:flex-start"><div><h2 style="margin-bottom:2px">Coach-oordeel</h2><div class="small muted">${e.fails.length ? COACH_CHECKS[e.fails[0]][2] : "Precies volgens je regels. Zo bouw je een account op."}</div></div><span class="cgrade big" style="--g:${GRADE_COL[e.grade]}">${e.grade}</span></div>
+    <div class="cchecks">${Object.keys(e.res).map(k => `<div class="${e.res[k] ? "ok" : "bad"}"><i>${e.res[k] ? "✓" : "✕"}</i><span>${e.res[k] ? COACH_CHECKS[k][0] : COACH_CHECKS[k][1]}</span></div>`).join("")}</div>
+    <a class="small" href="#/tradecoach" style="font-weight:700;text-decoration:none;display:inline-block;margin-top:10px">Naar je weekrapport ›</a></section>`;
+}
 function viewAnalyse() {
   const list = anaList(), s2 = stats(list);
   const sorted = [...list].sort((a, b) => Date.parse(a.opened_at) - Date.parse(b.opened_at)), prev = new Map();
@@ -2963,6 +3063,7 @@ function viewTrade(id) {
   ${t.status === "pending" ? `<div class="warn gold small" style="margin-bottom:12px"><b>Nog niet actief.</b> De order staat op ${px(t.entry)}; de trade telt pas mee zodra de prijs daar komt. Raakt de prijs eerst de stop loss, dan vervalt de trade ("niet gevuld").</div>` : ""}
   ${liveCard(t)}
   ${swapLine(t)}
+  ${coachCard(t)}
   ${replayCard(t)}
   ${qualityCard(t)}
   ${maeCard(t)}
@@ -4035,11 +4136,11 @@ function route() {
   if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
   if (window._lastPage !== (ALIAS[page ?? ""] ?? page) + "/" + (arg || "") || !loggedIn) closeSheet();   // zelfde pagina opnieuw tekenen: open venster laten staan
   if (!loggedIn) { if (page === "privacy") { $("#view").innerHTML = `<a class="back" href="#/home">‹ Terug</a>` + viewPrivacy(); return; } $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", doelen: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sentiment: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal" }[page] || page;
+  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", doelen: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sentiment: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal", tradecoach: "journaal" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.trades.filter(t => t.status !== "closed").length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
-  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sentiment","sessies","accounts","eigen-trade","account","account-hub","compound","privacy","analyse","doelen"].includes(page));
+  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sentiment","sessies","accounts","eigen-trade","account","account-hub","compound","privacy","analyse","doelen","tradecoach"].includes(page));
   { const ni = newsInfo(new Date()), cn = $("#cntNews"); if (cn) { cn.textContent = "!"; cn.classList.toggle("hide", !ni.active); } }
   const v = $("#view");
   if (window._lastPage !== undefined && window._lastPage !== page + "/" + (arg || "")) { v.classList.remove("vt"); void v.offsetWidth; v.classList.add("vt"); }
@@ -4066,6 +4167,7 @@ function route() {
   else if (page === "privacy") v.innerHTML = viewPrivacy();
   else if (page === "analyse") v.innerHTML = viewAnalyse();
   else if (page === "doelen") v.innerHTML = viewGoals();
+  else if (page === "tradecoach") v.innerHTML = viewTradeCoach();
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   bind(page, arg); paintLive(false); restoreDrafts();
   if ($("[data-ghspark]") && !CH.cache["60"] && hasData()) loadChart("60").then(() => paintLive(false)).catch(() => {});
