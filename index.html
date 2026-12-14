@@ -13,10 +13,10 @@
 <link rel="icon" type="image/png" href="icon-192-v4.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "10.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "10.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -646,6 +646,18 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 .lvst .by2{margin-top:44px;font-weight:600;font-size:44px;letter-spacing:.62em;padding-left:.62em;color:#9AA6D8;opacity:0}
 .lvst img{will-change:transform,opacity}
 .flip2{position:fixed;z-index:60;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
+
+/* SkyRunners tekstmuur: vult lege plekken */
+:root{--wallc:rgba(18,20,46,.09)}html[data-theme="dark"]{--wallc:rgba(201,204,232,.075)}@media (prefers-color-scheme: dark){html[data-theme="auto"]{--wallc:rgba(201,204,232,.075)}}
+.empty{position:relative;overflow:hidden;isolation:isolate;padding:34px 14px}
+.empty::before,.login-hero::before{content:"MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE. MONEY TALKS, WE TRANSLATE." / "";position:absolute;inset:-6px;z-index:-1;pointer-events:none;font:12px/15px "Share Tech Mono",ui-monospace,monospace;letter-spacing:.06em;color:var(--wallc);word-break:break-all;overflow:hidden;text-align:left;-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent)}
+.login-hero{position:relative;isolation:isolate}.login-hero::before{inset:-40px -16px;font-size:13px;line-height:17px}
+.srsig{position:relative;height:150px;margin:28px -16px 0;overflow:hidden;font-family:"Share Tech Mono",ui-monospace,monospace;pointer-events:none;user-select:none;-webkit-user-select:none}
+.srsig .wl{position:absolute;inset:0;font-size:12px;line-height:15px;letter-spacing:.06em;color:var(--wallc);word-break:break-all;-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
+.srsig .lt{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:13px;letter-spacing:.14em;color:var(--acc)}
+.srsig .lt span{background:var(--bg);padding:3px 10px}
+.srsig .by{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10px;letter-spacing:.5em;padding-left:.5em;color:var(--mute)}
+.srsig .by span{background:var(--bg);padding:2px 8px}
 </style>
 </head>
 <body>
@@ -689,7 +701,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "10.2";
+const APP_VERSION = "10.3";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -4221,6 +4233,7 @@ function route() {
   else if (page === "doelen") v.innerHTML = viewGoals();
   else if (page === "tradecoach") v.innerHTML = viewTradeCoach();
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
+  if (page !== "grafiek" && page !== "privacy") v.insertAdjacentHTML("beforeend", `<div class="srsig" aria-hidden="true"><div class="wl">${"MONEY TALKS, WE TRANSLATE. ".repeat(40)}</div><div class="lt"><span>MONEY TALKS, WE TRANSLATE.</span></div><div class="by"><span>SKYRUNNERS</span></div></div>`);
   bind(page, arg); paintLive(false); restoreDrafts();
   if ($("[data-ghspark]") && !CH.cache["60"] && hasData()) loadChart("60").then(() => paintLive(false)).catch(() => {});
   if (page === "trade") { const tr = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (tr) bindReplay(tr); }
