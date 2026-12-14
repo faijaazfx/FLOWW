@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "11.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "11.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -605,6 +605,7 @@ nav.bottom a{flex:1;min-width:0;border-radius:20px;min-height:54px;font-weight:6
 nav.bottom a.on{background:var(--accbg);color:var(--acc-ink)}
 nav.bottom a.on svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--acc) 60%,transparent))}
 nav.bottom .cnt{right:calc(50% - 20px);top:4px}
+nav.bottom{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 /* goud-skyline op home */
 .goldhero{position:relative;overflow:hidden;isolation:isolate}
 .gh-spark{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:-1;pointer-events:none;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
@@ -786,7 +787,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "11.2";
+const APP_VERSION = "11.3";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -3239,7 +3240,7 @@ function coachEval(t, all) {
   const lossBefore = all.some(x => x !== t && x.status === "closed" && x.closed_at && (n(moneyOf(x)) ?? n(x.result_r) ?? 0) < 0 && ms - Date.parse(x.closed_at) >= 0 && ms - Date.parse(x.closed_at) < 36e5 && (x.account_id || null) === (t.account_id || null) && x.trade_id !== t.copy_of && x.copy_of !== t.trade_id);
   res.revenge = !lossBefore;
   const log = Array.isArray(t.sl_log) ? t.sl_log : [];
-  res.widen = !log.some(l => !l.reopen && n(l.sl_from) !== null && n(l.sl_to) !== null && (l.sl_to - l.sl_from) * d < -0.009);
+  res.widen = !slWidened(t);
   const a = accOf(t), st = stFor(a), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, fill = n(t.fill_price) ?? n(t.entry), s0 = n(t.sl_initial), lots = n(t.lots);
   if (lots && fill !== null && s0 !== null && n(a?.size)) { const rm = Math.abs(fill - s0) * lots * (n(st.contract_size) || 100) / toUsd, plan = n(a.size) * (n(a.risk_pct) ?? riskPctFor(t)) / 100; res.risk = !(plan > 0) || rm <= plan * 1.3; }
   const dk = dayKey(ms); res.over = all.filter(x => dayKey(x.opened_at) === dk && (x.account_id || null) === (t.account_id || null) && !x.copy_of).length <= 3 || all.filter(x => dayKey(x.opened_at) === dk && (x.account_id || null) === (t.account_id || null) && !x.copy_of).sort((x, y) => Date.parse(x.opened_at) - Date.parse(y.opened_at)).indexOf(t) < 3;
@@ -3248,6 +3249,16 @@ function coachEval(t, all) {
   const keys = Object.keys(res), ok = keys.filter(k => res[k]).length, score = keys.length ? Math.round(100 * ok / keys.length) : null;
   const grade = score === null ? "—" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 55 ? "C" : "D";
   return { res, score, grade, fails: keys.filter(k => !res[k]) };
+}
+function slWidened(t) {   // verder weg gezet en zo laten staan (een misser die je binnen 2 minuten terugzet telt niet)
+  const d = dir(t), L = (Array.isArray(t.sl_log) ? t.sl_log : []).filter(l => !l.reopen && n(l.sl_to) !== null).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  let best = n(t.sl_initial) ?? (L.length ? n(L[0].sl_from) : null); if (best === null) return false;
+  for (let i = 0; i < L.length; i++) {
+    const to = n(L[i].sl_to), next = L[i + 1] ? Date.parse(L[i + 1].at) : (t.closed_at ? Date.parse(t.closed_at) : Date.now());
+    if ((to - best) * d < -0.009 && next - Date.parse(L[i].at) > 120e3) return true;
+    if ((to - best) * d > 0) best = to;
+  }
+  return false;
 }
 function coachTrades() { return S.trades.filter(t => !t.bt && takenOf(t) === true && t.result !== "NOT_FILLED" && t.opened_at && (!S.accounts.length || S.accFilter === "alle" || accMatch(t))); }
 function coachReport() {
@@ -3373,6 +3384,7 @@ function viewLogin() {
   <p class="small muted" style="text-align:center;margin-top:14px;line-height:1.5">Door in te loggen ga je akkoord met de <a href="#/privacy">privacy en disclaimer</a>.<br>FLOWW geeft geen financieel advies. Traden is risicovol.</p>`;
 }
 
+function slColor(t) { const e = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial); return e !== null && sl !== null && (sl - e) * dir(t) >= 0 ? "var(--buy)" : "var(--sell)"; }
 function tradeProgress(t) {
   const p = PX.p, e = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), tp = n(t.tp2), d = dir(t);
   if (p === null || e === null) return "";
@@ -3386,7 +3398,7 @@ function tradeProgress(t) {
     const pos = (x) => Math.max(0, Math.min(1, (x - sl) / (tp - sl))), pe = pos(e), pp = pos(p), lo = Math.min(pe, pp), hi = Math.max(pe, pp);
     const toTp = (tp - p) * d, toSl = (p - sl) * d, mAt = (x) => lots ? (x - e) * d * lots * cs / toUsd : null;
     bar = `<div class="tpb"><div class="tpb-track"><i class="tpb-fill" style="left:${lo * 100}%;width:${(hi - lo) * 100}%;background:${pts >= 0 ? "var(--buy)" : "var(--sell)"}"></i><b class="tpb-e" style="left:${pe * 100}%"></b><b class="tpb-p" style="left:${pp * 100}%"></b></div>
-      <div class="tpb-l"><span style="color:var(--sell)">SL ${px(sl)}${mAt(sl) !== null ? " · " + money(mAt(sl)) : ""}</span><span style="color:var(--buy)">${isManual(t) ? "TP" : "TP2"} ${px(tp)}${mAt(tp) !== null ? " · " + money(mAt(tp)) : ""}</span></div></div>`;
+      <div class="tpb-l"><span style="color:${slColor(t)}">SL ${px(sl)}${mAt(sl) !== null ? " · " + money(mAt(sl)) : ""}</span><span style="color:var(--buy)">${isManual(t) ? "TP" : "TP2"} ${px(tp)}${mAt(tp) !== null ? " · " + money(mAt(tp)) : ""}</span></div></div>`;
     if (toSl <= 0) alarm = `<div class="warn red small" style="margin-top:8px"><b>Prijs staat voorbij je stop loss.</b> Controleer in MT5 of de trade gesloten is.</div>`;
     else dist = `<div class="tpd"><span><b>$${nl(toSl)}</b> ${d === 1 ? "boven" : "onder"} SL<small>${Math.round(toSl / pip).toLocaleString(LOC)} pips</small></span><span style="text-align:right">Nog <b>$${nl(toTp)}</b> tot ${isManual(t) ? "TP" : "TP2"}<small>${Math.round(toTp / pip).toLocaleString(LOC)} pips</small></span></div>`;
     if (n(t.tp1) !== null && t.status !== "tp1" && toSl > 0) { const toTp1 = (n(t.tp1) - p) * d; if (toTp1 > 0) dist += `<div class="tpd"><span></span><span class="muted" style="text-align:right">TP1 ${px(t.tp1)}: nog $${nl(toTp1)}</span></div>`; }
@@ -3406,7 +3418,7 @@ const srcTag = (t) => { const st = stratById(stratOf(t)), man = isManual(t) || s
 function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
       <div class="row"><div class="status">${sideBadge(t)}<b>${esc(symOf(t))}</b>${srcTag(t)}${qBadge(t)}</div>${statusBadge(t)}</div>
-      <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
+      <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:${slColor(t)}">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
       <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(takenOf(t) === true || isManual(t)) && !n(t.lots) ? `<b style="color:var(--gold)">lots ontbreken</b>` : (n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
       ${posGroupLine(t)}
@@ -3472,8 +3484,6 @@ function viewHome() {
   </div><div class="hcol">
   ${hsec("check", "Vandaag traden?", (() => { const c = S.src === "bt" ? null : checkin(); return c ? `<b style="color:${c.lvl === "ok" ? "var(--buy)" : c.lvl === "warn" ? "var(--gold-ink,var(--gold))" : "var(--sell)"}">${{ ok: "Ja, je mag traden", warn: "Ja, maar let op", bad: "Nu niet traden" }[c.lvl]}</b>` : ""; })(), checkinCard())}
   ${webhookWarning()}
-  ${S.src !== "bt" ? hsec("goals", "Doelen en streak", (() => { const x = streakInfo(); return `<b>${x.cur ? "🔥 " + x.cur + (x.cur === 1 ? " dag" : " dagen") : "geen streak"}</b> · ${fmtMoney(x.monthM)}`; })(), goalsHomeBody()) : ""}
-  ${hsec("acc", "Account", (() => { const a = activeAcc(); if (!a) return ""; const x = accState(a); const op = PX.p !== null ? openPnl() : 0; return `<b>${money(x.bal)}</b>${op ? ` <span style="color:${rColor(op)}">${fmtMoney(op)}</span>` : ""}${a.kind === "prop" && x.dlAmt ? ` · dagruimte <b style="color:${x.dayRoom < (x.dlAmt * 0.3) ? "var(--sell)" : "inherit"}">${money(Math.max(0, x.dayRoom))}</b>` : ""}`; })(), `<a class="accrow" href="#/account-hub">${(() => { const a = activeAcc(); if (!a) return "<span><b>Account instellen</b></span>"; const x = accState(a); return `<span><b>${esc(a.name)} · ${money(x.bal)}</b><small>${a.kind === "prop" && x.dlAmt ? "dagruimte " + money(Math.max(0, x.dayRoom)) + " · nog " + money(Math.max(0, x.maxRoom)) + " tot max loss" : "saldo, statistieken en compoundplan"}</small></span>`; })()}<b style="color:var(--acc)">›</b></a>`)}
   ${[0, 1].includes(amsParts(now).wd) ? hsec("week", "Weekrapport", "<span>afgelopen 7 dagen</span>", weekReport(true)) : ""}
   </div></div>
 
@@ -3918,7 +3928,8 @@ function viewStrategy(id) {
     <div class="card"><div class="status"><span class="badge b-closed">WACHT</span><b>Niet instappen als</b></div>${ul(info.wait)}</div>
     <div class="card"><div class="status"><span class="badge b-tp1">NA ENTRY</span><b>Trade beheren</b></div>${ul(["Sluit een candle voorbij TP1? Dan gaat de SL naar TP1 en is je winst beschermd.", "Laat de trade verder lopen tot TP2 of de stop.", "Markeer de trade als genomen en vul het journaal in."])}</div>`;
   if (tab === "backtest") body = `${liveVsBt(id, info)}${info.bt.map(btBlock).join("")}<div class="small muted" style="margin:12px 2px;line-height:1.5">${esc(info.note || "")} Getest op echte XAU/USD-koersen met dezelfde regels, inclusief slippage. Geen garantie voor de toekomst.</div>`;
-  if (tab === "trades") body = all.length ? `<div class="card list" style="padding:4px 14px">${all.slice(0, 60).map(tradeRow).join("")}</div>${all.length > 60 ? `<a class="btn block" href="#/journaal" data-sfgo="${esc(id)}">Alle ${all.length} trades in het journaal</a>` : ""}` : `<div class="empty">${S.src === "live" ? "Nog geen live trades. Ze verschijnen hier zodra de scanner een signaal stuurt." : "Geen trades."}</div>`;
+  const tl = S.src === "live" ? S.trades.filter(t => stratOf(t) === id && !t.copy_of && t.opened_at && (!S.accounts.length || takenOf(t) !== true || inAcc(t, activeAcc()))).sort((a, b) => Date.parse(b.opened_at) - Date.parse(a.opened_at)) : all;
+  if (tab === "trades") body = tl.length ? `${S.src === "live" && tl.some(t => takenOf(t) !== true) ? `<p class="small muted" style="margin:0 2px 8px;line-height:1.5">Alle signalen van deze scanner. Tik op een trade om aan te geven of je hem genomen hebt; alleen genomen trades tellen mee in je saldo.</p>` : ""}<div class="card list" style="padding:4px 14px">${tl.slice(0, 60).map(tradeRow).join("")}</div>${tl.length > 60 ? `<a class="btn block" href="#/journaal" data-sfgo="${esc(id)}">Alle ${tl.length} trades in het journaal</a>` : ""}` : `<div class="empty">${S.src === "live" ? "Nog geen live trades. Ze verschijnen hier zodra de scanner een signaal stuurt." : "Geen trades."}</div>`;
   if (tab === "installeren") body = `<div class="card"><div class="stack" style="font-size:14px;line-height:1.5">${info.install.map((st2, i) => `<div class="step"><span class="stepn ${last ? "ok" : ""}">${i + 1}</span><span>${st2}</span></div>`).join("")}</div>${last ? `<div class="warn green small" style="margin-top:12px">Werkt: laatste signaal ${ago(signalTime(last))}.</div>` : ""}</div>`;
   return `<a class="back" href="#/scanners">‹ Scanners</a>
   <div class="shero">${scanArt(x, true)}<div class="shero-t"><h1>${esc(x.name)}</h1><div class="kicker">${esc(info ? info.short : (x.description || ""))}</div>${info ? `<span class="tfchip">${esc(info.tfs)}</span>` : ""}</div></div>
@@ -4787,8 +4798,14 @@ function rerender() {
   // niet opnieuw tekenen terwijl je in een veld typt: pas als je het veld verlaat (anders verdwijnt wat je invult)
   const ae = document.activeElement;
   if (ae && ae.matches && ae.matches("input,textarea,select") && ae.closest("#view,#sheet") && ae.type !== "checkbox") { if (!window._rrWait) { window._rrWait = true; ae.addEventListener("blur", () => { window._rrWait = false; setTimeout(rerender, 50); }, { once: true }); } return; }
+  // niet hertekenen tijdens scrollen of aanraken: iOS laat de zwevende tabbalk dan halverwege het scherm hangen
+  if (Date.now() - (window._scT || 0) < 450 || window._touching) { clearTimeout(window._rrT); window._rrT = setTimeout(rerender, 480); return; }
   const y = window.scrollY; route(); window.scrollTo(0, y);
 }
+addEventListener("scroll", () => { window._scT = Date.now(); }, { passive: true });
+addEventListener("touchstart", () => { window._touching = true; }, { passive: true });
+addEventListener("touchend", () => { window._touching = false; window._scT = Date.now(); }, { passive: true });
+addEventListener("touchcancel", () => { window._touching = false; }, { passive: true });
 // ---- concepten bewaren: wat je invult blijft staan als je even naar MT5 gaat (ook als iOS de app herstart) ----
 const DRAFT_KEY = "floww-drafts", DRAFT_TTL = 12 * 36e5;
 let DRAFTS = {}; try { DRAFTS = JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}"); const now = Date.now(); for (const k in DRAFTS) if (now - DRAFTS[k].at > DRAFT_TTL) delete DRAFTS[k]; } catch { DRAFTS = {}; }
@@ -5332,11 +5349,25 @@ document.addEventListener("click", async (ev) => {
 // ---- trade invullen vanaf een MT5-screenshot (tekstherkenning op je eigen toestel met Tesseract; de foto verlaat je telefoon niet) ----
 let TESS_P = null;
 function loadTess() { if (window.Tesseract) return Promise.resolve(window.Tesseract); if (!TESS_P) TESS_P = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; s.onload = () => res(window.Tesseract); s.onerror = () => { TESS_P = null; rej(new Error("tekstherkenning laden mislukt (geen internet?)")); }; document.head.appendChild(s); }); return TESS_P; }
-async function shotToCanvas(file) {
-  const img = await createImageBitmap(file), k = Math.min(1, 1600 / img.width), c = document.createElement("canvas");
+// maakt de screenshot leesbaar: groter, grijs, donkere modus omgekeerd (zwarte tekst op wit), en desgewenst zwart-wit
+async function shotToCanvas(file, mode) {
+  const img = await createImageBitmap(file), k = Math.max(1, Math.min(2.2, 1900 / img.width)), c = document.createElement("canvas");
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-  const x = c.getContext("2d"); x.filter = "grayscale(1) contrast(1.15)"; x.drawImage(img, 0, 0, c.width, c.height); return c;
+  const x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, c.width, c.height);
+  const id = x.getImageData(0, 0, c.width, c.height), d = id.data; let sum = 0;
+  for (let i = 0; i < d.length; i += 4) { const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; d[i] = l; sum += l; }
+  const mean = sum / (d.length / 4), inv = mode === "flip" ? mean >= 128 : mean < 128;
+  for (let i = 0; i < d.length; i += 4) { let l = d[i]; if (inv) l = 255 - l; if (mode === "bw") l = l < (inv ? 255 - mean : mean) * 0.92 ? 0 : 255; else l = Math.max(0, Math.min(255, (l - 128) * 1.25 + 128)); d[i] = d[i + 1] = d[i + 2] = l; }
+  x.putImageData(id, 0, 0); return c;
 }
+let TESS_W = null;
+async function tessWorker() {
+  if (TESS_W) return TESS_W;
+  const T = await loadTess();
+  TESS_W = T.createWorker("eng").catch(e => { TESS_W = null; throw e; });
+  return TESS_W;
+}
+const shotScore = (o) => ["side", "lots", "entry", "sl", "tp"].filter(k => o[k] !== undefined && o[k] !== null && !Number.isNaN(o[k])).length;
 // leest de tekst van een MT5-positie of -geschiedenisregel (iPhone, iPad, desktop)
 function parseMt5Text(raw) {
   const t = String(raw || "").replace(/[‚,](\d{2})\b/g, ".$1").replace(/(\d) (\d{3}[.,]\d{2})\b/g, "$1$2"), o = {};
@@ -5355,10 +5386,17 @@ function parseMt5Text(raw) {
   return o;
 }
 async function fillFromShot(file, form) {
-  const f = form, setV = (k, v) => { const el = f.elements[k]; if (el && v !== undefined && v !== null && !Number.isNaN(v)) { el.value = typeof v === "number" ? (k === "lots" ? v.toFixed(2) : v.toFixed(2)) : v; el.dispatchEvent(new Event("input", { bubbles: true })); } };
   toast("Screenshot lezen…");
-  const T = await loadTess(), cv = await shotToCanvas(file), { data } = await T.recognize(cv, "eng");
-  const o = parseMt5Text(data.text || "");
+  let w; try { w = await tessWorker(); } catch (e) { TESS_P = null; w = await tessWorker(); }   // één keer opnieuw laden als het eerste laden mislukt
+  const read = async (mode, psm) => { await w.setParameters({ tessedit_pageseg_mode: psm }); const { data } = await w.recognize(await shotToCanvas(file, mode)); return parseMt5Text(data.text || ""); };
+  let o = await read("auto", "3");
+  if (shotScore(o) < 4) {   // tweede leesronde met een andere methode; ontbrekende velden aanvullen
+    for (const [mode, psm] of [["bw", "11"], ["flip", "6"]]) {
+      const o2 = await read(mode, psm), best = shotScore(o2) > shotScore(o) ? o2 : o, other = best === o ? o2 : o;
+      o = { ...other, ...Object.fromEntries(Object.entries(best).filter(([, v]) => v !== undefined && v !== null && !Number.isNaN(v))) };
+      if (shotScore(o) >= 4) break;
+    }
+  }
   if (!o.entry && !o.side) { toast("Geen trade herkend. Gebruik een screenshot van de positie in MT5 (met buy/sell, prijzen en S/L)."); return null; }
   return o;
 }
