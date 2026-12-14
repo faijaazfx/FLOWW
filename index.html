@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "10.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "11.0"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -658,6 +658,75 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 .srsig .lt span{background:var(--bg);padding:3px 10px}
 .srsig .by{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10px;letter-spacing:.5em;padding-left:.5em;color:var(--mute)}
 .srsig .by span{background:var(--bg);padding:2px 8px}
+
+/* drijfveren */
+.wchip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.wchip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.w-mee{color:var(--buy);background:var(--buybg)}.w-neutraal{color:var(--mute);background:var(--neutral)}.w-tegen{color:var(--sell);background:var(--sellbg)}
+.drvc summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;min-height:40px}.drvc summary::-webkit-details-marker{display:none}
+.drvc summary>span:first-child{display:flex;flex-direction:column}.drvc summary .wchip{flex:none}.drvc summary small{font-size:12px;color:var(--mute);margin-top:2px}
+.drvbox{display:grid;gap:10px;margin-top:12px}
+.drvr{display:grid;grid-template-columns:96px minmax(0,1fr) 62px;align-items:center;gap:10px}.drvl{font-size:12px;color:var(--mute);font-weight:600}.drvr b{font-size:13px;text-align:right}
+.drvsv{width:100%;height:34px;display:block}.drvmk{stroke:var(--ink2);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
+.drvpanel{padding:12px 14px}.drvpanel .drvr{grid-template-columns:86px minmax(0,1fr) 58px}
+/* oordeel vooraf */
+.vcard{border-color:color-mix(in srgb,var(--vc) 40%,var(--line))}.v-take{--vc:var(--buy)}.v-half{--vc:var(--gold)}.v-skip{--vc:var(--sell)}
+.vhead{display:flex;gap:14px;align-items:center}
+.vgrade{flex:none;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:22px;color:var(--vc);background:color-mix(in srgb,var(--vc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vc) 38%,transparent)}
+.vgrade.sm{width:38px;height:38px;border-radius:12px;font-size:16px}
+.vact{font-family:var(--disp);font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--vc);margin:1px 0 2px}
+.vlist{display:grid;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+.vlist div{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4}.vlist span{display:flex;flex-direction:column}.vlist span b{font-size:11.5px;color:var(--mute);font-weight:700}
+.vlist i{flex:none;width:20px;height:20px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;margin-top:1px}
+.vlist .ok i{background:var(--buybg);color:var(--buy)}.vlist .warn i{background:var(--goldbg);color:var(--gold)}.vlist .bad i{background:var(--sellbg);color:var(--sell)}
+/* simulatie */
+.mchead{display:flex;gap:16px;align-items:center}.mcv{font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin:4px 0 6px}
+.mcbar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:16px;background:var(--line2)}.mcbar i{display:block;height:100%}
+.mcbar .p,.mclg .p{background:var(--buy)}.mcbar .o,.mclg .o{background:var(--mute);opacity:.45}.mcbar .f,.mclg .f{background:var(--sell)}
+.mclg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--mute)}.mclg span{display:flex;align-items:center;gap:6px}.mclg i{width:8px;height:8px;border-radius:3px;display:inline-block}
+.mcrisk{display:grid;gap:7px}.mcrisk div{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px;color:var(--ink2);padding:3px 6px;border-radius:9px}
+.mcrisk i{height:8px;border-radius:5px;background:var(--line2);overflow:hidden;display:block}.mcrisk em{display:block;height:100%;border-radius:5px;background:color-mix(in srgb,var(--acc) 70%,transparent)}
+.mcrisk b{text-align:right;font-size:13px}.mcrisk .mcnow{background:var(--card2)}.mcrisk .mcnow small{color:var(--mute);font-weight:500;font-size:11px}
+.mcrisk .mcbest em{background:var(--buy)}.mcrisk .mcbest b{color:var(--buy)}
+.wigrp .qchips{display:flex;flex-wrap:wrap;gap:6px}.wigrp .qchips button{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:0 13px;width:auto}
+.wigrp{margin-top:14px}.wigrp small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:6px}.wigrp .qchips{margin:0}
+.wiplot{margin-top:16px;padding:12px 12px 10px;border-radius:14px;background:var(--card2);border:1px solid var(--line2)}
+.wisvg{width:100%;height:120px;display:block}.wi0{stroke:var(--line);stroke-width:1}.wia{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:4 3}.wib{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linejoin:round}
+.wilg{display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--mute)}.wilg span{display:flex;align-items:center;gap:6px}.wilg i{width:14px;height:3px;border-radius:2px;display:inline-block}.wilg .a{background:var(--mute)}.wilg .b{background:var(--acc)}
+.witab{margin-top:12px}.wirow{display:grid;grid-template-columns:minmax(0,1fr) 88px 88px;gap:8px;padding:8px 0;border-top:1px solid var(--line2);font-size:13px;align-items:center}.wirow b{text-align:right}.wirow.h{border-top:0;padding-top:0;font-size:12px;color:var(--mute)}.wirow.h b{font-weight:600}
+/* dag + rapport */
+.dayhd{display:flex;align-items:center;gap:10px;margin:4px 0 14px}.dayhd .iconbtn{text-decoration:none;font-size:20px;color:var(--ink)}
+.drbest{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line2);text-decoration:none;color:var(--ink);min-width:0}.drbest small{font-size:11.5px;color:var(--mute)}.drbest b{font-size:14px}.drbest span{font-family:var(--disp);font-weight:700;font-size:17px}
+.rphero{position:relative;overflow:hidden;border-radius:24px;background:#000;border:1px solid #23263d;margin-bottom:12px;color:#F3F5FF}
+.rpwall{position:absolute;inset:0;font:13px/17px "Share Tech Mono",ui-monospace,monospace;letter-spacing:.06em;color:#191b29;word-break:break-all;pointer-events:none}
+.rpin{position:relative;margin:26px 18px;padding:24px 18px 20px;background:#000;border:1px solid #23263d;text-align:center;font-family:"Share Tech Mono",ui-monospace,monospace}
+.rpk{font-size:12px;letter-spacing:.24em;color:#9AA6D8}.rpbig{font-family:var(--disp);font-size:46px;font-weight:700;letter-spacing:-.03em;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.rpsub{font-size:13px;letter-spacing:.06em;color:#C9CCDA}.rpsv{width:100%;height:90px;display:block;margin:16px 0 8px}
+.rpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}.rpgrid small{display:block;font-size:10.5px;letter-spacing:.14em;color:#7A7F9E;text-transform:uppercase}.rpgrid b{font-family:var(--disp);font-size:22px}
+.rpslo{margin-top:18px;font-size:13px;letter-spacing:.14em;color:#A99BFF}
+.rpbtns{display:grid;gap:10px;margin:4px 0 12px}
+/* snelscherm */
+.snlvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin-top:14px}.snlv{padding:10px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);min-width:0}.snlv small{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.snlv b{display:block;font-family:var(--disp);font-size:14.5px;letter-spacing:-.02em;margin-top:2px}
+.snbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.snbtns .btn{min-height:56px;font-size:16px}
+/* dagplan */
+.dphero{background:radial-gradient(120% 120% at 100% 0%,var(--glow2),transparent 55%),var(--cardfx),var(--card)}
+.dpwind{display:flex;flex-direction:column;gap:6px;align-items:flex-end;font-size:12px;font-weight:700;color:var(--ink2)}.dpwind small{color:var(--mute);font-weight:600}.dpwind div{display:flex;gap:8px;align-items:center}
+.dpnews{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line2);font-size:14px}.dpnews:first-of-type{border-top:0}.dpnews small{font-size:11.5px;white-space:nowrap}
+.dpsig{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:12px 14px}.dpsig small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.cilink{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);font-size:13px;font-weight:700;color:var(--acc);text-decoration:none}
+/* kalender extra */
+.cal .d{position:relative}.cal .d .cg{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--g)}
+.calwk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px}.calwk::-webkit-scrollbar{display:none}
+.calwk span{flex:none;font-size:12px;padding:6px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line2);color:var(--mute)}.calwk b{font-variant-numeric:tabular-nums;margin-left:4px}
+.calfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px}.calfoot a{font-weight:700;text-decoration:none}
+@media print{
+  body{background:#fff!important;padding:0!important}body::before,header.top,nav.bottom,#sbar,.noprint,.srsig,#ptr{display:none!important}
+  .card{box-shadow:none!important;break-inside:avoid}.rphero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.cal .d.pos{background:color-mix(in srgb,var(--buy) calc(var(--hv,.5) * 30%),transparent)}.cal .d.neg{background:color-mix(in srgb,var(--sell) calc(var(--hv,.5) * 30%),transparent)}
+.rpday{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);font-size:13px;font-weight:700;color:var(--acc);text-decoration:none}
+.atrade>.row:first-child{flex-wrap:wrap;row-gap:6px}.atrade>.row:first-child .status{min-width:0;flex-wrap:wrap;row-gap:6px}
 </style>
 </head>
 <body>
@@ -681,8 +750,8 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
   <a class="dr-prof" id="drProf" href="#/meer"></a>
   <nav class="dr-nav">
     <a href="#/home"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Home</a>
-    <div class="dr-grp">Trading</div><a href="#/grafiek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="20"/><rect x="4" y="8" width="4" height="7" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><rect x="10" y="6" width="4" height="9" rx="1"/><line x1="18" y1="5" x2="18" y2="19"/><rect x="16" y="10" width="4" height="6" rx="1"/></svg></span>Grafiek</a><a href="#/scanners"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>Scanners</a><a href="#/coach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>Risico</a>
-    <div class="dr-grp">Trades</div><a href="#/journaal"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Journal</a><a href="#/tradecoach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>Tradecoach</a><a href="#/stats"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>Statistieken</a><a href="#/tools"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="16" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></span>Calculator</a><a href="#/eigen-trade"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>Eigen trade toevoegen</a>
+    <div class="dr-grp">Trading</div><a href="#/grafiek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="20"/><rect x="4" y="8" width="4" height="7" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><rect x="10" y="6" width="4" height="9" rx="1"/><line x1="18" y1="5" x2="18" y2="19"/><rect x="16" y="10" width="4" height="6" rx="1"/></svg></span>Grafiek</a><a href="#/dagplan"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Dagplan</a><a href="#/scanners"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>Scanners</a><a href="#/coach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>Risico</a>
+    <div class="dr-grp">Trades</div><a href="#/journaal"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Journal</a><a href="#/tradecoach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>Tradecoach</a><a href="#/simulatie"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-6 4 3 6-8"/><circle cx="19" cy="5" r="1.5"/></svg></span>Simulatie</a><a href="#/rapport"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Maandrapport</a><a href="#/stats"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>Statistieken</a><a href="#/tools"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="16" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></span>Calculator</a><a href="#/eigen-trade"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>Eigen trade toevoegen</a>
     <div class="dr-grp">Markt</div><a href="#/nieuws"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><line x1="3.5" y1="10" x2="20.5" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg></span>Nieuws</a><a href="#/sterkte"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/></svg></span>Valuta-sterkte</a><a href="#/sessies"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Sessies</a>
     <div class="dr-grp">Groei</div><a href="#/compound"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Compoundplan</a><a href="#/bibliotheek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h5v15H4z"/><path d="M9 5h5v15H9z"/><path d="M14 6l4-1 3 14-4 1z"/></svg></span>Bibliotheek</a>
     <div class="dr-grp">Account</div><a href="#/account-hub"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Mijn account</a><a href="#/accounts"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>Accounts beheren</a><a href="#/meer"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Instellingen</a>
@@ -701,7 +770,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "10.3";
+const APP_VERSION = "11.0";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2019,7 +2088,7 @@ function viewManual(id) {
 // ---------- vaste paginakop en sub-tabbladen ----------
 const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}</h1>${sub ? `<div class="kicker">${sub}</div>` : ""}</div>${right}</div>`;
 const subtabs = (items, cur) => `<nav class="subtabs" aria-label="Onderdelen">${items.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
-const TRADE_TABS = [["journaal", "Journal"], ["tradecoach", "Coach"], ["stats", "Stats"], ["analyse", "Analyse"], ["doelen", "Doelen"], ["tools", "Lots"]];
+const TRADE_TABS = [["journaal", "Journal"], ["tradecoach", "Coach"], ["stats", "Stats"], ["analyse", "Analyse"], ["simulatie", "Simulatie"], ["doelen", "Doelen"], ["tools", "Lots"]];
 const SCAN_TABS = [["scanners", "Scanners"], ["coach", "Risico"]];
 const MARKT_TABS = [["nieuws", "Nieuws"], ["sterkte", "Sterkte"], ["sentiment", "Sentiment"], ["sessies", "Sessies"]];
 const srLogo = (size) => `<div class="srl" style="--s:${size}px" role="img" aria-label="SkyRunners-logo"><img class="ring" src="brand/ring.png" alt=""><div class="sweep"></div><img class="marks" src="brand/marks.png" alt=""><div class="eye"><div class="bw l"><img src="brand/bull.png" alt=""></div><div class="bw r"><img src="brand/bear.png" alt=""></div></div></div>`;
@@ -2152,7 +2221,7 @@ function checkinCard() {
   const { lvl, checks } = checkin(), title = { ok: "Ja, je mag traden", warn: "Ja, maar let op", bad: "Nu niet traden" }[lvl];
   const show = lvl === "ok" ? checks.filter(c => c[0] !== "ok").concat(checks.filter(c => c[0] === "ok")).slice(0, 3) : checks.filter(c => c[0] !== "ok").concat(checks.filter(c => c[0] === "ok")).slice(0, 4);
   return `<section class="card checkin ${lvl}"><div class="row" style="align-items:center"><div class="ci-dot"></div><div class="grow"><div class="small muted">Vandaag traden?</div><b style="font-size:18px">${title}</b></div></div>
-    <div class="ci-list">${show.map(([k, t, sub]) => `<div class="ci-row"><span class="sti ${k === "ok" ? "ok" : k === "bad" ? "bad" : "warn"}">${k === "ok" ? "✓" : "!"}</span><div><b>${t}</b>${sub ? `<div class="small muted">${sub}</div>` : ""}</div></div>`).join("")}</div></section>`;
+    <div class="ci-list">${show.map(([k, t, sub]) => `<div class="ci-row"><span class="sti ${k === "ok" ? "ok" : k === "bad" ? "bad" : "warn"}">${k === "ok" ? "✓" : "!"}</span><div><b>${t}</b>${sub ? `<div class="small muted">${sub}</div>` : ""}</div></div>`).join("")}</div><a class="cilink" href="#/dagplan">Volledig dagplan ›</a></section>`;
 }
 function weekReport(compact) {
   const since = Date.now() - 7 * 864e5, a = activeAcc();
@@ -2611,12 +2680,13 @@ function fibOfTrade(t, demoOK) {
 
 // ============ SETUP-REPLAY ============
 const RPC = {};   // koersen per trade (geheugen)
-function replayCard(t) {
+function replayCard(t, day) {
   const e = n(t.fill_price) ?? n(t.entry); if (e === null || !t.opened_at) return "";
-  return `<section class="card rpcard" data-rp="${esc(t.trade_id)}"><div class="row"><h2>Setup-replay</h2><span class="small muted" data-rpinfo></span></div>
-    <div class="rpwrap"><canvas data-rpc></canvas><div class="rpov" data-rpov><button type="button" class="rpplay" data-rpgo aria-label="Afspelen">▶</button><span>Speel de trade opnieuw af</span></div></div>
+  return `<section class="card rpcard" data-rp="${esc(t.trade_id)}"${day ? ` data-rpday="${day}"` : ""}><div class="row"><h2>${day ? "Dag-replay" : "Setup-replay"}</h2><span class="small muted" data-rpinfo></span></div>
+    <div class="rpwrap"><canvas data-rpc></canvas><div class="rpov" data-rpov><button type="button" class="rpplay" data-rpgo aria-label="Afspelen">▶</button><span>${day ? "Speel de dag opnieuw af" : "Speel de trade opnieuw af"}</span></div></div>
     <div class="rpctl"><button type="button" class="iconbtn" data-rptog aria-label="Afspelen of pauzeren">▶</button><input type="range" min="0" max="1000" value="0" data-rpscrub aria-label="Tijdlijn"><button type="button" class="cmpbtn" data-rpspd>1×</button></div>
-    <div class="rpstat" data-rpstat>Entry, stop loss en doelen verschijnen op het moment dat ze actief worden.</div></section>`;
+    <div class="rpstat" data-rpstat>${day ? "De hele handelsdag: al je trades en het nieuws verschijnen op het moment dat ze gebeuren." : "Entry, stop loss en doelen verschijnen op het moment dat ze actief worden."}</div>
+    ${day ? "" : `<a class="rpday" href="#/dag/${dayKey(t.opened_at)}">Hele dag afspelen en dagreview ›</a>`}</section>`;
 }
 function demoBars(t) {   // demo: geloofwaardige koersen rond de trade (vast zaad)
   let sd = 0; for (const ch of String(t.trade_id)) sd = (sd * 31 + ch.charCodeAt(0)) % 2147483647; sd = sd || 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
@@ -2631,16 +2701,22 @@ function demoBars(t) {   // demo: geloofwaardige koersen rond de trade (vast zaa
 }
 // Koersen ophalen via de Supabase-server in Ierland: vanaf de server in Frankfurt weigert Binance soms (gezien op 9 dec 2026).
 const MAE_REGION = "eu-west-1";
-async function loadReplay(t) {
-  if (RPC[t.trade_id]) return RPC[t.trade_id];
-  if (DEMO) return (RPC[t.trade_id] = demoBars(t));
-  const fill = n(t.fill_price) ?? n(t.entry), start = Date.parse(t.opened_at), end = Date.parse(t.closed_at || 0) || Date.now();
+async function loadReplay(t, day) {
+  const ck = t.trade_id + (day ? "|" + day : "");
+  if (RPC[ck]) return RPC[ck];
+  if (DEMO) return (RPC[ck] = demoBars(t));
+  const fill = n(t.fill_price) ?? n(t.entry);
+  let start = Date.parse(t.opened_at), end = Date.parse(t.closed_at || 0) || Date.now();
+  if (day) { start = amsMidnight(Date.parse(day + "T12:00:00Z")); end = Math.min(Date.now(), start + 864e5); }
   const { data, error } = await sb.functions.invoke("floww-mae", { region: MAE_REGION, body: { replay: { start, end, fill, pxOff: n(t.px_off) } } });
   if (error || !data?.ok || !data.bars?.length) throw new Error(data?.error || "geen koersen beschikbaar");
-  return (RPC[t.trade_id] = { bars: data.bars, step: data.step, interval: data.interval });
+  let bars = data.bars; if (day) { const b2 = bars.filter(b => b[0] + data.step > start - 2 * data.step && b[0] <= end); if (b2.length >= 10) bars = b2; }
+  return (RPC[ck] = { bars, step: data.step, interval: data.interval });
 }
-function bindReplay(t) {
+function bindReplay(t, day) {
   const box = $(`[data-rp="${CSS.escape(t.trade_id)}"]`); if (!box) return;
+  const others = day ? coachTrades().filter(o => o.trade_id !== t.trade_id && !o.copy_of && (dayKey(o.opened_at) === day || (o.closed_at && dayKey(o.closed_at) === day))) : [];
+  const newsMs = day ? (S.news || []).filter(e2 => e2.impact === "High" && dayKey(e2.at) === day).map(e2 => Date.parse(e2.at)) : [];
   const cv = $("[data-rpc]", box), ov = $("[data-rpov]", box), tog = $("[data-rptog]", box), scrub = $("[data-rpscrub]", box), spdB = $("[data-rpspd]", box), stat = $("[data-rpstat]", box), info = $("[data-rpinfo]", box);
   let D = null, pos = 0, playing = false, spd = 1, raf = 0, last = 0;
   const e = n(t.fill_price) ?? n(t.entry), d = dir(t), sl = n(t.sl_initial), slNow = n(t.sl_current), tp1 = n(t.tp1), tp2 = n(t.tp2), x = n(t.exit_price);
@@ -2681,6 +2757,11 @@ function bindReplay(t) {
     const mark = (i, v, col, txt) => { const xx = X(i), y = Y(v); g.fillStyle = col; g.beginPath(); g.arc(xx, y, 5.5, 0, 6.283); g.fill(); g.strokeStyle = css("--card"); g.lineWidth = 2; g.stroke(); g.font = "bold 11px system-ui, sans-serif"; g.fillText(txt, Math.min(xx + 9, W - PR - 60), y - 9); };
     if (now >= tE) mark(Math.max(0, iE), e, ink, d === 1 ? "BUY" : "SELL");
     if (tX !== null && now >= tX && x !== null) mark(Math.min(N - 1, iEnd), x, (x - e) * d >= 0 ? buy : sell, "EXIT");
+    if (day) {   // dag-replay: je andere trades en het nieuws van die dag
+      newsMs.forEach(ms => { if (ms > now) return; const ii = iOf(ms); if (ii < 0 || ii > N) return; const xx = X(ii); g.save(); g.strokeStyle = sell; g.globalAlpha = .55; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(xx, 6); g.lineTo(xx, H - 22); g.stroke(); g.restore(); g.fillStyle = sell; g.font = "600 10px system-ui, sans-serif"; g.fillText("Nieuws", Math.min(xx + 4, W - PR - 44), 14); });
+      others.forEach(o => { const oe = n(o.fill_price) ?? n(o.entry), te = Date.parse(o.filled_at || o.opened_at); if (oe !== null && te <= now) { const ii = iOf(te); if (ii >= 0 && ii < N) mark(ii, oe, dir(o) === 1 ? buy : sell, dir(o) === 1 ? "BUY" : "SELL"); }
+        if (o.status === "closed" && o.closed_at && Date.parse(o.closed_at) <= now && n(o.exit_price) !== null) { const ii = iOf(Date.parse(o.closed_at)); if (ii >= 0 && ii < N) mark(ii, n(o.exit_price), mute, "EXIT"); } });
+    }
     // status
     const curBar = B[Math.min(N - 1, full)], cp = curBar ? (full < N && frac > 0 ? curBar[1] + (curBar[4] - curBar[1]) * frac : curBar[4]) : e;
     stat.innerHTML = now < tE ? `<b>Voor de instap</b> · ${new Date(now).toLocaleString(LOC, { timeZone: TZ, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`
@@ -2692,13 +2773,384 @@ function bindReplay(t) {
   const play = () => { if (pos >= 1) pos = 0; playing = true; last = 0; tog.textContent = "❚❚"; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
   const pause = () => { playing = false; tog.textContent = "▶"; cancelAnimationFrame(raf); };
   const start = async () => { ov.innerHTML = `<span class="spin1"></span><span>Koersen laden…</span>`;
-    try { D = await loadReplay(t); ov.classList.add("hide"); info.textContent = D.interval ? `${D.interval}-candles` : DEMO ? "demo" : ""; pos = 0; draw(); play(); }
+    try { D = await loadReplay(t, day); ov.classList.add("hide"); info.textContent = D.interval ? `${D.interval}-candles` : DEMO ? "demo" : ""; pos = 0; draw(); play(); }
     catch (err) { ov.innerHTML = `<span>Replay niet beschikbaar: ${esc(err.message)}</span>`; } };
   $("[data-rpgo]", box).addEventListener("click", start);
   tog.addEventListener("click", () => { if (!D) return start(); playing ? pause() : play(); });
   scrub.addEventListener("input", () => { if (!D) return; pause(); pos = scrub.value / 1000; draw(); });
   spdB.addEventListener("click", () => { spd = spd === 1 ? 2 : spd === 2 ? 4 : 1; spdB.textContent = spd + "×"; });
   new ResizeObserver(() => draw()).observe(cv);
+}
+
+// ============ DRIJFVEREN VAN GOUD (DXY + VS-rente na inflatie, dagelijks) ============
+// Bron: eigen serverfunctie floww-drivers (ECB-koersen -> DXY met de ICE-formule; FRED DFII10/DGS10). Gecachet 6 uur op dit toestel.
+let DRV = null; try { const c = JSON.parse(localStorage.getItem("floww-drv") || "null"); if (c && c.dxy) DRV = c; } catch {}
+let drvBusy = false;
+function drvDemo() {   // demo: vaste, geloofwaardige reeksen (geen echte data)
+  let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647, out = { dxy: [], real: [], nom: [], demo: true, at: new Date().toISOString() };
+  let dx = 103.2, ry = 2.1; const d0 = Date.now() - 300 * 864e5;
+  for (let i = 0; i < 300; i++) { const d = new Date(d0 + i * 864e5), wd = d.getUTCDay(); if (wd === 0 || wd === 6) continue; const k = d.toISOString().slice(0, 10);
+    dx += (r() - .5) * .45 + Math.sin(i / 23) * .04; ry += (r() - .5) * .05 + Math.sin(i / 31) * .006; out.dxy.push([k, +dx.toFixed(3)]); out.real.push([k, +ry.toFixed(2)]); out.nom.push([k, +(ry + 2.2).toFixed(2)]); }
+  return out;
+}
+async function loadDrivers(force) {
+  if (drvBusy) return DRV; if (!force && DRV && Date.now() - Date.parse(DRV.at || 0) < 6 * 36e5 && (!DEMO || DRV.demo)) return DRV;
+  drvBusy = true;
+  try { const r = await fetch(SUPABASE_URL + "/functions/v1/floww-drivers"); const j = await r.json(); if (j && j.ok && j.dxy) { DRV = { dxy: j.dxy, real: j.real || [], nom: j.nom || [], at: new Date().toISOString() }; try { localStorage.setItem("floww-drv", JSON.stringify(DRV)); } catch {} } }
+  catch { if (DEMO && !DRV) DRV = drvDemo(); }
+  finally { drvBusy = false; }
+  if (DEMO && !DRV) DRV = drvDemo();
+  return DRV;
+}
+const drvRate = () => DRV ? (DRV.real && DRV.real.length ? DRV.real : DRV.nom || []) : [];
+function drvIdx(arr, day, incl) { let i = arr.length - 1; while (i >= 0 && (incl ? arr[i][0] > day : arr[i][0] >= day)) i--; return i; }
+// Richting van de drijfveren voor goud, alleen met data van vóór de dag van ms (geen vooruitkijken). live=true: inclusief vandaag.
+function windAt(d, ms, live) {
+  if (!DRV) return null; const day = dayKey(ms), A = DRV.dxy || [], B = drvRate();
+  const ia = drvIdx(A, day, live), ib = drvIdx(B, day, live);
+  const dxPct = ia >= 5 ? (A[ia][1] / A[ia - 5][1] - 1) * 100 : null, ryCh = ib >= 5 ? B[ib][1] - B[ib - 5][1] : null;
+  if (dxPct === null && ryCh === null) return null;
+  const sDx = dxPct === null ? 0 : dxPct <= -0.3 ? 1 : dxPct >= 0.3 ? -1 : 0, sRy = ryCh === null ? 0 : ryCh <= -0.05 ? 1 : ryCh >= 0.05 ? -1 : 0, s = (sDx + sRy) * d;
+  return { s, sDx: sDx * d, sRy: sRy * d, dxPct, ryCh, dxV: ia >= 0 ? A[ia][1] : null, ryV: ib >= 0 ? B[ib][1] : null, day: ia >= 0 ? A[ia][0] : null, label: s >= 1 ? "mee" : s <= -1 ? "tegen" : "neutraal", real: !!(DRV.real && DRV.real.length) };
+}
+const WIND_TXT = { mee: "Meewind", neutraal: "Neutraal", tegen: "Tegenwind" };
+const windChip = (w) => w ? `<span class="wchip w-${w.label}">${WIND_TXT[w.label]}</span>` : "";
+function windWhy(w, d) {
+  if (!w) return "";
+  const sg = (v, dp) => (Math.abs(v) < 0.5 * Math.pow(10, -dp) ? "" : v > 0 ? "+" : "−") + nl(Math.abs(v), dp);
+  const dx = w.dxPct === null ? "" : `Dollar (DXY) ${w.dxPct <= -0.3 ? "zwakker" : w.dxPct >= 0.3 ? "sterker" : "vlak"} (${sg(w.dxPct, 1)}% in 5 dagen)`;
+  const ry = w.ryCh === null ? "" : `${w.real ? "reële rente" : "rente"} ${w.ryCh <= -0.05 ? "omlaag" : w.ryCh >= 0.05 ? "omhoog" : "vlak"} (${sg(w.ryCh, 2)}%-punt)`;
+  return [dx, ry].filter(Boolean).join(", ") + (d === 1 ? ". Voor een BUY helpt een zwakkere dollar en lagere rente." : ". Voor een SELL helpt een sterkere dollar en hogere rente.");
+}
+function windWhyHtml(w, d, noSide) {   // zelfde tekst, in losse stukken (vertaalbaar)
+  if (!w) return ""; const [main, side] = windWhy(w, d).split(/\. (?=Voor een)/);
+  return main.split(", ").map(x => `<span>${esc(x)}</span>`).join(", ") + "." + (noSide || !side ? "" : ` <span>${esc(side)}</span>`);
+}
+// kleine lijngrafiek (SVG) voor één reeks, met optionele verticale markering
+function drvSpark(pts, mark, col, h = 34) {
+  if (!pts || pts.length < 3) return "";
+  let lo = Infinity, hi = -Infinity; pts.forEach(p => { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }); const rg = hi - lo || 1, W = 300;
+  const x = (i) => (i / (pts.length - 1)) * W, y = (v) => h - 3 - ((v - lo) / rg) * (h - 6);
+  const line = pts.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" ");
+  const mi = mark ? pts.findIndex(p => p[0] >= mark) : -1;
+  return `<svg viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" class="drvsv" aria-hidden="true">${mi >= 0 ? `<line x1="${x(mi)}" x2="${x(mi)}" y1="0" y2="${h}" class="drvmk" vector-effect="non-scaling-stroke"/>` : ""}<path d="${line}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${x(pts.length - 1)}" cy="${y(pts[pts.length - 1][1])}" r="2.2" fill="${col}"/></svg>`;
+}
+function drvGold() { if (!CH.cache["D"] && hasData() && !window._drvGold) { window._drvGold = true; loadChart("D").then(() => { if ($(".drvbox, .drvpanel")) rerender(); }).catch(() => {}); } }
+function drvRows(from, to, mark) {
+  drvGold();   // rijen: DXY, rente, goud (dagkoersen) tussen from en to (YYYY-MM-DD)
+  const cut = (a) => (a || []).filter(p => p[0] >= from && p[0] <= to);
+  const gd = (CH.cache["D"]?.data || []).map(b => [dayKey(b.t), b.c]).filter(p => p[0] >= from && p[0] <= to);
+  const row = (lbl, pts, col, fmt) => pts.length >= 3 ? `<div class="drvr"><span class="drvl">${lbl}</span>${drvSpark(pts, mark, col)}<b class="num">${fmt(pts[pts.length - 1][1])}</b></div>` : "";
+  return row("Goud", gd, "var(--gold)", v => nl(v, 0)) + row("Dollar (DXY)", cut(DRV?.dxy), "var(--acc)", v => nl(v, 2)) + row(DRV?.real?.length ? "Reële rente" : "Rente 10 jaar", cut(drvRate()), "#7FD3F7", v => nl(v, 2) + "%");
+}
+const addDays = (day, k) => { const d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
+function drvCard(t) {   // in de tradedetails: klein en inklapbaar
+  if (!DRV || !t.opened_at) return "";
+  const day = dayKey(t.opened_at), w = windAt(dir(t), Date.parse(t.opened_at));
+  const rows = drvRows(addDays(day, -45), addDays(day, 12), day); if (!rows) return "";
+  return `<details class="card drvc"><summary><span><b>Drijfveren rond deze trade</b><small>Dollar en rente bij de entry</small></span>${windChip(w)}</summary>
+    <div class="drvbox">${rows}</div><p class="small muted" style="margin:8px 0 0;line-height:1.5">${w ? windWhyHtml(w, dir(t)) : "<span>Nog geen drijfverendata voor deze datum.</span>"} <span>De streep is de dag van je entry. Dagkoersen: ECB en Federal Reserve.</span></p></details>`;
+}
+function drvPanel() {   // grafieklaag: klein paneel onder de grafiek, laatste 120 dagen
+  if (!DRV) return `<div class="card drvpanel small muted">Drijfveren laden…</div>`;
+  const to = dayKey(Date.now()), rows = drvRows(addDays(to, -120), to, null), wb = windAt(1, Date.now(), true);
+  return `<div class="card drvpanel"><div class="row" style="margin-bottom:6px"><b style="font-size:13px">Drijfveren · 120 dagen</b><span class="small muted">Voor BUY: ${windChip(wb) || "—"}</span></div>${rows}</div>`;
+}
+
+// ============ OORDEEL VOORAF (wel of niet nemen) ============
+// Combineert de signaalscore (op het moment van het signaal) met je situatie nu: drijfveren, nieuws, dagruimte, je eigen historie en je gedrag.
+function verdictOf(t) {
+  const items = [], add = (st, k, txt) => items.push([st, k, txt]), d = dir(t), now = Date.now(), a = accOf(t) || activeAcc();
+  const q = qOf(t); if (q) add(q.grade === "A" ? "ok" : q.grade === "B" ? "warn" : "bad", "Signaal", `Kwaliteit ${q.grade} (${q.score ?? "?"}/100) bij het signaal`);
+  const w = windAt(d, now, true); if (w) add(w.label === "tegen" ? "warn" : "ok", "Drijfveren", w.label === "mee" ? "Dollar en rente werken mee" : w.label === "tegen" ? "Dollar en rente werken tegen" : "Dollar en rente neutraal");
+  const hi = (S.news || []).filter(e => e.impact === "High").map(e => Date.parse(e.at));
+  if (hi.some(x => now >= x - 45 * 6e4 && now <= x + 90 * 6e4)) add("bad", "Nieuws", "Je zit in het nieuwsvenster");
+  else if (hi.some(x => x > now && x - now < 3 * 36e5)) add("warn", "Nieuws", "Groot nieuws binnen 3 uur");
+  else add("ok", "Nieuws", "Geen groot nieuws in de buurt");
+  if (a) { const x = accState(a), oneR = (n(a.size) || 0) * (n(a.risk_pct) ?? riskPctFor(t)) / 100;
+    if (a.kind === "prop" && x.dlAmt && oneR) { if (oneR > x.dayRoom) add("bad", "Dagruimte", `Eén stop loss kost meer dan je dagruimte (${money(Math.max(0, x.dayRoom))})`); else if (oneR > x.dayRoom * 0.5) add("warn", "Dagruimte", `Eén stop loss is ${Math.round(100 * oneR / Math.max(1, x.dayRoom))}% van je dagruimte`); else add("ok", "Dagruimte", `Ruim: ${money(x.dayRoom)} over vandaag`); } }
+  const mine = coachTrades().filter(x => x.status === "closed" && stratOf(x) === stratOf(t) && dir(x) === d && now - Date.parse(x.closed_at || x.opened_at) < 180 * 864e5);
+  if (mine.length >= 5) { const m = mine.map(moneyOf).filter(v => v !== null), sum = m.reduce((p, v) => p + v, 0), wr = mine.filter(x => (n(moneyOf(x)) ?? n(x.result_r) ?? 0) > 0).length / mine.length;
+    add(sum < 0 || wr < 0.35 ? "warn" : "ok", "Jouw historie", `${mine.length} keer genomen: ${Math.round(wr * 100)}% winst${m.length ? ", " + fmtMoney(sum) : ""}`); }
+  const all = coachTrades(), lossRecent = all.some(x => x.status === "closed" && x.closed_at && now - Date.parse(x.closed_at) < 36e5 && (n(moneyOf(x)) ?? n(x.result_r) ?? 0) < 0);
+  const today = all.filter(x => dayKey(x.opened_at) === dayKey(now) && !x.copy_of && x.trade_id !== t.trade_id).length, ts = tiltState(now);
+  if (lossRecent) add("bad", "Gedrag", "Binnen een uur na een verlies: kans op een wraaktrade");
+  else if (today >= 3) add("bad", "Gedrag", `Al ${today} trades vandaag`);
+  else if (ts.on && (ts.paused || ts.stopDay)) add("bad", "Gedrag", "Je tilt-pauze loopt nog");
+  else add("ok", "Gedrag", today ? `${today} trade${today === 1 ? "" : "s"} vandaag, rustig` : "Frisse start van de dag");
+  const bad = items.filter(i => i[0] === "bad").length, warn = items.filter(i => i[0] === "warn").length;
+  const v = bad ? { g: "C", act: "Overslaan", sub: "Er zit een harde stop in. Laat deze lopen.", cls: "skip" }
+    : warn >= 2 ? { g: "B", act: "Kleiner nemen", sub: "Neem hem met de helft van je normale lots.", cls: "half" }
+    : warn === 1 ? { g: "A", act: "Nemen", sub: "Goede trade met één aandachtspunt.", cls: "take" }
+    : { g: "A+", act: "Nemen", sub: "Alles klopt. Je normale risico.", cls: "take" };
+  return { ...v, items, w };
+}
+function verdictCard(t, compact) {
+  if (t.bt || t.status === "closed" || isManual(t) || takenOf(t) !== null) return "";
+  const v = verdictOf(t), ic = { ok: "✓", warn: "!", bad: "✕" };
+  return `<section class="card vcard v-${v.cls}"><div class="vhead"><span class="vgrade">${v.g}</span><div class="grow"><div class="kicker">Oordeel nu</div><div class="vact">${v.act}</div><div class="small muted">${v.sub}</div></div></div>
+    <div class="vlist">${v.items.map(([st, k, txt]) => `<div class="${st}"><i>${ic[st]}</i><span><b>${k}</b>${esc(txt)}</span></div>`).join("")}</div>
+    ${compact ? "" : `<p class="small muted" style="margin:10px 0 0;line-height:1.5">Een hulpmiddel, geen garantie. De beslissing blijft van jou.</p>`}</section>`;
+}
+
+// ============ SIMULATIE: MONTE CARLO EN WAT-ALS ============
+// Rekent in R (veelvoud van je risico per trade), zodat je een ander risico kunt doorrekenen.
+function simBase() {
+  const a = activeAcc(), size = n(a?.size) || n(ST().account_equity) || 10000, riskNow = n(a?.risk_pct) ?? n(ST().risk_main_pct) ?? 1;
+  const toR = (t) => { const r = n(t.result_r); if (r !== null) return r; const m = moneyOf(t), rp = riskPctFor(t); return m !== null && rp ? m / (size * rp / 100) : null; };
+  let list = coachTrades().filter(t => t.status === "closed" && t.closed_at).sort((x, y) => Date.parse(x.opened_at) - Date.parse(y.opened_at));
+  let rs = list.map(toR).filter(v => v !== null && isFinite(v)), src = "live";
+  let span = list.length > 1 ? (Date.parse(list[list.length - 1].opened_at) - Date.parse(list[0].opened_at)) / 864e5 : 0;
+  if (rs.length < 15) {   // te weinig eigen trades: de backtest van je actieve scanners
+    const bt = btData().filter(t => t.status === "closed" && n(t.result_r) !== null && stratById(stratOf(t)).mode !== "off").sort((x, y) => Date.parse(x.opened_at) - Date.parse(y.opened_at));
+    if (bt.length >= 15) { rs = bt.map(t => n(t.result_r)); span = (Date.parse(bt[bt.length - 1].opened_at) - Date.parse(bt[0].opened_at)) / 864e5; src = "bt"; }
+  }
+  const perDay = rs.length / Math.max(5, span * 5 / 7);   // trades per handelsdag
+  return { a, size, riskNow, rs, perDay, src };
+}
+function rng(seed) { let s = seed >>> 0 || 7; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function mcRun(B, risk, o) {
+  const R = rng(1234 + B.rs.length), N = o.sims || 3000, H = o.days || 120, rs = B.rs, L = rs.length, lam = Math.min(4, B.perDay);
+  let pass = 0, fail = 0; const dpass = [];
+  const pois = () => { const l = Math.exp(-lam); let k = 0, p = 1; do { k++; p *= R(); } while (p > l); return k - 1; };
+  for (let s = 0; s < N; s++) {
+    let eq = o.start, done = false;
+    for (let d = 0; d < H && !done; d++) {
+      const k = pois(), d0 = eq, dl = d === 0 && o.room0 != null ? Math.min(o.daily ?? Infinity, o.room0) : o.daily;
+      for (let j = 0; j < k; j++) {
+        eq += rs[Math.floor(R() * L)] * risk;
+        if (eq <= -o.maxLoss || (dl != null && eq - d0 <= -dl)) { fail++; done = true; break; }
+        if (eq >= o.target) { pass++; dpass.push(d + 1); done = true; break; }
+      }
+    }
+  }
+  dpass.sort((x, y) => x - y);
+  return { pass: pass / N, fail: fail / N, open: 1 - (pass + fail) / N, med: dpass.length ? dpass[Math.floor(dpass.length / 2)] : null };
+}
+const rLbl = (r) => nl(r, Math.round(r * 100) % 10 ? 2 : r % 1 ? 1 : 0) + "%";
+function pctRing(v, size) {
+  const r = (size - 12) / 2, c = 2 * Math.PI * r, col = v >= 0.6 ? "var(--buy)" : v >= 0.4 ? "var(--gold)" : "var(--sell)";
+  return `<svg class="cring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Kans ${Math.round(v * 100)}%"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" class="cring-n" fill="var(--ink)">${Math.round(v * 100)}%</text></svg>`;
+}
+function addTradingDays(k) { const d = new Date(); let i = 0; while (i < k) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) i++; } return d; }
+let MCO = { target: 10, maxLoss: 10 };
+function mcCard() {
+  const B = simBase(); if (B.rs.length < 15) return `<section class="card"><h2 style="margin-bottom:6px">Kans op je doel</h2><p class="small muted" style="margin:0;line-height:1.55">Er zijn minstens 15 afgesloten trades nodig (van jou of uit de backtest van je scanners). Daarna rekent de app hier je kansen uit.</p></section>`;
+  const a = B.a, prop = a && a.kind === "prop", x = a ? accState(a) : null;
+  const tg = prop && n(a.target_pct) ? n(a.target_pct) : MCO.target, ml = prop ? (n(a.max_loss_pct) ?? 10) : MCO.maxLoss, dl = prop && n(a.daily_loss_pct) ? n(a.daily_loss_pct) : null;
+  const start = prop && x ? (x.bal - B.size) / B.size * 100 : 0, room0 = prop && x && x.dlAmt ? Math.max(0, x.dayRoom) / B.size * 100 : null;
+  const o = { target: tg, maxLoss: ml, daily: dl, start, room0 };
+  if (start >= tg) return `<section class="card"><h2>Kans op je doel</h2><p class="small" style="margin:6px 0 0"><b style="color:var(--buy)">Doel al gehaald.</b> <span class="muted">Zet een nieuw doel bij je account om verder te rekenen.</span></p></section>`;
+  const cur = mcRun(B, B.riskNow, o), risks = [0.25, 0.5, 0.75, 1, 1.5, 2].map(r => ({ r, m: mcRun(B, r, { ...o, sims: 1500 }) }));
+  const best = risks.reduce((p, c) => c.m.pass > p.m.pass + 0.01 ? c : p, risks[0]);
+  const pct = (v) => Math.round(v * 100) + "%", eta = cur.med ? addTradingDays(cur.med) : null;
+  return `<section class="card mccard">
+    <div class="mchead">${pctRing(cur.pass, 104)}<div class="grow"><div class="kicker">Kans op je doel</div>
+      <div class="mcv">${pct(cur.pass)} kans op <b style="color:var(--buy)">+${nl(tg, 0)}%</b> vóór <b style="color:var(--sell)">−${nl(ml, 0)}%</b></div>
+      <div class="small muted">${eta ? `Meestal gehaald rond <b style="color:var(--ink)">${eta.toLocaleDateString(LOC, { day: "numeric", month: "long" })}</b> (${cur.med} handelsdagen)` : "In de meeste simulaties nog niet binnen 120 handelsdagen"}</div></div></div>
+    <div class="mcbar" role="img" aria-label="Gehaald ${pct(cur.pass)}, afgevallen ${pct(cur.fail)}, nog bezig ${pct(cur.open)}"><i class="p" style="width:${cur.pass * 100}%"></i><i class="o" style="width:${cur.open * 100}%"></i><i class="f" style="width:${cur.fail * 100}%"></i></div>
+    <div class="mclg"><span><i class="p"></i>Gehaald ${pct(cur.pass)}</span><span><i class="o"></i>Nog bezig ${pct(cur.open)}</span><span><i class="f"></i>Afgevallen ${pct(cur.fail)}</span></div>
+    <div class="sec" style="margin:16px 0 8px"><h2 style="font-size:15px">Kans per risico</h2><span class="small muted">per trade</span></div>
+    <div class="mcrisk">${risks.map(k => `<div class="${k.r === B.riskNow ? "mcnow" : ""} ${k === best ? "mcbest" : ""}"><span>${rLbl(k.r)}${k.r === B.riskNow ? " <small>nu</small>" : ""}</span><i><em style="width:${Math.max(2, k.m.pass * 100)}%"></em></i><b class="num">${pct(k.m.pass)}</b></div>`).join("")}</div>
+    <p class="small" style="margin:10px 0 0;line-height:1.55">${best.r === B.riskNow ? "Je huidige risico is ook het beste risico voor je doel." : `<span>Met</span> <b>${rLbl(best.r)}</b> <span>per trade is je kans het grootst</span> (${pct(best.m.pass)}; <span>afvallen</span> ${pct(best.m.fail)}). <span>Nu:</span> ${rLbl(B.riskNow)}.`}</p>
+    <p class="small muted" style="margin:8px 0 0;line-height:1.5"><span>${B.src === "bt" ? "Op basis van de backtest van je actieve scanners (minder dan 15 eigen trades)." : `Op basis van je ${B.rs.length} eigen afgesloten trades.`}</span> <span>3.000 simulaties, ±${nl(B.perDay * 5, 1)} trades per week.</span>${dl ? ` <span>Met je daglimiet van ${nl(dl, 0)}%.</span>` : ""}${start ? ` <span>Vanaf je huidige stand (${start >= 0 ? "+" : "−"}${nl(Math.abs(start), 1)}%).</span>` : ""} <span>Een schatting, geen belofte.</span></p>
+    ${prop ? "" : `<div class="qchips" style="margin-top:10px">${[[5, 5], [10, 10], [20, 10]].map(([t2, m2]) => `<button type="button" data-mco="${t2},${m2}" class="${MCO.target === t2 && MCO.maxLoss === m2 ? "on" : ""}">+${t2}% / −${m2}%</button>`).join("")}</div>`}
+  </section>`;
+}
+let WI = { be: false, days: [], sess: [], max: 0, news: false, revenge: false, signals: false, wind: false, risk: null };
+const WI_SESS = [["as", "Azië"], ["ld", "Londen"], ["ov", "Londen + NY"], ["ny", "New York"]];
+function wiSess(t) { const h = amsParts(new Date(t.opened_at)).min / 60; return h < 8 || h >= 22 ? "as" : h < 14 ? "ld" : h < 17 ? "ov" : "ny"; }
+function wiApply(list, B) {
+  const all = coachTrades(), perDay = {}, out = [];
+  for (const t of list) {
+    const ev = coachEval(t, all), wd = amsParts(new Date(t.opened_at)).wd, dk = dayKey(t.opened_at);
+    if (WI.days.includes(wd) || (WI.sess.length && !WI.sess.includes(wiSess(t))) || (WI.news && ev.res.news === false) || (WI.revenge && ev.res.revenge === false) || (WI.signals && ev.res.plan === false) || (WI.wind && ev.res.wind === false)) continue;
+    if (WI.max && (perDay[dk] = (perDay[dk] || 0) + 1) > WI.max) continue;
+    let R = B.toR(t), m = moneyOf(t); if (R === null) continue;
+    if (WI.be && t.tp1_at && R < 0) { R = 0; m = 0; }
+    out.push({ t, R, m });
+  }
+  return out;
+}
+function wiStats(rows, B, useRisk) {
+  let eq = 0, peak = 0, dd = 0, gw = 0, gl = 0, w = 0; const curve = [0];
+  rows.forEach(({ t, R, m }) => { const v = useRisk != null ? R * B.size * useRisk / 100 : m ?? R * B.size * B.riskNow / 100; eq += v; curve.push(eq); peak = Math.max(peak, eq); dd = Math.max(dd, peak - eq); if (v > 0) { gw += v; w++; } else gl -= v; });
+  return { net: eq, n: rows.length, win: rows.length ? w / rows.length : null, pf: gl > 0 ? gw / gl : gw > 0 ? Infinity : null, dd, curve };
+}
+function wiCurves(a, b) {
+  const W = 320, H = 120, all = [...a, ...b], lo = Math.min(0, ...all), hi = Math.max(0, ...all), rg = hi - lo || 1;
+  const path = (c) => c.map((v, i) => (i ? "L" : "M") + (i / Math.max(1, c.length - 1) * W).toFixed(1) + " " + (H - 6 - (v - lo) / rg * (H - 12)).toFixed(1)).join(" ");
+  const y0 = H - 6 - (0 - lo) / rg * (H - 12);
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="wisvg" role="img" aria-label="Equity echt en wat-als"><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" class="wi0" vector-effect="non-scaling-stroke"/><path d="${path(a)}" class="wia" vector-effect="non-scaling-stroke"/><path d="${path(b)}" class="wib" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function wiCard() {
+  const B0 = simBase(), B = { ...B0, toR: (t) => { const r = n(t.result_r); if (r !== null) return r; const m = moneyOf(t), rp = riskPctFor(t); return m !== null && rp ? m / (B0.size * rp / 100) : null; } };
+  const list = coachTrades().filter(t => t.status === "closed" && t.closed_at).sort((x, y) => Date.parse(x.opened_at) - Date.parse(y.opened_at));
+  if (list.length < 5) return `<section class="card"><h2 style="margin-bottom:6px">Wat als…</h2><p class="small muted" style="margin:0;line-height:1.55">Vanaf 5 afgesloten trades kun je hier je trades opnieuw doorrekenen met andere regels.</p></section>`;
+  const real = list.map(t => ({ t, R: B.toR(t), m: moneyOf(t) })).filter(x => x.R !== null), sim = wiApply(list, B);
+  const A = wiStats(real, B, null), Z = wiStats(sim, B, WI.risk);
+  const chip = (k, lbl, on) => `<button type="button" data-wi="${k}" class="${on ? "on" : ""}">${lbl}</button>`;
+  const cmp = (lbl, a, z, f, better) => { const d = z === null || a === null ? null : z - a, good = d === null ? null : better(d); return `<div class="wirow"><span>${lbl}</span><b class="num">${f(a)}</b><b class="num" style="color:${good === null || Math.abs(d) < 1e-9 ? "inherit" : good ? "var(--buy)" : "var(--sell)"}">${f(z)}</b></div>`; };
+  const M = (v) => v === null ? "—" : fmtMoney(v, 0), P = (v) => v === null ? "—" : Math.round(v * 100) + "%", F = (v) => v === null ? "—" : v === Infinity ? "∞" : nl(v, 2);
+  const changed = JSON.stringify(WI) !== JSON.stringify({ be: false, days: [], sess: [], max: 0, news: false, revenge: false, signals: false, wind: false, risk: null });
+  return `<section class="card wicard"><div class="row" style="align-items:flex-start"><div><h2>Wat als…</h2><div class="small muted" style="margin-top:2px">Je ${real.length} trades opnieuw, met andere regels</div></div>${changed ? `<button type="button" class="cmpbtn" data-wireset>Wissen</button>` : ""}</div>
+    <div class="wigrp"><small>Beheer</small><div class="qchips">${chip("be", "SL naar break-even na TP1", WI.be)}${chip("news", "Geen trades rond nieuws", WI.news)}${chip("revenge", "Geen wraaktrades", WI.revenge)}${chip("signals", "Alleen signalen", WI.signals)}${DRV ? chip("wind", "Geen tegenwind", WI.wind) : ""}</div></div>
+    <div class="wigrp"><small>Niet handelen op</small><div class="qchips">${[[1, "ma"], [2, "di"], [3, "wo"], [4, "do"], [5, "vr"]].map(([d, l]) => chip("d" + d, l, WI.days.includes(d))).join("")}</div></div>
+    <div class="wigrp"><small>Alleen in sessie</small><div class="qchips">${WI_SESS.map(([k, l]) => chip("s" + k, l, WI.sess.includes(k))).join("")}</div></div>
+    <div class="wigrp"><small>Max trades per dag</small><div class="qchips">${[[0, "Geen max"], [1, "1"], [2, "2"], [3, "3"]].map(([k, l]) => chip("m" + k, l, WI.max === k)).join("")}</div></div>
+    <div class="wigrp"><small>Risico per trade</small><div class="qchips">${[[null, "Zoals echt"], [0.5, "0,5%"], [1, "1%"], [1.5, "1,5%"], [2, "2%"]].map(([k, l]) => chip("r" + k, l, WI.risk === k)).join("")}</div></div>
+    <div class="wiplot">${wiCurves(A.curve, Z.curve)}<div class="wilg"><span><i class="a"></i>Zoals het ging</span><span><i class="b"></i>Wat als</span></div></div>
+    <div class="witab"><div class="wirow h"><span></span><b>Echt</b><b>Wat als</b></div>
+      ${cmp("Resultaat", A.net, Z.net, M, d => d > 0)}${cmp("Trades", A.n, Z.n, v => v === null ? "—" : String(v), () => null)}${cmp("Win rate", A.win, Z.win, P, d => d > 0)}${cmp("Profit factor", A.pf === Infinity ? 99 : A.pf, Z.pf === Infinity ? 99 : Z.pf, v => F(v === 99 ? Infinity : v), d => d > 0)}${cmp("Grootste terugval", A.dd, Z.dd, v => v === null ? "—" : fmtMoney(-v, 0), d => d < 0)}</div>
+    ${changed ? `<p class="small" style="margin:10px 0 0;line-height:1.5">${Z.net > A.net ? `<span>Met deze regels had je</span> <b style="color:var(--buy)">${fmtMoney(Z.net - A.net, 0)}</b> <span>meer gehad.</span>` : Z.net < A.net ? `<span>Met deze regels had je</span> <b style="color:var(--sell)">${fmtMoney(Z.net - A.net, 0)}</b> <span>minder gehad.</span>` : "<span>Geen verschil in resultaat.</span>"}${Z.n < 10 ? " <span>Let op: weinig trades over, dus een grove indicatie.</span>" : ""}</p>` : `<p class="small muted" style="margin:10px 0 0">Kies hierboven één of meer regels.</p>`}
+  </section>`;
+}
+function viewSimulatie() {
+  return `${phead("Trades", "Simulatie: je kansen en wat-als")}${subtabs(TRADE_TABS, "simulatie")}${mcCard()}${wiCard()}`;
+}
+function bindSimulatie() {
+  $$("[data-mco]").forEach(b => b.addEventListener("click", () => { const [t2, m2] = b.dataset.mco.split(",").map(Number); MCO = { target: t2, maxLoss: m2 }; haptic(); rerender(); }));
+  $$("[data-wi]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.wi;
+    if (["be", "news", "revenge", "signals", "wind"].includes(k)) WI[k] = !WI[k];
+    else if (k[0] === "d") { const d = +k.slice(1); WI.days = WI.days.includes(d) ? WI.days.filter(x => x !== d) : [...WI.days, d]; }
+    else if (k[0] === "s") { const s = k.slice(1); WI.sess = WI.sess.includes(s) ? WI.sess.filter(x => x !== s) : [...WI.sess, s]; }
+    else if (k[0] === "m") WI.max = +k.slice(1);
+    else if (k[0] === "r") { const v = k.slice(1); WI.risk = v === "null" ? null : +v; }
+    haptic(); const y = scrollY; rerender(); scrollTo(0, y); }));
+  $("[data-wireset]")?.addEventListener("click", () => { WI = { be: false, days: [], sess: [], max: 0, news: false, revenge: false, signals: false, wind: false, risk: null }; haptic(); const y = scrollY; rerender(); scrollTo(0, y); });
+}
+
+// ============ DAGREVIEW + DAG-REPLAY ============
+function dayLong(day) { const d = new Date(day + "T12:00:00"); const s = d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); return s.charAt(0).toUpperCase() + s.slice(1); }
+function dayInfo(day) {
+  const all = coachTrades(), opened = all.filter(t => dayKey(t.opened_at) === day && !t.copy_of), closed = all.filter(t => t.status === "closed" && t.closed_at && dayKey(t.closed_at) === day);
+  const ms = closed.map(moneyOf).filter(v => v !== null), net = ms.reduce((a, b) => a + b, 0);
+  const evs = opened.map(t => coachEval(t, all)), sc = evs.map(e => e.score).filter(v => v !== null), score = sc.length ? Math.round(sc.reduce((a, b) => a + b, 0) / sc.length) : null;
+  const fails = {}; evs.forEach(e => e.fails.forEach(k => { fails[k] = (fails[k] || 0) + 1; }));
+  const sorted = [...closed].filter(t => moneyOf(t) !== null).sort((a, b) => moneyOf(b) - moneyOf(a));
+  return { all, opened, closed, net, hasM: ms.length > 0, wins: closed.filter(t => (n(moneyOf(t)) ?? n(t.result_r) ?? 0) > 0).length, score, grade: score === null ? "—" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 55 ? "C" : "D", fails, best: sorted[0] || null, worst: sorted.length > 1 ? sorted[sorted.length - 1] : null };
+}
+function viewDay(day) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) day = dayKey(Date.now());
+  const I = dayInfo(day), focus = I.opened[0] || I.closed[0] || null, news = (S.news || []).filter(e => e.impact === "High" && dayKey(e.at) === day).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const wb = windAt(1, Date.parse(day + "T12:00:00"), true), M = (v) => fmtMoney(v, 0), prev = addDays(day, -1), next = addDays(day, 1), isToday = day === dayKey(Date.now());
+  const tl = (t) => `${dir(t) === 1 ? "BUY" : "SELL"} ${px(n(t.fill_price) ?? t.entry)}`;
+  return `<a class="back" href="#/stats">‹ Kalender</a>
+  <div class="dayhd"><a class="iconbtn" href="#/dag/${prev}" aria-label="Vorige dag">‹</a><div class="grow" style="text-align:center"><div class="kicker">${isToday ? "Vandaag" : "Dagreview"}</div><h1 style="font-size:22px;margin:2px 0 0">${dayLong(day)}</h1></div>${next <= dayKey(Date.now()) ? `<a class="iconbtn" href="#/dag/${next}" aria-label="Volgende dag">›</a>` : `<span style="width:40px"></span>`}</div>
+  ${!I.opened.length && !I.closed.length ? `<div class="card empty">Geen trades op deze dag.<br>Geen trade is ook een goede dag als er geen setup was.</div>` : `
+  <div class="tiles" style="margin-bottom:12px"><div class="tile"><small>Resultaat</small><b style="color:${rColor(I.net)}">${I.hasM ? M(I.net) : "—"}</b></div><div class="tile"><small>Trades</small><b>${I.opened.length}</b></div><div class="tile"><small>Win / verlies</small><b><span style="color:var(--buy)">${I.wins}</span> / <span style="color:var(--sell)">${I.closed.length - I.wins}</span></b></div><div class="tile"><small>Coach</small><b><span class="cgrade" style="--g:${GRADE_COL[I.grade]};width:28px;height:28px;font-size:14px;display:inline-flex">${I.grade}</span></b></div></div>
+  <section class="card"><h2 style="margin-bottom:10px">Volgens je regels?</h2>${Object.keys(I.fails).length ? `<div class="cchecks" style="margin:0">${Object.entries(I.fails).map(([k, c]) => `<div class="bad"><i>✕</i><span>${COACH_CHECKS[k][1]}${c > 1 ? ` <span class="muted">(${c}×)</span>` : ""}</span></div>`).join("")}</div><p class="small muted" style="margin:10px 0 0;line-height:1.5">${COACH_CHECKS[Object.keys(I.fails)[0]][2]}</p>` : `<div class="cchecks" style="margin:0"><div class="ok"><i>✓</i><span>Alles volgens je regels</span></div></div>`}
+    ${I.best || I.worst ? `<div class="grid2" style="margin-top:14px">${I.best ? `<a class="drbest" href="#/trade/${encodeURIComponent(I.best.trade_id)}"><small>Beste trade</small><b>${tl(I.best)}</b><span style="color:${rColor(moneyOf(I.best))}">${M(moneyOf(I.best))}</span></a>` : ""}${I.worst ? `<a class="drbest" href="#/trade/${encodeURIComponent(I.worst.trade_id)}"><small>Zwakste trade</small><b>${tl(I.worst)}</b><span style="color:${rColor(moneyOf(I.worst))}">${M(moneyOf(I.worst))}</span></a>` : ""}</div>` : ""}</section>`}
+  ${news.length || wb ? `<section class="card"><h2 style="margin-bottom:8px">De markt die dag</h2>${wb ? `<div class="row small" style="justify-content:flex-start;gap:8px;margin-bottom:${news.length ? 8 : 0}px"><span class="muted">Drijfveren voor BUY</span>${windChip(wb)}</div>` : ""}${news.map(e => `<div class="row small" style="padding:6px 0;border-top:1px solid var(--line2)"><span>${esc(newsMeta(e.title).name)}</span><b class="num">${new Date(e.at).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" })}</b></div>`).join("")}</section>` : ""}
+  ${focus ? replayCard(focus, day) : ""}
+  ${I.opened.length || I.closed.length ? `<div class="sec"><h2>Trades</h2></div><div class="card list" style="padding:4px 14px">${[...new Set([...I.opened, ...I.closed])].map(tradeRow).join("")}</div>` : ""}`;
+}
+
+// ============ MAANDRAPPORT ============
+let RPHIDE = false;
+function monthInfo(ym) {
+  const [y, m] = ym.split("-").map(Number), a = activeAcc(), size = n(a?.size) || 10000, all = coachTrades();
+  const inM = (v) => { const k = dayKey(v); return k.slice(0, 7) === ym; };
+  const closed = all.filter(t => t.status === "closed" && t.closed_at && inM(t.closed_at)).sort((p, q) => Date.parse(p.closed_at) - Date.parse(q.closed_at));
+  const ms = closed.map(t => moneyOf(t) ?? 0), net = ms.reduce((p, v) => p + v, 0), w = ms.filter(v => v > 0), l = ms.filter(v => v < 0);
+  const gw = w.reduce((p, v) => p + v, 0), gl = -l.reduce((p, v) => p + v, 0), curve = [0]; let c = 0; ms.forEach(v => curve.push(c += v));
+  const opened = all.filter(t => t.opened_at && inM(t.opened_at) && !t.copy_of), sc = opened.map(t => coachEval(t, all).score).filter(v => v !== null), score = sc.length ? Math.round(sc.reduce((p, v) => p + v, 0) / sc.length) : null;
+  const byDay = {}; closed.forEach((t, i) => { const k = dayKey(t.closed_at); byDay[k] = (byDay[k] || 0) + ms[i]; });
+  const days = Object.entries(byDay).sort((p, q) => q[1] - p[1]);
+  const sorted = closed.map((t, i) => [t, ms[i]]).sort((p, q) => q[1] - p[1]);
+  return { y, m, size, closed, net, pct: net / size * 100, n: closed.length, win: closed.length ? w.length / closed.length : null, pf: gl > 0 ? gw / gl : gw > 0 ? Infinity : null, curve, score, grade: score === null ? "—" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 55 ? "C" : "D", bestDay: days[0] || null, best: sorted[0] || null, worst: sorted.length > 1 ? sorted[sorted.length - 1] : null, label: new Date(y, m - 1, 15).toLocaleDateString(LOC, { month: "long", year: "numeric" }) };
+}
+function rpSpark(curve) {
+  if (curve.length < 2) return ""; const W = 320, H = 90, lo = Math.min(0, ...curve), hi = Math.max(0, ...curve), rg = hi - lo || 1, col = curve[curve.length - 1] >= 0 ? "var(--buy)" : "var(--sell)";
+  const P = curve.map((v, i) => [(i / (curve.length - 1)) * W, H - 6 - (v - lo) / rg * (H - 12)]), d = P.map(([x, y], i) => (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="rpsv" aria-hidden="true"><path d="${d} L${W} ${H} L0 ${H} Z" fill="${col}" fill-opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+function viewRapport(ym) {
+  if (!/^\d{4}-\d{2}$/.test(ym || "")) ym = dayKey(Date.now()).slice(0, 7);
+  const I = monthInfo(ym), [y, m] = ym.split("-").map(Number), prev = new Date(y, m - 2, 1), next = new Date(y, m, 1), ymOf = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  const M = (v) => RPHIDE ? "•••" : fmtMoney(v, 0), P = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + nl(Math.abs(v), 1) + "%", cap = I.label.charAt(0).toUpperCase() + I.label.slice(1);
+  const wall = "MONEY TALKS, WE TRANSLATE. ".repeat(40);
+  return `<a class="back noprint" href="#/stats">‹ Stats</a>
+  <div class="dayhd noprint"><a class="iconbtn" href="#/rapport/${ymOf(prev)}" aria-label="Vorige maand">‹</a><div class="grow" style="text-align:center"><div class="kicker">Maandrapport</div><h1 style="font-size:22px;margin:2px 0 0">${cap}</h1></div>${ymOf(next) <= dayKey(Date.now()).slice(0, 7) ? `<a class="iconbtn" href="#/rapport/${ymOf(next)}" aria-label="Volgende maand">›</a>` : `<span style="width:40px"></span>`}</div>
+  ${!I.n ? `<div class="card empty">Geen afgesloten trades in deze maand.</div>` : `
+  <section class="rphero"><div class="rpwall" aria-hidden="true">${wall}</div><div class="rpin">
+    <div class="rpk">SKYRUNNERS · ${esc(cap.toUpperCase())}</div>
+    <div class="rpbig" style="color:${rColor(I.net)}">${RPHIDE ? P(I.pct) : M(I.net)}</div>
+    <div class="rpsub">${RPHIDE ? `${I.n} trades` : `${P(I.pct)} op je account · ${I.n} trades`}</div>
+    ${rpSpark(I.curve)}
+    <div class="rpgrid"><div><small>Win rate</small><b>${I.win === null ? "—" : Math.round(I.win * 100) + "%"}</b></div><div><small>Profit factor</small><b>${I.pf === null ? "—" : I.pf === Infinity ? "∞" : nl(I.pf, 2)}</b></div><div><small>Coach</small><b style="color:${GRADE_COL[I.grade]}">${I.grade}</b></div></div>
+    <div class="rpslo">MONEY TALKS, WE TRANSLATE.</div></div></section>
+  <section class="card"><div class="grid2">${I.best ? `<a class="drbest" href="#/trade/${encodeURIComponent(I.best[0].trade_id)}"><small>Beste trade</small><b>${dir(I.best[0]) === 1 ? "BUY" : "SELL"} · ${new Date(I.best[0].closed_at).toLocaleDateString(LOC, { day: "numeric", month: "short" })}</b><span style="color:${rColor(I.best[1])}">${M(I.best[1])}</span></a>` : ""}${I.bestDay ? `<a class="drbest" href="#/dag/${I.bestDay[0]}"><small>Beste dag</small><b>${new Date(I.bestDay[0] + "T12:00:00").toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short" })}</b><span style="color:${rColor(I.bestDay[1])}">${M(I.bestDay[1])}</span></a>` : ""}</div></section>
+  <div class="rpbtns noprint"><button class="btn primary block" type="button" id="rpShare">Deel als afbeelding</button><div class="grid2"><button class="btn block" type="button" id="rpPrint">Opslaan als PDF</button><button class="btn block" type="button" id="rpHide">${RPHIDE ? "Bedragen tonen" : "Bedragen verbergen"}</button></div></div>`}`;
+}
+async function rpImage(ym) {
+  const I = monthInfo(ym), cap = I.label.toUpperCase(), cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350; const g = cv.getContext("2d");
+  try { await Promise.all([document.fonts.load('40px "Share Tech Mono"'), document.fonts.load('700 120px Sora')]); } catch {}
+  const mono = '"Share Tech Mono", ui-monospace, monospace', disp = 'Sora, Manrope, system-ui, sans-serif';
+  g.fillStyle = "#000"; g.fillRect(0, 0, 1080, 1350); g.font = `26px ${mono}`; g.fillStyle = "#1c1e2c";
+  for (let i = 0; i < 44; i++) g.fillText("MONEY TALKS, WE TRANSLATE. ".repeat(4).slice((i * 7) % 27), 0, 30 + i * 31);
+  g.fillStyle = "#000"; g.fillRect(90, 250, 900, 850); g.strokeStyle = "#262940"; g.lineWidth = 2; g.strokeRect(90, 250, 900, 850);
+  g.textAlign = "center"; g.fillStyle = "#9AA6D8"; g.font = `30px ${mono}`; g.fillText("SKYRUNNERS · " + cap, 540, 330);
+  const big = RPHIDE ? (I.pct > 0 ? "+" : I.pct < 0 ? "−" : "") + nl(Math.abs(I.pct), 1) + "%" : fmtMoney(I.net, 0);
+  g.fillStyle = I.net >= 0 ? "#34D399" : "#FF6B78"; g.font = `700 150px ${disp}`; g.fillText(big, 540, 500);
+  g.fillStyle = "#C9CCDA"; g.font = `34px ${mono}`; g.fillText(RPHIDE ? `${I.n} TRADES` : `${(I.pct > 0 ? "+" : I.pct < 0 ? "−" : "") + nl(Math.abs(I.pct), 1)}% · ${I.n} TRADES`, 540, 570);
+  // equity
+  const c = I.curve, lo = Math.min(0, ...c), hi = Math.max(0, ...c), rg = hi - lo || 1; g.strokeStyle = I.net >= 0 ? "#34D399" : "#FF6B78"; g.lineWidth = 5; g.lineJoin = "round"; g.beginPath();
+  c.forEach((v, i) => { const x = 170 + (i / Math.max(1, c.length - 1)) * 740, y = 800 - (v - lo) / rg * 160; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  const cell = (x, k, v, col) => { g.fillStyle = "#7A7F9E"; g.font = `26px ${mono}`; g.fillText(k, x, 900); g.fillStyle = col || "#F3F5FF"; g.font = `700 56px ${disp}`; g.fillText(v, x, 970); };
+  cell(270, "WIN RATE", I.win === null ? "—" : Math.round(I.win * 100) + "%"); cell(540, "PROFIT FACTOR", I.pf === null ? "—" : I.pf === Infinity ? "∞" : nl(I.pf, 2)); cell(810, "COACH", I.grade, "#A99BFF");
+  g.fillStyle = "#A99BFF"; g.font = `40px ${mono}`; g.fillText("MONEY TALKS, WE TRANSLATE.", 540, 1060);
+  return new Promise(r => cv.toBlob(r, "image/png"));
+}
+async function rpShare(ym) {
+  const b = await rpImage(ym); if (!b) { toast("Afbeelding maken lukte niet."); return; }
+  const f = new File([b], `SkyRunners maandrapport ${ym}.png`, { type: "image/png" });
+  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "Maandrapport" }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast("Afbeelding opgeslagen");
+}
+
+// ============ SNELSCHERM VANUIT EEN MELDING ============
+function viewSnel(id, act) {
+  const t = S.trades.find(x => x.trade_id === id);
+  if (!t) return `<a class="back" href="#/journaal">‹ Trades</a><div class="card empty">Dit signaal is niet (meer) gevonden.</div>`;
+  const tk = takenOf(t), e = n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), tp1 = n(t.tp1), tp2 = n(t.tp2), rr = e !== null && sl !== null && tp2 !== null && e !== sl ? Math.abs(tp2 - e) / Math.abs(e - sl) : null;
+  const lv = (k, v, col) => `<div class="snlv"><small>${k}</small><b class="num" style="${col ? "color:" + col : ""}">${v === null ? "—" : px(v)}</b></div>`;
+  return `<a class="back" href="#/journaal">‹ Trades</a>
+  <section class="card snhead"><div class="row"><div>${sideBadge(t, true)} ${stratChip(stratOf(t))}</div>${statusBadge(t)}</div>
+    <div class="snlvs">${lv("Entry", e)}${lv("Stop loss", sl, "var(--sell)")}${!isManual(t) ? lv("TP1", tp1, "var(--tp1, var(--acc))") : ""}${lv(isManual(t) ? "Take profit" : "TP2", tp2, "var(--buy)")}</div>
+    ${rr !== null ? `<div class="small muted" style="margin-top:8px">RR 1:${nl(rr, 1)} · ${dt(t.opened_at)}</div>` : ""}</section>
+  ${tk === null ? verdictCard(t, true) : ""}
+  ${tk === null ? `<div class="snbtns"><button class="btn good block" type="button" data-sn="take">Genomen</button><button class="btn block" type="button" data-sn="skip">Overslaan</button></div>`
+    : `<div class="card"><div class="row"><b>${tk ? "Je hebt deze genomen" : "Je hebt deze overgeslagen"}</b><button class="cmpbtn" type="button" data-sn="undo">Ongedaan</button></div></div>`}
+  <a class="btn block" href="#/trade/${encodeURIComponent(t.trade_id)}" style="margin-top:10px">Alle details ›</a>`;
+}
+async function snDo(t, k) {
+  if (k === "take") {
+    if (S.accounts.length > 1) { openTakeSheet(t); return; }
+    const L = lotsFor(t); const patch = { taken: true, lots: n(t.lots) ?? (L.lots ?? null), fill_price: n(t.fill_price) ?? n(t.entry), ...(t.account_id || !activeAcc() ? {} : { account_id: activeAcc().id }) };
+    if (await saveTrade(t.trade_id, patch)) { haptic(); toast("Genoteerd: genomen"); rerender(); }
+  } else if (k === "skip") { if (await saveTrade(t.trade_id, { taken: false, emotion: t.emotion || "Gemist" })) { haptic(); toast("Genoteerd: overgeslagen"); rerender(); } }
+  else if (k === "undo") { if (await saveTrade(t.trade_id, { taken: null })) { haptic(); toast("Teruggezet"); rerender(); } }
+}
+
+// ============ DAGPLAN ============
+function viewDagplan() {
+  const now = Date.now(), open = marketOpen(new Date()), news = (S.news || []).filter(e => e.impact === "High" && dayKey(e.at) === dayKey(now)).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const wB = windAt(1, now, true), a = activeAcc(), x = a ? accState(a) : null, R = coachTrades().length ? coachReport() : null;
+  const task = R ? (R.topLeak ? COACH_CHECKS[R.topLeak.k][3] : "Volg je scanners en je vaste risico") : "Volg je scanners en je vaste risico";
+  try { localStorage.setItem("floww-coachtask", task); } catch {}
+  const setups = S.trades.filter(t => !t.bt && t.status !== "closed" && !isManual(t) && takenOf(t) === null);
+  const hm = (ms) => new Date(ms).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  return `${phead("Dagplan", dayLong(dayKey(now)))}
+  <section class="card dphero"><div class="row" style="align-items:flex-end"><div><div class="gh-k"><span class="live-dot ${open ? "on" : "off"}"></span>XAU/USD · ${open ? "markt open" : "markt dicht"}</div><div class="gh-p" data-livesplit style="font-size:36px">${pxSplit(PX.p)}</div><div class="small" data-livechg></div></div>
+    ${wB ? `<div class="dpwind"><small>Drijfveren</small><div>BUY ${windChip(wB)}</div><div>SELL ${windChip(windAt(-1, now, true))}</div></div>` : ""}</div>
+    ${wB ? `<p class="small muted" style="margin:10px 0 0;line-height:1.5">${windWhyHtml(wB, 1, true)}</p>` : ""}</section>
+  <section class="card"><h2 style="margin-bottom:8px">Nieuws vandaag</h2>${news.length ? news.map(e => { const t0 = Date.parse(e.at); return `<div class="dpnews"><b class="num">${hm(t0)}</b><span class="grow">${esc(newsMeta(e.title).name)}</span><small class="muted">geen entry ${hm(t0 - 45 * 6e4)}–${hm(t0 + 90 * 6e4)}</small></div>`; }).join("") : `<div class="small muted">Geen groot VS-nieuws vandaag.</div>`}</section>
+  ${x && a ? `<section class="card"><h2 style="margin-bottom:10px">Je ruimte</h2><div class="tiles" style="margin:0">${a.kind === "prop" && x.dlAmt ? `<div class="tile"><small>Dagruimte</small><b>${money(Math.max(0, x.dayRoom))}</b></div><div class="tile"><small>Tot max loss</small><b>${money(Math.max(0, x.maxRoom))}</b></div>` : `<div class="tile"><small>Saldo</small><b>${money(x.bal)}</b></div>`}</div></section>` : ""}
+  ${setups.length ? `<div class="sec"><h2>Open signalen</h2></div>${setups.map(t => { const v = verdictOf(t); return `<a class="card dpsig" href="#/snel/${encodeURIComponent(t.trade_id)}"><span class="vgrade sm v-${v.cls}">${v.g}</span><span class="grow"><b>${dir(t) === 1 ? "BUY" : "SELL"} ${px(t.entry)}</b><small><span>${esc(stratById(stratOf(t)).name)}</span> · <span>${v.act}</span></small></span><b style="color:var(--acc)">›</b></a>`; }).join("")}` : ""}
+  <section class="card coach-act"><div class="kicker">Coach-opdracht vandaag</div><div class="ca-t">${esc(task)}.</div></section>
+  <a class="btn block" href="#/dag/${dayKey(now)}">Dagreview van vandaag ›</a>`;
 }
 
 // ============ ANALYSE ============
@@ -2755,6 +3207,7 @@ const COACH_CHECKS = {
   widen:   ["Stop loss niet verruimd", "Stop loss verder weg gezet", "Zet je stop loss nooit verder weg. Dichterbij of op break-even mag wel.", "Zet je stop loss nooit verder weg"],
   risk:    ["Risico binnen je plan", "Meer risico dan je plan", "Houd je lots op je vaste risico per trade, ook als je zeker bent.", "Houd elke trade op je vaste risico (gebruik de lots-calculator)"],
   over:    ["Niet te veel trades die dag", "Meer dan 3 trades op één dag", "Meer trades betekent niet meer winst. Maximaal 3 per dag.", "Maximaal 3 trades per dag"],
+  wind:    ["Met dollar en rente mee", "Tegen dollar en rente in", "Tegen dollar en rente in handelen kost vaker geld. Wacht op meewind of neem kleiner.", "Geen trades met tegenwind van dollar en rente"],
   exit:    ["Gesloten op TP of SL", "Zelf eerder gesloten", "Laat de trade lopen tot TP of SL. Eerder sluiten kost je de winnaars.", "Laat signaaltrades lopen tot TP of SL"],
 };
 function coachEval(t, all) {
@@ -2768,6 +3221,7 @@ function coachEval(t, all) {
   const a = accOf(t), st = stFor(a), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, fill = n(t.fill_price) ?? n(t.entry), s0 = n(t.sl_initial), lots = n(t.lots);
   if (lots && fill !== null && s0 !== null && n(a?.size)) { const rm = Math.abs(fill - s0) * lots * (n(st.contract_size) || 100) / toUsd, plan = n(a.size) * (n(a.risk_pct) ?? riskPctFor(t)) / 100; res.risk = !(plan > 0) || rm <= plan * 1.3; }
   const dk = dayKey(ms); res.over = all.filter(x => dayKey(x.opened_at) === dk && (x.account_id || null) === (t.account_id || null) && !x.copy_of).length <= 3 || all.filter(x => dayKey(x.opened_at) === dk && (x.account_id || null) === (t.account_id || null) && !x.copy_of).sort((x, y) => Date.parse(x.opened_at) - Date.parse(y.opened_at)).indexOf(t) < 3;
+  if (DRV) { const w = windAt(d, ms); if (w) res.wind = w.label !== "tegen"; }
   if (t.status === "closed" && !isManual(t) && t.result !== "NOT_FILLED") res.exit = ["TP", "TP2", "SL", "PROTECTED", "BE"].includes(t.result);
   const keys = Object.keys(res), ok = keys.filter(k => res[k]).length, score = keys.length ? Math.round(100 * ok / keys.length) : null;
   const grade = score === null ? "—" : score >= 90 ? "A" : score >= 75 ? "B" : score >= 55 ? "C" : "D";
@@ -3125,11 +3579,13 @@ function viewTrade(id) {
   </div>
   ${t.auto_closed ? `<div class="warn gold small" style="margin-bottom:12px"><b>Door de app gesloten op basis van de koers.</b> TradingView stuurde geen exit-signaal; de app zag dat de prijs ${t.result === "TP2" ? (isManual(t) ? "TP" : "TP2") : t.result === "NOT_FILLED" ? "de stop loss raakte vóór de entry" : "de stop loss"} ${t.result === "NOT_FILLED" ? "" : "raakte "}op ${dt(new Date(t.closed_at))}. Controleer in MT5 of je trade echt zo gesloten is.</div>` : ""}
   ${t.status === "pending" ? `<div class="warn gold small" style="margin-bottom:12px"><b>Nog niet actief.</b> De order staat op ${px(t.entry)}; de trade telt pas mee zodra de prijs daar komt. Raakt de prijs eerst de stop loss, dan vervalt de trade ("niet gevuld").</div>` : ""}
+  ${verdictCard(t)}
   ${liveCard(t)}
   ${swapLine(t)}
   ${coachCard(t)}
   ${replayCard(t)}
   ${qualityCard(t)}
+  ${drvCard(t)}
   ${maeCard(t)}
   <button type="button" class="btn block shbtn" id="shareTrade" style="margin:0 0 12px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Deel als afbeelding</button>
   ${!closed && t.status !== "pending" && (isManual(t) || t.taken === true) ? `${posGroupLine(t)}<a class="btn block" href="#/eigen-trade/${encodeURIComponent("+" + t.trade_id)}" style="margin:0 0 12px">+ Bijkopen (zelfde trade opschalen)</a>` : ""}
@@ -3252,15 +3708,19 @@ function calendar(list) {
   const key = d => d.toLocaleDateString("sv-SE", { timeZone: TZ });
   const byDay = {}; closed.forEach(t => { const k = key(new Date(t.closed_at)); (byDay[k] = byDay[k] || []).push(moneyOf(t) ?? 0); });
   const opened = {}; list.forEach(t => { if (t.opened_at) { const k = key(new Date(t.opened_at)); opened[k] = (opened[k] || 0) + 1; } });
-  const todayK = key(new Date());
+  const todayK = key(new Date()), mAbs = Math.max(1, ...Object.values(byDay).map(r => Math.abs(r.reduce((a, b) => a + b, 0))));
+  const gradeDay = {}; if (S.src !== "bt") { const all = coachTrades(), acc = {}; all.forEach(t => { if (!t.opened_at || t.copy_of) return; const k = key(new Date(t.opened_at)); if (!k.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)) return; const e = coachEval(t, all); if (e.score === null) return; (acc[k] = acc[k] || []).push(e.score); });
+    for (const [k, v] of Object.entries(acc)) { const sc = v.reduce((a, b) => a + b, 0) / v.length; gradeDay[k] = sc >= 90 ? "A" : sc >= 75 ? "B" : sc >= 55 ? "C" : "D"; } }
+  const weeks = [];
   let cells = ["ma", "di", "wo", "do", "vr", "za", "zo"].map(d => `<div class="h">${d}</div>`).join("");
   for (let i = 0; i < startDow; i++) cells += `<div class="d out"></div>`;
   let monthR = 0, monthN = 0;
   for (let d = 1; d <= days; d++) {
     const k = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, r = byDay[k];
     const sum = r ? r.reduce((a, b) => a + b, 0) : null; if (r) { monthR += sum; monthN += r.length; }
+    const wk = Math.floor((startDow + d - 1) / 7); weeks[wk] = weeks[wk] || { a: d, b: d, s: 0, n: 0 }; weeks[wk].b = d; if (r) { weeks[wk].s += sum; weeks[wk].n += r.length; }
     const lbl = `${d} ${first.toLocaleDateString(LOC, { month: "long" })}${r ? ": " + r.length + " gesloten, " + fmtMoney(sum) : opened[k] ? ": " + opened[k] + " signaal" : ""}`;
-    cells += `<button type="button" class="d ${r ? (sum >= 0 ? "pos" : "neg") : ""} ${k === todayK ? "today" : ""} ${S.calDay === k ? "sel" : ""}" data-day="${k}" aria-label="${esc(lbl)}"><span>${d}</span>${r ? `<b>${Math.abs(sum) >= 1000 ? (sum > 0 ? "+" : "−") + nl(Math.abs(sum) / 1000, 1) + "k" : (sum > 0 ? "+" : sum < 0 ? "−" : "") + Math.round(Math.abs(sum))}</b>` : opened[k] ? `<i>• ${opened[k]}</i>` : ""}</button>`;
+    cells += `<button type="button" class="d ${r ? (sum >= 0 ? "pos" : "neg") : ""} ${k === todayK ? "today" : ""} ${S.calDay === k ? "sel" : ""}" data-day="${k}" aria-label="${esc(lbl)}${gradeDay[k] ? ", coach " + gradeDay[k] : ""}"${r ? ` style="--hv:${(0.25 + 0.75 * Math.min(1, Math.abs(sum) / mAbs)).toFixed(2)}"` : ""}>${gradeDay[k] ? `<i class="cg" style="--g:${GRADE_COL[gradeDay[k]]}"></i>` : ""}<span>${d}</span>${r ? `<b>${Math.abs(sum) >= 1000 ? (sum > 0 ? "+" : "−") + nl(Math.abs(sum) / 1000, 1) + "k" : (sum > 0 ? "+" : sum < 0 ? "−" : "") + Math.round(Math.abs(sum))}</b>` : opened[k] ? `<i>• ${opened[k]}</i>` : ""}</button>`;
   }
   const label = first.toLocaleDateString(LOC, { month: "long", year: "numeric" });
   let panel = "";
@@ -3268,13 +3728,15 @@ function calendar(list) {
     const dayTrades = list.filter(t => (t.closed_at && key(new Date(t.closed_at)) === S.calDay) || (t.opened_at && key(new Date(t.opened_at)) === S.calDay));
     const dd = new Date(S.calDay + "T12:00:00");
     panel = `<div class="daypanel"><div class="row"><b>${(x => x.charAt(0).toUpperCase() + x.slice(1))(dd.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" }))}</b><button class="copy" data-day="${S.calDay}" style="min-height:34px">Sluiten</button></div>
-      <div class="list">${dayTrades.length ? dayTrades.map(tradeRow).join("") : `<div class="empty" style="padding:14px 0">Geen trades op deze dag.</div>`}</div></div>`;
+      <div class="list">${dayTrades.length ? dayTrades.map(tradeRow).join("") : `<div class="empty" style="padding:14px 0">Geen trades op deze dag.</div>`}</div>${S.src !== "bt" ? `<a class="cilink" href="#/dag/${S.calDay}">Dagreview en dag-replay ›</a>` : ""}</div>`;
   }
   return `<div class="row" style="margin-bottom:10px">
       <button class="iconbtn" data-cal="-1" aria-label="Vorige maand">‹</button>
       <div style="text-align:center"><b style="text-transform:capitalize">${label}</b><div class="small muted">${monthN ? monthN + " trade" + (monthN > 1 ? "s" : "") + " · " + fmtMoney(monthR) : "geen gesloten trades"}</div></div>
       <button class="iconbtn" data-cal="1" aria-label="Volgende maand">›</button></div>
-    <div class="cal">${cells}</div>${panel}`;
+    <div class="cal">${cells}</div>
+    ${weeks.some(w => w && w.n) ? `<div class="calwk">${weeks.filter(Boolean).map(w => `<span>${w.a}–${w.b} ${first.toLocaleDateString(LOC, { month: "short" })}<b style="color:${w.n ? rColor(w.s) : "var(--mute)"}">${w.n ? fmtMoney(w.s, 0) : "—"}</b></span>`).join("")}</div>` : ""}
+    ${panel}${S.src !== "bt" ? `<div class="calfoot"><span class="muted small">Stip = coachcijfer van die dag</span><a href="#/rapport/${y}-${String(m + 1).padStart(2, "0")}">Maandrapport ›</a></div>` : ""}`;
 }
 
 function viewDashboard() {
@@ -4017,7 +4479,7 @@ function viewChart() {
   <div class="chipscroll">${[["alle", "Alle signalen"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button data-cs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   <div class="showing">Je ziet: <b style="color:${CH.strat === "alle" ? "var(--ink)" : esc(stratById(CH.strat).color)}">${CH.strat === "alle" ? "alle scanners" : esc(stratById(CH.strat).name)}</b> op ${(TF_OPTS.find(x => x[0] === CH.tf) || [])[1]}${CH.fib ? (act.some(t => fibOfTrade(t)) ? " · Golden Zone van de actieve trade" : " · Fibonacci van de laatste swing") : ""}</div>
   ${hasData() ? `<div class="chartbox"><canvas id="chartCanvas" role="img" aria-label="Koersgrafiek XAU/USD met signalen"></canvas><div id="chartMsg" class="chartmsg ${CH.cache[CH.tf] ? "hide" : ""}">Koersen laden…</div></div>
-  <div class="chips" style="margin:0 0 10px">${[["ema", "EMA 5/10"], ["fib", "Fibonacci"], ["sig", "Signalen"], ["hist", "Historie (backtest)"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}</div>${chartLegend()}<div class="small muted" style="margin:6px 2px 12px">Sleep, knijp om te zoomen, tik voor de prijs.${act.some(lvlEditable) ? " Sleep de rode of groene lijn van je trade om je stop loss of take profit te verplaatsen." : ""}</div>` : keyCard()}
+  <div class="chips" style="margin:0 0 10px">${[["ema", "EMA 5/10"], ["fib", "Fibonacci"], ["sig", "Signalen"], ["hist", "Historie (backtest)"], ["drv", "DXY en rente"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}</div>${CH.drv ? drvPanel() : ""}${chartLegend()}<div class="small muted" style="margin:6px 2px 12px">Sleep, knijp om te zoomen, tik voor de prijs.${act.some(lvlEditable) ? " Sleep de rode of groene lijn van je trade om je stop loss of take profit te verplaatsen." : ""}</div>` : keyCard()}
   ${act.length ? `<div class="card"><h2 style="margin-bottom:4px">Actieve trades</h2>${act.length > 1 ? `<p class="small muted" style="margin:0 0 10px">De grafiek toont de levels van één trade tegelijk. Tik op "Toon in grafiek" om te wisselen.</p>` : `<div style="height:6px"></div>`}${act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)).map((t, i) => `${act.length > 1 ? `<button class="btn block" data-focus="${esc(t.trade_id)}" style="min-height:38px;margin-bottom:8px;${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "border-color:var(--acc);color:var(--acc)" : ""}">${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "✓ In de grafiek" : "Toon in grafiek"}</button>` : ""}<a href="#/trade/${encodeURIComponent(t.trade_id)}" style="text-decoration:none;color:inherit;display:block;margin-bottom:14px">
       <div class="row" style="margin-bottom:8px"><div class="status">${sideBadge(t)}${stratChip(stratOf(t))}</div>${statusBadge(t)}</div>
       <div class="grid3 small"><div><span class="muted">Entry</span><br><b class="num">${px(t.entry)}</b></div><div><span class="muted">SL</span><br><b class="num" style="color:var(--sell)">${px(n(t.sl_current) ?? t.sl_initial)}</b></div><div><span class="muted">TP2</span><br><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div></div></a>`).join("")}</div>` : ""}
@@ -4026,7 +4488,7 @@ function viewChart() {
 
 // ============ INSTELLINGEN SYNCHRONISEREN TUSSEN TOESTELLEN ============
 // Weergave-voorkeuren staan per toestel in localStorage. Wijzigingen gaan (gebundeld) naar floww_settings.prefs, zodat iPhone, iPad en computer gelijk lopen.
-const PREF_KEYS = ["floww-dismiss", "floww-hs", "floww-theme", "floww-bt-taken", "floww-mcal", "floww-pip", "floww-src", "floww-priv", "floww-goals"];
+const PREF_KEYS = ["floww-dismiss", "floww-hs", "floww-theme", "floww-bt-taken", "floww-mcal", "floww-pip", "floww-src", "floww-priv", "floww-goals", "floww-coachtask"];
 let PREF_LAST = null;
 function prefSnap() { const o = {}; for (const k of PREF_KEYS) { try { const v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch {} } return o; }
 function prefPull() {
@@ -4200,11 +4662,11 @@ function route() {
   if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
   if (window._lastPage !== (ALIAS[page ?? ""] ?? page) + "/" + (arg || "") || !loggedIn) closeSheet();   // zelfde pagina opnieuw tekenen: open venster laten staan
   if (!loggedIn) { if (page === "privacy") { $("#view").innerHTML = `<a class="back" href="#/home">‹ Terug</a>` + viewPrivacy(); return; } $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", doelen: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sentiment: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal", tradecoach: "journaal" }[page] || page;
+  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", doelen: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sentiment: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal", tradecoach: "journaal", simulatie: "journaal", dag: "journaal", rapport: "journaal", snel: "journaal", dagplan: "home" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.trades.filter(t => t.status !== "closed").length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
-  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sentiment","sessies","accounts","eigen-trade","account","account-hub","compound","privacy","analyse","doelen","tradecoach"].includes(page));
+  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sentiment","sessies","accounts","eigen-trade","account","account-hub","compound","privacy","analyse","doelen","tradecoach","simulatie","dag","rapport","snel","dagplan"].includes(page));
   { const ni = newsInfo(new Date()), cn = $("#cntNews"); if (cn) { cn.textContent = "!"; cn.classList.toggle("hide", !ni.active); } }
   const v = $("#view");
   if (window._lastPage !== undefined && window._lastPage !== page + "/" + (arg || "")) { v.classList.remove("vt"); void v.offsetWidth; v.classList.add("vt"); }
@@ -4232,11 +4694,26 @@ function route() {
   else if (page === "analyse") v.innerHTML = viewAnalyse();
   else if (page === "doelen") v.innerHTML = viewGoals();
   else if (page === "tradecoach") v.innerHTML = viewTradeCoach();
+  else if (page === "simulatie") v.innerHTML = viewSimulatie();
+  else if (page === "dag") v.innerHTML = viewDay(decodeURIComponent(arg || ""));
+  else if (page === "rapport") v.innerHTML = viewRapport(decodeURIComponent(arg || ""));
+  else if (page === "snel") v.innerHTML = viewSnel(decodeURIComponent(arg || ""), (h.split("/")[3] || ""));
+  else if (page === "dagplan") v.innerHTML = viewDagplan();
   else { const prevSrc = S.src; S.src = "live"; try { v.innerHTML = viewHome(); } finally { S.src = prevSrc; } }
   if (page !== "grafiek" && page !== "privacy") v.insertAdjacentHTML("beforeend", `<div class="srsig" aria-hidden="true"><div class="wl">${"MONEY TALKS, WE TRANSLATE. ".repeat(40)}</div><div class="lt"><span>MONEY TALKS, WE TRANSLATE.</span></div><div class="by"><span>SKYRUNNERS</span></div></div>`);
   bind(page, arg); paintLive(false); restoreDrafts();
   if ($("[data-ghspark]") && !CH.cache["60"] && hasData()) loadChart("60").then(() => paintLive(false)).catch(() => {});
   if (page === "trade") { const tr = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (tr) bindReplay(tr); }
+  if (page === "dag") { const bx = $("[data-rpday]"); if (bx) { const tr = S.trades.find(x => x.trade_id === bx.dataset.rp); if (tr) bindReplay(tr, bx.dataset.rpday); } }
+  if (page === "simulatie") bindSimulatie();
+  if (page === "rapport") { const ym = decodeURIComponent(arg || "") || dayKey(Date.now()).slice(0, 7);
+    $("#rpShare")?.addEventListener("click", async (ev) => { const b = ev.currentTarget; b.disabled = true; try { await rpShare(/^\d{4}-\d{2}$/.test(ym) ? ym : dayKey(Date.now()).slice(0, 7)); } finally { b.disabled = false; } });
+    $("#rpPrint")?.addEventListener("click", () => window.print());
+    $("#rpHide")?.addEventListener("click", () => { RPHIDE = !RPHIDE; haptic(); rerender(); }); }
+  if (page === "snel") { const tr = S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (tr) {
+    $$("[data-sn]").forEach(b => b.addEventListener("click", () => snDo(tr, b.dataset.sn)));
+    const act = h.split("/")[3]; if ((act === "take" || act === "skip") && takenOf(tr) === null && !window._snDone) { window._snDone = tr.trade_id + act; history.replaceState(null, "", "#/snel/" + encodeURIComponent(tr.trade_id)); snDo(tr, act); } } }
+  if (!DRV && !window._drvTried && ["trade", "dagplan", "grafiek", "simulatie", "tradecoach", "dag", "snel"].includes(page)) { window._drvTried = true; loadDrivers().then(d => { if (d) rerender(); }); }
   if (page === "coach") {
     $$("[data-tilton]").forEach(b => b.addEventListener("click", () => { $$("[data-tilton]").forEach(x => x.classList.toggle("on", x === b)); }));
     $("#tiltSave")?.addEventListener("click", async () => { const f = $("#tiltForm"), g = (k, lo, hi) => Math.min(hi, Math.max(lo, Math.round(num(f.elements[k].value) ?? TILT_DEF[k])));
