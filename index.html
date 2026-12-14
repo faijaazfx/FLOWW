@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "11.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "11.4"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -287,6 +287,7 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .tilt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;margin-bottom:12px;border:1px solid;font-size:13.5px;line-height:1.45}.tilt b{font-size:15px}.tilt small{display:block;margin-top:4px;opacity:.85}.tilt .ti{font-size:20px;line-height:1.2}
 .tilt.red{background:color-mix(in srgb,var(--sell) 12%,var(--card));border-color:color-mix(in srgb,var(--sell) 40%,transparent)}.tilt.red b{color:var(--sell)}
 .tilt.gold{background:color-mix(in srgb,var(--gold) 12%,var(--card));border-color:color-mix(in srgb,var(--gold) 40%,transparent)}.tilt.gold b{color:var(--gold-ink,var(--gold))}
+.gpill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--mute);border:1px solid color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--g) 12%,transparent);flex:none;white-space:nowrap}.gpill b{color:var(--g);font-size:13px;font-weight:800}
 .qbadge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:12px;font-weight:800;color:#fff;flex:none}.qbadge.big{width:40px;height:40px;border-radius:12px;font-size:20px}
 .qA{background:linear-gradient(135deg,#16A34A,#22C55E)}.qB{background:linear-gradient(135deg,#B7791F,#E0A82E)}.qC{background:linear-gradient(135deg,#B42318,#E5484D)}
 .qcard summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.qcard summary::-webkit-details-marker{display:none}.qcard summary span:last-child{display:flex;flex-direction:column}.qcard small{color:var(--mute);font-size:12.5px}
@@ -787,7 +788,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "11.3";
+const APP_VERSION = "11.4";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2638,6 +2639,13 @@ function qualityOf(t) {
 }
 const Q_ADV = { A: "Volle inzet: je normale risico.", B: "Normale of iets kleinere inzet (±75%).", C: "Halve inzet of overslaan." };
 const qOf = (t) => t.quality ? { grade: t.quality, ...(t.quality_info || {}) } : null;
+// twee verschillende cijfers, altijd met naam erbij: Setup = kwaliteit van het patroon, Coach = hoe jij de trade uitvoert
+function gradePills(t) {
+  const q = qOf(t), out = [];
+  if (q) out.push(`<span class="gpill" style="--g:${GRADE_COL[q.grade] || "var(--mute)"}" title="Kwaliteit van de setup op de grafiek">Setup <b>${q.grade}</b></span>`);
+  if (!t.bt && takenOf(t) === true) { const e = coachEval(t, coachTrades()); if (e.score !== null) out.push(`<span class="gpill" style="--g:${GRADE_COL[e.grade]}" title="Coach-oordeel over je uitvoering">Coach <b>${e.grade}</b></span>`); }
+  return out.join("");
+}
 const qBadge = (t) => { const q = qOf(t); return q ? `<span class="qbadge q${q.grade}" title="Kwaliteit ${q.grade} (${q.score ?? ""})">${q.grade}</span>` : ""; };
 let qBusy = false;
 async function computeQualities() {
@@ -2650,7 +2658,7 @@ async function computeQualities() {
 }
 function qualityCard(t) {
   const q = qOf(t); if (!q) return "";
-  return `<details class="card qcard"><summary><span class="qbadge big q${q.grade}">${q.grade}</span><span><b>Kwaliteit ${q.grade}${q.score !== undefined ? ` · ${q.score}/100` : ""}</b><small>${Q_ADV[q.grade]}</small></span></summary>
+  return `<details class="card qcard"><summary><span class="qbadge big q${q.grade}">${q.grade}</span><span><b>Setup-kwaliteit ${q.grade}${q.score !== undefined ? ` · ${q.score}/100` : ""}</b><small>${Q_ADV[q.grade]}</small></span></summary>
     <div class="qlist">${(q.items || []).map(([p2, txt]) => `<div><span style="color:${p2 > 0 ? "var(--buy)" : p2 < 0 ? "var(--sell)" : "var(--mute)"}">${p2 > 0 ? "+" + p2 : p2 < 0 ? "−" + Math.abs(p2) : "0"}</span>${esc(txt)}</div>`).join("")}</div>
     <p class="small muted" style="margin:10px 0 0;line-height:1.5">Berekend op het moment van het signaal. Dit is een vuistregel, nog niet getoetst met een backtest. In Analyse zie je na ±30 trades of A echt beter presteert dan C.</p></details>`;
 }
@@ -3417,7 +3425,7 @@ const symOf = (t) => { const x = String(t.symbol || "XAUUSD").toUpperCase().spli
 const srcTag = (t) => { const st = stratById(stratOf(t)), man = isManual(t) || stratOf(t) === "eigen"; return `<span class="srctag" style="--tc:${esc(man ? "#94A3B8" : st.color)}">${esc(man ? "Eigen trade" : st.name)}</span>`; };
 function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
-      <div class="row"><div class="status">${sideBadge(t)}<b>${esc(symOf(t))}</b>${srcTag(t)}${qBadge(t)}</div>${statusBadge(t)}</div>
+      <div class="row"><div class="status">${sideBadge(t)}<b>${esc(symOf(t))}</b>${srcTag(t)}${gradePills(t)}</div>${statusBadge(t)}</div>
       <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:${slColor(t)}">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
       <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(takenOf(t) === true || isManual(t)) && !n(t.lots) ? `<b style="color:var(--gold)">lots ontbreken</b>` : (n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
@@ -3608,7 +3616,7 @@ function viewTrade(id) {
   return `
   <a class="back" href="#/trades">‹ Trades</a>
   <div class="row" style="margin:2px 0 12px">
-    <div><div class="big">${esc(t.symbol && !isFloww(stratOf(t)) ? t.symbol : "XAU/USD")}</div><div class="small muted"><a href="#/strategie/${encodeURIComponent(stratOf(t))}" style="color:${esc(stratById(stratOf(t)).color)};font-weight:600;text-decoration:none">${esc(stratById(stratOf(t)).name)}</a>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · signaal ${dt(sig)} (${ago(sig)})</div></div>
+    <div><div class="big">${esc(t.symbol && !isFloww(stratOf(t)) ? t.symbol : "XAU/USD")}</div><div class="small muted"><a href="#/strategie/${encodeURIComponent(stratOf(t))}" style="color:${esc(stratById(stratOf(t)).color)};font-weight:600;text-decoration:none">${esc(stratById(stratOf(t)).name)}</a>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${isManual(t) ? "geopend" : "signaal"} ${dt(sig)} (${ago(sig)})</div></div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">${sideBadge(t, true)}${statusBadge(t)}</div>
   </div>
   ${t.auto_closed ? `<div class="warn gold small" style="margin-bottom:12px"><b>Door de app gesloten op basis van de koers.</b> TradingView stuurde geen exit-signaal; de app zag dat de prijs ${t.result === "TP2" ? (isManual(t) ? "TP" : "TP2") : t.result === "NOT_FILLED" ? "de stop loss raakte vóór de entry" : "de stop loss"} ${t.result === "NOT_FILLED" ? "" : "raakte "}op ${dt(new Date(t.closed_at))}. Controleer in MT5 of je trade echt zo gesloten is.</div>` : ""}
