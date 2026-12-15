@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script>try { var _v = "11.4"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "11.5"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -256,6 +256,7 @@ body.onhome .pxtop{display:none}
   body.ongrafiek:not(.cockpit) #chartCanvas{height:calc(100vh - 62px - env(safe-area-inset-bottom));min-height:0}
   .ck{gap:6px}.ck-top{min-height:36px}.ck-px{font-size:24px}.ck-hint{display:none}.ck-t,.ck-al{min-height:40px;padding:5px 10px}
 }
+.povsum .pe{background:var(--card2,rgba(255,255,255,.04));border:1px solid var(--line2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}.povsum .pe:active,.povsum .pe.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}.povsum .pe small{display:flex;justify-content:space-between;align-items:center}.povsum .pe i{font-style:normal;font-size:11px;opacity:.55}.povedit{margin-top:12px;padding:14px;border:1px solid var(--line2);border-radius:14px;background:var(--card2,rgba(255,255,255,.03))}.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg2 button{height:42px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:var(--mute);font:inherit;font-weight:600}.seg2 button.on{border-color:var(--acc);color:var(--ink,#fff);background:color-mix(in srgb,var(--acc) 16%,transparent)}
 .povsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.povsum div{background:var(--card2,rgba(255,255,255,.04));border:1px solid var(--line2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.povsum small{font-size:11px;color:var(--mute)}.povsum b{font-size:14px;font-variant-numeric:tabular-nums}
 .pf{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink);font-weight:700}.pf>span{font-weight:500;color:var(--mute);font-size:12px;margin-top:-4px}
 .posgrp{margin-top:10px;padding:9px 11px;border-radius:12px;background:var(--accbg);font-size:12.5px;color:var(--ink2)}
@@ -646,7 +647,8 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 .lvst .w2{font-weight:800;font-size:212px;letter-spacing:.14em;line-height:1;padding-left:.14em;display:inline-flex}
 .lvst .w2 span{display:inline-block;opacity:0;background:linear-gradient(90deg,#8CEBFF 0%,#8AA2F2 45%,#9A5BE6 100%);background-size:1050px 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .lvst .by2{margin-top:44px;font-weight:600;font-size:44px;letter-spacing:.62em;padding-left:.62em;color:#9AA6D8;opacity:0}
-.lvst img{will-change:transform,opacity}
+.lvst img{will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.lvst .trace{will-change:opacity}
 .flip2{position:fixed;z-index:60;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
 
 /* SkyRunners tekstmuur: vult lege plekken */
@@ -788,7 +790,7 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "11.4";
+const APP_VERSION = "11.5";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2121,72 +2123,70 @@ function playSplash() {
   const sp = $("#splash"); if (!sp) return;
   let seen = false; try { seen = sessionStorage.getItem("floww-splash") === "1"; sessionStorage.setItem("floww-splash", "1"); } catch {}
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // live intro: het logo wordt op de resolutie van het scherm getekend (scherp, geen videocompressie)
+  // live intro: alles beweegt via transform/opacity (Web Animations) -> loopt op de grafische chip, hapert niet als de app tegelijk opstart.
+  // Lagen in 2048 px op grote schermen (iPad), 900 px op de iPhone: altijd minstens zo scherp als het scherm.
   const W = innerWidth, H = innerHeight, z = Math.min(W / 1290, H / 1500), dpr = Math.min(3, devicePixelRatio || 1);
+  const dir = 860 * z * dpr > 950 ? "brand/hd/" : "brand/";
   sp.className = "lv"; sp.innerHTML = `<div class="lvbg"></div><canvas class="lvsky"></canvas>
-    <div class="lvst" style="zoom:${z}"><div class="L" id="lvLogo"><div class="rays"></div><div class="halo"></div><div class="gring"></div>
-      <svg viewBox="0 0 900 900" class="trace"><defs><linearGradient id="lvtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6F4FF"/><stop offset=".55" stop-color="#8C9CFF"/><stop offset="1" stop-color="#B07CFF"/></linearGradient>
-        <radialGradient id="lvhd"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#BFF6FF" stop-opacity=".7"/><stop offset="1" stop-color="#86F2FF" stop-opacity="0"/></radialGradient></defs>
-        <path class="tp" d="${TRACE_D}" fill="none" stroke="url(#lvtg)" stroke-width="34" stroke-linecap="round" opacity=".12"/>
-        <path class="tp" d="${TRACE_D}" fill="none" stroke="url(#lvtg)" stroke-width="14" stroke-linecap="round" opacity=".32"/>
+    <div class="lvst" style="zoom:${z}"><div class="L" id="lvLogo"><div class="halo"></div><div class="gring"></div>
+      <svg viewBox="0 0 900 900" class="trace"><defs><linearGradient id="lvtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6F4FF"/><stop offset=".55" stop-color="#8C9CFF"/><stop offset="1" stop-color="#B07CFF"/></linearGradient></defs>
+        <path class="tp" d="${TRACE_D}" fill="none" stroke="url(#lvtg)" stroke-width="30" stroke-linecap="round" opacity=".12"/>
+        <path class="tp" d="${TRACE_D}" fill="none" stroke="url(#lvtg)" stroke-width="12" stroke-linecap="round" opacity=".34"/>
         <path class="tp" d="${TRACE_D}" fill="none" stroke="url(#lvtg)" stroke-width="4.5" stroke-linecap="round"/>
-        <circle class="hd" r="40" fill="url(#lvhd)"/><circle class="hd" r="7" fill="#fff"/></svg>
-      <img class="ring" src="brand/ring.png" alt=""><div class="shine"><i></i></div>
-      <img class="marks" src="brand/marks.png" alt=""><img class="bull" src="brand/bull.png" alt=""><img class="bear" src="brand/bear.png" alt=""></div>
-      <div class="wm2"><div class="w2">${"FLOWW".split("").map(c => `<span>${c}</span>`).join("")}</div><div class="by2">BY SKYRUNNERS</div></div></div>`;
+        <path class="hd" d="${TRACE_D}" fill="none" stroke="#BFF6FF" stroke-width="22" stroke-linecap="round" opacity=".45"/>
+        <path class="hd" d="${TRACE_D}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+      <img class="ring" src="${dir}ring.png" alt=""><img class="marks" src="${dir}marks.png" alt=""><img class="bull" src="${dir}bull.png" alt=""><img class="bear" src="${dir}bear.png" alt=""></div>
+      <div class="wm2"><div class="w2">${"FLOWW".split("").map((c, i) => `<span style="background-position:${-i * 190}px 0">${c}</span>`).join("")}</div><div class="by2">BY SKYRUNNERS</div></div></div>`;
   sp.classList.remove("hide", "out");
   const q = (c) => sp.querySelector(c), qa = (c) => [...sp.querySelectorAll(c)];
-  const logo = q("#lvLogo"), rays = q(".rays"), halo = q(".halo"), gring = q(".gring"), trace = q(".trace"), tps = qa(".tp"), hds = qa(".hd"), ring = q(".ring"), shine = q(".shine"), shi = q(".shine i"), marks = q(".marks"), bull = q(".bull"), bear = q(".bear"), sps = qa(".w2 span"), w2 = q(".w2"), by2 = q(".by2"), bg = q(".lvbg");
-  // achtergrond: gloed precies achter het logo
+  const logo = q("#lvLogo"), halo = q(".halo"), gring = q(".gring"), trace = q(".trace"), tps = qa(".tp"), hds = qa(".hd"), ring = q(".ring"), marks = q(".marks"), bull = q(".bull"), bear = q(".bear"), sps = qa(".w2 span"), by2 = q(".by2"), bg = q(".lvbg");
+  [ring, marks, bull, bear, ...sps, by2, halo, gring].forEach(el => { el.style.opacity = 0; el.style.willChange = "transform,opacity"; });
   { const r = logo.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = Math.max(W, H);
     bg.style.background = `radial-gradient(${R * 0.75}px ${R * 0.62}px at ${cx}px ${cy}px,#18226a 0%,#0b0f3a 42%,#04061a 78%)`; }
-  const L = tps[0].getTotalLength(); tps.forEach(p => { p.style.strokeDasharray = L + " " + L; });
-  const cv = q(".lvsky"), cx = cv.getContext("2d"); cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
-  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  const stars = [...Array(Math.round(140 * W * H / (390 * 844)))].map(() => ({ x: rnd() * W, y: rnd() * H, r: rnd() < .9 ? 0.35 + rnd() * 0.5 : 0.8 + rnd() * 0.6, a: .25 + rnd() * .6, p: rnd() * 6.28, s: .4 + rnd() * 1.6, z: .3 + rnd() }));
-  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (t, a, b) => cl((t - a) / (b - a));
-  const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eback = x => { const c = 1.4, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-  const render = (t) => {
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-    for (const st of stars) { const tw = .65 + .35 * Math.sin(st.p + t * st.s * 2.2), y = (st.y - t * 3 * st.z + H) % H; cx.globalAlpha = st.a * tw * cl(t / 0.6); cx.fillStyle = st.r > .8 ? "#cfe0ff" : "#a9b8ff"; cx.beginPath(); cx.arc(st.x, y, st.r, 0, 6.283); cx.fill(); }
-    cx.globalAlpha = 1; bg.style.opacity = .55 + .45 * eo(seg(t, 0, 1.2));
-    const k = eio(seg(t, 0.2, 1.25)), fadeTr = 1 - seg(t, 1.25, 1.75);
-    tps.forEach(p => { p.style.strokeDashoffset = L * (1 - k); }); trace.style.opacity = k > 0 ? fadeTr : 0;
-    const pt = tps[2].getPointAtLength(L * k); hds.forEach(h => { h.setAttribute("cx", pt.x); h.setAttribute("cy", pt.y); h.style.opacity = k > 0 && k < 1 ? 1 : cl(1 - seg(t, 1.25, 1.45)); });
-    const rf = eo(seg(t, 0.95, 1.5)), rs = 0.94 + 0.06 * eback(seg(t, 0.95, 1.6));
-    ring.style.opacity = rf; ring.style.transform = shine.style.transform = `scale(${rs})`;
-    const sh = seg(t, 1.45, 2.1); shi.style.left = (-40 + sh * 150) + "%"; shine.style.opacity = sh > 0 && sh < 1 ? 1 : 0;
-    const pulse = Math.exp(-Math.pow((t - 2.05) / 0.35, 2)), base = eo(seg(t, 1.0, 2.0));
-    gring.style.opacity = .55 * base + .45 * pulse; gring.style.transform = `scale(${1 + 0.03 * pulse})`;
-    halo.style.opacity = .35 * base + .5 * pulse; halo.style.transform = `scale(${0.85 + 0.15 * base + 0.06 * pulse})`;
-    rays.style.opacity = .6 * base * (0.75 + 0.25 * pulse); rays.style.transform = `rotate(${t * 4}deg) scale(${0.9 + 0.1 * base})`;
-    const b1 = seg(t, 1.15, 1.8), b2 = seg(t, 1.3, 1.95);
-    bull.style.opacity = eo(b1); bull.style.transform = `translate(${-70 * (1 - eback(b1))}px,${-90 * (1 - eback(b1))}px)`;
-    bear.style.opacity = eo(b2); bear.style.transform = `translate(${70 * (1 - eback(b2))}px,${90 * (1 - eback(b2))}px)`;
-    const m = seg(t, 1.45, 2.05); marks.style.opacity = eo(m); marks.style.transform = `rotate(${-10 * (1 - eo(m))}deg)`;
-    logo.style.transform = `scale(${1 + 0.012 * Math.sin(Math.max(0, t - 2.3) * 2.2) * seg(t, 2.3, 2.8)})`;
-    sps.forEach((el, i) => { const u = seg(t, 2.0 + i * 0.075, 2.55 + i * 0.075); el.style.opacity = eo(u); el.style.transform = `translateY(${46 * (1 - eo(u))}px)`; el.style.backgroundPosition = `${-i * 190}px 0`; });
-    w2.style.letterSpacing = (0.24 - 0.10 * eo(seg(t, 2.0, 2.9))) + "em";
-    const by = seg(t, 2.6, 3.15); by2.style.opacity = eo(by); by2.style.letterSpacing = (0.9 - 0.28 * eo(by)) + "em";
+  // sterren: één keer tekenen, daarna alleen schuiven en vervagen
+  const cv = q(".lvsky"), c2 = cv.getContext("2d"); cv.width = Math.round(W * dpr); cv.height = Math.round((H + 40) * dpr); cv.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H + 40}px;opacity:0;will-change:transform,opacity`;
+  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; c2.scale(dpr, dpr);
+  for (let i = 0, nS = Math.round(140 * W * H / (390 * 844)); i < nS; i++) { const r = rnd() < .9 ? 0.35 + rnd() * 0.5 : 0.8 + rnd() * 0.6; c2.globalAlpha = .25 + rnd() * .6; c2.fillStyle = r > .8 ? "#cfe0ff" : "#a9b8ff"; c2.beginPath(); c2.arc(rnd() * W, rnd() * (H + 40), r, 0, 6.283); c2.fill(); }
+  const L = tps[0].getTotalLength(), HL = 70;
+  tps.forEach(p => { p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; });
+  hds.forEach(p => { p.style.strokeDasharray = HL + " " + (L + HL); p.style.strokeDashoffset = HL; });
+  const E = { out: "cubic-bezier(.22,1,.36,1)", io: "cubic-bezier(.65,0,.35,1)", back: "cubic-bezier(.34,1.56,.64,1)", lin: "linear" };
+  const A = (el, kf, d, delay, ease = E.out) => el.animate(kf, { duration: d * 1000, delay: delay * 1000, easing: ease, fill: "both" });
+  const run = () => {
+    A(cv, [{ opacity: 0, transform: "translate3d(0,0,0)" }, { opacity: 1, transform: "translate3d(0,-6px,0)", offset: .2 }, { opacity: 1, transform: "translate3d(0,-28px,0)" }], 3.6, 0, E.lin);
+    A(bg, [{ opacity: .55 }, { opacity: 1 }], 1.2, 0);
+    tps.forEach(p => A(p, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], 1.05, 0.2, E.io));
+    hds.forEach(p => A(p, [{ strokeDashoffset: HL, opacity: 1 }, { strokeDashoffset: HL - L, opacity: 1, offset: .96 }, { strokeDashoffset: HL - L, opacity: 0 }], 1.1, 0.2, E.io));
+    A(trace, [{ opacity: 1 }, { opacity: 0 }], 0.5, 1.25, E.lin);
+    A(ring, [{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "scale(1.012)", offset: .7 }, { opacity: 1, transform: "scale(1)" }], 0.7, 0.95);
+    A(gring, [{ opacity: 0, transform: "scale(1)" }, { opacity: .55, transform: "scale(1)", offset: .6 }, { opacity: 1, transform: "scale(1.03)", offset: .82 }, { opacity: .55, transform: "scale(1)" }], 1.5, 1.0, E.lin);
+    A(halo, [{ opacity: 0, transform: "scale(.85)" }, { opacity: .35, transform: "scale(.97)", offset: .6 }, { opacity: .85, transform: "scale(1.06)", offset: .82 }, { opacity: .35, transform: "scale(1)" }], 1.5, 1.0, E.lin);
+    A(bull, [{ opacity: 0, transform: "translate3d(-70px,-90px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }], 0.65, 1.15, E.back);
+    A(bear, [{ opacity: 0, transform: "translate3d(70px,90px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }], 0.65, 1.3, E.back);
+    A(marks, [{ opacity: 0, transform: "rotate(-10deg)" }, { opacity: 1, transform: "rotate(0deg)" }], 0.6, 1.45);
+    sps.forEach((el, i) => A(el, [{ opacity: 0, transform: "translate3d(0,46px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }], 0.55, 2.0 + i * 0.075));
+    A(by2, [{ opacity: 0, transform: "translate3d(0,14px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }], 0.55, 2.6);
+    A(logo, [{ transform: "scale(1)" }, { transform: "scale(1.012)" }, { transform: "scale(1)" }], 1.4, 2.3, E.io);
   };
-  render(0);
-  let t0 = null, raf = 0, done = false; const END = 3.45;
-  const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); flyHome(); setTimeout(() => { sp.classList.add("hide"); sp.classList.remove("lv", "out"); sp.className = "hide"; sp.innerHTML = ""; }, 620); };
+  let done = false; const END = 3.45;
+  const finish = () => { if (done) return; done = true; flyHome(); setTimeout(() => { sp.getAnimations ? sp.getAnimations({ subtree: true }).forEach(a => a.cancel()) : 0; sp.classList.add("hide"); sp.classList.remove("lv", "out"); sp.className = "hide"; sp.innerHTML = ""; }, 620); };
   // het logo vliegt naar het (ronde) logo linksboven, terwijl de intro wegvaagt
   const flyHome = () => {
     const from = logo.getBoundingClientRect(), tgtEl = [...document.querySelectorAll("#menuBtn .logo, .dr-brand img")].find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.top < H; });
     sp.style.transition = "opacity .45s ease .05s"; requestAnimationFrame(() => sp.classList.add("out"));
     if (!tgtEl) return; const tgt = tgtEl.getBoundingClientRect();
-    const f = document.createElement("img"); f.className = "flip2"; f.src = "brand/logo-r512.png"; f.alt = "";
-    f.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`; document.body.appendChild(f);
+    const f = document.createElement("img"); f.className = "flip2"; f.src = from.width * dpr > 520 ? "brand/logo-r1024.png" : "brand/logo-r512.png"; f.alt = ""; f.decoding = "sync";
+    f.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;border-radius:50%`; document.body.appendChild(f);
     tgtEl.style.visibility = "hidden";
-    const k = tgt.width / from.width, a = f.animate([{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${tgt.left - from.left}px,${tgt.top - from.top}px) scale(${k})` }], { duration: 760, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
+    const k = tgt.width / from.width, a = f.animate([{ transform: "translate3d(0,0,0) scale(1)" }, { transform: `translate3d(${tgt.left - from.left}px,${tgt.top - from.top}px,0) scale(${k})` }], { duration: 760, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
     const land = () => { tgtEl.style.visibility = ""; f.remove(); }; a.onfinish = land; setTimeout(land, 1400);
   };
-  const imgs = qa("img"), ready = Promise.race([Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : Promise.resolve())), new Promise(r => setTimeout(r, 900))]);
-  ready.then(() => { const loop = (now) => { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, END)); if (t >= END) return finish(); raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); });
+  // eerst alle lagen volledig laden en decoderen (anders flitsen ze half in beeld), dan pas starten
+  const pre = new Image(); pre.src = "brand/logo-r1024.png";   // voor de vlucht naar de header
+  const imgs = qa("img"), ready = Promise.race([Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : Promise.resolve())), new Promise(r => setTimeout(r, 1500))]);
+  ready.then(() => { requestAnimationFrame(() => { run(); setTimeout(finish, END * 1000); }); });
   sp.onclick = () => finish();
-  setTimeout(finish, 6500);
+  setTimeout(finish, 7000);
 }
 function cssSplash(sp) {
   let draw = true; try { CSS.registerProperty({ name: "--sa", syntax: "<angle>", inherits: false, initialValue: "0deg" }); } catch (e) { draw = !!(window.CSS && CSS.registerProperty) && /already/i.test(String(e)); }
@@ -2518,6 +2518,55 @@ document.addEventListener("submit", async (ev) => {
   b.disabled = false; if (r.ok) { haptic(); toast(r.n > 1 ? `Opgeslagen op ${r.n} accounts` : "Stop loss en take profit opgeslagen"); rerender(); }
 });
 
+// ---- Traders POV: tegel aantikken -> alles van je uitvoering aanpassen (instap, lots, SL, TP, tijd, account) ----
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-povedit]"), c = ev.target.closest("[data-povcancel]"), sd = ev.target.closest("[data-pside]");
+  const f = $("#povEdit"); if (!f) return;
+  if (sd) { $$("[data-pside]", f).forEach(x => x.classList.toggle("on", x === sd)); f.elements.side.value = sd.dataset.pside; return; }
+  if (c) { f.hidden = true; $$(".povsum .pe").forEach(x => x.classList.remove("on")); return; }
+  if (!b) return;
+  f.hidden = false; $$(".povsum .pe").forEach(x => x.classList.toggle("on", x === b));
+  const k = b.dataset.povedit, el = k && f.elements[k];
+  if (el && el.focus) { el.focus({ preventScroll: true }); try { el.select(); } catch {} }
+  f.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+document.addEventListener("change", async (ev) => {
+  if (!ev.target || ev.target.id !== "shotPov") return; const fl = ev.target.files?.[0]; ev.target.value = ""; const f = $("#povEdit"); if (!fl || !f) return;
+  try { const o = await fillFromShot(fl, f); if (!o) return;
+    const setV = (k, v) => { const el = f.elements[k]; if (el && v != null && !Number.isNaN(v)) el.value = typeof v === "number" ? v.toFixed(2) : v; };
+    setV("fill_price", o.entry); setV("lots", o.lots); setV("sl", o.sl); setV("tp", o.tp); if (o.opened) setV("fill_at", localDT(o.opened));
+    const t = S.trades.find(x => x.trade_id === f.dataset.id);
+    if (t && o.side && f.elements.side) { f.elements.side.value = o.side; $$("[data-pside]", f).forEach(x => x.classList.toggle("on", x.dataset.pside === o.side)); }
+    if (t && o.side && !f.elements.side && o.side !== t.side) toast("Let op: de screenshot is een " + o.side + ", deze trade een " + t.side + ".");
+    else toast("Ingevuld: " + shotSummary(o) + ". Controleer en sla op."); haptic(); await maybeBalanceFromShot(o);
+  } catch (er) { toast("Lezen mislukt: " + (er.message || er)); }
+});
+document.addEventListener("submit", async (ev) => {
+  const f = ev.target; if (!f || f.id !== "povEdit") return; ev.preventDefault();
+  const t = S.trades.find(x => x.trade_id === f.dataset.id); if (!t) return;
+  const pnum = (v) => { const x = String(v || "").trim().replace(/\s/g, "").replace(",", "."); return x === "" ? null : (isFinite(+x) ? +x : NaN); };
+  const man = isManual(t), side = man && f.elements.side ? f.elements.side.value : t.side, d = side === "SELL" ? -1 : 1;
+  const fill = pnum(f.elements.fill_price.value), lots = pnum(f.elements.lots.value), sl = pnum(f.elements.sl.value), tp = pnum(f.elements.tp.value), at = f.elements.fill_at.value;
+  if (fill === null || Number.isNaN(fill) || fill <= 0) { toast("Vul een geldige instap in."); return; }
+  if (lots !== null && (Number.isNaN(lots) || lots <= 0)) { toast("Vul geldige lots in, bijvoorbeeld 0.02."); return; }
+  const err = slTpCheck({ side }, sl, tp); if (err) { toast(err); return; }
+  if ((fill - sl) * d <= 0) { toast(d === 1 ? "Bij een BUY moet de stop loss onder je instap liggen, of in de winst nadat de prijs gestegen is." : "Bij een SELL moet de stop loss boven je instap liggen, of in de winst nadat de prijs gedaald is."); if (t.status === "closed" || !confirm("Staat je stop loss al in de winst? Dan is dit goed. Opslaan?")) return; }
+  const sig = n(t.entry); if (!man && sig !== null && Math.abs(fill - sig) > sig * 0.02 && !confirm(`Je instap (${px(fill)}) ligt ver van het signaal (${px(sig)}). Klopt dat?`)) return;
+  const when = at ? new Date(at) : null; if (when && (isNaN(+when) || +when > Date.now() + 6e4)) { toast("De instaptijd ligt in de toekomst."); return; }
+  if (t.status !== "closed" && t.status !== "pending" && PX.p !== null && (PX.p - sl) * d <= 0 && !confirm(`De stop loss ligt ${d === 1 ? "boven" : "onder"} de huidige prijs (${px(PX.p)}). De app ziet de trade dan direct als gesloten. Toch opslaan?`)) return;
+  const b = f.querySelector('button[type="submit"]'); b.disabled = true;
+  // 1) uitvoering (instap, lots, tijd, account, richting)
+  const exec = { fill_price: fill, lots, fill_at: when ? when.toISOString() : (t.fill_at ?? null), ...(man ? {} : { taken: true }), ...(f.elements.account_id ? { account_id: f.elements.account_id.value } : {}) };
+  if (man) { exec.entry = fill; exec.side = side; const s0 = n(t.sl_initial) ?? sl; if (tp !== null && s0 !== null && fill !== s0) exec.rr = Math.round(Math.abs(tp - fill) / Math.abs(fill - s0) * 100) / 100; }
+  const changed = Object.keys(exec).some(k => String(exec[k] ?? "") !== String(t[k] ?? ""));
+  let ok = changed ? await saveTrade(t.trade_id, exec) : true;
+  // 2) SL/TP via de bestaande route: verloop (sl_log), kopieën op andere accounts, bewaking en meldingen
+  let nAcc = 1;
+  if (ok) { const r = await slTpApply(t, sl, tp, !!f.elements.all?.checked); ok = r.ok; nAcc = r.n; }
+  b.disabled = false;
+  if (ok) { haptic(); toast(nAcc > 1 ? `Opgeslagen (SL/TP op ${nAcc} accounts)` : "Opgeslagen"); rerender(); }
+});
+
 // ============ BOUWSTENEN ============
 function statusBadge(t) {
   if (t.status === "pending") return `<span class="badge b-closed">Wacht op entry</span>`;
@@ -2552,7 +2601,7 @@ function tradeRow(t) {
   const pp = pipsOf(t);
   return `<div class="trow"><a class="item" href="#/trade/${encodeURIComponent(t.trade_id)}">
     <span class="side ${t.side === "SELL" ? "b-sell" : "b-buy"}">${esc(t.side || "?")}</span>
-    <span class="grow"><span class="row"><b class="num">${px(t.entry)}</b>${statusBadge(t)}</span>
+    <span class="grow"><span class="row"><b class="num">${px(entryOf(t))}</b>${statusBadge(t)}</span>
       <span class="small muted"><span style="color:${esc(stratById(stratOf(t)).color)};font-weight:600">${esc(stratById(stratOf(t)).name)}</span>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${dt(signalTime(t))}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) && !t.bt ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span></span>
     ${t.status === "closed" ? rowResult(t, pp) : t.bt ? "" : `<span class="rescol small" data-floatmini="${esc(t.trade_id)}"></span>`}
   </a>${isManual(t) ? `<span class="take yes" title="Eigen trade">Eigen</span>` : takeBtn(t)}</div>`;
@@ -3392,6 +3441,7 @@ function viewLogin() {
   <p class="small muted" style="text-align:center;margin-top:14px;line-height:1.5">Door in te loggen ga je akkoord met de <a href="#/privacy">privacy en disclaimer</a>.<br>FLOWW geeft geen financieel advies. Traden is risicovol.</p>`;
 }
 
+const entryOf = (t) => (takenOf(t) === true || t.copy_of || isManual(t)) && n(t.fill_price) !== null ? n(t.fill_price) : n(t.entry);   // jouw instap als je hem hebt ingevuld, anders het signaal
 function slColor(t) { const e = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial); return e !== null && sl !== null && (sl - e) * dir(t) >= 0 ? "var(--buy)" : "var(--sell)"; }
 function tradeProgress(t) {
   const p = PX.p, e = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), tp = n(t.tp2), d = dir(t);
@@ -3426,7 +3476,7 @@ const srcTag = (t) => { const st = stratById(stratOf(t)), man = isManual(t) || s
 function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
       <div class="row"><div class="status">${sideBadge(t)}<b>${esc(symOf(t))}</b>${srcTag(t)}${gradePills(t)}</div>${statusBadge(t)}</div>
-      <div class="lv3"><div><span>Entry</span><b>${px(t.entry)}</b></div><div><span>Stop loss</span><b style="color:${slColor(t)}">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
+      <div class="lv3"><div><span>Entry</span><b>${px(entryOf(t))}</b></div><div><span>Stop loss</span><b style="color:${slColor(t)}">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
       <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(takenOf(t) === true || isManual(t)) && !n(t.lots) ? `<b style="color:var(--gold)">lots ontbreken</b>` : (n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
       ${posGroupLine(t)}
@@ -3527,7 +3577,7 @@ function viewVandaag() {
     <div class="hero ${t.side === "SELL" ? "sell" : "buy"}">
       <div class="row" style="margin-bottom:10px"><div class="status" style="flex-wrap:wrap">${sideBadge(t, true)}${stratChip(stratOf(t))}${t.path ? `<span class="small muted">${pathName(t.path).replace(" Mini", "")}</span>` : ""}</div>${statusBadge(t)}</div>
       <div class="grid3" style="margin-bottom:10px">
-        <div><div class="small muted">Entry</div><b class="num">${px(t.entry)}</b></div>
+        <div><div class="small muted">Entry</div><b class="num">${px(entryOf(t))}</b></div>
         <div><div class="small muted">SL</div><b class="num" style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div>
         <div><div class="small muted">TP2</div><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div>
       </div>
@@ -3678,8 +3728,7 @@ function viewTrade(id) {
       ${copyLvl("SL (nu)", px(slNow), px(slNow))}
     </div>
   </div>
-  ${execCard(t)}
-  ${slEditCard(t)}
+  ${t.status === "closed" ? slEditCard(t) : ""}
 
   <div class="card">
     <h2 style="margin-bottom:10px">Verloop</h2>
@@ -3696,20 +3745,38 @@ function viewTrade(id) {
 const POV_EXEC = ["Volgens plan", "Te vroeg ingestapt", "Te laat ingestapt", "Te vroeg gesloten", "Te lang vastgehouden", "SL/TP tussentijds aangepast", "Positie te groot", "Buiten mijn plan", "Gemist"];
 const POV_MIND = ["Gefocust", "Geduldig", "Zelfverzekerd", "Twijfel", "FOMO", "Revenge", "Overmoedig", "Vermoeid", "Afgeleid", "Gestrest"];
 const POV_CTX = ["A+ setup", "Golden Zone", "Break of structure", "Trend mee", "Tegen de trend", "Nieuws", "Lage liquiditeit", "Spread", "Opgeschaald"];
+function povEditable(t) { return !t.bt && !(DEMO ? false : S.ro) && (isManual(t) || t.taken === true || !!t.copy_of); }
+function povEditForm(t, fill, lots, sl, tp) {
+  const man = isManual(t), open = t.status !== "closed", grp = open ? slGroup(t).filter(x => x.trade_id !== t.trade_id && (x.taken === true || x.copy_of)) : [], auto = !man && stratById(stratOf(t)).mode === "auto";
+  return `<form id="povEdit" data-id="${esc(t.trade_id)}" class="stack povedit" hidden>
+    <label class="btn block" style="cursor:pointer">📷 Invullen vanaf MT5-screenshot<input type="file" id="shotPov" accept="image/*" hidden></label>
+    ${man ? `<div class="seg2" role="group" aria-label="Richting"><button type="button" data-pside="BUY" class="${t.side !== "SELL" ? "on" : ""}">Buy</button><button type="button" data-pside="SELL" class="${t.side === "SELL" ? "on" : ""}">Sell</button><input type="hidden" name="side" value="${t.side === "SELL" ? "SELL" : "BUY"}"></div>` : ""}
+    <div class="grid2"><label class="f">Instap<input class="in num" inputmode="decimal" name="fill_price" value="${fill === null ? "" : fill.toFixed(2)}" autocomplete="off"></label>
+      <label class="f">Lots<input class="in num" inputmode="decimal" name="lots" value="${lots ? lots.toFixed(2) : ""}" placeholder="0.01" autocomplete="off"></label>
+      <label class="f">Stop loss<input class="in num" inputmode="decimal" name="sl" value="${raw2(sl)}" autocomplete="off"></label>
+      <label class="f">${man ? "Take profit" : "TP2"}<input class="in num" inputmode="decimal" name="tp" value="${raw2(tp)}" placeholder="geen" autocomplete="off"></label></div>
+    <label class="f">Instaptijd<input class="in" type="datetime-local" name="fill_at" value="${esc(localDT(t.fill_at || t.filled_at || t.opened_at))}"></label>
+    ${S.accounts.length ? `<label class="f">Account<select class="in" name="account_id">${S.accounts.map(a => `<option value="${esc(a.id)}" ${(t.account_id || (accOf(t) || {}).id) === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>` : ""}
+    ${grp.length ? `<label class="row small" style="gap:8px;justify-content:flex-start"><input type="checkbox" name="all" checked> Stop loss en take profit ook op mijn ${grp.length === 1 ? "andere account" : grp.length + " andere accounts"} (${esc(grp.map(x => accOf(x)?.name).filter(Boolean).join(" + ") || "kopie")})</label>` : ""}
+    <p class="small muted" style="margin:0;line-height:1.45">${!man && n(t.entry) !== null ? `Het signaal (${px(t.entry)}) blijft bewaard voor de scannerstatistiek. ` : ""}${n(t.sl_initial) !== null ? `Je start-SL ${px(t.sl_initial)} blijft de basis voor je R; elke SL-wijziging komt in het verloop. ` : ""}${auto ? "De EA past je order in MT5 niet aan. " : ""}</p>
+    <div class="grid2"><button class="btn" type="button" data-povcancel>Annuleren</button><button class="btn primary" type="submit">Opslaan</button></div>
+  </form>`;
+}
 function povCard(t, L) {
   const lots = n(t.lots) ?? (t.taken === true ? L.lots : null), fill = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), tp = n(t.tp2);
   const m = moneyOf(t), chips = (id, list, on, attr) => `<div class="chips" id="${id}">${list.map(e => `<button type="button" data-${attr}="${esc(e)}" class="${on(e) ? "on" : ""}">${e}</button>`).join("")}</div>`;
-  const tags = t.tags || [];
+  const tags = t.tags || [], ed = povEditable(t), T = (k, lbl, val, col) => ed ? `<button type="button" class="pe" data-povedit="${k}"><small>${lbl}<i aria-hidden="true">✎</i></small><b${col ? ` style="color:${col}"` : ""}>${val}</b></button>` : `<div><small>${lbl}</small><b${col ? ` style="color:${col}"` : ""}>${val}</b></div>`;
   return `<div class="card">
-    <div class="row" style="margin-bottom:4px"><h2>Traders POV</h2><span class="muted small">jouw kijk op deze trade</span></div>
+    <div class="row" style="margin-bottom:4px"><h2>Traders POV</h2><span class="muted small">${ed ? "tik op een waarde om te wijzigen" : "jouw kijk op deze trade"}</span></div>
     <div class="povsum">
-      <div><small>Richting</small><b style="color:${t.side === "SELL" ? "var(--sell)" : "var(--buy)"}">${t.side === "SELL" ? "Sell" : "Buy"}</b></div>
-      <div><small>Instap</small><b>${px(fill)}</b></div>
-      <div><small>Lots</small><b>${lots === null ? "—" : nl(lots, 2)}</b></div>
-      <div><small>Stop loss</small><b style="color:var(--sell)">${px(sl)}</b></div>
-      <div><small>${isManual(t) ? "Take profit" : "TP2"}</small><b style="color:var(--buy)">${px(tp)}</b></div>
+      ${isManual(t) ? T("side", "Richting", t.side === "SELL" ? "Sell" : "Buy", t.side === "SELL" ? "var(--sell)" : "var(--buy)") : `<div><small>Richting</small><b style="color:${t.side === "SELL" ? "var(--sell)" : "var(--buy)"}">${t.side === "SELL" ? "Sell" : "Buy"}</b></div>`}
+      ${T("fill_price", "Instap", px(fill))}
+      ${T("lots", "Lots", lots === null ? "—" : nl(lots, 2))}
+      ${T("sl", "Stop loss", px(sl), slColor(t))}
+      ${T("tp", isManual(t) ? "Take profit" : "TP2", px(tp), "var(--buy)")}
       <div><small>Resultaat</small><b style="color:${rColor(m ?? n(t.result_pts) ?? 0)}">${t.status === "closed" ? (m !== null && counts(t) ? fmtMoney(m) : resultTxt(t)) : "loopt"}</b></div>
     </div>
+    ${ed ? povEditForm(t, fill, lots, sl, tp) : ""}
     <form id="journalForm" data-id="${esc(t.trade_id)}" class="stack" style="margin-top:14px">
       <div class="f pf">Uitvoering<span>Hoe heb je de trade uitgevoerd?</span>${chips("emoChips", POV_EXEC, e => t.emotion === e, "emo")}</div>
       <div class="f pf">Mindset<span>Hoe stond je erin? Meerdere mogelijk.</span>${chips("mindChips", POV_MIND, e => tags.includes(e), "tag")}</div>
@@ -4528,7 +4595,7 @@ function viewChart() {
   <div class="chips" style="margin:0 0 10px">${[["ema", "EMA 5/10"], ["fib", "Fibonacci"], ["sig", "Signalen"], ["hist", "Historie (backtest)"], ["drv", "DXY en rente"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}</div>${CH.drv ? drvPanel() : ""}${chartLegend()}<div class="small muted" style="margin:6px 2px 12px">Sleep, knijp om te zoomen, tik voor de prijs.${act.some(lvlEditable) ? " Sleep de rode of groene lijn van je trade om je stop loss of take profit te verplaatsen." : ""}</div>` : keyCard()}
   ${act.length ? `<div class="card"><h2 style="margin-bottom:4px">Actieve trades</h2>${act.length > 1 ? `<p class="small muted" style="margin:0 0 10px">De grafiek toont de levels van één trade tegelijk. Tik op "Toon in grafiek" om te wisselen.</p>` : `<div style="height:6px"></div>`}${act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)).map((t, i) => `${act.length > 1 ? `<button class="btn block" data-focus="${esc(t.trade_id)}" style="min-height:38px;margin-bottom:8px;${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "border-color:var(--acc);color:var(--acc)" : ""}">${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "✓ In de grafiek" : "Toon in grafiek"}</button>` : ""}<a href="#/trade/${encodeURIComponent(t.trade_id)}" style="text-decoration:none;color:inherit;display:block;margin-bottom:14px">
       <div class="row" style="margin-bottom:8px"><div class="status">${sideBadge(t)}${stratChip(stratOf(t))}</div>${statusBadge(t)}</div>
-      <div class="grid3 small"><div><span class="muted">Entry</span><br><b class="num">${px(t.entry)}</b></div><div><span class="muted">SL</span><br><b class="num" style="color:var(--sell)">${px(n(t.sl_current) ?? t.sl_initial)}</b></div><div><span class="muted">TP2</span><br><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div></div></a>`).join("")}</div>` : ""}
+      <div class="grid3 small"><div><span class="muted">Entry</span><br><b class="num">${px(entryOf(t))}</b></div><div><span class="muted">SL</span><br><b class="num" style="color:var(--sell)">${px(n(t.sl_current) ?? t.sl_initial)}</b></div><div><span class="muted">TP2</span><br><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div></div></a>`).join("")}</div>` : ""}
   <details class="card" id="tvFold"><summary style="cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center">TradingView-grafiek (zonder FLOWW-levels)</summary><div id="tvBox" class="tv"></div></details>`;
 }
 
