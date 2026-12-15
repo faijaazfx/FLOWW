@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=12.1" defer></script>
-<script>try { var _v = "12.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script src="coach-art.js?v=12.2" defer></script>
+<script>try { var _v = "12.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -799,12 +799,13 @@ svg.cz{display:block;overflow:visible}
 .czload.on{height:52px;margin:-4px 0 12px}
 .czl-tr{position:relative;height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
 .czl-tr:after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:var(--line)}
-.czl-cd{position:absolute;bottom:10px;width:7px;height:34px;display:flex;align-items:center;justify-content:center;opacity:0;animation:czCd 7s ease-out infinite}
+.czl-cd{position:absolute;bottom:10px;width:7px;height:34px;display:flex;align-items:center;justify-content:center;opacity:0;animation:czCd 2.8s ease-out infinite}
 .czl-cd i{position:absolute;width:1.5px;border-radius:1px;opacity:.7}.czl-cd b{position:relative;width:7px;border-radius:1.5px}
-.czl-pk{position:absolute;left:-90px;bottom:7px;display:flex;align-items:flex-end;gap:1px;animation:czRun 7s linear infinite}
-.czl-hop{display:block;width:34px;height:38px;animation:czHop .6s ease-in-out infinite alternate}.czl-hop:first-child{width:30px;height:34px}
+.czl-pk{position:absolute;left:-90px;bottom:7px;display:flex;align-items:flex-end;gap:1px;animation:czRun 2.8s linear infinite}
+.czl-hop{display:block;width:34px;height:38px;animation:czHop .35s ease-in-out infinite alternate}.czl-hop:first-child{width:30px;height:34px}
 @keyframes czRun{0%{left:-90px}100%{left:calc(100% + 10px)}}
-@keyframes czCd{0%{opacity:0;transform:translateY(4px)}5%,70%{opacity:.85;transform:none}88%,100%{opacity:0}}
+@keyframes czCd{0%{opacity:0;transform:translateY(4px)}5%,80%{opacity:.85;transform:none}96%,100%{opacity:0}}
+.czload.pull{transition:none}.czload.pull .czl-pk,.czload.pull .czl-cd,.czload.pull .czl-hop{animation-play-state:paused}.czload.pull .czl-pk{left:8px;animation:none}.czload.pull .czl-cd{animation:none}
 @keyframes czHop{0%{transform:translateY(0) rotate(-2deg)}100%{transform:translateY(-4px) rotate(2deg)}}
 /* coach-review */
 .czrv summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.czrv summary::-webkit-details-marker{display:none}
@@ -815,6 +816,7 @@ svg.cz{display:block;overflow:visible}
 .czrv-g{margin-top:12px}.czrv-g .kicker{margin-bottom:6px}
 .czrv-p{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.czrv-p:first-of-type{border-top:0}
 .czrv-h{flex:0 0 30px;width:30px;height:34px;display:block}.czrv-p p{margin:2px 0 0;font-size:14px;line-height:1.5}
+.czact{display:flex;align-items:flex-end;gap:6px;padding-bottom:0;overflow:visible}.czact .grow{padding-bottom:16px;align-self:center}.czact-art{flex:0 0 96px;height:132px;margin:-20px -6px 0 0}.czact-art svg{width:96px;height:132px}
 .czset-h{display:flex}.czset-h svg{width:34px;height:40px}.czset-h svg+svg{margin-left:-8px}
 </style>
 </head>
@@ -861,7 +863,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "12.1";
+const APP_VERSION = "12.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -3476,7 +3478,7 @@ function viewTradeCoach() {
       <div class="ch-v">${verdict}</div>
       <div class="ch-m"><span>${c.n} trade${c.n === 1 ? "" : "s"}</span>${c.hasM ? `<span>Resultaat <b style="color:${rColor(c.money)}">${M(c.money)}</b></span>` : ""}${c.closed ? `<span>Win rate <b>${Math.round(100 * c.wins / c.closed)}%</b></span>` : ""}${d !== null ? `<span>${d >= 0 ? "▲" : "▼"} <b style="color:${d >= 0 ? "var(--buy)" : "var(--sell)"}">${Math.abs(d)}</b> ${R.span === 7 ? "t.o.v. vorige week" : "t.o.v. de 30 dagen ervoor"}</span>` : ""}</div>${nuance}</div>
   </section>
-  <section class="card coach-act"><div class="kicker">Je opdracht voor volgende week</div><div class="ca-t">${esc(action)}.</div>${R.topLeak ? `<div class="small muted" style="margin-top:4px;line-height:1.5">${COACH_CHECKS[R.topLeak.k][2]}</div>` : ""}</section>
+  <section class="card coach-act czact"><div class="grow"><div class="kicker">Je opdracht voor volgende week</div><div class="ca-t">${esc(action)}.</div>${R.topLeak ? `<div class="small muted" style="margin-top:4px;line-height:1.5">${COACH_CHECKS[R.topLeak.k][2]}</div>` : ""}</div>${czActArt(c.score)}</section>
   <div class="sec"><h2>Waar je geld lekt</h2><span class="small muted">laatste 90 dagen</span></div>
   ${R.leaks.length ? `<div class="card" style="padding:6px 16px">${R.leaks.slice(0, 5).map(l => `<div class="leak"><div class="grow"><b>${COACH_CHECKS[l.k][1]}</b><div class="small muted">${l.n}× ${l.avgBad !== null && l.avgGood !== null ? `· gemiddeld ${M(l.avgBad)} per trade, tegen ${M(l.avgGood)} als je het wél goed doet` : ""}</div></div><b class="num" style="color:${rColor(l.money)}">${M(l.money)}</b></div>`).join("")}</div>` : `<div class="card"><b style="color:var(--buy)">Geen lekken gevonden.</b> <span class="small muted">In de laatste 90 dagen kostte geen enkele regelovertreding je geld.</span></div>`}
   ${R.best || R.worst ? `<div class="sec"><h2>Je voordeel en je valkuil</h2></div><div class="grid2 coach-ev">${R.best ? `<div class="card"><div class="kicker">Hier verdien je</div><b class="ce-k">${esc(R.best.k.replace(/\s*\(.*\)/, ""))}</b><div class="small muted">${R.best.n} trades · ${Math.round(100 * R.best.w / R.best.n)}% winst</div><div class="ce-m" style="color:var(--buy)">${M(R.best.money)}</div></div>` : "<div></div>"}${R.worst ? `<div class="card"><div class="kicker">Hier verlies je</div><b class="ce-k">${esc(R.worst.k.replace(/\s*\(.*\)/, ""))}</b><div class="small muted">${R.worst.n} trades · ${Math.round(100 * R.worst.w / R.worst.n)}% winst</div><div class="ce-m" style="color:var(--sell)">${M(R.worst.money)}</div></div>` : "<div></div>"}</div>` : ""}
@@ -5781,15 +5783,19 @@ function czLine() {
   return `<a class="czline" href="${href}"><span class="czl-h">${czHead(who)}</span><span class="grow"><small>${CZ_NAME[who]}</small><b>${esc(t1)}</b>${t2 ? `<span class="czl-s">${esc(t2)}</span>` : ""}</span><span class="czl-c" aria-hidden="true">›</span></a>`;
 }
 // ---- laadbalk: stier en beer rennen vooruit, candles verschijnen achter hen ----
+const CZ_RUN = 2.8;
 function czLoadHTML() {
   const cs = [[8, 22, 12, "g"], [18, 26, 15, "r"], [28, 30, 18, "g"], [38, 36, 21, "g"], [48, 28, 15, "r"], [58, 40, 24, "g"], [68, 34, 18, "r"], [78, 44, 26, "g"], [88, 38, 20, "g"]];
-  return `<div class="czl-tr">${cs.map(([p, w, b, c]) => `<span class="czl-cd" style="left:${p}%;animation-delay:${((p * 3.6 + 130) / 480 * 7).toFixed(2)}s"><i style="height:${w}px;background:var(--${c === "g" ? "buy" : "sell"})"></i><b style="height:${b}px;background:var(--${c === "g" ? "buy" : "sell"})"></b></span>`).join("")}
+  return `<div class="czl-tr">${cs.map(([p, w, b, c]) => `<span class="czl-cd" style="left:${p}%;animation-delay:${((p * 3.6 + 130) / 480 * CZ_RUN).toFixed(2)}s"><i style="height:${w}px;background:var(--${c === "g" ? "buy" : "sell"})"></i><b style="height:${b}px;background:var(--${c === "g" ? "buy" : "sell"})"></b></span>`).join("")}
     <div class="czl-pk"><span class="czl-hop" style="animation-delay:.3s">${czHead("bear")}</span><span class="czl-hop">${czHead("bull")}</span></div></div>`;
 }
+const czLoadOn = () => !!window.FLOWW_COACH && czCfg().lvl !== "off";
 function czLoad(on) {
   const el = $("#czLoad"); if (!el) return;
-  if (on) { if (!window.FLOWW_COACH || czCfg().lvl === "off") return; el.innerHTML = czLoadHTML(); el._at = Date.now(); el.classList.add("on"); return; }
-  const wait = Math.max(0, 1400 - (Date.now() - (el._at || 0))); setTimeout(() => { el.classList.remove("on"); setTimeout(() => { if (!el.classList.contains("on")) el.innerHTML = ""; }, 400); }, el.classList.contains("on") ? wait : 0);
+  if (on) { if (!czLoadOn()) return; if (!el.classList.contains("on") || el.classList.contains("pull")) { el.innerHTML = czLoadHTML(); el._at = Date.now(); } if (el.classList.contains("pull")) { const off = 98 / ((el.offsetWidth || 360) + 100) * CZ_RUN; $$(".czl-pk,.czl-cd", el).forEach(x => { x.style.animationDelay = `${(parseFloat(x.style.animationDelay) || 0) - off}s`; }); el._at = Date.now() - off * 1000; }
+    el.classList.remove("pull"); el.style.height = ""; el.classList.add("on"); return; }
+  const D = CZ_RUN * 1000, el2 = Date.now() - (el._at || 0), wait = el2 < D ? D - el2 + 150 : D - (el2 % D) + 150;   // laat de koppen hun oversteek afmaken
+  setTimeout(() => { el.classList.remove("on"); setTimeout(() => { if (!el.classList.contains("on")) el.innerHTML = ""; }, 400); }, el.classList.contains("on") ? wait : 0);
 }
 // ---- coach-review per afgesloten trade: met je regels, de Golden Zone, MAE/MFE, het nieuws en de echte XAU/USD-koers ----
 const CZRV = { open: new Set(), html: {} };
@@ -5868,6 +5874,13 @@ async function czReview(t) {
     ${bad.length ? `<div class="czrv-g"><div class="kicker">Kan beter</div>${bad.map(x => row("bear", x)).join("")}</div>` : ""}
     <p class="small muted" style="margin:10px 0 0;line-height:1.5">Bron: je trade, je regels${maeOf(t) ? ", MAE/MFE" : ""}${src ? ", " + src : ""}. ${!src && !DEMO && !tdKey() ? "Vul je Twelve Data-sleutel in om ook te zien wat de koers na je trade deed." : ""}</p>`;
 }
+function czActArt(score) {
+  if (!window.FLOWW_COACH) return "";
+  const good = score !== null && score >= 75, key = good ? "bull_good" : "bear_warn";
+  setTimeout(() => { const el = $(".czact"); if (el && czActArt.h !== location.hash) { czActArt.h = location.hash; czPlay(el); } }, 450);
+  return `<div class="czact-art" aria-hidden="true">${czArt(key, good ? "explain" : "", "0 0 240 330")}</div>`;
+}
+addEventListener("hashchange", () => { czActArt.h = null; });
 function czSettingsCard() {
   const c = czCfg();
   return `<div class="card"><div class="row" style="align-items:center;gap:12px;margin-bottom:8px"><span class="czset-h">${czHead("bull")}${czHead("bear")}</span><div class="grow"><h2>Coach</h2><div class="small muted" style="margin-top:2px">Wanneer de stier en de beer je iets laten weten</div></div></div>
@@ -5962,8 +5975,12 @@ $("#privBtn").addEventListener("click", () => { PRIV = !PRIV; try { localStorage
   const ok = (e) => !busy && window.scrollY <= 0 && !e.target.closest("#chartCanvas,.sheet,.sheet-bg,input,textarea,select,.hscroll,.chipscroll") && !$("#nav").classList.contains("hide");
   addEventListener("touchstart", (e) => { if (ok(e) && e.touches.length === 1) { y0 = e.touches[0].clientY; dy = 0; } else y0 = null; }, { passive: true });
   addEventListener("touchmove", (e) => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (window.scrollY > 0) { y0 = null; dy = 0; } const k = Math.min(1, dy / 80);
+    if (czLoadOn()) { const L = $("#czLoad"); if (!L.classList.contains("on") || L.classList.contains("pull")) { if (!L.classList.contains("pull")) { L.innerHTML = czLoadHTML(); L.classList.add("pull", "on"); } L.style.height = Math.min(52, dy * 0.65) + "px"; } if (k >= 1 && !ind._hap) { ind._hap = 1; haptic(); } return; }
     ind.style.transform = `translate(-50%, ${Math.min(70, dy * 0.6) - 50}px) rotate(${k * 270}deg)`; ind.style.opacity = k; ind.classList.toggle("ready", k >= 1); }, { passive: true });
   addEventListener("touchend", async () => { if (y0 === null) return; y0 = null;
+    ind._hap = 0; const L = $("#czLoad"), cz = czLoadOn();
+    if (cz && dy < 80 && L.classList.contains("pull")) { L.style.height = ""; L.classList.remove("on"); setTimeout(() => { if (!L.classList.contains("on")) { L.classList.remove("pull"); L.innerHTML = ""; } }, 400); }
+    if (dy >= 80 && cz) { busy = true; czLoad(true); try { await refresh(true); } catch {} busy = false; dy = 0; return; }
     if (dy >= 80) { busy = true; haptic(); ind.classList.add("spin"); ind.style.transform = "translate(-50%, 18px)"; try { await refresh(true); } catch {} ind.classList.remove("spin"); busy = false; }
     ind.style.transform = "translate(-50%, -50px)"; ind.style.opacity = 0; ind.classList.remove("ready"); dy = 0; });
 })();
