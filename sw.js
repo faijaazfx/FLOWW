@@ -1,7 +1,7 @@
 // FLOWW service worker: alleen pushmeldingen (geen caching, zodat updates altijd direct zichtbaar zijn).
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
-// Een nieuw signaal (tekst begint met "Entry " of "Order ") opent het snelscherm met Genomen / Overslaan.
+// Een nieuw signaal (tekst begint met "Entry " of "Order ") opent het snelscherm met Getraded / Niet getraded.
 const isSignal = (d) => /#\/trade\//.test(d.url || "") && /^(Entry |Order )/.test(d.body || "");
 self.addEventListener("push", (e) => {
   let d = {};
@@ -9,7 +9,7 @@ self.addEventListener("push", (e) => {
   const sig = isSignal(d), url = sig ? String(d.url).replace("#/trade/", "#/snel/") : (d.url || "./");
   const opt = { body: d.body || "", icon: "icon-192-v4.png", badge: "icon-192-v4.png", tag: d.tag || undefined, renotify: !!d.tag, data: { url } };
   // knoppen in de melding (Android en desktop; iOS toont ze niet en opent dan het snelscherm)
-  if (sig) opt.actions = [{ action: "take", title: "Genomen" }, { action: "skip", title: "Overslaan" }];
+  if (sig) opt.actions = [{ action: "take", title: "Getraded" }, { action: "skip", title: "Niet getraded" }];
   e.waitUntil(self.registration.showNotification(d.title || "FLOWW", opt));
 });
 self.addEventListener("notificationclick", (e) => {
