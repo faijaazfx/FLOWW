@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=12.3" defer></script>
-<script>try { var _v = "12.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script src="coach-art.js?v=12.4" defer></script>
+<script>try { var _v = "12.4"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -873,7 +873,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "12.3";
+const APP_VERSION = "12.4";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2968,7 +2968,7 @@ function bindReplay(t, day) {
     // candles
     for (let i = 0; i < Math.min(N, full + 1); i++) { let [, o, h, l, c] = B[i]; if (i === full) { if (frac <= 0) break; c = o + (c - o) * frac; h = Math.max(o, c, o + (h - o) * frac); l = Math.min(o, c, o + (l - o) * frac); }
       const up = c >= o, col = up ? buy : sell, xx = X(i); g.strokeStyle = col; g.fillStyle = col; g.globalAlpha = i < iE ? .55 : 1;
-      g.beginPath(); g.moveTo(xx, Y(h)); g.lineTo(xx, Y(l)); g.stroke(); const bw = Math.max(1, cw * .62); g.fillRect(xx - bw / 2, Math.min(Y(o), Y(c)), bw, Math.max(1, Math.abs(Y(c) - Y(o)))); }
+      if (CH.candles) { g.beginPath(); g.moveTo(xx, Y(h)); g.lineTo(xx, Y(l)); g.stroke(); const bw = Math.max(1, cw * .62); g.fillRect(xx - bw / 2, Math.min(Y(o), Y(c)), bw, Math.max(1, Math.abs(Y(c) - Y(o)))); } else { const lw0 = g.lineWidth, tk = Math.max(1.5, cw * .34); g.lineWidth = Math.max(1, Math.min(2, cw * .16)); g.beginPath(); g.moveTo(xx, Y(h)); g.lineTo(xx, Y(l)); g.moveTo(xx - tk, Y(o)); g.lineTo(xx, Y(o)); g.moveTo(xx, Y(c)); g.lineTo(xx + tk, Y(c)); g.stroke(); g.lineWidth = lw0; } }
     g.globalAlpha = 1;
     // niveaus
     const line = (v, col, lab, dash) => { if (v === null || now < tE) return; const y = Y(v); g.setLineDash(dash ? [5, 4] : []); g.strokeStyle = col; g.lineWidth = 1.4; g.beginPath(); g.moveTo(X(Math.max(0, iE)) - cw / 2, y); g.lineTo(W - PR, y); g.stroke(); g.setLineDash([]);
@@ -3687,7 +3687,7 @@ function viewHome() {
   const all = tradesNow(), mine = all.filter(counts), hp = HOME_P.find(p => p[0] === S.homeP) || HOME_P[2];
   const inP = mine.filter(t => t.status === "closed" && inDays(t, hp[2]));
   const acc = activeAcc(), sAll = stats(mine), sP = stats(inP), eq = n(st.account_equity) || 0, bal = S.src === "live" && acc ? accState(acc).bal : eq + sAll.netMoney;
-  const active = S.trades.filter(mineOpen), sigOpen = S.src === "bt" ? [] : S.trades.filter(t => !mineOpen(t) && !isManual(t) && !t.copy_of && t.status !== "closed");
+  const active = S.trades.filter(mineOpen), sigOpen = S.src === "bt" ? [] : S.trades.filter(t => !mineOpen(t) && !isManual(t) && !t.copy_of).map(stratView).filter(t => t.status !== "closed");
   const last = S.trades.filter(t => t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
   const greet = (() => { const h = amsParts(now).min / 60; return h < 6 ? "Goedenacht" : h < 12 ? "Goedemorgen" : h < 18 ? "Goedemiddag" : "Goedenavond"; })();
   const pctTxt = eq ? ((sP.netMoney >= 0 ? "+" : "−") + nl(Math.abs(100 * sP.netMoney / eq), 1) + "%") : "";
@@ -3708,7 +3708,7 @@ function viewHome() {
     if (td.length) return `<b style="color:var(--gold-ink,var(--gold))">Vandaag ${hm2(td[0].at)} · ${esc(td[0].title)}</b>`;
     return ni.ev ? `<span>Vandaag niets · ${dayKey(+ni.ev.d) === dayKey(now.getTime() + 864e5) ? "morgen" : ni.ev.d.toLocaleDateString(LOC, { timeZone: TZ, weekday: "short" })} ${hm2(ni.ev.d)}</span>` : `<span>Deze week niets meer</span>`; })(), todayNewsCard(now))}
   ${!HOME_ON("trades") ? "" : hsec("trades", "Actieve trades", active.length ? `<b>${active.length} open</b>` : `<span>geen open trade</span>`, active.length ? active.map(activeTradeRow).join("") : `<div class="card row" style="padding:14px 16px;margin-bottom:12px"><div><b>Geen actieve trade</b><div class="small muted">${last ? "Laatste signaal " + ago(signalTime(last)) : "Nog geen live signaal ontvangen"}</div></div><a class="btn" href="#/grafiek" style="min-height:40px">Grafiek</a></div>`)}
-  ${!HOME_ON("scansig") || !sigOpen.length ? "" : hsec("scansig", "Scanner-signalen", `<b>${sigOpen.length} open</b> · niet genomen`, `<div class="card list" style="padding:4px 14px">${sigOpen.map(tradeRow).join("")}</div><p class="small muted" style="margin:-4px 2px 12px;line-height:1.5">Signalen van je scanners die je niet (of nog niet) hebt genomen. Ze worden bijgehouden in de scannertest, maar tellen niet mee in je saldo. Tik op Getraded? als je hem toch hebt genomen.</p>`)}
+  ${!HOME_ON("scansig") || !sigOpen.length ? "" : hsec("scansig", "Scanner-signalen", `<b>${sigOpen.length} open</b> · volgens de strategie`, `<div class="card list" style="padding:4px 14px">${sigOpen.map(tradeRow).join("")}</div><p class="small muted" style="margin:-4px 2px 12px;line-height:1.5">Signalen die volgens de strategie nog lopen, maar niet bij je actieve trades staan: je hebt ze niet (of nog niet) genomen, of je eigen trade is al dicht met je eigen SL/TP. Ze tellen mee in de scannertest, niet in je saldo.</p>`)}
   ${HOME_ON("notif") ? notifBlock() : ""}
   </div><div class="hcol">
   ${HOME_ON("dagplan") && S.src !== "bt" ? hsec("dagplan", "Dagplan", "<span>opdracht en drijfveren</span>", dagplanMini()) : ""}
@@ -3854,10 +3854,10 @@ function viewTrade(id) {
   </div>
   ${t.auto_closed ? `<div class="warn gold small" style="margin-bottom:12px"><b>Door de app gesloten op basis van de koers.</b> TradingView stuurde geen exit-signaal; de app zag dat de prijs ${t.result === "TP2" ? (isManual(t) ? "TP" : "TP2") : t.result === "NOT_FILLED" ? "de stop loss raakte vóór de entry" : "de stop loss"} ${t.result === "NOT_FILLED" ? "" : "raakte "}op ${dt(new Date(t.closed_at))}. Controleer in MT5 of je trade echt zo gesloten is.</div>` : ""}
   ${t.status === "pending" ? `<div class="warn gold small" style="margin-bottom:12px"><b>Nog niet actief.</b> De order staat op ${px(t.entry)}; de trade telt pas mee zodra de prijs daar komt. Raakt de prijs eerst de stop loss, dan vervalt de trade ("niet gevuld").</div>` : ""}
+  ${stratOutcomeCard(t)}
   ${verdictCard(t)}
   ${liveCard(t)}
   ${swapLine(t)}
-  ${stratOutcomeCard(t)}
   ${coachCard(t)}
   ${reviewCard(t)}
   ${replayCard(t)}
@@ -4128,8 +4128,10 @@ function scanArt(x, big) {
     ${P.lab ? `<span class="sa-lab">${P.lab}</span>` : ""}</div>`;
 }
 function scannerCard(x, all) {
-  const info = STRAT_INFO[x.id], list = all.filter(t => stratOf(t) === x.id && counts(t)), s = stats(list);
-  const act = S.trades.some(t => stratOf(t) === x.id && t.status !== "closed"), lastS = S.trades.filter(t => stratOf(t) === x.id).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
+  // live: de strategie zelf (alle signalen met de oorspronkelijke SL/TP), niet jouw eigen aanpassingen
+  const live = S.src === "live", sigs = live ? S.trades.filter(t => stratOf(t) === x.id && !t.copy_of && !isManual(t) && t.opened_at).map(stratView) : null;
+  const info = STRAT_INFO[x.id], list = sigs ?? all.filter(t => stratOf(t) === x.id && counts(t)), s = stats(list);
+  const act = live ? sigs.some(t => t.status !== "closed") : S.trades.some(t => stratOf(t) === x.id && t.status !== "closed"), lastS = S.trades.filter(t => stratOf(t) === x.id).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
   return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>${scanArt(x)}
     <div class="row" style="align-items:flex-start"><div class="grow"><div class="status" style="gap:8px"><span class="live-dot ${act || lastS ? "on" : "off"}"></span><b style="font-size:17px">${esc(x.name)}</b>${x.mode === "off" ? `<span class="badge b-closed">Uit</span>` : x.mode === "auto" ? `<span class="badge b-open">Auto</span>` : ""}</div>
       <div class="small muted" style="margin-top:4px">${esc(info ? info.short : (x.description || ""))}</div>${info ? `<div style="margin-top:6px">${liveBadge(x.id)}</div>` : ""}</div>${sparkline(s.moneyCurve, x.color)}</div>
@@ -4343,7 +4345,7 @@ function viewMeer() {
 
 // ============ GRAFIEK ============
 const TF_OPTS = [["30", "30m", "30min"], ["60", "1H", "1h"], ["240", "4H", "4h"], ["D", "1D", "1day"]];
-const CH = { hist: true, tf: "60", strat: "alle", focus: null, cache: {}, view: {}, cross: null, hold: false, ema: true, fib: true, sig: true, timer: null, updated: null };
+const CH = { hist: true, tf: "60", strat: "alle", focus: null, cache: {}, view: {}, cross: null, hold: false, ema: true, fib: true, sig: true, timer: null, updated: null, candles: (() => { try { return localStorage.getItem("floww-chstyle") === "candles"; } catch { return false; } })() };
 function tdKey() { let k = ""; try { k = localStorage.getItem("floww-td-key") || ""; } catch {} return k || S.settings?.td_key || ""; }
 function setTdKey(k) { try { if (k) localStorage.setItem("floww-td-key", k); else localStorage.removeItem("floww-td-key"); } catch {} if (!DEMO && S.settings && S.settings.td_key !== (k || null)) saveSettings({ td_key: k || null }); }
 const hasData = () => DEMO || !!tdKey();
@@ -4403,7 +4405,8 @@ function timeLbl(ms, tf, full) {
 function chartTrades(d) {
   if (!d.length) return [];
   const t0 = d[0].t;
-  return [...S.trades, ...(CH.hist ? btData() : [])].filter(t => t.opened_at && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off" && (t.status !== "closed" || new Date(t.opened_at).getTime() >= t0));
+  // jouw eigen open trade met jouw niveaus; verder de signalen zoals de strategie ze heeft (ook als jij al eerder sloot)
+  return [...S.trades.map(t => mineOpen(t) ? t : stratView(t)), ...(CH.hist ? btData() : [])].filter(t => t.opened_at && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off" && (t.status !== "closed" || new Date(t.opened_at).getTime() >= t0));
 }
 let chartRaf = 0;
 function schedule() { cancelAnimationFrame(chartRaf); chartRaf = requestAnimationFrame(drawChart); }
@@ -4413,7 +4416,7 @@ function chartGeom(cv, d) {
   const nVis = PW / v.bw, right = v.right ?? (d.length - 1 + Math.max(2, Math.min(8, nVis * 0.12)));
   return { W, AX, PW, v, nVis, right, left: right - nVis };
 }
-function lvlEditable(t) { return t && !t.bt && t.status !== "closed" && !(S.ro && !DEMO); }
+function lvlEditable(t) { return t && !t.bt && !t._sv && t.status !== "closed" && !(S.ro && !DEMO); }
 function lumHex(hex) { const h = String(hex).replace("#", ""); return h.length === 6 ? (0.299 * parseInt(h.slice(0, 2), 16) + 0.587 * parseInt(h.slice(2, 4), 16) + 0.114 * parseInt(h.slice(4, 6), 16)) : 0; }
 function lvlAmt(f) {   // kort bedrag of pips voor een prijslijn
   if (!f) return ""; const v = f.m;
@@ -4559,12 +4562,23 @@ function drawChart() {
     }
   });
   allActive.filter(t => t !== focus).forEach(t => { const e = n(t.entry); if (e === null) return; const ie = idxAt(d, new Date(t.opened_at).getTime()); hline(e, hexA(stratById(stratOf(t)).color.length === 7 ? stratById(stratOf(t)).color : "#888888", .7), [6, 4], Math.max(0, ie < 0 ? 0 : X(ie))); });
-  // candles
+  // koers: bars (OHLC, standaard) of candles
   const body = Math.max(1, v.bw * 0.68);
-  for (let i = i0; i <= i1; i++) {
+  if (CH.candles) for (let i = i0; i <= i1; i++) {
     const b = d[i], x = X(i), up = b.c >= b.o; ctx.strokeStyle = ctx.fillStyle = up ? C.buy : C.sell;
     ctx.beginPath(); ctx.moveTo(Math.round(x) + .5, Y(b.h)); ctx.lineTo(Math.round(x) + .5, Y(b.l)); ctx.stroke();
     const yo = Y(b.o), yc = Y(b.c); ctx.fillRect(x - body / 2, Math.min(yo, yc), body, Math.max(1, Math.abs(yc - yo)));
+  } else {
+    // bar: verticale lijn hoog-laag, streepje links = open, streepje rechts = slot
+    const lw = Math.max(1, Math.min(2.4, v.bw * 0.16)), tick = Math.max(2, v.bw * 0.36); ctx.lineWidth = lw; ctx.lineCap = "butt";
+    for (let i = i0; i <= i1; i++) {
+      const b = d[i], x = Math.round(X(i)) + (lw % 2 ? .5 : 0); ctx.strokeStyle = b.c >= b.o ? C.buy : C.sell;
+      const yo = Y(b.o), yc = Y(b.c); ctx.beginPath();
+      ctx.moveTo(x, Y(b.h) - lw / 2); ctx.lineTo(x, Y(b.l) + lw / 2);
+      ctx.moveTo(x - tick, yo); ctx.lineTo(x, yo);
+      ctx.moveTo(x, yc); ctx.lineTo(x + tick, yc); ctx.stroke();
+    }
+    ctx.lineWidth = 1;
   }
   // EMA 5/10
   if (CH.ema) [[c.ema[0], C.ema5], [c.ema[1], C.ema10]].forEach(([e, col]) => { ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.beginPath(); for (let i = i0; i <= i1; i++) { const x = X(i), y = Y(e[i]); i === i0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); ctx.lineWidth = 1; });
@@ -4788,7 +4802,7 @@ function viewCockpit(act) {
   </div>`;
 }
 function viewChart() {
-  const act = S.trades.filter(t => t.status !== "closed" && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off");
+  const act = S.trades.map(t => mineOpen(t) ? t : stratView(t)).filter(t => t.status !== "closed" && (CH.strat === "alle" || stratOf(t) === CH.strat) && stratById(stratOf(t)).mode !== "off");
   if (CH.ck) return viewCockpit(act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)));
   const moved = CH.view[CH.tf]?.right != null || (CH.view[CH.tf]?.yo || 0) !== 0 || (CH.view[CH.tf]?.yz || 1) !== 1;
   return `${phead("Grafiek", "XAU/USD met de signalen van je scanners")}
@@ -4797,7 +4811,7 @@ function viewChart() {
   <div class="chipscroll">${[["alle", "Alle signalen"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button data-cs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   <div class="showing">Je ziet: <b style="color:${CH.strat === "alle" ? "var(--ink)" : esc(stratById(CH.strat).color)}">${CH.strat === "alle" ? "alle scanners" : esc(stratById(CH.strat).name)}</b> op ${(TF_OPTS.find(x => x[0] === CH.tf) || [])[1]}${CH.fib ? (act.some(t => fibOfTrade(t)) ? " · Golden Zone van de actieve trade" : " · Fibonacci van de laatste swing") : ""}</div>
   ${hasData() ? `<div class="chartbox"><canvas id="chartCanvas" role="img" aria-label="Koersgrafiek XAU/USD met signalen"></canvas><div id="chartMsg" class="chartmsg ${CH.cache[CH.tf] ? "hide" : ""}">Koersen laden…</div></div>
-  <div class="chips" style="margin:0 0 10px">${[["ema", "EMA 5/10"], ["fib", "Fibonacci"], ["sig", "Signalen"], ["hist", "Historie (backtest)"], ["drv", "DXY en rente"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}</div>${CH.drv ? drvPanel() : ""}${chartLegend()}<div class="small muted" style="margin:6px 2px 12px">Sleep, knijp om te zoomen, tik voor de prijs.${act.some(lvlEditable) ? " Sleep de rode of groene lijn van je trade om je stop loss of take profit te verplaatsen." : ""}</div>` : keyCard()}
+  <div class="chips" style="margin:0 0 10px">${[["ema", "EMA 5/10"], ["fib", "Fibonacci"], ["sig", "Signalen"], ["hist", "Historie (backtest)"], ["drv", "DXY en rente"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}<button data-layer="candles" aria-label="Wissel tussen bars en candles">${CH.candles ? "Candles" : "Bars"} ⇄</button></div>${CH.drv ? drvPanel() : ""}${chartLegend()}<div class="small muted" style="margin:6px 2px 12px">Sleep, knijp om te zoomen, tik voor de prijs.${act.some(lvlEditable) ? " Sleep de rode of groene lijn van je trade om je stop loss of take profit te verplaatsen." : ""}</div>` : keyCard()}
   ${act.length ? `<div class="card"><h2 style="margin-bottom:4px">Actieve trades</h2>${act.length > 1 ? `<p class="small muted" style="margin:0 0 10px">De grafiek toont de levels van één trade tegelijk. Tik op "Toon in grafiek" om te wisselen.</p>` : `<div style="height:6px"></div>`}${act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)).map((t, i) => `${act.length > 1 ? `<button class="btn block" data-focus="${esc(t.trade_id)}" style="min-height:38px;margin-bottom:8px;${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "border-color:var(--acc);color:var(--acc)" : ""}">${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "✓ In de grafiek" : "Toon in grafiek"}</button>` : ""}<a href="#/trade/${encodeURIComponent(t.trade_id)}" style="text-decoration:none;color:inherit;display:block;margin-bottom:14px">
       <div class="row" style="margin-bottom:8px"><div class="status">${sideBadge(t)}${stratChip(stratOf(t))}</div>${statusBadge(t)}</div>
       <div class="grid3 small"><div><span class="muted">Entry</span><br><b class="num">${px(entryOf(t))}</b></div><div><span class="muted">SL</span><br><b class="num" style="color:var(--sell)">${px(n(t.sl_current) ?? t.sl_initial)}</b></div><div><span class="muted">TP2</span><br><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div></div></a>`).join("")}</div>` : ""}
@@ -4806,7 +4820,7 @@ function viewChart() {
 
 // ============ INSTELLINGEN SYNCHRONISEREN TUSSEN TOESTELLEN ============
 // Weergave-voorkeuren staan per toestel in localStorage. Wijzigingen gaan (gebundeld) naar floww_settings.prefs, zodat iPhone, iPad en computer gelijk lopen.
-const PREF_KEYS = ["floww-dismiss", "floww-hs", "floww-theme", "floww-bt-taken", "floww-mcal", "floww-pip", "floww-src", "floww-priv", "floww-goals", "floww-coachtask", "floww-coach", "floww-czseen"];
+const PREF_KEYS = ["floww-dismiss", "floww-hs", "floww-theme", "floww-bt-taken", "floww-mcal", "floww-pip", "floww-src", "floww-priv", "floww-goals", "floww-coachtask", "floww-coach", "floww-czseen", "floww-chstyle"];
 let PREF_LAST = null;
 function prefSnap() { const o = {}; for (const k of PREF_KEYS) { try { const v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch {} } return o; }
 function prefPull() {
@@ -5252,7 +5266,7 @@ function bind(page, arg) {
   if (page === "grafiek") {
     $$("[data-tf]").forEach(b => b.addEventListener("click", () => { CH.tf = b.dataset.tf; CH.cross = null; rerender(); }));
     $$("[data-cs]").forEach(b => b.addEventListener("click", () => { CH.strat = b.dataset.cs; rerender(); }));
-    $$("[data-layer]").forEach(b => b.addEventListener("click", () => { CH[b.dataset.layer] = !CH[b.dataset.layer]; rerender(); }));
+    $$("[data-layer]").forEach(b => b.addEventListener("click", () => { CH[b.dataset.layer] = !CH[b.dataset.layer]; if (b.dataset.layer === "candles") { try { localStorage.setItem("floww-chstyle", CH.candles ? "candles" : "bars"); } catch {} } rerender(); }));
     $$("[data-focus]").forEach(b => b.addEventListener("click", () => { CH.focus = b.dataset.focus; rerender(); }));
     $$("[data-ck]").forEach(b => b.addEventListener("click", () => { CH.ck = !CH.ck; CH.cross = null; haptic(); try { if (CH.ck && screen.orientation?.lock) screen.orientation.lock("any").catch(() => {}); } catch {} rerender(); }));
     $$("[data-ckf]").forEach(b => b.addEventListener("click", () => { CH.focus = b.dataset.ckf; $$("[data-ckf]").forEach(x => x.classList.toggle("on", x === b)); haptic(); schedule(); }));
