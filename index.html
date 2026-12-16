@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=12.5" defer></script>
-<script>try { var _v = "12.5"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script src="coach-art.js?v=12.6" defer></script>
+<script>try { var _v = "12.6"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -873,7 +873,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "12.5";
+const APP_VERSION = "12.6";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2156,8 +2156,9 @@ function floatOf(t, p = PX.p) {
   const pts = (p - e) * dir(t), R = s0 !== null && n(t.entry) !== s0 ? pts / Math.abs(n(t.entry) - s0) : null;
   const st = stFor(accOf(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1;
   const lt = n(t.lots) ?? (t._sv ? n(t._lots) : null);   // strategie-weergave: met jouw lotgrootte, zonder swap
-  const m = lt && takenOf(t) === true ? pts * lt * (n(st.contract_size) || 100) / toUsd + (t._sv ? 0 : swapOf(t)?.m || 0) : null;
-  return { pts, R, pips: pts / pipSize(), m };
+  let m = lt && takenOf(t) === true ? pts * lt * (n(st.contract_size) || 100) / toUsd + (t._sv ? 0 : swapOf(t)?.m || 0) : null, hyp = false;
+  if (m === null && !t.bt) { const hl = lotsFor(t).lots; if (hl) { m = pts * hl * (n(st.contract_size) || 100) / toUsd; hyp = true; } }   // niet genomen: wat het met jouw vaste risico zou zijn
+  return { pts, R, pips: pts / pipSize(), m, hyp };
 }
 const floatTxt = (f, now = true) => !f ? "" : `${now ? `<span class="muted">Nu ${px(PX.p)}</span>` : ""}<span>${f.m !== null ? `<b style="color:${rColor(f.m)}">${fmtMoney(f.m)}</b> · ` : ""}<b style="color:${rColor(f.pts)}">${f.R !== null ? fmtR(f.R) + " · " : ""}${fmtPips(f.pips)}</b></span>`;
 const pxChip = () => `<span class="pl pxchip" data-livepx>${pxChipInner()}</span>`;
@@ -2171,7 +2172,7 @@ function paintLive(flash) {
   $$("[data-eqbar]").forEach(el => { el.innerHTML = eqBar(); });
   $$("[data-tprog]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.tprog); el.innerHTML = t ? tradeProgress(t) : ""; });
   $$("[data-apnl]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.apnl); el.innerHTML = t ? miniPnl(t) : ""; });
-  $$("[data-floatmini]").forEach(el => { const t0 = S.trades.find(x => x.trade_id === el.dataset.floatmini), t = t0 && el.dataset.floatsv ? stratView(t0) : t0, f = t && floatOf(t); el.innerHTML = f ? `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : fmtPips(f.pips)}</b><div class="muted">live</div>` : ""; });
+  $$("[data-floatmini]").forEach(el => { const t0 = S.trades.find(x => x.trade_id === el.dataset.floatmini), t = t0 && el.dataset.floatsv ? stratView(t0) : t0, f = t && floatOf(t); el.innerHTML = f ? `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : fmtPips(f.pips)}</b>${f.m !== null ? `<div style="color:${rColor(f.pts)}">${fmtPips(f.pips)}</div>` : ""}<div class="muted">live</div>` : ""; });
   $$("[data-pxtop]").forEach(el => { el.textContent = PX.p === null ? (tdKey() || DEMO ? "laden…" : "—") : nl(PX.p); const a = el.closest(".pxtop"); if (a && flash && PX.prev !== null && PX.p !== PX.prev) { a.classList.remove("flash-up", "flash-dn"); void a.offsetWidth; a.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("flash-up", "flash-dn"), 900); } });
   $$("[data-pxtopc]").forEach(el => { if (PX.chg === null) { el.textContent = "Goud"; return; } const up = PX.chg >= 0; el.innerHTML = `Goud <span style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>`; });
   $$("[data-livebig]").forEach(el => { el.textContent = PX.p === null ? "—" : nl(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
