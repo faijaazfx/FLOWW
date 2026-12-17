@@ -16,9 +16,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=13.3" defer></script>
+<script src="coach-art.js?v=13.4" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.4"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -740,6 +740,11 @@ html.intro #splash.hide{display:block!important;background:radial-gradient(120% 
 .stools select{width:100%;min-height:44px}.lotin{position:relative;display:block}.lotin input{width:100%;padding-right:38px}.lotin em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mute);font-size:13px;font-weight:600;pointer-events:none}
 .perdates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}.perdates input{width:100%;min-height:44px}
 #accBtn{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 9px 0 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font:800 11.5px/1 Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;flex:none}#accBtn.hide{display:none}#accBtn .abm{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eapill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--line2,rgba(127,127,160,.15));color:var(--mute)}.eapill.on{background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy)}.eapill.on::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,var(--buy) 25%,transparent)}.eapill.off{color:var(--sell);background:color-mix(in srgb,var(--sell) 12%,transparent)}
+.earows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.earows>div{display:flex;flex-direction:column;gap:1px;min-width:0}.earows small{font-size:12px;color:var(--mute);font-weight:600}.earows b{font-size:16px}.earows span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eaord{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.eaord:first-of-type{border-top:0}.eaord small{display:block;font-size:12px;color:var(--mute);line-height:1.4;margin-top:2px}.eaord b{font-size:14.5px}
+.eakey{padding:14px;border-radius:14px;background:var(--bg2,rgba(127,127,160,.12));font-size:15px;font-weight:800;letter-spacing:.04em;text-align:center;word-break:break-all;user-select:all;-webkit-user-select:all}
+.eahome{border:1px solid color-mix(in srgb,var(--gold,#f2b84b) 45%,transparent)}
 .flip2{position:fixed;z-index:60;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
 
 /* SkyRunners tekstmuur: vult lege plekken */
@@ -949,7 +954,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.3";
+const APP_VERSION = "13.4";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1865,7 +1870,8 @@ function accState(a) {
   const st = stFor(a), size = n(a.size) || 0;
   const list = S.trades.filter(t => takenOf(t) === true && inAcc(t, a));
   const closed = list.filter(t => t.status === "closed" && t.closed_at).map(t => ({ t: new Date(t.closed_at).getTime(), m: moneyOf(t) ?? 0, day: dayKey(t.closed_at) }));
-  const hasBase = a.balance_at && n(a.balance_now) !== null, baseAt = hasBase ? new Date(a.balance_at).getTime() : null, base = hasBase ? n(a.balance_now) : size;
+  const ea = eaFor(a), eaAt = ea && ea.last_seen && n(ea.balance) !== null ? Date.parse(ea.last_seen) : null, useEa = eaAt !== null && (!a.balance_at || eaAt > Date.parse(a.balance_at));
+  const hasBase = useEa || (a.balance_at && n(a.balance_now) !== null), baseAt = useEa ? eaAt : hasBase ? new Date(a.balance_at).getTime() : null, base = useEa ? n(ea.balance) : hasBase ? n(a.balance_now) : size;
   const sumTo = (T) => closed.reduce((x, c) => x + (c.t <= T ? c.m : 0), 0);
   const balAt = (T) => base + sumTo(T) - (baseAt === null ? 0 : sumTo(baseAt));
   const now = Date.now(), mid = amsMidnight(now), bal = balAt(now), dayStart = balAt(mid);
@@ -2090,6 +2096,7 @@ function viewAccount(id) {
   const prog = PROGRAMS[a.program] || PROGRAMS.custom, cur = activeAcc();
   const fld = (k, l, v, ph = "", type = "text") => `<label class="f">${l}<input class="in ${type === "text" ? "num" : ""}" ${type === "text" ? 'inputmode="decimal"' : `type="${type}"`} name="${k}" value="${esc(v ?? "")}" placeholder="${esc(ph)}"></label>`;
   return `<a class="back" href="#/accounts">‹ Accounts</a><h1>${isNew ? "Nieuw account" : esc(a.name)}</h1><div class="kicker" style="margin-bottom:14px">${isNew ? "Kies het type: de regels worden automatisch ingevuld" : esc(accLabel(a))}</div>
+  ${isNew ? "" : `<a class="card mmrow" href="#/ea/${encodeURIComponent(a.id)}" style="margin-bottom:12px"><span class="grow"><b>MetaTrader-koppeling</b><small>FLOWW EA: trades plaatsen vanuit de app en je echte saldo</small></span>${eaPill(eaFor(a))}<span class="mchev" aria-hidden="true">›</span></a>`}
   <form id="accForm" data-id="${esc(a.id)}" class="stack">
     <div class="card stack">
       <label class="f">Naam<input class="in" name="name" value="${esc(a.name)}" placeholder="bijv. FTMO 1-Step €10K" required></label>
@@ -2120,7 +2127,7 @@ function viewAccount(id) {
       <p class="small muted" style="margin:0">Negatief = kosten, positief = je ontvangt swap. ${swapPreset(a) ? "Leeg laten = FTMO-tarief." : `Leeg laten = schatting (long ${nl(SWAP_DEF.long, 0)}, short ${nl(SWAP_DEF.short, 0)} per lot per nacht).`}</p>
     </div>
     <div class="card stack"><h2>Saldo in MetaTrader</h2>
-      <p class="small muted" style="margin:0;line-height:1.5">Zolang de FLOWW EA nog niet draait, rekent de app je saldo uit met de trades die je als getraded markeert. Klopt dat niet met MT5, vul dan hier je echte saldo in (Balance, niet Equity).</p>
+      <p class="small muted" style="margin:0;line-height:1.5">${eaFresh(eaFor(a), 6e5) ? "De FLOWW EA stuurt je echte saldo uit MT5; dit veld is dan niet nodig." : "Zolang de FLOWW EA niet draait, rekent de app je saldo uit met de trades die je als getraded markeert. Klopt dat niet met MT5, vul dan hier je echte saldo in (Balance, niet Equity)."}</p>
       ${fld("balance_now", "Huidig saldo", a.balance_now, "")}
       ${a.balance_at ? `<div class="small muted">Laatst bijgewerkt ${ago(new Date(a.balance_at))}</div>` : ""}
     </div>
@@ -2745,6 +2752,7 @@ async function loadAll() {
     }
   }
   S.orders = od.error ? [] : (od.data || []);
+  { const ea = await sb.from("floww_ea").select("*"); S.ea = ea.error ? [] : (ea.data || []); }
   const ac = await sb.from("floww_accounts").select("*").order("sort").order("created_at");
   S.accounts = ac.error ? [] : (ac.data || []);
   const wl = await sb.from("floww_webhook_log").select("*").order("received_at", { ascending: false }).limit(12);
@@ -2970,6 +2978,118 @@ function statusBadge(t) {
 const ORDER_TXT = { pending: ["b-open", "Wacht op EA"], sent: ["b-open", "Verstuurd"], filled: ["b-buy", "Uitgevoerd"], rejected: ["b-sell", "Geweigerd"], cancelled: ["b-closed", "Geannuleerd"], expired: ["b-closed", "Verlopen"] };
 const ACTION_TXT = { open: "Openen", modify_sl: "SL verplaatsen", close: "Sluiten" };
 const ordersFor = (t) => S.orders.filter(o => o.trade_id === t.trade_id).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+// ===== FLOWW EA: koppeling met MetaTrader 5 per account =====
+const eaFor = (a) => (S.ea || []).find(e => e.account_id === (typeof a === "string" ? a : a?.id));
+const eaFresh = (e, ms) => !!(e && e.last_seen && Date.now() - Date.parse(e.last_seen) < ms);
+const eaOnline = (e) => eaFresh(e, 30000);
+const EA_MODES = [["off", "Uit", "De EA doet niets."], ["sync", "Alleen saldo", "De EA stuurt alleen je echte saldo, equity en open trades naar de app. Hij plaatst niets."], ["confirm", "Eén tik", "Bij een nieuw signaal tik jij in de app op Uitvoeren; daarna plaatst de EA de trade. SL verplaatsen na TP1 en sluiten gaan automatisch."], ["auto", "Automatisch", "Elk signaal van de scanners die je hieronder aanzet, gaat direct naar MT5. Jij hoeft niets te doen."]];
+function eaPill(e) {
+  if (!e) return `<span class="eapill new">Niet gekoppeld</span>`;
+  const on = eaOnline(e);
+  return `<span class="eapill ${on ? "on" : e.last_seen ? "off" : "new"}" data-eapill="${esc(e.account_id)}">${on ? "Online" : e.last_seen ? "Offline · " + ago(new Date(e.last_seen)) : "Wacht op de EA"}</span>`;
+}
+function eaPaint() { $$("[data-eapill]").forEach(el => { const e = eaFor(el.dataset.eapill); if (e) el.outerHTML = eaPill(e); }); const box = $("#eaLive"); if (box) { const e = eaFor(box.dataset.acc); if (e) box.innerHTML = eaLiveInner(e); } }
+function eaLiveInner(e) {
+  const c = e.ccy === "EUR" ? "€" : e.ccy === "USD" ? "$" : (e.ccy ? e.ccy + " " : "");
+  const m = (v) => n(v) === null ? "—" : c + nl(n(v), 2), pos = Array.isArray(e.positions) ? e.positions : [];
+  return `<div class="earows">
+    <div><small>MT5-account</small><b>${esc(e.login || "—")}</b><span class="small muted">${esc(e.server || "")}</span></div>
+    <div><small>Saldo</small><b class="num">${m(e.balance)}</b><span class="small muted">equity ${m(e.equity)}</span></div>
+    <div><small>Open via EA</small><b class="num">${pos.length}</b><span class="small muted">${pos.map(p => `${esc(p.side)} ${nl(n(p.lots) || 0, 2)}`).join(" · ") || "geen"}</span></div>
+    <div><small>EA-versie</small><b>${esc(e.ea_version || "—")}</b><span class="small muted">${esc(e.symbol || "")}</span></div></div>
+    ${e.last_error ? `<div class="warn gold small" style="margin:10px 0 0"><b>Melding van de EA:</b> ${esc(e.last_error)}</div>` : ""}`;
+}
+const EA_ST = { pending: ["b-tp1", "Wacht op jou"], approved: ["b-open", "Wordt geplaatst"], sent: ["b-open", "Bij de EA"], filled: ["b-buy", "Uitgevoerd"], rejected: ["b-sell", "Niet uitgevoerd"], cancelled: ["b-closed", "Overgeslagen"], expired: ["b-closed", "Verlopen"], closed: ["b-closed", "Gesloten"] };
+const eaExpired = (o) => o.expires_at && Date.parse(o.expires_at) < Date.now() && ["pending", "approved", "sent"].includes(o.status);
+function eaOrderRow(o, withTrade) {
+  const st = eaExpired(o) ? "expired" : o.status, [c, l] = EA_ST[st] || ["b-closed", st], acc = S.accounts.find(a => a.id === o.account_id);
+  const what = o.action === "open" ? `${esc(o.side || "")} ${nl(n(o.lots) || 0, 2)} lot${n(o.fill_price) !== null ? " · instap " + px(o.fill_price) : n(o.entry) !== null ? " · entry " + px(o.entry) : ""}` : o.action === "modify_sl" ? `SL naar ${px(o.sl)}` : "Sluiten";
+  return `<div class="eaord"><div class="grow"><b>${what}</b><small>${withTrade ? `<a href="#/trade/${encodeURIComponent(o.trade_id)}">${esc(stratById(o.strategy || "").name || o.strategy || "")}</a> · ` : ""}${acc && multiAcc() ? esc(accShort(acc)) + " · " : ""}${dt(o.created_at)}${o.info ? " · " + esc(o.info) : ""}${n(o.profit) !== null ? " · " + (n(o.profit) >= 0 ? "+" : "") + nl(n(o.profit), 2) : ""}</small></div><span class="badge ${c}">${l}</span></div>
+    ${st === "pending" ? `<div class="grid2" style="margin:2px 0 10px"><button class="btn good" type="button" data-eago="${o.id}">Uitvoeren</button><button class="btn" type="button" data-easkip="${o.id}">Overslaan</button></div>` : ""}`;
+}
+const eaPending = () => (S.orders || []).filter(o => o.ea_id && o.action === "open" && o.status === "pending" && !eaExpired(o));
+function eaHomeCard() {
+  const ps = eaPending(); if (!ps.length) return "";
+  return `<div class="card eahome"><div class="row" style="margin-bottom:6px"><h2>Klaar om te plaatsen</h2><span class="badge b-tp1">${ps.length}</span></div>
+    <p class="small muted" style="margin:0 0 8px;line-height:1.45">Tik op Uitvoeren; de FLOWW EA plaatst de trade dan in MT5 met de SL en TP van het signaal.</p>${ps.map(o => eaOrderRow(o, true)).join("")}</div>`;
+}
+function eaTradeCard(t) {
+  const tid = t.copy_of || t.trade_id, os = (S.orders || []).filter(o => o.ea_id && o.trade_id === tid).sort((a, b) => a.id - b.id);
+  if (!os.length) return "";
+  return `<div class="card"><div class="row" style="margin-bottom:6px"><h2>FLOWW EA</h2>${eaPill(S.ea?.find(e => e.id === os[0].ea_id))}</div>${os.map(o => eaOrderRow(o, false)).join("")}</div>`;
+}
+function eaNewKey() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = crypto.getRandomValues(new Uint8Array(24)); let s = ""; b.forEach((x, i) => { s += A[x % 32]; if (i % 4 === 3 && i < 23) s += "-"; }); return s; }
+async function sha256hex(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+async function eaLink(accId) {
+  const key = eaNewKey(), hash = await sha256hex(key), ex = eaFor(accId);
+  if (DEMO) { if (ex) Object.assign(ex, { key_hint: key.slice(-4) }); else (S.ea = S.ea || []).push({ id: "demo-ea", account_id: accId, mode: "confirm", strats: { "floww-main": { on: true, lots: 0.01 } }, max_dev: 3, expire_min: 30, key_hint: key.slice(-4) }); }
+  else if (ex) { const { error } = await sb.from("floww_ea").update({ key_hash: hash, key_hint: key.slice(-4), last_seen: null, updated_at: new Date().toISOString() }).eq("id", ex.id); if (error) { toast("Mislukt: " + error.message); return; } Object.assign(ex, { key_hint: key.slice(-4), last_seen: null }); }
+  else { const { data, error } = await sb.from("floww_ea").insert({ account_id: accId, key_hash: hash, key_hint: key.slice(-4), mode: "confirm", strats: { "floww-main": { on: true, lots: 0.01 } } }).select().single(); if (error) { toast("Mislukt: " + error.message); return; } (S.ea = S.ea || []).push(data); }
+  rerender();
+  openSheet(`<h2 style="margin:0 0 6px">Je koppelcode</h2><p class="small muted" style="margin:0 0 12px;line-height:1.5">Plak deze code in de FLOWW EA (tabblad Invoer, bij Koppelcode). Hij wordt maar één keer getoond; kwijt? Maak dan een nieuwe.</p>
+    <div class="eakey num">${key}</div><button class="btn primary block" type="button" data-copy2="${key}" style="margin-top:10px">Kopieer code</button>
+    <p class="small muted" style="margin:12px 0 0;line-height:1.5">Deel deze code met niemand: met de code kan de EA trades plaatsen op dit account.</p>`);
+}
+async function eaSave(id, patch) {
+  const e = (S.ea || []).find(x => x.id === id); if (!e) return false;
+  if (!DEMO) { const { error } = await sb.from("floww_ea").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", id); if (error) { toast("Opslaan mislukt: " + error.message); return false; } }
+  Object.assign(e, patch); return true;
+}
+async function eaOrderSet(oid, status) {
+  const o = (S.orders || []).find(x => x.id === oid);
+  if (!DEMO) { const { error } = await sb.from("floww_orders").update({ status, updated_at: new Date().toISOString(), ...(status === "cancelled" ? { info: "overgeslagen in de app" } : {}) }).eq("id", oid).eq("status", "pending"); if (error) { toast("Mislukt: " + error.message); return false; } }
+  if (o) o.status = status; return true;
+}
+function viewEa(accId) {
+  const a = S.accounts.find(x => x.id === accId) || activeAcc();
+  if (!a) return `<a class="back" href="#/accounts">‹ Accounts</a><div class="empty">Account niet gevonden.</div>`;
+  const e = eaFor(a), head = `<a class="back" href="#/account/${encodeURIComponent(a.id)}">‹ ${esc(a.name)}</a>${phead("MetaTrader-koppeling", "FLOWW EA · " + a.name)}`;
+  if (!e) return `${head}<div class="card stack"><h2>Trades plaatsen vanuit de app</h2>
+    <p class="small muted" style="margin:0;line-height:1.55">De FLOWW EA draait in MetaTrader 5 op je VPS. Hij plaatst de signalen die jij in de app bevestigt, verplaatst je SL na TP1, sluit als het signaal sluit, en stuurt je echte saldo terug naar de app.</p>
+    <button class="btn primary block" type="button" data-ealink="${esc(a.id)}">Koppelcode maken</button>
+    <a class="btn block" href="#/ea-gids">Stappenplan: EA installeren</a></div>`;
+  const os = (S.orders || []).filter(o => o.ea_id === e.id).sort((x, y) => y.id - x.id).slice(0, 15);
+  const strats = S.strategies.filter(s => s.mode !== "off" || (e.strats || {})[s.id]?.on);
+  return `${head}
+  <div class="card"><div class="row" style="margin-bottom:10px"><h2>Status</h2>${eaPill(e)}</div><div id="eaLive" data-acc="${esc(a.id)}">${eaLiveInner(e)}</div>
+    ${!e.last_seen ? `<p class="small muted" style="margin:10px 0 0;line-height:1.5">Nog geen contact. Zet de EA op een XAUUSD-chart met de koppelcode die eindigt op <b>${esc(e.key_hint || "")}</b>. <a href="#/ea-gids">Stappenplan</a></p>` : ""}</div>
+  <div class="card stack"><h2>Hoe plaatsen</h2>
+    <div class="seg" style="display:grid;grid-template-columns:1fr 1fr">${EA_MODES.map(([k, l]) => `<button type="button" data-eamode="${k}" data-eaid="${e.id}" class="${e.mode === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    <p class="small muted" style="margin:0;line-height:1.5">${(EA_MODES.find(m => m[0] === e.mode) || [])[2] || ""}</p></div>
+  <div class="card stack"><h2>Scanners en lots</h2>
+    <p class="small muted" style="margin:0;line-height:1.5">Vink aan van welke scanners de EA trades mag plaatsen, met een vaste lotgrootte per trade. 0,01 lot is bij goud ongeveer $1 per $1 koersbeweging.</p>
+    ${strats.map(s => { const c = (e.strats || {})[s.id] || {}; return `<label class="takeacc ${c.on ? "on" : ""}"><input type="checkbox" data-eaon="${esc(s.id)}" data-eaid="${e.id}" ${c.on ? "checked" : ""}><span class="grow"><b>${esc(s.name)}</b><small>${esc(s.description || "")}</small></span>
+      <input class="in num" inputmode="decimal" data-ealots="${esc(s.id)}" data-eaid="${e.id}" value="${n(c.lots) ? String(n(c.lots)).replace(".", ",") : ""}" placeholder="0,01" aria-label="Lots ${esc(s.name)}" style="width:84px;min-height:40px"><span class="small muted">lot</span></label>`; }).join("")}</div>
+  <div class="card stack"><h2>Veiligheid</h2>
+    <div class="grid2"><label class="f">Max afstand tot entry ($)<input class="in num" inputmode="decimal" data-eaf="max_dev" data-eaid="${e.id}" value="${nl(n(e.max_dev) ?? 3, 2)}"></label>
+    <label class="f">Order geldig (min)<input class="in num" inputmode="numeric" data-eaf="expire_min" data-eaid="${e.id}" value="${n(e.expire_min) ?? 30}"></label></div>
+    <p class="small muted" style="margin:0;line-height:1.5">Ligt de prijs verder van de entry, dan wacht de EA tot de prijs terugkomt, tot de order verloopt. Ook plaatst de EA nooit iets als de prijs al voorbij de stop loss of TP is.</p></div>
+  <div class="card"><h2 style="margin-bottom:6px">Orders</h2>${os.length ? os.map(o => eaOrderRow(o, true)).join("") : `<p class="small muted" style="margin:0">Nog geen orders voor dit account.</p>`}</div>
+  <div class="card stack"><a class="btn block" href="#/ea-gids">Stappenplan: EA installeren</a>
+    <button class="btn block" type="button" data-ealink="${esc(a.id)}">Nieuwe koppelcode maken</button>
+    <button class="btn block" type="button" data-eaunlink="${e.id}" style="color:var(--sell)">${S.eaUnlink === e.id ? "Tik nogmaals: ontkoppelen" : "Ontkoppelen"}</button></div>`;
+}
+function viewEaGids() {
+  const st = (t, b) => `<div class="card"><h2 style="margin-bottom:6px">${t}</h2><div class="small" style="line-height:1.6">${b}</div></div>`;
+  const url = "https://jeckhbbhylzbxslcnwnp.supabase.co", file = location.origin + location.pathname.replace(/[^/]*$/, "") + "ea/FLOWW_EA.mq5";
+  const box = (v, lbl) => `<div class="eakey num" style="margin:8px 0;font-size:13px">${esc(v)}</div><button class="btn block" type="button" data-copy2="${esc(v)}">${lbl}</button>`;
+  if (LANG === "en") return `<a class="back" href="javascript:history.back()">‹ Back</a>${phead("Install the FLOWW EA", "On your 4XC VPS, from your iPhone")}
+  ${st("1. Windows App on your iPhone", `Install <b>Windows App</b> by Microsoft from the App Store. In the 4XC VPS portal go to <b>My VPSs</b> and tap the <b>key</b>: it shows the IP address, user name and password. In Windows App: <b>+ → Add PC</b> → PC name = the IP address → add the user account → save → tap the PC to connect. Tip: hold your iPhone in landscape. Copy and paste between your iPhone and the VPS works.`)}
+  ${st("2. Open MetaTrader 5", `MetaTrader 5 by 4XC is on the VPS (otherwise download it in the VPS browser from 4xc.com). Log in to account <b>103957</b>, server <b>4xCube-MT5</b>.`)}
+  ${st("3. Allow the web address", `In MT5: <b>Tools → Options → Expert Advisors</b>. Tick <b>Allow algorithmic trading</b> and <b>Allow WebRequest for listed URL</b>. Add:${box(url, "Copy address")}`)}
+  ${st("4. Put the EA on the VPS", `Open the browser on the VPS and go to:${box(file, "Copy link")}<br>If the browser asks, choose <b>Keep</b>. <b>FLOWW_EA.mq5</b> lands in Downloads. In MT5: <b>File → Open Data Folder → MQL5 → Experts</b> and put the file there. Double-click it in MT5 (Navigator → Expert Advisors, right-click → Refresh first if needed): MetaEditor opens. Press <b>Compile</b> (F7). The bottom must say <b>0 errors</b>.`)}
+  ${st("5. Link", `Open an <b>XAUUSD</b> chart in MT5 (any timeframe). Drag <b>FLOWW_EA</b> from the Navigator onto the chart. Tab <b>Common</b>: allow Algo Trading. Tab <b>Inputs</b>: paste the code from the app at <b>Koppelcode</b> (Settings → account → MetaTrader link). Click OK. Switch the <b>Algo Trading</b> button on at the top (green).`)}
+  ${st("6. Check", `The chart shows <b>Verbonden met de FLOWW-app</b> top left, and the app shows the link as <b>Online</b> with your real balance. Done. Afterwards only close Windows App; <b>don't sign out</b> on the VPS, or MT5 stops.`)}
+  ${st("How it works afterwards", `On a new signal from a scanner you switched on, you get a notification. Open the trade or home and tap <b>Execute</b>. The EA places the trade with your fixed lots and the signal's SL and TP. After TP1 it moves the SL, and it closes when the signal closes. Your real result lands in your journal automatically.`)}`;
+  return `<a class="back" href="javascript:history.back()">‹ Terug</a>${phead("FLOWW EA installeren", "Op je 4XC-VPS, vanaf je iPhone")}
+  ${st("1. Windows App op je iPhone", `Installeer <b>Windows App</b> van Microsoft uit de App Store. Ga in het VPS-portaal van 4XC naar <b>My VPSs</b> en tik op het <b>sleuteltje</b>: daar staan het IP-adres, de gebruikersnaam en het wachtwoord. In Windows App: <b>+ → PC toevoegen</b> → bij PC-naam het IP-adres → gebruikersaccount toevoegen → opslaan → tik op de PC om te verbinden. Tip: draai je iPhone liggend. Kopiëren en plakken tussen je iPhone en de VPS werkt gewoon.`)}
+  ${st("2. MetaTrader 5 openen", `Op de VPS staat MetaTrader 5 van 4XC (anders: download het via de browser op de VPS van 4xc.com). Log in op je account <b>103957</b>, server <b>4xCube-MT5</b>.`)}
+  ${st("3. Internetadres toestaan", `In MT5: <b>Extra → Opties → Expert Advisors</b> (Engels: <b>Tools → Options → Expert Advisors</b>). Vink aan: <b>Algoritmisch handelen toestaan</b> (Allow algorithmic trading) en <b>WebRequest toestaan voor de volgende URL's</b> (Allow WebRequest for listed URL). Voeg toe:${box(url, "Kopieer adres")}`)}
+  ${st("4. De EA op de VPS zetten", `Open op de VPS de browser en ga naar:${box(file, "Kopieer link")}<br>Vraagt de browser of je het wilt bewaren: kies <b>Behouden</b> (Keep). Het bestand <b>FLOWW_EA.mq5</b> komt in Downloads. In MT5: <b>Bestand → Gegevensmap openen</b> (File → Open Data Folder) <b>→ MQL5 → Experts</b> en zet het bestand daar neer. Dubbelklik het bestand in MT5 (Navigator → Expert Advisors, eventueel eerst rechtsklik → Vernieuwen): MetaEditor opent. Druk op <b>Compileren</b> (F7). Onderin moet <b>0 errors</b> staan.`)}
+  ${st("5. Koppelen", `Open in MT5 een <b>XAUUSD</b>-chart (elk tijdvak). Sleep <b>FLOWW_EA</b> uit de Navigator op de chart. Tabblad <b>Algemeen</b> (Common): Algo Trading toestaan aan. Tabblad <b>Invoer</b> (Inputs): plak bij <b>Koppelcode</b> de code uit de app (Instellingen → account → MetaTrader-koppeling). Klik OK. Zet bovenin de knop <b>Algo Trading</b> aan (groen).`)}
+  ${st("6. Controleren", `Linksboven op de chart staat <b>Verbonden met de FLOWW-app</b>, en in de app staat de koppeling op <b>Online</b> met je echte saldo. Klaar. Sluit daarna alleen Windows App; <b>niet afmelden</b> op de VPS, anders stopt MT5.`)}
+  ${st("Zo werkt het daarna", `Bij een nieuw signaal van een scanner die je aanzette, krijg je een melding. Open de trade of home en tik op <b>Uitvoeren</b>. De EA plaatst de trade met jouw vaste lots, de SL en TP van het signaal. Na TP1 verplaatst hij de SL, en hij sluit als het signaal sluit. Je echte resultaat komt vanzelf in je journal.`)}`;
+}
 function autoBox(t, compact) {
   const os = ordersFor(t);
   if (!os.length) return `<div class="warn blue" ${compact ? 'style="margin-top:10px"' : ""}><b>Automatisch.</b> Nog geen order in de wachtrij voor deze trade.</div>`;
@@ -4000,6 +4120,7 @@ function viewHome() {
   return `
   <div class="row" style="align-items:flex-end;margin-bottom:12px"><div class="hello">${profName() || S.settings?.avatar ? `<a href="#/meer" aria-label="Profiel">${avatarHTML(46)}</a>` : ""}<div><h1>${greet}${profName() ? `<span class="gname">, ${esc(profName().split(/\s+/)[0])}</span>` : ""}</h1><div class="kicker">${now.toLocaleDateString(LOC, { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })}</div></div></div><button type="button" class="cmpbtn" id="cmpToggle" aria-pressed="${HS.compact}">${HS.compact ? "Uitgebreid" : "Compact"}</button></div>
   ${tiltBanner()}
+  ${eaHomeCard()}
   <a class="goldhero ${HS.compact ? "small" : ""}" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><svg class="gh-spark" data-ghspark viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">${heroSpark()}</svg>
     <div><div class="gh-k"><span class="live-dot ${open ? "on" : "off"}"></span>XAU/USD · ${open ? "live" : "markt dicht"}</div>
       <div class="gh-p" data-livesplit>${pxSplit(PX.p)}</div><div class="gh-c" data-livechg></div><button type="button" class="gh-cal" id="calBtn">${MCAL ? "✓ gelijk met MT5" : "Klopt niet met MT5? Gelijkzetten"}</button></div>
@@ -4223,6 +4344,7 @@ function viewTrade0(id) {
   </div>
   ${t.auto_closed && !split ? `<div class="warn gold small" style="margin-bottom:12px"><b>Door de app gesloten op basis van de koers.</b> TradingView stuurde geen exit-signaal; de app zag dat de prijs ${t.result === "TP2" ? (isManual(t) ? "TP" : "TP2") : t.result === "NOT_FILLED" ? "de stop loss raakte vóór de entry" : "de stop loss"} ${t.result === "NOT_FILLED" ? "" : "raakte "}op ${dt(new Date(t.closed_at))}. Controleer in MT5 of je trade echt zo gesloten is.</div>` : ""}
   ${sv.status === "pending" ? `<div class="warn gold small" style="margin-bottom:12px"><b>Nog niet actief.</b> De order staat op ${px(t.entry)}; de trade telt pas mee zodra de prijs daar komt. Raakt de prijs eerst de stop loss, dan vervalt de trade ("niet gevuld").</div>` : ""}
+  ${t.bt ? "" : eaTradeCard(t)}
   ${tradeTabs(t, split, sv, closed)}
   <div class="tpane" data-pane="overzicht" ${tPane(t) === "overzicht" ? "" : "hidden"}>${tradeNowHead(t, split, sv, closed)}
   ${split ? ownTradeCard(t) + (t.status === "closed" ? slEditCard(t) : "") : ""}
@@ -4496,7 +4618,7 @@ function sparkline(curve, color) {
   return `<svg viewBox="0 0 ${W} ${H}" width="120" height="34" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${esc(color)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 }
 const modeSeg = (x) => `<div class="seg" role="group" aria-label="Modus ${esc(x.name)}">${Object.entries(MODES).map(([k, l]) => `<button type="button" data-mode="${k}" data-sid="${esc(x.id)}" class="${x.mode === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
-const MODE_HELP = { manual: "Je krijgt een melding en zet de trade zelf in MetaTrader (lots, SL en TP kopiëren).", auto: "De app zet de order klaar voor de FLOWW EA in MetaTrader 5. De EA is nog in ontwikkeling: test eerst op demo.", off: "Deze scanner wordt genegeerd: geen meldingen en geen trades." };
+const MODE_HELP = { manual: "Je krijgt een melding en zet de trade zelf in MetaTrader (lots, SL en TP kopiëren).", auto: "Oude stand. Automatisch plaatsen regel je nu per account bij Instellingen → Verbindingen → MetaTrader (FLOWW EA).", off: "Deze scanner wordt genegeerd: geen meldingen en geen trades." };
 
 const pfTxt = (v) => v === null ? "—" : v === Infinity ? "∞" : nl(v);
 const lastSignal = (id) => tradesNow().filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
@@ -4740,6 +4862,7 @@ function viewMeer(arg) {
   </div>
   <div class="mgroup" data-mg="verbindingen" ${hid("verbindingen")}>
   ${statusCard()}
+  <div class="card mmenu">${S.accounts.map(a => `<a class="mmrow" href="#/ea/${encodeURIComponent(a.id)}"><span class="grow"><b>MetaTrader · ${esc(a.name)}</b><small>FLOWW EA</small></span>${eaPill(eaFor(a))}<span class="mchev" aria-hidden="true">›</span></a>`).join("")}</div>
   <div class="card" data-owner><h2 style="margin-bottom:6px">Koersdata voor de grafiek</h2>
     <p class="small muted" style="margin:0 0 10px">Twelve Data API key. Wordt veilig in je eigen account bewaard, ook voor je andere toestellen.</p>
     <form id="tdSet" class="grid2" style="align-items:end"><label class="f">API key<input class="in" name="key" value="${esc(tdKey())}" placeholder="niet ingesteld" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" type="submit">Opslaan</button></form></div>
@@ -5446,6 +5569,8 @@ function route() {
   else if (page === "accounts") v.innerHTML = viewAccounts();
   else if (page === "eigen-trade") v.innerHTML = viewManual(arg ? decodeURIComponent(arg) : null);
   else if (page === "account") v.innerHTML = viewAccount(decodeURIComponent(arg || ""));
+  else if (page === "ea") v.innerHTML = viewEa(decodeURIComponent(arg || ""));
+  else if (page === "ea-gids") v.innerHTML = viewEaGids();
   else if (page === "privacy") v.innerHTML = viewPrivacy();
   else if (page === "analyse") v.innerHTML = viewAnalyse();
   else if (page === "doelen") v.innerHTML = viewGoals();
@@ -5547,12 +5672,26 @@ function restoreDrafts(root) {
 // Veeggebaren.
 // (1) Trade in een lijst naar links vegen = "Getraded" (of terug naar "Niet getraded"), net als op het rondje tikken.
 // (2) In de app op het beginscherm: vanaf de linkerrand naar rechts vegen = terug naar de vorige pagina.
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest && e.target.closest("[data-eago],[data-easkip],[data-ealink],[data-eaunlink],[data-eamode],[data-copy2]"); if (!el) return;
+  if (el.dataset.copy2) { e.preventDefault(); copyText(el.dataset.copy2, el); return; }
+  if (S.ro) { toast("Alleen lezen"); return; }
+  if (el.dataset.eago) { el.disabled = true; if (await eaOrderSet(+el.dataset.eago, "approved")) { haptic(); toast("Naar de EA gestuurd"); } rerender(); }
+  else if (el.dataset.easkip) { if (await eaOrderSet(+el.dataset.easkip, "cancelled")) toast("Overgeslagen"); rerender(); }
+  else if (el.dataset.ealink) { if (eaFor(el.dataset.ealink) && S.eaRot !== el.dataset.ealink) { S.eaRot = el.dataset.ealink; el.textContent = "Tik nogmaals: de oude code stopt dan"; setTimeout(() => { S.eaRot = null; }, 4000); return; } S.eaRot = null; await eaLink(el.dataset.ealink); }
+  else if (el.dataset.eaunlink) { if (S.eaUnlink !== el.dataset.eaunlink) { S.eaUnlink = el.dataset.eaunlink; rerender(); setTimeout(() => { if (S.eaUnlink) { S.eaUnlink = null; rerender(); } }, 4000); return; }
+    S.eaUnlink = null; if (!DEMO) { const { error } = await sb.from("floww_ea").delete().eq("id", el.dataset.eaunlink); if (error) { toast("Mislukt: " + error.message); return; } } S.ea = (S.ea || []).filter(x => x.id !== el.dataset.eaunlink); toast("Ontkoppeld"); rerender(); }
+  else if (el.dataset.eamode) { if (el.dataset.eamode === "auto" && !confirm("Automatisch: elk signaal van de aangevinkte scanners gaat direct naar MT5, zonder dat jij iets doet. Doorgaan?")) return; if (await eaSave(el.dataset.eaid, { mode: el.dataset.eamode })) { haptic(); rerender(); } }
+});
 document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-nclear]"); if (!b) return;
   if (!S.nclear) { S.nclear = true; rerender(); setTimeout(() => { if (S.nclear) { S.nclear = false; rerender(); } }, 4000); return; }
   S.nclear = false; haptic(); notifDel(S.notifs.map(x => x.id)); toast("Alle meldingen gewist"); });
 document.addEventListener("change", (e) => { const el = e.target; if (!el || !el.matches) return;
   if (el.matches("[data-perfrom]")) { S.perFrom = el.value; if (S.perTo && S.perFrom > S.perTo) S.perTo = S.perFrom; rerender(); }
   else if (el.matches("[data-perto]")) { S.perTo = el.value; if (S.perFrom && S.perTo < S.perFrom) S.perFrom = S.perTo; rerender(); }
+  else if (el.matches("[data-eaon]")) { const x = (S.ea || []).find(q => q.id === el.dataset.eaid); if (!x) return; const m = { ...(x.strats || {}) }, c = { ...(m[el.dataset.eaon] || {}) }; c.on = el.checked; if (c.on && !(n(c.lots) > 0)) c.lots = 0.01; m[el.dataset.eaon] = c; eaSave(x.id, { strats: m }).then(ok => ok && rerender()); }
+  else if (el.matches("[data-ealots]")) { const x = (S.ea || []).find(q => q.id === el.dataset.eaid); if (!x) return; const v = parseFloat(String(el.value).replace(",", ".")); const m = { ...(x.strats || {}) }, c = { ...(m[el.dataset.ealots] || {}) }; c.lots = isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : null; m[el.dataset.ealots] = c; eaSave(x.id, { strats: m }).then(ok => ok && rerender()); }
+  else if (el.matches("[data-eaf]")) { const v = parseFloat(String(el.value).replace(",", ".")); if (!isFinite(v) || v <= 0) { toast("Vul een getal groter dan 0 in."); return; } eaSave(el.dataset.eaid, { [el.dataset.eaf]: el.dataset.eaf === "expire_min" ? Math.round(v) : v }).then(ok => ok && rerender()); }
   else if (el.matches("[data-scanlots]")) { const v = parseFloat(String(el.value).replace(",", ".")); setScanLots(el.dataset.scanlots, isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : null); haptic(); rerender(); }
 });
 (function swipes() {
@@ -6546,6 +6685,12 @@ async function start() {
     if (payload.eventType === "UPDATE" && o.status === "rejected") toast(`Order geweigerd: ${o.info || ""}`);
     await loadAll(); rerender();
   }).on("postgres_changes", { event: "*", schema: "public", table: "floww_strategies" }, async () => { await loadAll(); rerender(); })
+  .on("postgres_changes", { event: "*", schema: "public", table: "floww_ea" }, (payload) => {
+    const e = payload.new || {}; S.ea = S.ea || [];
+    if (payload.eventType === "DELETE") { S.ea = S.ea.filter(x => x.id !== (payload.old || {}).id); rerender(); return; }
+    const i = S.ea.findIndex(x => x.id === e.id), wasNew = i < 0; if (wasNew) S.ea.push(e); else S.ea[i] = { ...S.ea[i], ...e };
+    if (wasNew) rerender(); else eaPaint();
+  })
   .subscribe((status) => { if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") { conn.textContent = "Offline"; conn.className = "pill"; } else if (status === "SUBSCRIBED") { conn.textContent = "Live"; conn.className = "pill live"; } });
 }
 $("#refresh").addEventListener("click", () => refresh(true));
