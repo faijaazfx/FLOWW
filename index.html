@@ -16,9 +16,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=13.4" defer></script>
+<script src="coach-art.js?v=13.5" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.4"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.5"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -954,7 +954,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.4";
+const APP_VERSION = "13.5";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1759,7 +1759,7 @@ function statusCard() {
   const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : tvOk ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
   if (!adm) tv.splice(0, 3, "ok", "Signalen van de FLOWW-scanners", "De beheerder koppelt TradingView. Je krijgt elk signaal als je scanner op Kopiëren of Automatisch staat (Scanners).");
   const pm = { on: ["ok", "Meldingen staan aan", "Je krijgt een melding bij elk signaal, TP1 en exit."], off: ["bad", "Meldingen staan uit", "Zet ze aan om niets te missen."], denied: ["bad", "Meldingen geblokkeerd", "Zet ze aan in iPhone-instellingen → Meldingen → FLOWW."], homescreen: ["bad", "Meldingen werken nog niet", "Open FLOWW via het icoon op je beginscherm."], unsupported: ["bad", "Meldingen niet beschikbaar", "Deze browser ondersteunt geen pushmeldingen."], demo: ["wait", "Meldingen", "In de demo staan meldingen uit."] }[DEMO ? "demo" : S.push] || ["wait", "Meldingen", "Status wordt gecontroleerd…"];
-  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : FAST.live && MCAL ? ["ok", "Live koers: elke seconde", "Gelijkgezet met je MT5-prijs."] : FAST.live ? ["ok", "Live koers: elke seconde", tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Goudstream (vul je Twelve Data-sleutel in voor exacte spotprijs)."] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
+  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : brkLive() ? ["ok", "Live koers: 4XC via de FLOWW EA", "Dezelfde prijs als in je MT5, elke ±2 seconden."] : FAST.live && MCAL ? ["ok", "Live koers: elke seconde", "Gelijkgezet met je MT5-prijs."] : FAST.live ? ["ok", "Live koers: elke seconde", tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Goudstream (vul je Twelve Data-sleutel in voor exacte spotprijs)."] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
   const ic = (k) => k === "ok" ? `<span class="sti ok">✓</span>` : k === "bad" ? `<span class="sti bad">!</span>` : `<span class="sti">•</span>`;
   const row = ([k, t, sub], extra = "") => `<div class="strow">${ic(k)}<div class="grow"><b>${t}</b><div class="small muted" style="line-height:1.45;margin-top:1px">${sub}</div>${extra}</div></div>`;
   const allOk = [tv[0], pm[0], kd[0]].every(k => k === "ok");
@@ -2251,7 +2251,7 @@ function wsStart() {
       clearTimeout(to);
       if (m.status === "ok" && (m.success || []).length) { LIVE.mode = "ws"; LIVE.okAt = Date.now(); clearTimeout(LIVE.poll); clearInterval(LIVE.hb); LIVE.hb = setInterval(() => { try { ws.send(JSON.stringify({ action: "heartbeat" })); } catch {} }, 10000); chartInfo(); }
       else { try { ws.close(); } catch {} fail(); }
-    } else if (m.event === "price") { fastCalib(Number(m.price)); PX.tdRaw = Number(m.price); PX.tdAt = Date.now(); if (!FAST.live) applyTick(tdAdj(Number(m.price)), m.timestamp ? m.timestamp * 1000 : Date.now()); }
+    } else if (m.event === "price") { fastCalib(Number(m.price)); PX.tdRaw = Number(m.price); PX.tdAt = Date.now(); if (!FAST.live && !brkLive()) applyTick(tdAdj(Number(m.price)), m.timestamp ? m.timestamp * 1000 : Date.now()); }
   };
   ws.onerror = () => { clearTimeout(to); try { ws.close(); } catch {} fail(); };
   ws.onclose = () => { clearTimeout(to); if (LIVE.ws !== ws) return; LIVE.ws = null; clearInterval(LIVE.hb);
@@ -2261,6 +2261,26 @@ function wsStart() {
 // ---- snelle stream: Binance XAUUSDT (goud-perpetual, indexprijs elke seconde), gekalibreerd op Twelve Data ----
 const FAST_URLS = ["wss://fstream.binance.com/ws/xauusdt@markPrice@1s", "wss://fstream.binance.com/market/ws/xauusdt@markPrice@1s", "wss://fstream.binance.com/public/ws/xauusdt@bookTicker"];
 const FAST = { u: 0, ws: null, live: false, raw: null, rawAt: 0, off: 0, cal: false, lastPaint: 0, retry: null, watchdog: null, fails: 0 };
+// ---- 4XC-koers via de FLOWW EA: de echte brokerprijs (Bid), elke ±2 seconden. Heeft voorrang op alle andere bronnen. ----
+const BRK = { p: null, at: 0, tickAt: 0, acc: null, savedAt: 0 };
+const brkLive = () => !DEMO && BRK.p !== null && Date.now() - BRK.at < 15000;
+function brkFeed(e, fromLoad) {
+  if (DEMO || !e || n(e.bid) === null || !e.tick_at) return;
+  const tickAt = Date.parse(e.tick_at), seenAt = e.last_seen ? Date.parse(e.last_seen) : 0;
+  if (Date.now() - seenAt > 20000) return;                    // EA offline: niet gebruiken
+  const fresh = Date.now() - tickAt < 120000;                  // markt open (nieuwe ticks)
+  BRK.acc = e.account_id;
+  if (!fresh) { if (BRK.p !== null && Date.now() - BRK.at > 15000) BRK.p = null; return; }
+  const p = Math.round(n(e.bid) * 100) / 100, wasLive = brkLive();
+  // de andere bronnen meteen gelijkzetten met 4XC, zodat de koers niet verspringt als de EA even weg is
+  if (FAST.raw !== null && Date.now() - FAST.rawAt < 5000) MCAL = { off: p - FAST.raw, at: Date.now(), src: "fast", auto: "4xc" };
+  else if (PX.tdRaw && Date.now() - (PX.tdAt || 0) < 120000 && !FAST.live) MCAL = { off: p - PX.tdRaw, at: Date.now(), src: "td", auto: "4xc" };
+  if (MCAL && MCAL.auto && Date.now() - BRK.savedAt > 6e5) { BRK.savedAt = Date.now(); try { localStorage.setItem("floww-mcal", JSON.stringify(MCAL)); } catch {} }
+  BRK.p = p; BRK.at = Date.now(); BRK.tickAt = tickAt;
+  if (p !== PX.p || fromLoad) applyTick(p, tickAt);
+  if (!wasLive) { try { chartInfo(); paintStatusRows(); } catch {} }
+}
+setInterval(() => { if (BRK.p !== null && !brkLive()) { BRK.p = null; try { chartInfo(); paintStatusRows(); } catch {} if (LIVE.mode === "poll") schedulePoll(0); } }, 5000);
 // ---- gelijkzetten met de broker (MT5): vaste correctie op de goudstream ----
 let MCAL = null; try { MCAL = JSON.parse(localStorage.getItem("floww-mcal") || "null"); } catch {}
 if (MCAL && Date.now() - MCAL.at > 14 * 864e5) MCAL = null;
@@ -2316,20 +2336,20 @@ function fastStart() {
     if (!MCAL && PX.p !== null && !FAST.cal && tdKey() && Math.abs(v - PX.p) > PX.p * 0.006) return;      // wacht op kalibratie
     if (!FAST.live) { FAST.live = true; chartInfo(); paintStatusRows(); }
     const p = Math.round((v + effOff()) * 100) / 100;
-    if (Date.now() - FAST.lastPaint < 900 || p === PX.p) return;
+    if (brkLive() || Date.now() - FAST.lastPaint < 900 || p === PX.p) return;
     FAST.lastPaint = Date.now(); applyTick(p, Number(m.E) || Date.now());
   };
   ws.onerror = () => stop(true);
   ws.onclose = () => stop(true);
 }
 function paintStatusRows() { try { const el = $("#statusCard"); if (el && typeof statusCard === "function") el.outerHTML = statusCard(); } catch {} }
-function pollEvery() { const used = creditsToday(); if (FAST.live) return used > 700 ? 300000 : onChartPage() ? 60000 : 120000; return used > 700 ? 180000 : onChartPage() ? (used > 450 ? 45000 : 20000) : 90000; }
+function pollEvery() { const used = creditsToday(); if (brkLive()) return used > 700 ? 600000 : 300000; if (FAST.live) return used > 700 ? 300000 : onChartPage() ? 60000 : 120000; return used > 700 ? 180000 : onChartPage() ? (used > 450 ? 45000 : 20000) : 90000; }
 function schedulePoll(delay) { clearTimeout(LIVE.poll); LIVE.poll = setTimeout(async () => { if (LIVE.mode !== "poll") return; if (!document.hidden) await pollOnce(); schedulePoll(); }, delay ?? pollEvery()); }
 async function pollOnce() {
   if (!tdKey()) return;
   if (onChartPage() || PX.prevClose) {
-    try { const r = await fetch(`https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`); credit(); const j = await r.json(); const v = Number(j.price); if (isFinite(v)) { fastCalib(v); PX.tdRaw = v; PX.tdAt = Date.now(); if (!FAST.live) applyTick(tdAdj(v)); } } catch {}
-  } else if (await fetchPrice()) applyTick(PX.p);
+    try { const r = await fetch(`https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`); credit(); const j = await r.json(); const v = Number(j.price); if (isFinite(v)) { fastCalib(v); PX.tdRaw = v; PX.tdAt = Date.now(); if (!FAST.live && !brkLive()) applyTick(tdAdj(v)); } } catch {}
+  } else if (await fetchPrice() && !brkLive()) applyTick(PX.p);
 }
 function tickDemo() { const d = DEMO_CANDLES["30"], last = d[d.length - 1]; PX.prevClose = PX.prevClose || d[d.length - 48][4]; const base = PX.p ?? last[4]; const p = Math.round((base + (Math.random() - 0.5) * 1.4 + (last[4] - base) * 0.05) * 100) / 100; applyTick(p, last[0] * 1000 + 60000); }
 async function fetchPrice() {
@@ -2339,7 +2359,7 @@ async function fetchPrice() {
     const r = await fetch(`https://api.twelvedata.com/quote?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`), j = await r.json();
     const v = Number(j.close); if (!isFinite(v) || j.status === "error") return false;
     credit(); PX.prevClose = isFinite(Number(j.previous_close)) ? Number(j.previous_close) : PX.prevClose; PX.quoteAt = Date.now();
-    fastCalib(v); PX.tdRaw = v; PX.tdAt = Date.now(); PX.prev = PX.p; PX.p = FAST.live ? PX.p ?? v : tdAdj(v); PX.chg = isFinite(Number(j.percent_change)) ? Number(j.percent_change) : null; PX.at = Date.now(); return true;
+    fastCalib(v); PX.tdRaw = v; PX.tdAt = Date.now(); PX.prev = PX.p; PX.p = FAST.live || brkLive() ? PX.p ?? v : tdAdj(v); PX.chg = isFinite(Number(j.percent_change)) ? Number(j.percent_change) : null; PX.at = Date.now(); return true;
   } catch { return false; }
 }
 function floatOf(t, p = PX.p) {
@@ -2752,7 +2772,7 @@ async function loadAll() {
     }
   }
   S.orders = od.error ? [] : (od.data || []);
-  { const ea = await sb.from("floww_ea").select("*"); S.ea = ea.error ? [] : (ea.data || []); }
+  { const ea = await sb.from("floww_ea").select("*"); S.ea = ea.error ? [] : (ea.data || []); const on = S.ea.filter(x => x.tick_at).sort((a, b) => Date.parse(b.last_seen || 0) - Date.parse(a.last_seen || 0))[0]; if (on) setTimeout(() => brkFeed(on, true), 0); }
   const ac = await sb.from("floww_accounts").select("*").order("sort").order("created_at");
   S.accounts = ac.error ? [] : (ac.data || []);
   const wl = await sb.from("floww_webhook_log").select("*").order("received_at", { ascending: false }).limit(12);
@@ -2996,7 +3016,8 @@ function eaLiveInner(e) {
     <div><small>MT5-account</small><b>${esc(e.login || "—")}</b><span class="small muted">${esc(e.server || "")}</span></div>
     <div><small>Saldo</small><b class="num">${m(e.balance)}</b><span class="small muted">equity ${m(e.equity)}</span></div>
     <div><small>Open via EA</small><b class="num">${pos.length}</b><span class="small muted">${pos.map(p => `${esc(p.side)} ${nl(n(p.lots) || 0, 2)}`).join(" · ") || "geen"}</span></div>
-    <div><small>EA-versie</small><b>${esc(e.ea_version || "—")}</b><span class="small muted">${esc(e.symbol || "")}</span></div></div>
+    <div><small>4XC-koers</small><b class="num">${n(e.bid) !== null ? nl(n(e.bid), 2) : "—"}</b><span class="small muted">${n(e.ask) !== null ? "ask " + nl(n(e.ask), 2) + " · " : ""}${esc(e.symbol || "")} · EA ${esc(e.ea_version || "—")}</span></div></div>
+    ${e.ea_version && e.ea_version < "1.1" ? `<div class="warn blue small" style="margin:10px 0 0"><b>Nieuwe EA-versie 1.1:</b> stuurt ook de live 4XC-koers naar de app. Vervang het bestand en compileer opnieuw (stap 4 van het stappenplan); je koppelcode blijft hetzelfde.</div>` : ""}
     ${e.last_error ? `<div class="warn gold small" style="margin:10px 0 0"><b>Melding van de EA:</b> ${esc(e.last_error)}</div>` : ""}`;
 }
 const EA_ST = { pending: ["b-tp1", "Wacht op jou"], approved: ["b-open", "Wordt geplaatst"], sent: ["b-open", "Bij de EA"], filled: ["b-buy", "Uitgevoerd"], rejected: ["b-sell", "Niet uitgevoerd"], cancelled: ["b-closed", "Overgeslagen"], expired: ["b-closed", "Verlopen"], closed: ["b-closed", "Gesloten"] };
@@ -5212,7 +5233,7 @@ function drawChart() {
 function chartInfo() {
   const el = $("#chartInfo"), c = CH.cache[CH.tf]; if (!el || !c || !c.data.length) return;
   const last = c.data[c.data.length - 1];
-  const mode = DEMO ? ["on", "Demo · beweegt live"] : FAST.live ? ["on", "Realtime · elke seconde"] : LIVE.mode === "ws" ? ["on", "Realtime"] : LIVE.mode === "poll" ? ["on", `Ververst elke ${Math.round(pollEvery() / 1000)} sec`] : LIVE.mode === "connecting" || LIVE.mode === "reconnect" ? ["off", "Verbinden…"] : ["off", "Geen live koers"];
+  const mode = DEMO ? ["on", "Demo · beweegt live"] : brkLive() ? ["on", "4XC-koers · live via de EA"] : FAST.live ? ["on", "Realtime · elke seconde"] : LIVE.mode === "ws" ? ["on", "Realtime"] : LIVE.mode === "poll" ? ["on", `Ververst elke ${Math.round(pollEvery() / 1000)} sec`] : LIVE.mode === "connecting" || LIVE.mode === "reconnect" ? ["off", "Verbinden…"] : ["off", "Geen live koers"];
   el.innerHTML = `<div style="display:flex;align-items:center;gap:6px;justify-content:flex-end"><span class="live-dot ${mode[0]} ${mode[0] === "on" ? "pulse" : ""}"></span>${mode[1]}</div><div id="chartCd" style="margin-top:3px"></div>`;
   chartCountdown();
 }
@@ -6690,6 +6711,7 @@ async function start() {
     if (payload.eventType === "DELETE") { S.ea = S.ea.filter(x => x.id !== (payload.old || {}).id); rerender(); return; }
     const i = S.ea.findIndex(x => x.id === e.id), wasNew = i < 0; if (wasNew) S.ea.push(e); else S.ea[i] = { ...S.ea[i], ...e };
     if (wasNew) rerender(); else eaPaint();
+    brkFeed(S.ea.find(x => x.id === e.id));
   })
   .subscribe((status) => { if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") { conn.textContent = "Offline"; conn.className = "pill"; } else if (status === "SUBSCRIBED") { conn.textContent = "Live"; conn.className = "pill live"; } });
 }
