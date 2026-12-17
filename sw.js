@@ -7,7 +7,7 @@ self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { title: "FLOWW", body: e.data ? e.data.text() : "" }; }
   const sig = isSignal(d), url = sig ? String(d.url).replace("#/trade/", "#/snel/") : (d.url || "./");
-  const opt = { body: d.body || "", icon: "icon-192-v4.png", badge: "icon-192-v4.png", tag: d.tag || undefined, renotify: !!d.tag, data: { url } };
+  const opt = { body: d.body || "", icon: "icon-192-v5.png", badge: "icon-192-v5.png", tag: d.tag || undefined, renotify: !!d.tag, data: { url } };
   // knoppen in de melding (Android en desktop; iOS toont ze niet en opent dan het snelscherm)
   if (sig) opt.actions = [{ action: "take", title: "Getraded" }, { action: "skip", title: "Niet getraded" }];
   e.waitUntil(self.registration.showNotification(d.title || "FLOWW", opt));
