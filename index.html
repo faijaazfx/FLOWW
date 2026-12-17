@@ -16,9 +16,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=13.5" defer></script>
+<script src="coach-art.js?v=13.6" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.5"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.6"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -745,6 +745,11 @@ html.intro #splash.hide{display:block!important;background:radial-gradient(120% 
 .eaord{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.eaord:first-of-type{border-top:0}.eaord small{display:block;font-size:12px;color:var(--mute);line-height:1.4;margin-top:2px}.eaord b{font-size:14.5px}
 .eakey{padding:14px;border-radius:14px;background:var(--bg2,rgba(127,127,160,.12));font-size:15px;font-weight:800;letter-spacing:.04em;text-align:center;word-break:break-all;user-select:all;-webkit-user-select:all}
 .eahome{border:1px solid color-mix(in srgb,var(--gold,#f2b84b) 45%,transparent)}
+.vpsbtn{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px 0 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:800 11px/1 Manrope,sans-serif;letter-spacing:.05em;cursor:pointer;flex:none;position:relative}.vpsbtn.hide{display:none}
+.vpsbtn i{width:8px;height:8px;border-radius:50%;background:var(--mute)}.vpsbtn.on{color:var(--buy);border-color:color-mix(in srgb,var(--buy) 40%,transparent)}.vpsbtn.on i{background:var(--buy);box-shadow:0 0 0 3px color-mix(in srgb,var(--buy) 25%,transparent);animation:vpsPulse 2s ease-in-out infinite}
+.vpsbtn.off{color:var(--sell);border-color:color-mix(in srgb,var(--sell) 45%,transparent);background:color-mix(in srgb,var(--sell) 10%,var(--card))}.vpsbtn.off i{background:var(--sell)}
+@keyframes vpsPulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--buy) 8%,transparent)}}
+@media (max-width:440px){.vpsbtn span{display:none}.vpsbtn{padding:0 8px;gap:5px}}
 .flip2{position:fixed;z-index:60;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
 
 /* SkyRunners tekstmuur: vult lege plekken */
@@ -917,7 +922,7 @@ svg.cz{display:block;overflow:visible}
     <div class="brand" id="menuBtn" role="button" tabindex="0" aria-label="Menu openen"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><img class="logo" src="brand/logo-r102.png" srcset="brand/logo-r34.png 1x, brand/logo-r68.png 2x, brand/logo-r102.png 3x" alt="FLOWW" width="34" height="34" decoding="async"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
     <div class="hright">
       <a class="pxtop" id="pxTop" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><span id="conn" class="pill"></span><span class="pxt"><small data-pxtopc>Goud</small><b data-pxtop>—</b></span></a>
-      <button class="accbtn hide" id="accBtn" type="button" aria-label="Account wisselen"></button><button class="iconbtn hide" id="privBtn" type="button" aria-label="Bedragen verbergen"></button>
+      <button class="vpsbtn hide" id="vpsBtn" type="button" aria-label="VPS-status"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>VPS</span><i></i></button><button class="accbtn hide" id="accBtn" type="button" aria-label="Account wisselen"></button><button class="iconbtn hide" id="privBtn" type="button" aria-label="Bedragen verbergen"></button>
       <a class="iconbtn hide" id="gear" href="#/meer" aria-label="Instellingen en meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
       <button class="iconbtn hide" id="refresh" aria-label="Verversen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg></button>
     </div>
@@ -954,7 +959,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.5";
+const APP_VERSION = "13.6";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -3008,7 +3013,23 @@ function eaPill(e) {
   const on = eaOnline(e);
   return `<span class="eapill ${on ? "on" : e.last_seen ? "off" : "new"}" data-eapill="${esc(e.account_id)}">${on ? "Online" : e.last_seen ? "Offline · " + ago(new Date(e.last_seen)) : "Wacht op de EA"}</span>`;
 }
-function eaPaint() { $$("[data-eapill]").forEach(el => { const e = eaFor(el.dataset.eapill); if (e) el.outerHTML = eaPill(e); }); const box = $("#eaLive"); if (box) { const e = eaFor(box.dataset.acc); if (e) box.innerHTML = eaLiveInner(e); } }
+// VPS-lampje in de kopbalk: groen = EA online, rood = geen contact, grijs = wacht op de eerste verbinding
+function vpsMain() { return (S.ea || []).filter(e => e.mode !== "off").sort((a, b) => Date.parse(b.last_seen || 0) - Date.parse(a.last_seen || 0))[0] || null; }
+function paintVps(on = true) {
+  const b = $("#vpsBtn"); if (!b) return; const e = on ? vpsMain() : null;
+  b.classList.toggle("hide", !e); if (!e) return;
+  const st = eaOnline(e) ? "on" : e.last_seen ? "off" : "new";
+  b.className = "vpsbtn " + st; b.setAttribute("aria-label", "VPS: " + (st === "on" ? "online" : st === "off" ? "offline" : "wacht op de EA"));
+}
+function openVpsSheet() {
+  const list = (S.ea || []); if (!list.length) return;
+  openSheet(`<h2 style="margin:0 0 4px">VPS en FLOWW EA</h2><p class="small muted" style="margin:0 0 12px;line-height:1.5">Groen = de EA in MT5 op je VPS heeft de afgelopen 30 seconden contact gehad. Valt hij langer dan 3 minuten weg, dan krijg je een pushmelding, en ook als hij weer terug is.</p>
+    ${list.map(e => { const a = S.accounts.find(x => x.id === e.account_id), on = eaOnline(e);
+      return `<a class="card mmrow" href="#/ea/${encodeURIComponent(e.account_id)}" data-close style="margin-bottom:10px"><span class="grow"><b>${esc(a?.name || e.account_id)}</b><small>${on ? "Laatste contact " + Math.max(1, Math.round((Date.now() - Date.parse(e.last_seen)) / 1000)) + " sec geleden" : e.last_seen ? "Geen contact sinds " + dt(e.last_seen) : "Nog nooit verbonden"}${n(e.bid) !== null && on ? " · 4XC " + nl(n(e.bid), 2) : ""}${n(e.balance) !== null ? " · saldo " + (e.ccy === "EUR" ? "€" : "$") + nl(n(e.balance), 2) : ""}</small></span>${eaPill(e)}<span class="mchev" aria-hidden="true">›</span></a>`; }).join("")}
+    ${list.some(e => !eaOnline(e) && e.last_seen) ? `<div class="warn gold small" style="margin:4px 0 0;line-height:1.5"><b>Offline?</b> Open Windows App en kijk of MT5 nog draait en Algo Trading groen is. Is de VPS herstart, start dan 4xCube MT5 Terminal; de EA start vanzelf mee op de goudchart.</div>` : ""}`);
+}
+setInterval(() => { try { paintVps(!!(S.user || DEMO)); } catch {} }, 10000);
+function eaPaint() { paintVps(); $$("[data-eapill]").forEach(el => { const e = eaFor(el.dataset.eapill); if (e) el.outerHTML = eaPill(e); }); const box = $("#eaLive"); if (box) { const e = eaFor(box.dataset.acc); if (e) box.innerHTML = eaLiveInner(e); } }
 function eaLiveInner(e) {
   const c = e.ccy === "EUR" ? "€" : e.ccy === "USD" ? "$" : (e.ccy ? e.ccy + " " : "");
   const m = (v) => n(v) === null ? "—" : c + nl(n(v), 2), pos = Array.isArray(e.positions) ? e.positions : [];
@@ -5556,7 +5577,7 @@ function route() {
   const h = location.hash || "#/home";
   let [, page, arg] = h.split("/"); page = ALIAS[page ?? ""] ?? page;
   const loggedIn = DEMO || S.user;
-  $("#nav").classList.toggle("hide", !loggedIn); paintAccBtn(loggedIn); if (loggedIn) { $$(".dr-nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + (page || "home"))); if ($("#drFoot") && !$("#drFoot").innerHTML.trim()) $("#drFoot").innerHTML = langSwitch(); } $("#refresh").classList.toggle("hide", !loggedIn); $("#gear").classList.toggle("hide", !loggedIn); if (loggedIn) paintProfile(); $("#privBtn").classList.toggle("hide", !loggedIn);
+  $("#nav").classList.toggle("hide", !loggedIn); paintAccBtn(loggedIn); paintVps(loggedIn); if (loggedIn) { $$(".dr-nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + (page || "home"))); if ($("#drFoot") && !$("#drFoot").innerHTML.trim()) $("#drFoot").innerHTML = langSwitch(); } $("#refresh").classList.toggle("hide", !loggedIn); $("#gear").classList.toggle("hide", !loggedIn); if (loggedIn) paintProfile(); $("#privBtn").classList.toggle("hide", !loggedIn);
   document.body.classList.toggle("ongrafiek", page === "grafiek"); document.body.classList.toggle("cockpit", page === "grafiek" && !!CH.ck);
   if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
   if (window._lastPage !== (ALIAS[page ?? ""] ?? page) + "/" + (arg || "") || !loggedIn) closeSheet();   // zelfde pagina opnieuw tekenen: open venster laten staan
@@ -6756,6 +6777,7 @@ const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function paintPriv() { const b = $("#privBtn"); if (b) { b.innerHTML = PRIV ? EYE_OFF : EYE; b.setAttribute("aria-label", PRIV ? "Bedragen tonen" : "Bedragen verbergen"); b.classList.toggle("on", PRIV); } }
 paintPriv();
 $("#accBtn").addEventListener("click", () => { haptic(); openSheet(accSheet()); });
+$("#vpsBtn").addEventListener("click", () => { haptic(); openVpsSheet(); });
 $("#privBtn").addEventListener("click", () => { PRIV = !PRIV; try { localStorage.setItem("floww-priv", PRIV ? "1" : "0"); } catch {} paintPriv(); haptic(); rerender(); });
 // ---- onderbalk: altijd onderaan houden (iOS kan een vaste balk na scrollen of een hoogteverandering laten "hangen") ----
 (() => {
