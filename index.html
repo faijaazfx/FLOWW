@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=12.6" defer></script>
-<script>try { var _v = "12.6"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script src="coach-art.js?v=12.7" defer></script>
+<script>try { var _v = "12.7"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -873,11 +873,36 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "12.6";
+const APP_VERSION = "12.7";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
 const TZ = "Europe/Amsterdam";
+// Snelheid: iOS maakt bij elke toLocale…String-aanroep een nieuwe formatter (traag). Zelfde uitkomst, maar formatters worden hergebruikt.
+(function () {
+  const C = new Map(), D = ["weekday", "year", "month", "day"], T = ["dayPeriod", "hour", "minute", "second", "fractionalSecondDigits"];
+  const get = (kind, l, o) => {
+    const k = kind + "|" + (Array.isArray(l) ? l.join(",") : l ?? "") + "|" + (o ? JSON.stringify(o) : ""); let f = C.get(k);
+    if (!f) {
+      let opt = o ? { ...o } : {};
+      if (kind !== "n" && !opt.dateStyle && !opt.timeStyle) {
+        const hasD = D.some(x => opt[x] !== undefined), hasT = T.some(x => opt[x] !== undefined);
+        const needD = kind === "d" ? !hasD : kind === "a" ? !hasD && !hasT : false, needT = kind === "t" ? !hasT : kind === "a" ? !hasD && !hasT : false;
+        if (needD) opt = { ...opt, year: "numeric", month: "numeric", day: "numeric" };
+        if (needT) opt = { ...opt, hour: "numeric", minute: "numeric", second: "numeric" };
+      }
+      f = kind === "n" ? new Intl.NumberFormat(l, opt) : new Intl.DateTimeFormat(l, opt);
+      if (C.size > 400) C.clear(); C.set(k, f);
+    }
+    return f;
+  };
+  try {
+    const DP = Date.prototype, NP = Number.prototype, oD = DP.toLocaleDateString, oT = DP.toLocaleTimeString, oA = DP.toLocaleString, oN = NP.toLocaleString;
+    const wrap = (kind, orig) => function (l, o) { if (isNaN(this)) return orig.call(this, l, o); try { return get(kind, l, o).format(this); } catch (e) { return orig.call(this, l, o); } };
+    DP.toLocaleDateString = wrap("d", oD); DP.toLocaleTimeString = wrap("t", oT); DP.toLocaleString = wrap("a", oA);
+    NP.toLocaleString = function (l, o) { try { return get("n", l, o).format(this); } catch (e) { return oN.call(this, l, o); } };
+  } catch (e) {}
+})();
 let LANG = "nl"; try { LANG = localStorage.getItem("floww-lang") === "en" ? "en" : "nl"; } catch {}
 const LOC = LANG === "en" ? "en-GB" : "nl-NL";
 document.documentElement.lang = LANG;
@@ -1038,15 +1063,17 @@ function stats(list) {
 }
 
 // ============ MARKT & NIEUWS ============
+const _nyFmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
 function nyParts(d) {
-  const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(d);
+  const p = _nyFmt.formatToParts(d);
   const g = k => p.find(x => x.type === k)?.value; const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(g("weekday"));
   return { wd, h: Number(g("hour")) % 24, m: Number(g("minute")) };
 }
 function marketOpen(d) { const { wd, h } = nyParts(d); if (wd === 6) return false; if (wd === 0) return h >= 18; if (wd === 5) return h < 17; return h !== 17; }
 function nextChange(d) { const cur = marketOpen(d); let t = new Date(Math.ceil(d.getTime() / 9e5) * 9e5); for (let i = 0; i < 800; i++) { if (marketOpen(t) !== cur) return t; t = new Date(t.getTime() + 9e5); } return null; }
+const _amsFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
 function amsParts(d) {
-  const p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(d);
+  const p = _amsFmt.formatToParts(d);
   const g = k => p.find(x => x.type === k)?.value; const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(g("weekday"));
   return { wd, day: Number(g("day")), min: (Number(g("hour")) % 24) * 60 + Number(g("minute")) };
 }
@@ -1692,8 +1719,17 @@ function inAcc(t, a) {
   if (t.account_id) return t.account_id === a.id;
   return a === defaultAcc() && new Date(t.closed_at || t.opened_at || 0).getTime() >= accStart(a);
 }
-const dayKey = (v) => new Date(v).toLocaleDateString("sv-SE", { timeZone: TZ });
-function tzOffset(ms) { const p = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(ms)); const g = k => +p.find(x => x.type === k).value; return Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"), g("second")) - Math.floor(ms / 1000) * 1000; }
+// Snelle tijdzone-hulpjes: Intl-formatters één keer maken en de UTC-afwijking per uur onthouden (zomertijd wisselt altijd op een heel uur).
+// Dit werd duizenden keren per scherm aangeroepen en maakte de app traag.
+const _tzFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const _tzOff = new Map();
+function _offAt(ms) {
+  const h = Math.floor(ms / 36e5); let o = _tzOff.get(h);
+  if (o === undefined) { const p = _tzFmt.formatToParts(new Date(h * 36e5)), g = k => +p.find(x => x.type === k).value; o = Date.UTC(g("year"), g("month") - 1, g("day"), g("hour") % 24, g("minute"), g("second")) - h * 36e5; if (_tzOff.size > 5000) _tzOff.clear(); _tzOff.set(h, o); }
+  return o;
+}
+const dayKey = (v) => { const ms = typeof v === "number" ? v : new Date(v).getTime(); if (!isFinite(ms)) return "Invalid Date"; return new Date(ms + _offAt(ms)).toISOString().slice(0, 10); };
+function tzOffset(ms) { return _offAt(ms); }
 function amsMidnight(ms) { const [y, m, d] = dayKey(ms).split("-").map(Number), g = Date.UTC(y, m - 1, d); return g - tzOffset(g); }
 function openRiskOf(t, st) {
   if (t.status === "closed") return 0;
@@ -3570,7 +3606,7 @@ function viewPrivacy() {
     <li><b>Apple / de pushdienst van je browser</b>: bezorgt meldingen op je toestel.</li></ul>
     <p>Er zit geen reclame, geen tracking en geen analytics in de app. Je gegevens worden niet verkocht of gedeeld voor marketing.</p>`)}
   ${sec("Jouw rechten", `<p>Je kunt je gegevens altijd inzien, laten aanpassen of laten verwijderen. Neem daarvoor contact op met de beheerder van deze FLOWW-app (SkyRunners). Trades en journal-notities kun je ook zelf in de app wijzigen of verwijderen.</p>`)}
-  <p class="small muted" style="text-align:center;margin:6px 0 18px">FLOWW v${APP_VERSION} · laatst bijgewerkt 16 december 2026</p>`;
+  <p class="small muted" style="text-align:center;margin:6px 0 18px">FLOWW v${APP_VERSION} · laatst bijgewerkt 17 december 2026</p>`;
 }
 function viewLogin() {
   return `<div class="login-hero" id="loginLogo">${srLogo(150)}<h1 class="gradtext">FLOWW</h1><div class="by">BY SKYRUNNERS</div></div>
@@ -3807,7 +3843,7 @@ function viewJournal() {
   const byStrat = applyTaken(all.filter(t => sf === "alle" ? true : stratOf(t) === sf));
   const list = byStrat.filter(t => (f === "alle" ? true : f === "actief" ? t.status !== "closed" : t.status === "closed") && inDays(t, days));
   const counted = list.filter(counts), notCounted = list.filter(t => t.status === "closed" && !counts(t)).length;
-  const ps = stats(counted), key = (t) => new Date(t.closed_at || t.opened_at).toLocaleDateString("sv-SE", { timeZone: TZ });
+  const ps = stats(counted), key = (t) => dayKey(t.closed_at || t.opened_at);
   const groups = []; list.forEach(t => { const k = key(t), g = groups[groups.length - 1]; if (g && g.k === k) g.items.push(t); else groups.push({ k, items: [t] }); });
   const sel = (name, opts, cur) => `<select data-sel="${name}" aria-label="${name}">${opts.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select>`;
   const fOn = [sf !== "alle" ? (sf === "eigen" ? "Eigen trades" : stratById(sf).name) : "", S.period !== "alles" ? (PERIODS.find(x => x[0] === S.period) || [])[1] : "", S.takenFilter !== "alle" ? (S.takenFilter === "genomen" ? "Getraded" : "Niet getraded") : "", f !== "alle" ? (f === "actief" ? "Actief" : "Gesloten") : ""].filter(Boolean);
@@ -5102,11 +5138,13 @@ function rerender() {
   if (ae && ae.matches && ae.matches("input,textarea,select") && ae.closest("#view,#sheet") && ae.type !== "checkbox") { if (!window._rrWait) { window._rrWait = true; ae.addEventListener("blur", () => { window._rrWait = false; setTimeout(rerender, 50); }, { once: true }); } return; }
   // niet hertekenen tijdens scrollen of aanraken: iOS laat de zwevende tabbalk dan halverwege het scherm hangen
   if (Date.now() - (window._scT || 0) < 450 || window._touching) { clearTimeout(window._rrT); window._rrT = setTimeout(rerender, 480); return; }
-  const y = window.scrollY; route(); window.scrollTo(0, y);
+  const y = window.scrollY; route(); window._progT = Date.now(); window.scrollTo(0, y);
 }
-addEventListener("scroll", () => { window._scT = Date.now(); }, { passive: true });
-addEventListener("touchstart", () => { window._touching = true; }, { passive: true });
-addEventListener("touchend", () => { window._touching = false; window._scT = Date.now(); }, { passive: true });
+addEventListener("scroll", () => { if (Date.now() - (window._progT || 0) > 120) window._scT = Date.now(); }, { passive: true });   // eigen scrollTo na hertekenen telt niet als vegen
+// alleen na echt vegen wachten met hertekenen; een gewone tik moet direct reageren
+addEventListener("touchstart", (e) => { window._touching = true; window._tMoved = false; const t = e.touches && e.touches[0]; window._tXY = t ? [t.clientX, t.clientY] : null; }, { passive: true });
+addEventListener("touchmove", (e) => { const t = e.touches && e.touches[0], o = window._tXY; if (t && o && Math.abs(t.clientX - o[0]) + Math.abs(t.clientY - o[1]) > 10) window._tMoved = true; }, { passive: true });
+addEventListener("touchend", () => { window._touching = false; if (window._tMoved) window._scT = Date.now(); }, { passive: true });
 addEventListener("touchcancel", () => { window._touching = false; }, { passive: true });
 // ---- concepten bewaren: wat je invult blijft staan als je even naar MT5 gaat (ook als iOS de app herstart) ----
 const DRAFT_KEY = "floww-drafts", DRAFT_TTL = 12 * 36e5;
