@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=12.7" defer></script>
-<script>try { var _v = "12.7"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script src="coach-art.js?v=12.8" defer></script>
+<script>try { var _v = "12.8"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -407,6 +407,12 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .eqbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:-2px 0 14px;text-decoration:none;color:var(--ink)}
 .eqbar span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}.eqbar small{font-size:11px;color:var(--mute)}.eqbar b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .accf{margin-bottom:10px}.acctag{color:var(--acc);font-weight:700}
+.amark{display:inline-flex;align-items:center;flex:none;height:18px;padding:0 6px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.04em;line-height:1;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);border:1px solid color-mix(in srgb,var(--ac) 38%,transparent);vertical-align:middle;margin-left:6px}
+.amark.big{height:22px;padding:0 7px;font-size:11px;border-radius:7px;margin-left:0}
+.agrp{margin-bottom:6px}.agrp+.agrp{margin-top:14px}
+.agrp-h{display:flex;align-items:center;gap:8px;padding:0 4px 8px;font-size:13px}.agrp-n{font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agrp-s{margin-left:auto;color:var(--mute);font-size:12.5px;white-space:nowrap}
+.agrp:not(.cur) .atr{opacity:.92}
+.tacc{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin-left:8px;font-size:12.5px;font-weight:600;color:var(--mute)}
 .takeacc{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.takeacc.on{border-color:var(--acc)}.takeacc input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}.takeacc span.grow{display:flex;flex-direction:column}.takeacc small{font-size:11.5px;color:var(--mute)}
 .goldhero{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;border-radius:22px;padding:16px 18px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card))}
 .gh-k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
@@ -873,7 +879,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "12.7";
+const APP_VERSION = "12.8";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -992,7 +998,10 @@ const px = (v) => n(v) === null ? "—" : n(v).toFixed(2);
 const nl = (v, d = 2) => n(v) === null ? "—" : Number(v).toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmtR = (v) => n(v) === null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nl(Math.abs(v)) + "R";
 const rColor = (v) => n(v) === null ? "var(--mute)" : v > 0 ? "var(--buy)" : v < 0 ? "var(--sell)" : "var(--mute)";
-const ccySym = () => (ST().account_ccy === "EUR" ? "€" : "$");
+// Valuta: standaard die van het actieve account; bij het tekenen van één trade die van het account waar de trade op staat.
+let _ccyOv = null;
+const ccySym = () => _ccyOv || (ST().account_ccy === "EUR" ? "€" : "$");
+function inTradeCcy(t, fn) { const prev = _ccyOv; _ccyOv = t && !t.bt ? (stFor(accFor(t)).account_ccy === "EUR" ? "€" : "$") : null; try { return fn(); } finally { _ccyOv = prev; } }
 const dt = (v, opt = {}) => v ? new Date(v).toLocaleString(LOC, { timeZone: TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", ...opt }) : "—";
 const PATHS = { D1_H4: "D1 → H4", H4_H1: "H4 → H1", H1_M30_MINI: "H1 → M30 Mini", H4_OMK: "Omkering 4H", M30_OMK: "Omkering 30m", H1_OMK: "Omkering 1H", H1_VLAG: "Vlag 1H", M30_VLAG: "Vlag 30m", H4_VLAG: "Vlag 4H", H4_RET: "Retest 4H", H1_RET: "Retest 1H", M30_RET: "Retest 30m", H4_CMB: "Combinatie 4H", H1_CMB: "Combinatie 1H", M30_CMB: "Combinatie 30m" };
 const pathName = (p) => PATHS[p] || p || "—";
@@ -1707,6 +1716,17 @@ const DEMO_ACCOUNTS = [
 const activeAcc = () => S.accounts.find(a => a.id === S.settings?.active_account) || S.accounts[0] || null;
 const defaultAcc = () => S.accounts[0] || null;
 const accOf = (t) => S.accounts.find(a => a.id === t.account_id) || defaultAcc();
+// Op welk account rekenen we deze trade: genomen/eigen trades op hun eigen account, een niet-genomen signaal op het account dat je nu bekijkt
+const accFor = (t) => t.account_id || takenOf(t) === true || isManual(t) || t.copy_of ? accOf(t) : (activeAcc() || defaultAcc());
+// Herkenbaar accountmerkje: eerste woord van de naam (FTMO, 4XC) in een vaste kleur per account
+const ACC_COL = ["#9B8CFF", "#E2B65B", "#4FD1C5", "#F472B6", "#60A5FA"];
+const accColor = (a) => { const i = Math.max(0, [...S.accounts].sort((x, y) => (x.sort ?? 99) - (y.sort ?? 99)).findIndex(x => x.id === a?.id)); return ACC_COL[i % ACC_COL.length]; };
+const accShort = (a) => { const w = String(a?.name || "Account").trim().split(/\s+/)[0].replace(/[^0-9A-Za-zÀ-ÿ]/g, ""); return (w.length <= 5 ? w : w.slice(0, 4)).toUpperCase() || "ACC"; };
+// naam zonder het eerste woord (dat staat al in het merkje): "FTMO 1-Step €10K" -> "1-Step €10K"
+const accRest = (a) => { const w = String(a?.name || "").trim().split(/\s+/); return w.length > 1 && accShort(a) === w[0].replace(/[^0-9A-Za-zÀ-ÿ]/g, "").toUpperCase() ? w.slice(1).join(" ") : (a?.name || ""); };
+const accMark = (a, big) => a ? `<span class="amark${big ? " big" : ""}" style="--ac:${accColor(a)}" title="${esc(a.name || "")}">${esc(accShort(a))}</span>` : "";
+const multiAcc = () => S.src !== "bt" && S.accounts.length > 1;
+const tradeAccMark = (t) => multiAcc() && !t.bt && (t.account_id || takenOf(t) === true || isManual(t) || t.copy_of) ? accMark(accOf(t)) : "";
 function stFor(a) {
   const st = S.settings || DEFAULT_SETTINGS; if (!a) return st;
   const rp = n(a.risk_pct);
@@ -1902,7 +1922,7 @@ function viewAccountHub() {
 }
 function accChip() {
   const a = activeAcc(); if (!a || S.src === "bt") return "";
-  return `<button class="accchip" data-accsheet type="button"><span class="sdot" style="background:${a.kind === "prop" ? "var(--acc)" : "var(--buy)"}"></span>${esc(a.name)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>`;
+  return `<button class="accchip" data-accsheet type="button"><span class="sdot" style="background:${accColor(a)}"></span>${esc(a.name)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>`;
 }
 function accSheet() {
   const cur = activeAcc();
@@ -2190,7 +2210,7 @@ function floatOf(t, p = PX.p) {
   if (p === null || t.status === "closed") return null;
   const e = n(t.fill_price) ?? n(t.entry), s0 = n(t.sl_initial) ?? n(t.sl_current); if (e === null) return null;
   const pts = (p - e) * dir(t), R = s0 !== null && n(t.entry) !== s0 ? pts / Math.abs(n(t.entry) - s0) : null;
-  const st = stFor(accOf(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1;
+  const st = stFor(accFor(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1;
   const lt = n(t.lots) ?? (t._sv ? n(t._lots) : null);   // strategie-weergave: met jouw lotgrootte, zonder swap
   let m = lt && takenOf(t) === true ? pts * lt * (n(st.contract_size) || 100) / toUsd + (t._sv ? 0 : swapOf(t)?.m || 0) : null, hyp = false;
   if (m === null && !t.bt) { const hl = lotsFor(t).lots; if (hl) { m = pts * hl * (n(st.contract_size) || 100) / toUsd; hyp = true; } }   // niet genomen: wat het met jouw vaste risico zou zijn
@@ -2202,13 +2222,14 @@ function pxChipInner() { if (PX.p === null) return `XAU/USD <span class="muted">
 function openPnl() { const a = activeAcc(); return S.trades.filter(t => t.status !== "closed" && takenOf(t) === true && inAcc(t, a)).map(t => floatOf(t)).filter(f => f && f.m !== null).reduce((x, f) => x + f.m, 0); }
 function paintLive(flash) {
   $$("[data-livepx]").forEach(el => { el.innerHTML = pxChipInner(); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("flash-up", "flash-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); } });
-  $$("[data-float]").forEach(el => { const t0 = S.trades.find(x => x.trade_id === el.dataset.float), t = t0 && el.dataset.floatsv ? stratView(t0) : t0, f = t && floatOf(t); el.innerHTML = f ? floatTxt(f, !el.hasAttribute("data-nonow")) : ""; });
+  $$("[data-float]").forEach(el => { const t0 = S.trades.find(x => x.trade_id === el.dataset.float), t = t0 && el.dataset.floatsv ? stratView(t0) : t0, f = t && floatOf(t); el.innerHTML = f ? inTradeCcy(t0, () => floatTxt(f, !el.hasAttribute("data-nonow"))) : ""; });
   $$("[data-openpl]").forEach(el => { const has = S.trades.some(t => t.status !== "closed" && takenOf(t) === true && n(t.lots) && inAcc(t, activeAcc())); if (!has || PX.p === null || S.src === "bt") { el.innerHTML = ""; return; } const v = openPnl(); el.innerHTML = `Open trades nu: <b style="color:${rColor(v)}">${fmtMoney(v)}</b>`; });
   $$("[data-mt5]").forEach(el => { el.innerHTML = mt5Grid(); });
   $$("[data-eqbar]").forEach(el => { el.innerHTML = eqBar(); });
-  $$("[data-tprog]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.tprog); el.innerHTML = t ? tradeProgress(t) : ""; });
+  $$("[data-tprog]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.tprog); el.innerHTML = t ? inTradeCcy(t, () => tradeProgress(t)) : ""; });
   $$("[data-apnl]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.apnl); el.innerHTML = t ? miniPnl(t) : ""; });
-  $$("[data-floatmini]").forEach(el => { const t0 = S.trades.find(x => x.trade_id === el.dataset.floatmini), t = t0 && el.dataset.floatsv ? stratView(t0) : t0, f = t && floatOf(t); el.innerHTML = f ? `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : fmtPips(f.pips)}</b>${f.m !== null ? `<div style="color:${rColor(f.pts)}">${fmtPips(f.pips)}</div>` : ""}<div class="muted">live</div>` : ""; });
+  $$("[data-floatmini]").forEach(el => { const t0 = S.trades.find(x => x.trade_id === el.dataset.floatmini), t = t0 && el.dataset.floatsv ? stratView(t0) : t0, f = t && floatOf(t); el.innerHTML = f ? inTradeCcy(t0, () => `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : fmtPips(f.pips)}</b>${f.m !== null ? `<div style="color:${rColor(f.pts)}">${fmtPips(f.pips)}</div>` : ""}<div class="muted">live</div>`) : ""; });
+  $$("[data-agrp]").forEach(el => { el.innerHTML = agrpSum(el.dataset.agrp); });
   $$("[data-pxtop]").forEach(el => { el.textContent = PX.p === null ? (tdKey() || DEMO ? "laden…" : "—") : nl(PX.p); const a = el.closest(".pxtop"); if (a && flash && PX.prev !== null && PX.p !== PX.prev) { a.classList.remove("flash-up", "flash-dn"); void a.offsetWidth; a.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("flash-up", "flash-dn"), 900); } });
   $$("[data-pxtopc]").forEach(el => { if (PX.chg === null) { el.textContent = "Goud"; return; } const up = PX.chg >= 0; el.innerHTML = `Goud <span style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>`; });
   $$("[data-livebig]").forEach(el => { el.textContent = PX.p === null ? "—" : nl(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
@@ -2409,7 +2430,7 @@ function checkin() {
     else checks.push(["ok", "Dagruimte " + accMoney(a, x.dayRoom), `${lossesToday ? lossesToday + " verliezer" + (lossesToday > 1 ? "s" : "") + " vandaag · " : ""}ruimte voor ${k} trades`]);
     if (x.maxRoom !== null && x.maxRoom < x.mlAmt * 0.3) checks.push(["warn", "Dicht bij max verlies", "Nog " + accMoney(a, x.maxRoom) + " tot de grens van je challenge"]);
   }
-  const open = S.trades.filter(t => t.status !== "closed" && takenOf(t) === true).length;
+  const open = S.trades.filter(t => t.status !== "closed" && (takenOf(t) === true || isManual(t)) && (!a || inAcc(t, a))).length;
   if (open >= 2) checks.push(["warn", `${open} trades open`, "Let op je totale risico voordat je er een bij neemt"]);
   const lvl = checks.some(c => c[0] === "bad") ? "bad" : checks.some(c => c[0] === "warn") ? "warn" : "ok";
   return { lvl, checks };
@@ -2776,12 +2797,13 @@ function rowResult(t, pp) {
   if (m !== null) return `<span class="rescol"><b class="num" style="color:${rColor(m)}">${exact ? "" : "≈ "}${fmtMoney(m, 2)}</b><div class="small num" style="color:${exact ? rColor(pp) : "var(--gold)"}">${exact ? fmtPips(pp) : "geen lots ingevuld"}</div></span>`;
   return `<span class="rescol"><b class="num" style="color:${rColor(pp)}">${fmtPips(pp)}</b></span>`;
 }
-function tradeRow(t) {
+function tradeRow(t) { return inTradeCcy(t, () => tradeRow0(t)); }
+function tradeRow0(t) {
   const pp = pipsOf(t);
   return `<div class="trow"><a class="item" href="#/trade/${encodeURIComponent(t.trade_id)}">
     <span class="side ${t.side === "SELL" ? "b-sell" : "b-buy"}">${esc(t.side || "?")}</span>
-    <span class="grow"><span class="row"><b class="num">${px(entryOf(t))}</b>${statusBadge(t)}</span>
-      <span class="small muted"><i class="sdot" style="background:${esc(isManual(t) ? "#94A3B8" : stratById(stratOf(t)).color)}"></i>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)}${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${dt(signalTime(t))}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) && !t.bt ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span></span>
+    <span class="grow"><span class="row"><b class="num">${px(entryOf(t))}</b>${tradeAccMark(t)}${statusBadge(t)}</span>
+      <span class="small muted"><i class="sdot" style="background:${esc(isManual(t) ? "#94A3B8" : stratById(stratOf(t)).color)}"></i>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)}${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${dt(signalTime(t))}</span></span>
     ${t.status === "closed" ? rowResult(t, pp) : t.bt ? "" : `<span class="rescol small" data-floatmini="${esc(t.trade_id)}"${t._sv ? ' data-floatsv="1"' : ""}></span>`}
   </a>${isManual(t) ? `<span class="take own" title="Eigen trade: telt altijd mee">Eigen</span>` : takeBtn(t)}</div>`;
 }
@@ -3652,14 +3674,31 @@ function posGroupLine(t) {
 }
 const symOf = (t) => { const x = String(t.symbol || "XAUUSD").toUpperCase().split(":").pop().replace(/[^A-Z]/g, "").replace(/(XAUUSD).*$/, "$1").replace(/^(GOLD|XAUUSDT)$/, "XAUUSD"); return x.length === 6 ? x.slice(0, 3) + "/" + x.slice(3) : x; };
 const srcTag = (t) => { const st = stratById(stratOf(t)), man = isManual(t) || stratOf(t) === "eigen"; return `<span class="srctag" style="--tc:${esc(man ? "#94A3B8" : st.color)}">${esc(man ? "Eigen trade" : st.name)}</span>`; };
-function miniPnl(t) {   // live resultaat in één regel
+function miniPnl(t) { return inTradeCcy(t, () => miniPnl0(t)); }
+function miniPnl0(t) {   // live resultaat in één regel
   const p = PX.p, e = n(t.fill_price) ?? n(t.entry); if (p === null || e === null) return "";
   if (t.status === "pending") return `<span class="muted">wacht op entry</span>`;
-  const st = stFor(accOf(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, lots = takenOf(t) === true && n(t.lots) ? n(t.lots) : lotsFor(t).lots, pts = (p - e) * dir(t), m = lots ? pts * lots * (n(st.contract_size) || 100) / toUsd : null;
+  const st = stFor(accFor(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, lots = takenOf(t) === true && n(t.lots) ? n(t.lots) : lotsFor(t).lots, pts = (p - e) * dir(t), m = lots ? pts * lots * (n(st.contract_size) || 100) / toUsd : null;
   return `<b style="color:${rColor(pts)}">${m !== null ? fmtMoney(m) : (pts >= 0 ? "+" : "−") + "$" + nl(Math.abs(pts))}</b><small>${pts >= 0 ? "+" : "−"}${Math.round(Math.abs(pts) / pipSize()).toLocaleString(LOC)} pips</small>`;
 }
 let ATX = {}; try { ATX = JSON.parse(sessionStorage.getItem("floww-atx") || "{}"); } catch {}
-function activeTradeRow(t) {
+// Actieve trades: staan er trades open op meer dan één account (of op een ander account dan het actieve),
+// dan per account gegroepeerd: actieve account eerst, met merkje, naam en samen-resultaat in de eigen valuta.
+function activeTradesBlock(active) {
+  if (!multiAcc()) return active.map(activeTradeRow).join("");
+  const cur = activeAcc(), G = new Map();
+  for (const t of active) { const a = accFor(t), k = a?.id || "_"; if (!G.has(k)) G.set(k, { a, list: [] }); G.get(k).list.push(t); }
+  if (G.size === 1 && cur && G.has(cur.id)) return active.map(activeTradeRow).join("");
+  const groups = [...G.values()].sort((x, y) => ((y.a?.id === cur?.id) - (x.a?.id === cur?.id)) || ((x.a?.sort ?? 99) - (y.a?.sort ?? 99)));
+  return groups.map(g => `<div class="agrp${g.a?.id === cur?.id ? " cur" : ""}"><div class="agrp-h">${accMark(g.a, true)}<span class="agrp-n">${esc(accRest(g.a) || "Account")}</span><span class="agrp-s" data-agrp="${esc(g.a?.id || "")}">${agrpSum(g.a?.id || "")}</span></div>${g.list.map(activeTradeRow).join("")}</div>`).join("");
+}
+function agrpSum(id) {
+  const list = S.trades.filter(t => mineOpen(t) && (accFor(t)?.id || "") === id); if (!list.length) return "";
+  let m = 0, ok = true; for (const t of list) { const f = floatOf(t); if (f && f.m !== null) m += f.m; else ok = false; }
+  return `<span>${list.length} open</span>${ok && PX.p !== null ? ` · <b style="color:${rColor(m)}">${inTradeCcy(list[0], () => fmtMoney(m))}</b>` : ""}`;
+}
+function activeTradeRow(t) { return inTradeCcy(t, () => activeTradeRow0(t)); }
+function activeTradeRow0(t) {
   const open = !!ATX[t.trade_id], b = dir(t) === 1;
   return `<div class="atr ${open ? "open" : ""}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}"><button type="button" class="atr-h" data-atx="${esc(t.trade_id)}" aria-expanded="${open}">
       <span class="side ${b ? "b-buy" : "b-sell"}">${esc(t.side || "?")}</span>
@@ -3679,7 +3718,7 @@ function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
       <div class="row"><div class="status">${sideBadge(t)}<b>${esc(symOf(t))}</b>${srcTag(t)}${gradePills(t)}</div>${statusBadge(t)}</div>
       <div class="lv3"><div><span>Entry</span><b>${px(entryOf(t))}</b></div><div><span>Stop loss</span><b style="color:${slColor(t)}">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
-      <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(takenOf(t) === true || isManual(t)) && !n(t.lots) ? `<b style="color:var(--gold)">lots ontbreken</b>` : (n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${S.accounts.length > 1 && (t.taken === true || isManual(t) || t.copy_of) ? ` · <span class="acctag">${esc(accOf(t)?.name || "")}</span>` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
+      <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(takenOf(t) === true || isManual(t)) && !n(t.lots) ? `<b style="color:var(--gold)">lots ontbreken</b>` : (n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${multiAcc() && (t.taken === true || isManual(t) || t.copy_of) ? ` · ${esc(accOf(t)?.name || "")}` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
       ${posGroupLine(t)}
       ${t.status !== "pending" && (isManual(t) || t.taken === true) ? `<div class="row" style="margin-top:10px;gap:8px"><span class="small muted">Zelfde trade nog eens inkopen?</span><span class="btn scaleup" data-scale="${esc(t.trade_id)}">+ Bijkopen</span></div>` : ""}
@@ -3745,7 +3784,7 @@ function viewHome() {
     if (ni.active) return `<b style="color:var(--sell)">Nu geen trades · ${esc(ni.label)}</b>`;
     if (td.length) return `<b style="color:var(--gold-ink,var(--gold))">Vandaag ${hm2(td[0].at)} · ${esc(td[0].title)}</b>`;
     return ni.ev ? `<span>Vandaag niets · ${dayKey(+ni.ev.d) === dayKey(now.getTime() + 864e5) ? "morgen" : ni.ev.d.toLocaleDateString(LOC, { timeZone: TZ, weekday: "short" })} ${hm2(ni.ev.d)}</span>` : `<span>Deze week niets meer</span>`; })(), todayNewsCard(now))}
-  ${!HOME_ON("trades") ? "" : hsec("trades", "Actieve trades", active.length ? `<b>${active.length} open</b>` : `<span>geen open trade</span>`, active.length ? active.map(activeTradeRow).join("") : `<div class="card row" style="padding:14px 16px;margin-bottom:12px"><div><b>Geen actieve trade</b><div class="small muted">${last ? "Laatste signaal " + ago(signalTime(last)) : "Nog geen live signaal ontvangen"}</div></div><a class="btn" href="#/grafiek" style="min-height:40px">Grafiek</a></div>`)}
+  ${!HOME_ON("trades") ? "" : hsec("trades", "Actieve trades", active.length ? `<b>${active.length} open</b>` : `<span>geen open trade</span>`, active.length ? activeTradesBlock(active) : `<div class="card row" style="padding:14px 16px;margin-bottom:12px"><div><b>Geen actieve trade</b><div class="small muted">${last ? "Laatste signaal " + ago(signalTime(last)) : "Nog geen live signaal ontvangen"}</div></div><a class="btn" href="#/grafiek" style="min-height:40px">Grafiek</a></div>`)}
   ${!HOME_ON("scansig") || !sigOpen.length ? "" : hsec("scansig", "Scanner-signalen", `<b>${sigOpen.length} open</b> · volgens de strategie`, `<div class="card list" style="padding:4px 14px">${sigOpen.map(tradeRow).join("")}</div><p class="small muted" style="margin:-4px 2px 12px;line-height:1.5">Signalen die volgens de strategie nog lopen, maar niet bij je actieve trades staan: je hebt ze niet (of nog niet) genomen, of je eigen trade is al dicht met je eigen SL/TP. Ze tellen mee in de scannertest, niet in je saldo.</p>`)}
   ${HOME_ON("notif") ? notifBlock() : ""}
   </div><div class="hcol">
@@ -3849,7 +3888,7 @@ function viewJournal() {
   const fOn = [sf !== "alle" ? (sf === "eigen" ? "Eigen trades" : stratById(sf).name) : "", S.period !== "alles" ? (PERIODS.find(x => x[0] === S.period) || [])[1] : "", S.takenFilter !== "alle" ? (S.takenFilter === "genomen" ? "Getraded" : "Niet getraded") : "", f !== "alle" ? (f === "actief" ? "Actief" : "Gesloten") : ""].filter(Boolean);
   return `${phead("Trades", `${list.length} trades ${infoBtn("genomen")}`, S.src === "live" && !S.ro ? `<a class="addbtn" href="#/eigen-trade" aria-label="Eigen trade toevoegen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Trade</a>` : "")}${tiltBanner(true)}${tradeNav("journaal")}
   ${S.src === "bt" ? `<div class="btnote">Je bekijkt de backtest ${infoBtn("backtest")}<button type="button" class="btlive" data-src="live">Terug naar live</button></div>` : ""}${liveEmpty()}
-  ${S.src === "live" && S.accounts.length > 1 ? `<div class="chipscroll accf">${[["alle", "Alle accounts"], ...S.accounts.map(a => [a.id, a.name])].map(([k, l]) => `<button data-accf="${esc(k)}" class="${(S.accFilter || activeAcc()?.id) === k ? "on" : ""}">${k === "alle" ? "" : `<span class="sdot" style="display:inline-block;background:${S.accounts.find(a => a.id === k)?.kind === "prop" ? "var(--acc)" : "var(--buy)"};margin-right:6px"></span>`}${esc(l)}</button>`).join("")}</div>` : ""}
+  ${S.src === "live" && S.accounts.length > 1 ? `<div class="chipscroll accf">${[["alle", "Alle accounts"], ...S.accounts.map(a => [a.id, a.name])].map(([k, l]) => `<button data-accf="${esc(k)}" class="${(S.accFilter || activeAcc()?.id) === k ? "on" : ""}">${k === "alle" ? "" : `<span class="sdot" style="display:inline-block;background:${accColor(S.accounts.find(a => a.id === k))};margin-right:6px"></span>`}${esc(l)}</button>`).join("")}</div>` : ""}
   ${S.src === "live" && S.trades.some(t => mineOpen(t) && accMatch(t)) ? `<div class="sec"><h2>Nu actief</h2><span class="muted small">live</span></div><div class="card list" style="padding:2px 14px;margin-bottom:14px">${S.trades.filter(t => mineOpen(t) && accMatch(t)).map(tradeRow).join("")}</div><div class="sec"><h2>Alle trades</h2></div>` : ""}
   <button type="button" class="fbtn ${S.fOpen ? "open" : ""}" data-ftog aria-expanded="${S.fOpen ? "true" : "false"}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg><span class="grow">Filters</span><span class="fsum">${fOn.length ? fOn.map(esc).join(" · ") : "Alles"}</span><span class="fchev" aria-hidden="true">›</span></button>
   ${S.fOpen ? `<div class="fpanel"><small>Scanner</small><div class="chipscroll" style="margin-bottom:12px">${[["alle", "Alle scanners"], ...S.strategies.map(x => [x.id, x.name]), ...(S.src === "live" && S.trades.some(t => stratOf(t) === "eigen") ? [["eigen", "Eigen trades"]] : [])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
@@ -3878,7 +3917,8 @@ function viewTrades() {
   ${glossary()}`;
 }
 
-function viewTrade(id) {
+function viewTrade(id) { const t0 = S.trades.find(x => x.trade_id === id) || (typeof btData === "function" ? btData().find(x => x.trade_id === id) : null); return t0 ? inTradeCcy(t0, () => viewTrade0(id)) : viewTrade0(id); }
+function viewTrade0(id) {
   const t = S.trades.find(x => x.trade_id === id) || btData().find(x => x.trade_id === id);
   if (!t) return `<a class="back" href="#/trades">‹ Trades</a><div class="empty">Trade niet gevonden.</div>`;
   // split: een scanner-signaal dat jij hebt genomen maar zelf anders beheerde. Dan volgt deze pagina de strategie; jouw eigen trade staat apart.
@@ -3890,7 +3930,7 @@ function viewTrade(id) {
   return `
   <a class="back" href="#/trades">‹ Trades</a>
   <div class="row" style="margin:2px 0 12px">
-    <div><div class="big">${esc(t.symbol && !isFloww(stratOf(t)) ? t.symbol : "XAU/USD")}</div><div class="small muted"><a href="#/strategie/${encodeURIComponent(stratOf(t))}" style="color:${esc(stratById(stratOf(t)).color)};font-weight:600;text-decoration:none">${esc(stratById(stratOf(t)).name)}</a>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${isManual(t) ? "geopend" : "signaal"} ${dt(sig)} (${ago(sig)})</div></div>
+    <div><div class="big">${esc(t.symbol && !isFloww(stratOf(t)) ? t.symbol : "XAU/USD")}${multiAcc() && !t.bt && (t.account_id || takenOf(t) === true || isManual(t) || t.copy_of) ? ` <span class="tacc">${accMark(accOf(t), true)}<span>${esc(accRest(accOf(t)))}</span></span>` : ""}</div><div class="small muted"><a href="#/strategie/${encodeURIComponent(stratOf(t))}" style="color:${esc(stratById(stratOf(t)).color)};font-weight:600;text-decoration:none">${esc(stratById(stratOf(t)).name)}</a>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${isManual(t) ? "geopend" : "signaal"} ${dt(sig)} (${ago(sig)})</div></div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">${sideBadge(t, true)}${statusBadge(sv)}</div>
   </div>
   ${t.auto_closed && !split ? `<div class="warn gold small" style="margin-bottom:12px"><b>Door de app gesloten op basis van de koers.</b> TradingView stuurde geen exit-signaal; de app zag dat de prijs ${t.result === "TP2" ? (isManual(t) ? "TP" : "TP2") : t.result === "NOT_FILLED" ? "de stop loss raakte vóór de entry" : "de stop loss"} ${t.result === "NOT_FILLED" ? "" : "raakte "}op ${dt(new Date(t.closed_at))}. Controleer in MT5 of je trade echt zo gesloten is.</div>` : ""}
