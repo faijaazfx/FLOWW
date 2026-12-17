@@ -1,0 +1,419 @@
+//+------------------------------------------------------------------+
+//| FLOWW EA 1.0 - FLOWW by SkyRunners                               |
+//| Voert de FLOWW-signalen uit die je in de app bevestigt, en       |
+//| stuurt je echte saldo, equity en open trades terug naar de app.  |
+//|                                                                  |
+//| Wat de EA doet (alleen op dit account, alleen dit symbool):      |
+//|  - nieuwe trade openen met jouw vaste lots, SL en TP             |
+//|  - na TP1 de stop loss verplaatsen (winstbescherming)            |
+//|  - sluiten als het signaal sluit                                 |
+//| Veiligheid:                                                      |
+//|  - nooit twee keer dezelfde order (commentaar FLOWW#<nummer>)    |
+//|  - niet instappen als de prijs te ver van de entry ligt          |
+//|  - niet instappen als de prijs al voorbij de stop loss is        |
+//|  - nooit meer lots dan "Max lots per trade"                      |
+//|  - doet niets met trades die niet van de FLOWW EA zijn           |
+//|                                                                  |
+//| Eenmalig nodig: Extra > Opties > Expert Advisors >               |
+//|  "WebRequest toestaan voor deze URL's" met:                      |
+//|  https://jeckhbbhylzbxslcnwnp.supabase.co                        |
+//+------------------------------------------------------------------+
+#property copyright "FLOWW by SkyRunners"
+#property version   "1.00"
+#property description "FLOWW EA: voert FLOWW-signalen uit die je in de app bevestigt."
+
+#include <Trade/Trade.mqh>
+
+input string InpKey      = "";     // Koppelcode uit de FLOWW-app
+input string InpSymbol   = "";     // Symbool (leeg = symbool van deze chart)
+input int    InpPollSec  = 3;      // Elke zoveel seconden checken
+input double InpMaxLots  = 0.50;   // Veiligheid: max lots per trade
+input int    InpSlipPts  = 50;     // Max slippage (points)
+input long   InpMagic    = 20261217; // Magic number (niet veranderen)
+
+#define FLOWW_URL "https://jeckhbbhylzbxslcnwnp.supabase.co/functions/v1/floww-ea"
+#define FLOWW_VER "1.0"
+
+CTrade   g_trade;
+string   g_sym      = "";
+string   g_mode     = "?";
+double   g_maxDev   = 3.0;
+string   g_err      = "";
+string   g_status   = "Starten...";
+datetime g_lastOk   = 0;
+ulong    g_known[];          // posities van de EA bij de vorige check
+string   g_closedJson = "";  // net gesloten posities die nog naar de app moeten
+int      g_okCount  = 0;
+
+//--- hulpfuncties ----------------------------------------------------
+string Esc(string s)
+  {
+   StringReplace(s, "\\", "\\\\");
+   StringReplace(s, "\"", "\\\"");
+   StringReplace(s, "\r", " ");
+   StringReplace(s, "\n", " ");
+   return s;
+  }
+string D(double v, int dg = 2) { return DoubleToString(v, dg); }
+
+string ModeName(string m)
+  {
+   if(m == "confirm") return "Een tik in de app";
+   if(m == "auto")    return "Automatisch";
+   if(m == "sync")    return "Alleen saldo";
+   if(m == "off")     return "Uit";
+   return m;
+  }
+
+void Show()
+  {
+   string t = "FLOWW EA " + FLOWW_VER + "  |  " + g_sym + "\n";
+   t += "Status: " + g_status + "\n";
+   t += "Modus: " + ModeName(g_mode) + "\n";
+   if(g_lastOk > 0) t += "Laatste verbinding: " + TimeToString(g_lastOk, TIME_SECONDS) + "\n";
+   if(g_err != "") t += "Let op: " + g_err + "\n";
+   Comment(t);
+  }
+
+//--- HTTP naar de FLOWW-app -------------------------------------------
+int Http(string body, string &resp)
+  {
+   char data[];
+   char result[];
+   string rh;
+   int n = StringToCharArray(body, data, 0, WHOLE_ARRAY, CP_UTF8);
+   if(n > 0) ArrayResize(data, n - 1); // zonder afsluitende 0
+   string headers = "Content-Type: application/json\r\nX-FLOWW-Key: " + InpKey + "\r\n";
+   ResetLastError();
+   int code = WebRequest("POST", FLOWW_URL, headers, 10000, data, result, rh);
+   if(code == -1)
+     {
+      int e = GetLastError();
+      if(e == 4014) resp = "WebRequest staat uit: voeg https://jeckhbbhylzbxslcnwnp.supabase.co toe bij Extra > Opties > Expert Advisors";
+      else resp = "Geen verbinding (fout " + IntegerToString(e) + ")";
+      return -1;
+     }
+   resp = CharArrayToString(result, 0, WHOLE_ARRAY, CP_UTF8);
+   return code;
+  }
+
+void Report(string id, bool ok, ulong ticket, double price, double lots, string info)
+  {
+   string b = "{\"a\":\"report\",\"id\":" + id + ",\"ok\":" + (ok ? "true" : "false");
+   if(ticket > 0) b += ",\"ticket\":\"" + IntegerToString((long)ticket) + "\"";
+   if(price > 0) b += ",\"price\":" + D(price, (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS));
+   if(lots > 0) b += ",\"lots\":" + D(lots);
+   b += ",\"info\":\"" + Esc(info) + "\"}";
+   string r;
+   int code = Http(b, r);
+   Print("FLOWW report #", id, " ", (ok ? "OK" : "MISLUKT"), " ", info, " -> ", code, " ", r);
+  }
+
+//--- posities van de EA ------------------------------------------------
+bool IsMine()
+  {
+   return PositionGetString(POSITION_SYMBOL) == g_sym && PositionGetInteger(POSITION_MAGIC) == InpMagic;
+  }
+
+// positie zoeken op ticket, of anders op commentaar FLOWW#<id>
+ulong FindPos(string ticket, string tag)
+  {
+   if(ticket != "")
+     {
+      ulong tk = (ulong)StringToInteger(ticket);
+      if(tk > 0 && PositionSelectByTicket(tk) && IsMine()) return tk;
+     }
+   if(tag == "") return 0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong tk = PositionGetTicket(i);
+      if(tk == 0) continue;
+      if(!IsMine()) continue;
+      if(PositionGetString(POSITION_COMMENT) == tag) return tk;
+     }
+   return 0;
+  }
+
+// is deze order al eerder geopend (ook als hij inmiddels dicht is)?
+ulong OpenedBefore(string tag, double &price)
+  {
+   price = 0;
+   if(!HistorySelect(TimeCurrent() - 14 * 86400, TimeCurrent() + 86400)) return 0;
+   int n = HistoryDealsTotal();
+   for(int i = n - 1; i >= 0; i--)
+     {
+      ulong d = HistoryDealGetTicket(i);
+      if(d == 0) continue;
+      if(HistoryDealGetInteger(d, DEAL_MAGIC) != InpMagic) continue;
+      if(HistoryDealGetInteger(d, DEAL_ENTRY) != DEAL_ENTRY_IN) continue;
+      if(HistoryDealGetString(d, DEAL_COMMENT) != tag) continue;
+      price = HistoryDealGetDouble(d, DEAL_PRICE);
+      return (ulong)HistoryDealGetInteger(d, DEAL_POSITION_ID);
+     }
+   return 0;
+  }
+
+double NormLots(double lots)
+  {
+   double mn = SymbolInfoDouble(g_sym, SYMBOL_VOLUME_MIN);
+   double mx = SymbolInfoDouble(g_sym, SYMBOL_VOLUME_MAX);
+   double st = SymbolInfoDouble(g_sym, SYMBOL_VOLUME_STEP);
+   if(st <= 0) st = 0.01;
+   lots = MathFloor(lots / st + 1e-9) * st;
+   if(lots < mn) lots = mn;
+   if(lots > mx) lots = mx;
+   return NormalizeDouble(lots, 2);
+  }
+
+//--- opdrachten uitvoeren ----------------------------------------------
+void DoOpen(string id, string side, double lots, double entry, double sl, double tp)
+  {
+   string tag = "FLOWW#" + id;
+   int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
+   // 1. al gedaan? (bijv. na een herstart)
+   ulong tk = FindPos("", tag);
+   if(tk > 0) { Report(id, true, tk, PositionGetDouble(POSITION_PRICE_OPEN), PositionGetDouble(POSITION_VOLUME), "stond al open"); return; }
+   double pBefore;
+   ulong was = OpenedBefore(tag, pBefore);
+   if(was > 0) { Report(id, true, was, pBefore, lots, "was al geopend"); return; }
+   // 2. controles
+   if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED))
+     { g_err = "Algo Trading staat uit: zet de knop Algo Trading aan"; return; } // later opnieuw
+   if(lots > InpMaxLots + 1e-9) { Report(id, false, 0, 0, 0, "meer lots (" + D(lots) + ") dan je maximum in de EA (" + D(InpMaxLots) + ")"); return; }
+   lots = NormLots(lots);
+   MqlTick tick;
+   if(!SymbolInfoTick(g_sym, tick)) return;
+   bool buy = (side == "BUY");
+   double px = buy ? tick.ask : tick.bid;
+   if(px <= 0) return;
+   if(buy && sl >= px)  { Report(id, false, 0, 0, 0, "prijs (" + D(px, dg) + ") staat al onder de stop loss"); return; }
+   if(!buy && sl <= px) { Report(id, false, 0, 0, 0, "prijs (" + D(px, dg) + ") staat al boven de stop loss"); return; }
+   if(tp > 0 && buy && tp <= px)  { Report(id, false, 0, 0, 0, "prijs (" + D(px, dg) + ") is al voorbij TP"); return; }
+   if(tp > 0 && !buy && tp >= px) { Report(id, false, 0, 0, 0, "prijs (" + D(px, dg) + ") is al voorbij TP"); return; }
+   if(entry > 0 && MathAbs(px - entry) > g_maxDev)
+     {
+      // nog niet bij de entry: niets doen, de app biedt hem straks opnieuw aan tot hij verloopt
+      g_status = "Wacht: prijs " + D(px, dg) + " ligt meer dan " + D(g_maxDev) + " van entry " + D(entry, dg);
+      return;
+     }
+   double stopLvl = SymbolInfoInteger(g_sym, SYMBOL_TRADE_STOPS_LEVEL) * SymbolInfoDouble(g_sym, SYMBOL_POINT);
+   if(MathAbs(px - sl) < stopLvl) { Report(id, false, 0, 0, 0, "stop loss te dicht bij de prijs voor de broker"); return; }
+   sl = NormalizeDouble(sl, dg);
+   tp = tp > 0 ? NormalizeDouble(tp, dg) : 0;
+   // 3. plaatsen
+   bool ok = buy ? g_trade.Buy(lots, g_sym, 0, sl, tp, tag) : g_trade.Sell(lots, g_sym, 0, sl, tp, tag);
+   uint rc = g_trade.ResultRetcode();
+   if(!ok || (rc != TRADE_RETCODE_DONE && rc != TRADE_RETCODE_PLACED && rc != TRADE_RETCODE_DONE_PARTIAL))
+     {
+      Report(id, false, 0, 0, 0, "broker weigert: " + g_trade.ResultRetcodeDescription() + " (" + IntegerToString((int)rc) + ")");
+      return;
+     }
+   Sleep(300);
+   tk = FindPos("", tag);
+   double fill = g_trade.ResultPrice();
+   double vol = g_trade.ResultVolume();
+   if(tk > 0) { fill = PositionGetDouble(POSITION_PRICE_OPEN); vol = PositionGetDouble(POSITION_VOLUME); }
+   else tk = g_trade.ResultOrder();
+   Report(id, true, tk, fill, vol > 0 ? vol : lots, (buy ? "BUY " : "SELL ") + D(vol > 0 ? vol : lots) + " lot geplaatst");
+   AddKnown(tk);
+  }
+
+void DoModify(string id, string ticket, string ref, double sl)
+  {
+   string tag = ref != "" ? "FLOWW#" + ref : "";
+   ulong tk = FindPos(ticket, tag);
+   if(tk == 0) { Report(id, true, 0, 0, 0, "positie is al gesloten"); return; }
+   if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) { g_err = "Algo Trading staat uit: zet de knop Algo Trading aan"; return; }
+   int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
+   bool buy = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY;
+   double tp = PositionGetDouble(POSITION_TP);
+   double cur = PositionGetDouble(POSITION_SL);
+   MqlTick tick;
+   if(!SymbolInfoTick(g_sym, tick)) return;
+   double px = buy ? tick.bid : tick.ask;
+   sl = NormalizeDouble(sl, dg);
+   if(MathAbs(cur - sl) < SymbolInfoDouble(g_sym, SYMBOL_POINT)) { Report(id, true, tk, 0, 0, "SL stond al goed"); return; }
+   // prijs al voorbij de nieuwe SL: dan sluiten (zo houd je de winst die de strategie wilde beschermen)
+   if((buy && px <= sl) || (!buy && px >= sl))
+     {
+      if(g_trade.PositionClose(tk, InpSlipPts)) Report(id, true, tk, g_trade.ResultPrice(), 0, "prijs al voorbij nieuwe SL: gesloten");
+      else Report(id, false, tk, 0, 0, "sluiten mislukt: " + g_trade.ResultRetcodeDescription());
+      return;
+     }
+   double stopLvl = SymbolInfoInteger(g_sym, SYMBOL_TRADE_STOPS_LEVEL) * SymbolInfoDouble(g_sym, SYMBOL_POINT);
+   if(MathAbs(px - sl) < stopLvl) { Report(id, false, tk, 0, 0, "nieuwe SL te dicht bij de prijs voor de broker"); return; }
+   if(g_trade.PositionModify(tk, sl, tp)) Report(id, true, tk, 0, 0, "SL naar " + D(sl, dg));
+   else Report(id, false, tk, 0, 0, "SL verplaatsen mislukt: " + g_trade.ResultRetcodeDescription());
+  }
+
+void DoClose(string id, string ticket, string ref)
+  {
+   string tag = ref != "" ? "FLOWW#" + ref : "";
+   ulong tk = FindPos(ticket, tag);
+   if(tk == 0) { Report(id, true, 0, 0, 0, "positie was al gesloten"); return; }
+   if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) { g_err = "Algo Trading staat uit: zet de knop Algo Trading aan"; return; }
+   if(g_trade.PositionClose(tk, InpSlipPts)) Report(id, true, tk, g_trade.ResultPrice(), 0, "gesloten");
+   else Report(id, false, tk, 0, 0, "sluiten mislukt: " + g_trade.ResultRetcodeDescription());
+  }
+
+//--- gesloten posities opsporen -----------------------------------------
+void AddKnown(ulong tk)
+  {
+   if(tk == 0) return;
+   for(int i = 0; i < ArraySize(g_known); i++) if(g_known[i] == tk) return;
+   int n = ArraySize(g_known);
+   ArrayResize(g_known, n + 1);
+   g_known[n] = tk;
+  }
+
+string ClosedItem(ulong posId)
+  {
+   if(!HistorySelectByPosition(posId)) return "";
+   double profit = 0, price = 0;
+   bool out = false;
+   for(int i = 0; i < HistoryDealsTotal(); i++)
+     {
+      ulong d = HistoryDealGetTicket(i);
+      if(d == 0) continue;
+      profit += HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) + HistoryDealGetDouble(d, DEAL_COMMISSION);
+      long en = HistoryDealGetInteger(d, DEAL_ENTRY);
+      if(en == DEAL_ENTRY_OUT || en == DEAL_ENTRY_OUT_BY) { out = true; price = HistoryDealGetDouble(d, DEAL_PRICE); }
+     }
+   if(!out) return "";
+   return "{\"ticket\":\"" + IntegerToString((long)posId) + "\",\"price\":" + D(price, (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS)) + ",\"profit\":" + D(profit) + "}";
+  }
+
+void CheckClosed()
+  {
+   ulong now[];
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong tk = PositionGetTicket(i);
+      if(tk == 0 || !IsMine()) continue;
+      int n = ArraySize(now);
+      ArrayResize(now, n + 1);
+      now[n] = tk;
+     }
+   for(int i = 0; i < ArraySize(g_known); i++)
+     {
+      bool still = false;
+      for(int j = 0; j < ArraySize(now); j++) if(now[j] == g_known[i]) { still = true; break; }
+      if(still) continue;
+      string it = ClosedItem(g_known[i]);
+      if(it != "") g_closedJson += (g_closedJson == "" ? "" : ",") + it;
+     }
+   ArrayResize(g_known, ArraySize(now));
+   for(int j = 0; j < ArraySize(now); j++) g_known[j] = now[j];
+  }
+
+// bij het starten: posities van de EA die de laatste 3 dagen sloten (de app negeert wat hij al weet)
+void InitClosed()
+  {
+   if(!HistorySelect(TimeCurrent() - 3 * 86400, TimeCurrent() + 86400)) return;
+   ulong ids[];
+   int n = HistoryDealsTotal();
+   for(int i = 0; i < n; i++)
+     {
+      ulong d = HistoryDealGetTicket(i);
+      if(d == 0) continue;
+      if(HistoryDealGetInteger(d, DEAL_MAGIC) != InpMagic) continue;
+      long en = HistoryDealGetInteger(d, DEAL_ENTRY);
+      if(en != DEAL_ENTRY_OUT && en != DEAL_ENTRY_OUT_BY) continue;
+      ulong pid = (ulong)HistoryDealGetInteger(d, DEAL_POSITION_ID);
+      bool dup = false;
+      for(int k = 0; k < ArraySize(ids); k++) if(ids[k] == pid) { dup = true; break; }
+      if(dup) continue;
+      int m = ArraySize(ids);
+      ArrayResize(ids, m + 1);
+      ids[m] = pid;
+     }
+   for(int k = 0; k < ArraySize(ids) && k < 20; k++)
+     {
+      string it = ClosedItem(ids[k]);
+      if(it != "") g_closedJson += (g_closedJson == "" ? "" : ",") + it;
+     }
+  }
+
+//--- één check -------------------------------------------------------------
+void Poll()
+  {
+   CheckClosed();
+   int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
+   string pos = "";
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong tk = PositionGetTicket(i);
+      if(tk == 0 || !IsMine()) continue;
+      if(pos != "") pos += ",";
+      pos += "{\"ticket\":\"" + IntegerToString((long)tk) + "\",\"side\":\"" + (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? "BUY" : "SELL") + "\"";
+      pos += ",\"lots\":" + D(PositionGetDouble(POSITION_VOLUME)) + ",\"open\":" + D(PositionGetDouble(POSITION_PRICE_OPEN), dg);
+      pos += ",\"sl\":" + D(PositionGetDouble(POSITION_SL), dg) + ",\"tp\":" + D(PositionGetDouble(POSITION_TP), dg);
+      pos += ",\"profit\":" + D(PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP)) + ",\"comment\":\"" + Esc(PositionGetString(POSITION_COMMENT)) + "\"}";
+     }
+   string algo = (TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) && MQLInfoInteger(MQL_TRADE_ALLOWED)) ? "" : "Algo Trading staat uit";
+   if(g_err == "" && algo != "") g_err = algo;
+   string body = "{\"a\":\"poll\",\"v\":\"" + FLOWW_VER + "\",\"login\":\"" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)) + "\"";
+   body += ",\"server\":\"" + Esc(AccountInfoString(ACCOUNT_SERVER)) + "\",\"ccy\":\"" + AccountInfoString(ACCOUNT_CURRENCY) + "\",\"symbol\":\"" + g_sym + "\"";
+   body += ",\"balance\":" + D(AccountInfoDouble(ACCOUNT_BALANCE)) + ",\"equity\":" + D(AccountInfoDouble(ACCOUNT_EQUITY)) + ",\"margin_level\":" + D(AccountInfoDouble(ACCOUNT_MARGIN_LEVEL));
+   body += ",\"err\":\"" + Esc(g_err) + "\",\"positions\":[" + pos + "],\"closed\":[" + g_closedJson + "]}";
+   string resp;
+   int code = Http(body, resp);
+   if(code != 200)
+     {
+      g_status = (code == 401) ? "Koppelcode klopt niet: maak een nieuwe in de app" : (code == -1 ? resp : "Serverfout " + IntegerToString(code) + ": " + StringSubstr(resp, 0, 80));
+      Show();
+      return;
+     }
+   g_closedJson = "";
+   g_err = "";
+   g_lastOk = TimeLocal();
+   g_status = "Verbonden met de FLOWW-app";
+   string lines[];
+   int n = StringSplit(resp, '\n', lines);
+   for(int i = 0; i < n; i++)
+     {
+      string f[];
+      int k = StringSplit(lines[i], '|', f);
+      if(k >= 3 && f[0] == "OK") { g_mode = f[1]; g_maxDev = StringToDouble(f[2]); if(g_maxDev <= 0) g_maxDev = 3; continue; }
+      if(k < 10 || f[0] != "O") continue;
+      if(g_mode != "confirm" && g_mode != "auto") continue;
+      string id = f[1], act = f[2], side = f[3], ticket = f[8], ref = (k >= 11 ? f[10] : "");
+      double lots = StringToDouble(f[4]), entry = StringToDouble(f[5]), sl = StringToDouble(f[6]), tp = StringToDouble(f[7]);
+      if(act == "open") DoOpen(id, side, lots, entry, sl, tp);
+      else if(act == "modify_sl") DoModify(id, ticket, ref, sl);
+      else if(act == "close") DoClose(id, ticket, ref);
+     }
+   Show();
+  }
+
+//--- MetaTrader-gebeurtenissen ------------------------------------------------
+int OnInit()
+  {
+   g_sym = InpSymbol == "" ? _Symbol : InpSymbol;
+   if(!SymbolSelect(g_sym, true)) { Alert("FLOWW EA: symbool ", g_sym, " niet gevonden."); return INIT_PARAMETERS_INCORRECT; }
+   if(StringLen(InpKey) < 16) { Alert("FLOWW EA: vul de koppelcode uit de FLOWW-app in (tabblad Invoer)."); return INIT_PARAMETERS_INCORRECT; }
+   g_trade.SetExpertMagicNumber(InpMagic);
+   g_trade.SetDeviationInPoints(InpSlipPts);
+   g_trade.SetTypeFillingBySymbol(g_sym);
+   g_trade.SetAsyncMode(false);
+   for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong tk = PositionGetTicket(i); if(tk > 0 && IsMine()) AddKnown(tk); }
+   InitClosed();
+   EventSetTimer(InpPollSec < 2 ? 2 : InpPollSec);
+   g_status = "Verbinden...";
+   Show();
+   return INIT_SUCCEEDED;
+  }
+
+void OnDeinit(const int reason)
+  {
+   EventKillTimer();
+   Comment("");
+  }
+
+void OnTimer()
+  {
+   Poll();
+  }
+
+void OnTick() { }
+//+------------------------------------------------------------------+
