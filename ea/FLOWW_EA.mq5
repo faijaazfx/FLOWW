@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//| FLOWW EA 1.0 - FLOWW by SkyRunners                               |
+//| FLOWW EA 1.1 - FLOWW by SkyRunners                               |
 //| Voert de FLOWW-signalen uit die je in de app bevestigt, en       |
 //| stuurt je echte saldo, equity en open trades terug naar de app.  |
 //|                                                                  |
@@ -19,20 +19,20 @@
 //|  https://jeckhbbhylzbxslcnwnp.supabase.co                        |
 //+------------------------------------------------------------------+
 #property copyright "FLOWW by SkyRunners"
-#property version   "1.00"
+#property version   "1.10"
 #property description "FLOWW EA: voert FLOWW-signalen uit die je in de app bevestigt."
 
 #include <Trade/Trade.mqh>
 
 input string InpKey      = "";     // Koppelcode uit de FLOWW-app
 input string InpSymbol   = "";     // Symbool (leeg = symbool van deze chart)
-input int    InpPollSec  = 3;      // Elke zoveel seconden checken
+input int    InpPollSec  = 2;      // Elke zoveel seconden checken
 input double InpMaxLots  = 0.50;   // Veiligheid: max lots per trade
 input int    InpSlipPts  = 50;     // Max slippage (points)
 input long   InpMagic    = 20261217; // Magic number (niet veranderen)
 
 #define FLOWW_URL "https://jeckhbbhylzbxslcnwnp.supabase.co/functions/v1/floww-ea"
-#define FLOWW_VER "1.0"
+#define FLOWW_VER "1.1"
 
 CTrade   g_trade;
 string   g_sym      = "";
@@ -355,6 +355,13 @@ void Poll()
    string body = "{\"a\":\"poll\",\"v\":\"" + FLOWW_VER + "\",\"login\":\"" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)) + "\"";
    body += ",\"server\":\"" + Esc(AccountInfoString(ACCOUNT_SERVER)) + "\",\"ccy\":\"" + AccountInfoString(ACCOUNT_CURRENCY) + "\",\"symbol\":\"" + g_sym + "\"";
    body += ",\"balance\":" + D(AccountInfoDouble(ACCOUNT_BALANCE)) + ",\"equity\":" + D(AccountInfoDouble(ACCOUNT_EQUITY)) + ",\"margin_level\":" + D(AccountInfoDouble(ACCOUNT_MARGIN_LEVEL));
+   MqlTick tk;
+   if(SymbolInfoTick(g_sym, tk) && tk.bid > 0)
+     {
+      long age = (long)(TimeTradeServer() - tk.time);
+      if(age < 0) age = 0;
+      body += ",\"bid\":" + D(tk.bid, dg) + ",\"ask\":" + D(tk.ask, dg) + ",\"tick_age\":" + IntegerToString(age);
+     }
    body += ",\"err\":\"" + Esc(g_err) + "\",\"positions\":[" + pos + "],\"closed\":[" + g_closedJson + "]}";
    string resp;
    int code = Http(body, resp);
@@ -391,6 +398,7 @@ int OnInit()
   {
    g_sym = InpSymbol == "" ? _Symbol : InpSymbol;
    if(!SymbolSelect(g_sym, true)) { Alert("FLOWW EA: symbool ", g_sym, " niet gevonden."); return INIT_PARAMETERS_INCORRECT; }
+   if(StringFind(g_sym, "XAU") < 0) { Alert("FLOWW EA: zet de EA op de XAUUSD-chart (goud), niet op ", g_sym, "."); return INIT_PARAMETERS_INCORRECT; }
    if(StringLen(InpKey) < 16) { Alert("FLOWW EA: vul de koppelcode uit de FLOWW-app in (tabblad Invoer)."); return INIT_PARAMETERS_INCORRECT; }
    g_trade.SetExpertMagicNumber(InpMagic);
    g_trade.SetDeviationInPoints(InpSlipPts);
