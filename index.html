@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=12.9" defer></script>
-<script>try { var _v = "12.9"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script src="coach-art.js?v=13.0" defer></script>
+<script>try { var _v = "13.0"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -86,6 +86,14 @@ h2{font-size:15px;margin:0}
 .take.yes{background:var(--buybg);color:var(--buy);border-color:transparent}
 .take.no{background:var(--neutral);color:var(--mute);border-color:transparent}
 .rescol{text-align:right;min-width:64px;flex:none}
+.mmenu{padding:4px 16px}.mmrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line2);text-decoration:none;color:inherit;text-align:left}.mmrow:first-child{border-top:0}.mchev{flex:none;color:var(--mute);font-size:20px;line-height:1}
+.mic{flex:none;width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accbg);color:var(--acc)}.mmrow .grow{display:flex;flex-direction:column;min-width:0}.mmrow b{font-size:15px}.mmrow small{color:var(--mute);font-size:12.5px;margin-top:1px}
+.chartbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.chartbar button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.chartbar small{color:var(--mute);font-weight:600;font-size:11.5px}
+.lgl{display:flex;flex-direction:column;gap:6px}.lgsw{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}.lgsw .grow{display:flex;flex-direction:column}.lgsw small{color:var(--mute);font-size:12px}
+.tg{flex:none;width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}.lgsw.on .tg{background:var(--acc)}.lgsw.on .tg::after{transform:translateX(16px)}
+.ttabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:0 0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line2);position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:5}
+.ttabs button{min-width:0;padding:9px 4px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.ttabs button.on{background:var(--accbg);color:var(--ink)}
+.tnow-h{font-family:var(--disp);font-size:17px;font-weight:700;margin:2px 2px 10px}.tpane[hidden]{display:none}
 .goallink{display:block;text-decoration:none;color:inherit;margin:-4px 0 12px}.goalbar{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:10px 14px 9px}
 .gb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:var(--mute)}.gb-top b{color:var(--ink)}.gb-top small{font-size:11px}.gb-r{white-space:nowrap}
 .gb-track{height:6px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent);margin:7px 0 5px;overflow:hidden}.gb-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--acc),var(--buy));transition:width .4s ease}
@@ -903,7 +911,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "12.9";
+const APP_VERSION = "13.0";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1711,7 +1719,7 @@ function webhookWarning() {
   const last = S.wlog[0]; if (!last || last.status === 200 || /^geen geldige JSON/.test(last.info || "")) return "";   // gewone TradingView-alarmen zijn geen fout
   const key = "wh:" + last.received_at; if (isDz(key)) return "";
   if (Date.now() - new Date(last.received_at).getTime() > 7 * 864e5) return "";
-  return `<div class="warn red dzw" style="margin-bottom:12px">${dz(key)}<b>Laatste TradingView-alert is geweigerd</b> (${ago(new Date(last.received_at))}): ${esc(last.info || "")}. ${last.status === 403 ? "Controleer de webhook-URL in je TradingView-alerts: die moet eindigen op <b>?key=</b> plus je eigen code." : ""} <a href="#/meer">Webhook-URL kopiëren</a></div>`;
+  return `<div class="warn red dzw" style="margin-bottom:12px">${dz(key)}<b>Laatste TradingView-alert is geweigerd</b> (${ago(new Date(last.received_at))}): ${esc(last.info || "")}. ${last.status === 403 ? "Controleer de webhook-URL in je TradingView-alerts: die moet eindigen op <b>?key=</b> plus je eigen code." : ""} <a href="#/meer/verbindingen">Webhook-URL kopiëren</a></div>`;
 }
 // ---------- bibliotheek (ebooks, privé in Supabase Storage) ----------
 async function loadLibrary() {
@@ -1996,7 +2004,7 @@ function tradeAccWarn(t, L) {
 }
 function viewAccounts() {
   const cur = activeAcc();
-  return `<a class="back" href="#/meer">‹ Instellingen</a><h1>Accounts</h1><div class="kicker" style="margin-bottom:14px">Je challenge en je eigen broker-account apart bijhouden</div>
+  return `<a class="back" href="#/meer/account">‹ Account en risico</a><h1>Accounts</h1><div class="kicker" style="margin-bottom:14px">Je challenge en je eigen broker-account apart bijhouden</div>
   ${S.accounts.map(a => { const x = accState(a); return `<a class="card" href="#/account/${encodeURIComponent(a.id)}" style="display:block;text-decoration:none;color:inherit;${cur && cur.id === a.id ? "border-color:var(--acc)" : ""}">
     <div class="row"><div><b style="font-size:16px">${esc(a.name)}</b><div class="small muted">${esc(accLabel(a))} · start ${accMoney(a, n(a.size))}</div></div>${cur && cur.id === a.id ? `<span class="badge b-open">Actief</span>` : ""}</div>
     <div class="grid3 small" style="margin-top:12px"><div><span class="muted">Saldo</span><br><b class="num">${accMoney(a, x.bal)}</b></div><div><span class="muted">Resultaat</span><br><b class="num" style="color:${rColor(x.profit)}">${x.profit >= 0 ? "+" : "−"}${accMoney(a, x.profit)}</b></div><div><span class="muted">Trades</span><br><b class="num">${x.n}</b></div></div></a>`; }).join("")}
@@ -3655,7 +3663,7 @@ function viewAnalyse() {
 // ============ PRIVACY EN DISCLAIMER ============
 function viewPrivacy() {
   const sec = (t, body) => `<section class="card legal"><h2>${t}</h2>${body}</section>`;
-  return `${DEMO || S.user ? `<a class="back" href="#/meer">‹ Instellingen</a>` : ""}${phead("Privacy en disclaimer", "Wat de app opslaat en wat je moet weten over risico")}
+  return `${DEMO || S.user ? `<a class="back" href="#/meer/backup">‹ Back-up en privacy</a>` : ""}${phead("Privacy en disclaimer", "Wat de app opslaat en wat je moet weten over risico")}
   <div class="warn gold" style="margin-bottom:12px"><b>Geen financieel advies.</b> FLOWW is een hulpmiddel om je eigen trading te plannen en bij te houden. Jij beslist en draagt zelf het risico.</div>
   ${sec("Disclaimer", `<ul>
     <li><b>Geen advies.</b> Signalen, scanners, risico-adviezen, het compoundplan en alle andere informatie in FLOWW zijn geen beleggings-, financieel of juridisch advies en geen aanbeveling om te kopen of te verkopen.</li>
@@ -3776,6 +3784,28 @@ function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
       ${posGroupLine(t)}
       ${t.status !== "pending" && (isManual(t) || t.taken === true) ? `<div class="row" style="margin-top:10px;gap:8px"><span class="small muted">Zelfde trade nog eens inkopen?</span><span class="btn scaleup" data-scale="${esc(t.trade_id)}">+ Bijkopen</span></div>` : ""}
       ${t.status === "tp1" && !isDz("tp1:" + t.trade_id + ":" + t.sl_current) ? `<div class="warn gold small dzw" style="margin-top:10px">${dz("tp1:" + t.trade_id + ":" + t.sl_current)}TP1 bevestigd: zet je SL op <b class="num">${px(t.sl_current)}</b></div>` : ""}</a>`; }
+// Lagen-paneel van de grafiek: welke scanners en wat er op de grafiek staat, op één plek
+function lagenSheet() {
+  const sw = (k, l, d) => `<button type="button" class="lgsw ${CH[k] ? "on" : ""}" data-lgl="${k}"><span class="grow"><b>${l}</b><small>${d}</small></span><i class="tg" aria-hidden="true"></i></button>`;
+  return `<h2 style="margin-bottom:4px">Lagen</h2><p class="small muted" style="margin:0 0 12px">Kies wat je op de grafiek ziet.</p>
+    <div class="small muted" style="margin:0 0 6px;font-weight:700">Signalen van</div>
+    <div class="chips" style="margin-bottom:14px">${[["alle", "Alle scanners"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button type="button" data-lgs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+    <div class="small muted" style="margin:0 0 6px;font-weight:700">Op de grafiek</div>
+    <div class="lgl">${sw("sig", "Signalen", "pijltjes bij entry en exit")}${sw("ema", "EMA 5/10", "de twee trendlijnen")}${sw("fib", "Fibonacci", "Golden Zone van de setup")}${sw("hist", "Historie (backtest)", "oude signalen uit de backtest")}${sw("drv", "DXY en rente", "dollar en rente eronder")}</div>
+    <div class="small muted" style="margin:14px 0 6px;font-weight:700">Weergave</div>
+    <div class="seg"><button type="button" data-lgc="bars" class="${CH.candles ? "" : "on"}">Bars</button><button type="button" data-lgc="candles" class="${CH.candles ? "on" : ""}">Candles</button></div>
+    <button type="button" class="btn primary block" data-close style="margin-top:16px">Klaar</button>`;
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest && e.target.closest("#sheetBody [data-close]")) { closeSheet(); return; }
+  const b = e.target.closest && e.target.closest("#sheetBody [data-lgl], #sheetBody [data-lgs], #sheetBody [data-lgc]"); if (!b) return;
+  if (b.dataset.lgl) CH[b.dataset.lgl] = !CH[b.dataset.lgl];
+  if (b.dataset.lgs) CH.strat = b.dataset.lgs;
+  if (b.dataset.lgc) { CH.candles = b.dataset.lgc === "candles"; try { localStorage.setItem("floww-chstyle", CH.candles ? "candles" : "bars"); } catch {} }
+  haptic(); rerender(); openSheet_(lagenSheet());
+});
+// telefoon kantelen op de grafiekpagina = grafiek op volledig scherm; terugdraaien = weer normaal
+try { const mq = matchMedia("(orientation: landscape)"); const f = () => { if (navTop(location.hash) !== "grafiek" || !hasData()) return; if (!!CH.ck !== mq.matches) { CH.ck = mq.matches; CH.cross = null; rerender(); } }; mq.addEventListener ? mq.addEventListener("change", f) : mq.addListener(f); } catch {}
 function zonedHourToMs(dayStr, h, tz) {   // "YYYY-MM-DD" + uur in tijdzone tz -> epoch ms
   const g = Date.UTC(+dayStr.slice(0, 4), +dayStr.slice(5, 7) - 1, +dayStr.slice(8, 10), h);
   const off = (ms) => { const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms)); const q = (k) => +p.find(x => x.type === k).value; return Date.UTC(q("year"), q("month") - 1, q("day"), q("hour"), q("minute")) - ms; };
@@ -3980,6 +4010,15 @@ function viewTrades() {
 }
 
 function viewTrade(id) { const t0 = S.trades.find(x => x.trade_id === id) || (typeof btData === "function" ? btData().find(x => x.trade_id === id) : null); return t0 ? inTradeCcy(t0, () => viewTrade0(id)) : viewTrade0(id); }
+// Tradepagina in tabbladen. Overzicht begint met één samenvattende kaart; de titel past zich aan (je trade nu / dit signaal / uitkomst).
+const TPANES = [["overzicht", "Overzicht"], ["levels", "Levels"], ["analyse", "Analyse"], ["journal", "Journal"]];
+const tPane = (t) => (S.tPaneId === t.trade_id && S.tPane) || "overzicht";
+function tradeTabs(t) { const cur = tPane(t); return `<div class="ttabs" role="tablist">${TPANES.map(([k, l]) => `<button type="button" role="tab" aria-selected="${cur === k}" class="${cur === k ? "on" : ""}" data-tpane="${k}">${l}</button>`).join("")}</div>`; }
+function tradeNowHead(t, split, sv, closed) {
+  const mine = takenOf(t) === true || isManual(t) || t.copy_of;
+  const title = closed ? (t.bt ? "Uitkomst van deze backtest-trade" : "Uitkomst") : sv.status === "pending" ? "Wacht op de entry" : mine ? (split ? "De strategie nu" : "Je trade nu") : "Dit signaal nu";
+  return `<div class="tnow-h">${title}</div>`;
+}
 function viewTrade0(id) {
   const t = S.trades.find(x => x.trade_id === id) || btData().find(x => x.trade_id === id);
   if (!t) return `<a class="back" href="#/trades">‹ Trades</a><div class="empty">Trade niet gevonden.</div>`;
@@ -3997,17 +4036,12 @@ function viewTrade0(id) {
   </div>
   ${t.auto_closed && !split ? `<div class="warn gold small" style="margin-bottom:12px"><b>Door de app gesloten op basis van de koers.</b> TradingView stuurde geen exit-signaal; de app zag dat de prijs ${t.result === "TP2" ? (isManual(t) ? "TP" : "TP2") : t.result === "NOT_FILLED" ? "de stop loss raakte vóór de entry" : "de stop loss"} ${t.result === "NOT_FILLED" ? "" : "raakte "}op ${dt(new Date(t.closed_at))}. Controleer in MT5 of je trade echt zo gesloten is.</div>` : ""}
   ${sv.status === "pending" ? `<div class="warn gold small" style="margin-bottom:12px"><b>Nog niet actief.</b> De order staat op ${px(t.entry)}; de trade telt pas mee zodra de prijs daar komt. Raakt de prijs eerst de stop loss, dan vervalt de trade ("niet gevuld").</div>` : ""}
+  ${tradeTabs(t, split, sv, closed)}
+  <div class="tpane" data-pane="overzicht" ${tPane(t) === "overzicht" ? "" : "hidden"}>${tradeNowHead(t, split, sv, closed)}
   ${split ? ownTradeCard(t) + (t.status === "closed" ? slEditCard(t) : "") : ""}
-  ${verdictCard(t)}
   ${tradeLiveCard(sv)}
+  ${verdictCard(t)}
   ${swapLine(t)}
-  ${coachCard(t)}
-  ${reviewCard(t)}
-  ${replayCard(t)}
-  ${qualityCard(t)}
-  ${drvCard(t)}
-  ${maeCard(t)}
-  <button type="button" class="btn block shbtn" id="shareTrade" style="margin:0 0 12px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Deel als afbeelding</button>
   ${t.status !== "closed" && t.status !== "pending" && (isManual(t) || t.taken === true) ? `${posGroupLine(t)}<a class="btn block" href="#/eigen-trade/${encodeURIComponent("+" + t.trade_id)}" style="margin:0 0 12px">+ Bijkopen (zelfde trade opschalen)</a>` : ""}
 
   ${split ? `<div class="card"><div class="row"><div><h2>Heb je deze trade getraded?</h2><div class="small muted">Telt mee bij "Alleen getraded"${t.bt ? " (bewaard op dit toestel)" : ""}</div></div>${takeBtn(t)}</div></div>` : ""}
@@ -4046,7 +4080,9 @@ function viewTrade0(id) {
     ${n(t.result_r) !== null ? `<details class="fold" style="margin-top:6px"><summary class="small">Wat betekent ${fmtR(n(t.result_r))}?</summary><p class="small" style="margin:6px 0 0;line-height:1.5">R is je resultaat gedeeld door je risico bij de start (afstand van je instap tot je eerste stop loss). −1R betekent: je verloor precies wat je riskeerde. +2R: je won twee keer je risico. Zo kun je trades eerlijk vergelijken, ook als je met andere lots of een andere stop handelde.</p></details>` : ""}</div>
   ${S.accounts.length > 1 && !t.bt && !isManual(t) ? `<button type="button" class="btn block" id="takeAccBtn" style="margin-bottom:12px">Accounts: ${esc([t, ...S.trades.filter(c => c.copy_of === (t.copy_of || t.trade_id)), ...(t.copy_of ? S.trades.filter(c => c.trade_id === t.copy_of) : [])].filter(x => x.taken === true).map(x => accOf(x)?.name).filter(Boolean).join(" + ") || "nog geen")} · wijzigen</button>` : ""}
   <div class="card"><div class="row"><div><h2>Heb je deze trade getraded?</h2><div class="small muted">Telt mee bij "Alleen getraded"${t.bt ? " (bewaard op dit toestel)" : ""}</div></div>${takeBtn(t)}</div></div>`}
-
+  <button type="button" class="btn block shbtn" id="shareTrade" style="margin:0 0 12px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> Deel als afbeelding</button>
+  </div>
+  <div class="tpane" data-pane="levels" ${tPane(t) === "levels" ? "" : "hidden"}>
   <div class="card">
     <h2 style="margin-bottom:10px">Levels</h2>
     <div class="grid2 levels">
@@ -4070,7 +4106,18 @@ function viewTrade0(id) {
     </div>
   </div>
 
-  ${t.bt ? `<div class="warn blue small">Backtest-trade: zo zou de scanner gehandeld hebben. Dit was geen echte trade, dus er is geen POV.</div>` : povCard(t, L)}`;
+  </div>
+  <div class="tpane" data-pane="analyse" ${tPane(t) === "analyse" ? "" : "hidden"}>
+  ${coachCard(t)}
+  ${reviewCard(t)}
+  ${replayCard(t)}
+  ${qualityCard(t)}
+  ${drvCard(t)}
+  ${maeCard(t)}
+  </div>
+  <div class="tpane" data-pane="journal" ${tPane(t) === "journal" ? "" : "hidden"}>
+  ${t.bt ? `<div class="warn blue small">Backtest-trade: zo zou de scanner gehandeld hebben. Dit was geen echte trade, dus er is geen POV.</div>` : povCard(t, L)}
+  </div>`;
 }
 const POV_EXEC = ["Volgens plan", "Te vroeg ingestapt", "Te laat ingestapt", "Te vroeg gesloten", "Te lang vastgehouden", "SL/TP tussentijds aangepast", "Positie te groot", "Buiten mijn plan", "Gemist"];
 const POV_MIND = ["Gefocust", "Geduldig", "Zelfverzekerd", "Twijfel", "FOMO", "Revenge", "Overmoedig", "Vermoeid", "Afgeleid", "Gestrest"];
@@ -4460,16 +4507,27 @@ function viewTools() {
   <div class="card small muted" style="line-height:1.5">Rekent met prijsafstand in $ (geen pips; bij goud verschilt de pip-definitie per broker). 1 lot = ${nl(st.contract_size, 0)} oz, dus $${nl(st.contract_size, 0)} per $1 koersbeweging per lot. Controleer de contractgrootte bij je broker${st.account_ccy === "EUR" ? `; omrekening tegen EUR/USD ${nl(st.eurusd, 4)}` : ""}.</div>`;
 }
 
-function viewMeer() {
-  const st = ST(), th = getTheme();
+// Instellingen als rustig menu: vijf groepen, elk een eigen scherm (#/meer/<groep>)
+const MEER_GROUPS = [
+  ["account", "Account en risico", "accounts, risico per trade, pips", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>`],
+  ["coach", "Coach en meldingen", "stier en beer, pop-ups", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>`],
+  ["verbindingen", "Verbindingen en beveiliging", "TradingView, koersdata, inloggen", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`],
+  ["app", "App", "taal, weergave, regels, bibliotheek", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>`],
+  ["backup", "Back-up en privacy", "exporteren, privacy en disclaimer", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>`]];
+function viewMeer(arg) {
+  const st = ST(), th = getTheme(), cur = MEER_GROUPS.some(g => g[0] === arg) ? arg : null;
   const fld = (k, l, v) => `<label class="f">${l}<input class="in num" inputmode="decimal" name="${k}" value="${esc(v)}"></label>`;
-  return `${phead("Instellingen", "Accounts, verbindingen en app")}
+  const g = cur ? MEER_GROUPS.find(x => x[0] === cur) : null, warn = statusCard().includes("Actie nodig");
+  const hid = (k) => cur === k ? "" : "hidden";
+  return `${cur ? `<a class="back" href="#/meer">‹ Instellingen</a>${phead(g[1], g[2])}` : phead("Instellingen", "Accounts, verbindingen en app")}
+  <div ${cur ? "hidden" : ""}>
   ${profileCard()}
   ${S.ro ? roCard() : ""}
-  ${statusCard()}
-  <div class="grp">Leren</div>
-  <a class="card" href="#/bibliotheek" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Bibliotheek</h2><div class="small muted" style="margin-top:2px">Je ebooks en de Forex Academie, privé opgeslagen</div></div><b style="color:var(--acc)">Openen ›</b></div></a>
-  <div class="grp">Trading</div>
+  <div class="card mmenu">${MEER_GROUPS.map(([k, l, d, ic]) => `<a class="mmrow" href="#/meer/${k}"><span class="mic" aria-hidden="true">${ic}</span><span class="grow"><b>${l}</b><small>${d}</small></span>${k === "verbindingen" && warn ? `<span class="badge b-tp1" style="font-size:11px">Actie nodig</span>` : ""}<span class="mchev" aria-hidden="true">›</span></a>`).join("")}</div>
+  <div class="card"><div class="row"><div><b>${DEMO ? "Demo-modus" : esc(S.user?.email || "")}</b><div class="small muted">${DEMO ? "Voorbeelddata uit de backtest, niets wordt opgeslagen" : "Verbonden met Supabase"} · v${APP_VERSION}</div></div>
+    ${DEMO ? `<a class="btn" href="./">Inloggen</a>` : `<button class="btn" id="logout">Uitloggen</button>`}</div></div>
+  </div>
+  <div class="mgroup" data-mg="account" ${hid("account")}>
   <a class="card" href="#/accounts" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Accounts</h2><div class="small muted" style="margin-top:2px">${S.accounts.length ? S.accounts.map(a => esc(a.name)).join(" · ") : "Nog geen account"}</div></div><b style="color:var(--acc)">Beheren ›</b></div></a>
   <div class="card" data-owner><h2 style="margin-bottom:12px">Risico & broker</h2>
     <form id="setForm" class="stack">
@@ -4478,20 +4536,24 @@ function viewMeer() {
       <div class="grid2">${fld("eurusd", "EUR/USD-koers", st.eurusd)}${fld("max_deviation_pct", "Max. afwijking (% risico)", st.max_deviation_pct)}</div>
       <button class="btn primary block" type="submit">Opslaan</button>
     </form></div>
-  ${czSettingsCard()}
   <div class="card"><h2 style="margin-bottom:6px">Pips bij goud</h2>
     <p class="small muted" style="margin:0 0 10px;line-height:1.5">Hoeveel prijsbeweging is 1 pip? Bij de meeste brokers is dat bij XAU/USD $0,10 (3760,00 → 3761,00 = 10 pips). Sommige brokers rekenen $0,01 of $1,00. Kijk wat jouw MetaTrader toont.</p>
     <div class="seg">${[[0.01, "$0,01"], [0.1, "$0,10 (meestal)"], [1, "$1,00"]].map(([v, l]) => `<button data-pip="${v}" class="${pipSize() === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
-  <div class="grp">Verbindingen</div>
+  </div>
+  <div class="mgroup" data-mg="coach" ${hid("coach")}>
+  ${czSettingsCard()}
+  </div>
+  <div class="mgroup" data-mg="verbindingen" ${hid("verbindingen")}>
+  ${statusCard()}
   <div class="card" data-owner><h2 style="margin-bottom:6px">Koersdata voor de grafiek</h2>
     <p class="small muted" style="margin:0 0 10px">Gratis Twelve Data API key. Wordt veilig in je eigen account bewaard, ook voor je andere toestellen.</p>
     <form id="tdSet" class="grid2" style="align-items:end"><label class="f">API key<input class="in" name="key" value="${esc(tdKey())}" placeholder="niet ingesteld" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" type="submit">Opslaan</button></form></div>
-  <div class="grp">Beveiliging</div>
   ${mfaCard()}
   ${membersCard()}
   ${errorsCard()}
   ${widgetCard()}
-  <div class="grp">App</div>
+  </div>
+  <div class="mgroup" data-mg="app" ${hid("app")}>
   <div class="card"><h2 style="margin-bottom:10px">Taal</h2>${langSwitch()}</div>
   <div class="card"><h2 style="margin-bottom:10px">Weergave</h2>
     <div class="seg">${[["auto", "Automatisch"], ["light", "Licht"], ["dark", "Donker"]].map(([k, l]) => `<button data-theme-set="${k}" class="${th === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
@@ -4501,10 +4563,12 @@ function viewMeer() {
     <details class="fold"><summary>Wanneer wachten</summary><ul class="rules small"><li>Geen geldige setup of prijs nog niet in de zone.</li><li>Candle sluit voorbij 78,6%: setup ongeldig.</li><li>Nieuwsvenster (do + eerste vr 13:45–16:30) of groot nieuws (CPI, FOMC).</li><li>Prijs al te ver weggelopen van de entry (zie prijscheck).</li></ul></details>
     <details class="fold"><summary>Na de entry</summary><ul class="rules small"><li>Sluit een candle voorbij TP1: SL naar TP1 (winstbescherming).</li><li>Laat de trade lopen tot TP2 of de stop. Niet handmatig ingrijpen.</li><li>Vul het journaal in.</li></ul></details>
   </div>
+  <a class="card" href="#/bibliotheek" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Bibliotheek</h2><div class="small muted" style="margin-top:2px">Je ebooks en de Forex Academie, privé opgeslagen</div></div><b style="color:var(--acc)">Openen ›</b></div></a>
+  </div>
+  <div class="mgroup" data-mg="backup" ${hid("backup")}>
   ${exportCard()}
   <a class="card" href="#/privacy" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Privacy en disclaimer</h2><div class="small muted" style="margin-top:2px">Wat de app opslaat · geen financieel advies</div></div><b style="color:var(--acc)">›</b></div></a>
-  <div class="card"><div class="row"><div><b>${DEMO ? "Demo-modus" : esc(S.user?.email || "")}</b><div class="small muted">${DEMO ? "Voorbeelddata uit de backtest, niets wordt opgeslagen" : "Verbonden met Supabase"} · v${APP_VERSION}</div></div>
-    ${DEMO ? `<a class="btn" href="./">Inloggen</a>` : `<button class="btn" id="logout">Uitloggen</button>`}</div></div>`;
+  </div>`;
 }
 
 // ============ GRAFIEK ============
@@ -4971,11 +5035,11 @@ function viewChart() {
   const moved = CH.view[CH.tf]?.right != null || (CH.view[CH.tf]?.yo || 0) !== 0 || (CH.view[CH.tf]?.yz || 1) !== 1;
   return `${phead("Grafiek", "XAU/USD met de signalen van je scanners")}
   ${hasData() ? `<div class="livebar"><div><div class="lp" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="small" data-livechg></div></div><div class="small muted" id="chartInfo" style="text-align:right"></div></div>` : ""}
-  <div class="tfbar">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now class="now">Naar nu ›</button>` : ""}${hasData() ? `<button data-ck class="ckbtn" aria-label="Cockpit op volledig scherm">⤢ Cockpit</button>` : ""}</div>
-  <div class="chipscroll">${[["alle", "Alle signalen"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button data-cs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+  <div class="tfbar">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now class="now">Naar nu ›</button>` : ""}</div>
+  ${hasData() ? `<div class="chartbar"><button type="button" data-lagen><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>Lagen <small>${["ema", "fib", "sig", "hist", "drv"].filter(k => CH[k]).length} aan</small></button><button type="button" data-ck aria-label="Grafiek op volledig scherm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Volledig scherm</button></div>` : ""}
   <div class="showing">Je ziet: <b style="color:${CH.strat === "alle" ? "var(--ink)" : esc(stratById(CH.strat).color)}">${CH.strat === "alle" ? "alle scanners" : esc(stratById(CH.strat).name)}</b> op ${(TF_OPTS.find(x => x[0] === CH.tf) || [])[1]}${CH.fib ? (act.some(t => fibOfTrade(t)) ? " · Golden Zone van de actieve trade" : " · Fibonacci van de laatste swing") : ""}</div>
   ${hasData() ? `<div class="chartbox"><canvas id="chartCanvas" role="img" aria-label="Koersgrafiek XAU/USD met signalen"></canvas><div id="chartMsg" class="chartmsg ${CH.cache[CH.tf] ? "hide" : ""}">Koersen laden…</div></div>
-  <div class="chips" style="margin:0 0 10px">${[["ema", "EMA 5/10"], ["fib", "Fibonacci"], ["sig", "Signalen"], ["hist", "Historie (backtest)"], ["drv", "DXY en rente"]].map(([k, l]) => `<button data-layer="${k}" class="${CH[k] ? "on" : ""}">${l}</button>`).join("")}<button data-layer="candles" aria-label="Wissel tussen bars en candles">${CH.candles ? "Candles" : "Bars"} ⇄</button></div>${CH.drv ? drvPanel() : ""}${chartLegend()}<div class="small muted" style="margin:6px 2px 12px">Sleep, knijp om te zoomen, tik voor de prijs.${act.some(lvlEditable) ? " Sleep de rode of groene lijn van je trade om je stop loss of take profit te verplaatsen." : ""}</div>` : keyCard()}
+  ${CH.drv ? drvPanel() : ""}${chartLegend()}<div class="small muted" style="margin:6px 2px 12px">Sleep, knijp om te zoomen, tik voor de prijs. Kantel je telefoon voor een grote grafiek.${act.some(lvlEditable) ? " Sleep de rode of groene lijn van je trade om je stop loss of take profit te verplaatsen." : ""}</div>` : keyCard()}
   ${act.length ? `<div class="card"><h2 style="margin-bottom:4px">Actieve trades</h2>${act.length > 1 ? `<p class="small muted" style="margin:0 0 10px">De grafiek toont de levels van één trade tegelijk. Tik op "Toon in grafiek" om te wisselen.</p>` : `<div style="height:6px"></div>`}${act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)).map((t, i) => `${act.length > 1 ? `<button class="btn block" data-focus="${esc(t.trade_id)}" style="min-height:38px;margin-bottom:8px;${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "border-color:var(--acc);color:var(--acc)" : ""}">${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "✓ In de grafiek" : "Toon in grafiek"}</button>` : ""}<a href="#/trade/${encodeURIComponent(t.trade_id)}" style="text-decoration:none;color:inherit;display:block;margin-bottom:14px">
       <div class="row" style="margin-bottom:8px"><div class="status">${sideBadge(t)}${stratChip(stratOf(t))}</div>${statusBadge(t)}</div>
       <div class="grid3 small"><div><span class="muted">Entry</span><br><b class="num">${px(entryOf(t))}</b></div><div><span class="muted">SL</span><br><b class="num" style="color:var(--sell)">${px(n(t.sl_current) ?? t.sl_initial)}</b></div><div><span class="muted">TP2</span><br><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div></div></a>`).join("")}</div>` : ""}
@@ -5174,7 +5238,7 @@ function route() {
   else if (page === "coach") v.innerHTML = viewCoach();
   else if (page === "scanners") v.innerHTML = viewScanners();
   else if (page === "strategie") v.innerHTML = viewStrategy(decodeURIComponent(arg || ""));
-  else if (page === "meer") v.innerHTML = viewMeer();
+  else if (page === "meer") v.innerHTML = viewMeer(decodeURIComponent(arg || ""));
   else if (page === "grafiek") v.innerHTML = viewChart();
   else if (page === "bibliotheek") v.innerHTML = viewLibrary();
   else if (page === "nieuws") v.innerHTML = viewNews();
@@ -5465,6 +5529,7 @@ function bind(page, arg) {
   $$("[data-sf]").forEach(b => b.addEventListener("click", () => { S.stratFilter = b.dataset.sf; rerender(); }));
   $$("[data-accf]").forEach(b => b.addEventListener("click", () => { S.accFilter = b.dataset.accf; rerender(); }));
   $$("[data-ftog]").forEach(b => b.addEventListener("click", () => { S.fOpen = !S.fOpen; haptic(); rerender(); }));
+  $$("[data-tpane]").forEach(b => b.addEventListener("click", () => { const id = decodeURIComponent((location.hash.split("/")[2] || "")); S.tPaneId = id; S.tPane = b.dataset.tpane; haptic(); rerender(); window.scrollTo(0, 0); }));
   $$("[data-scmp]").forEach(b => b.addEventListener("click", () => { S.scmpSort = b.dataset.scmp; haptic(); rerender(); }));
   $$("[data-jmore]").forEach(b => b.addEventListener("click", () => { S.jLimit = (S.jLimit || 30) + 30; haptic(); rerender(); }));
   $$("[data-freset2]").forEach(b => b.addEventListener("click", () => { S.dashFilter = "alle"; S.period = "alles"; S.takenFilter = "alle"; S.calMonth = null; S.calDay = null; haptic(); rerender(); }));
@@ -5489,6 +5554,7 @@ function bind(page, arg) {
   if (page === "grafiek") {
     $$("[data-tf]").forEach(b => b.addEventListener("click", () => { CH.tf = b.dataset.tf; CH.cross = null; rerender(); }));
     $$("[data-cs]").forEach(b => b.addEventListener("click", () => { CH.strat = b.dataset.cs; rerender(); }));
+    $$("[data-lagen]").forEach(b => b.addEventListener("click", () => { haptic(); openSheet_(lagenSheet()); }));
     $$("[data-layer]").forEach(b => b.addEventListener("click", () => { CH[b.dataset.layer] = !CH[b.dataset.layer]; if (b.dataset.layer === "candles") { try { localStorage.setItem("floww-chstyle", CH.candles ? "candles" : "bars"); } catch {} } rerender(); }));
     $$("[data-focus]").forEach(b => b.addEventListener("click", () => { CH.focus = b.dataset.focus; rerender(); }));
     $$("[data-ck]").forEach(b => b.addEventListener("click", () => { CH.ck = !CH.ck; CH.cross = null; haptic(); try { if (CH.ck && screen.orientation?.lock) screen.orientation.lock("any").catch(() => {}); } catch {} rerender(); }));
