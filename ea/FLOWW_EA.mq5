@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//| FLOWW EA 1.2 - FLOWW by SkyRunners                               |
+//| FLOWW EA 1.3 - FLOWW by SkyRunners                               |
 //| Voert de FLOWW-signalen uit die je in de app bevestigt, en       |
 //| stuurt je echte saldo, equity en open trades terug naar de app.  |
 //|                                                                  |
@@ -14,21 +14,24 @@
 //|  - nooit meer lots dan "Max lots per trade"                      |
 //|  - nooit meer risico dan "Max risico per trade" van je saldo      |
 //|  - wijzigt of sluit nooit trades die je zelf in MT5 opent         |
-//| Je eigen MT5-trades op goud gaan (alleen lezen) naar je journal.  |
+//| Je eigen MT5-trades op goud gaan (alleen lezen) naar je journal,  |
+//| ook als je in MT5 de SL/TP aanpast of de trade sluit.             |
+//| Live koers elke seconde naar de app (instelbaar).                 |
 //|                                                                  |
 //| Eenmalig nodig: Extra > Opties > Expert Advisors >               |
 //|  "WebRequest toestaan voor deze URL's" met:                      |
 //|  https://jeckhbbhylzbxslcnwnp.supabase.co                        |
 //+------------------------------------------------------------------+
 #property copyright "FLOWW by SkyRunners"
-#property version   "1.20"
+#property version   "1.30"
 #property description "FLOWW EA: voert FLOWW-signalen uit die je in de app bevestigt."
 
 #include <Trade/Trade.mqh>
 
 input string InpKey      = "";     // Koppelcode uit de FLOWW-app
 input string InpSymbol   = "";     // Symbool (leeg = symbool van deze chart)
-input int    InpPollSec  = 2;      // Elke zoveel seconden checken
+input int    InpPxMs     = 1000;   // Live koers naar de app: elke zoveel milliseconden (min 250)
+input int    InpFullSec  = 15;     // Volledige check (saldo, posities): elke zoveel seconden (min 10)
 input double InpMaxLots  = 0.50;   // Veiligheid: max lots per trade
 input double InpMaxRisk  = 50.0;   // Veiligheid: max risico per trade (% van saldo)
 input bool   InpSyncOwn  = true;   // Eigen MT5-trades op goud naar het FLOWW-journal
@@ -36,7 +39,9 @@ input int    InpSlipPts  = 50;     // Max slippage (points)
 input long   InpMagic    = 20261217; // Magic number (niet veranderen)
 
 #define FLOWW_URL "https://jeckhbbhylzbxslcnwnp.supabase.co/functions/v1/floww-ea"
-#define FLOWW_VER "1.2"
+#define FLOWW_PX  "https://jeckhbbhylzbxslcnwnp.supabase.co/rest/v1/rpc/floww_ea_px"
+#define FLOWW_PUB "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx"   // openbare sleutel van de app (geen geheim)
+#define FLOWW_VER "1.3"
 
 CTrade   g_trade;
 string   g_sym      = "";
@@ -51,6 +56,12 @@ int      g_okCount  = 0;
 ulong    g_mknown[];         // eigen (handmatige) goudposities bij de vorige check
 string   g_mclosedJson = ""; // net gesloten eigen posities die nog naar de app moeten
 bool     g_inPoll   = false;
+ulong    g_lastPx   = 0;     // laatste keer koers verstuurd (ms)
+ulong    g_lastFull = 0;     // laatste volledige check (ms)
+double   g_lastBid  = 0;
+int      g_pxFail   = 0;
+
+void Poll();   // vooruit gedeclareerd: de snelle koers-update roept hem aan als er een opdracht klaarstaat
 
 //--- hulpfuncties ----------------------------------------------------
 string Esc(string s)
@@ -79,6 +90,7 @@ void Show()
    t += "Modus: " + ModeName(g_mode) + "\n";
    if(g_lastOk > 0) t += "Laatste verbinding: " + TimeToString(g_lastOk, TIME_SECONDS) + "\n";
    t += "Max risico per trade: " + D(InpMaxRisk, 1) + "%  |  eigen trades naar journal: " + (InpSyncOwn ? "aan" : "uit") + "\n";
+   t += "Live koers: elke " + IntegerToString(InpPxMs < 250 ? 250 : InpPxMs) + " ms" + (g_pxFail > 3 ? "  (lukt nu niet)" : "") + "\n";
    if(g_err != "") t += "Let op: " + g_err + "\n";
    Comment(t);
   }
@@ -103,6 +115,39 @@ int Http(string body, string &resp)
      }
    resp = CharArrayToString(result, 0, WHOLE_ARRAY, CP_UTF8);
    return code;
+  }
+
+// snelle koers-update: één klein verzoek rechtstreeks naar de database (geen zware check)
+void SendPx()
+  {
+   MqlTick tk;
+   if(!SymbolInfoTick(g_sym, tk) || tk.bid <= 0) return;
+   ulong now = GetTickCount64();
+   if(tk.bid == g_lastBid && now - g_lastPx < 10000) return;   // niets veranderd: alleen elke 10 s een teken van leven
+   int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
+   long age = (long)(TimeTradeServer() - tk.time);
+   if(age < 0) age = 0;
+   string body = "{\"p_key\":\"" + Esc(InpKey) + "\",\"p_bid\":" + D(tk.bid, dg) + ",\"p_ask\":" + D(tk.ask, dg) + ",\"p_age\":" + IntegerToString(age) + "}";
+   char data[];
+   char result[];
+   string rh;
+   int n = StringToCharArray(body, data, 0, WHOLE_ARRAY, CP_UTF8);
+   if(n > 0) ArrayResize(data, n - 1);
+   string headers = "Content-Type: application/json\r\napikey: " + FLOWW_PUB + "\r\n";
+   ResetLastError();
+   int code = WebRequest("POST", FLOWW_PX, headers, 3000, data, result, rh);
+   g_lastPx = now;
+   if(code != 200) { g_pxFail++; return; }
+   g_pxFail = 0;
+   g_lastBid = tk.bid;
+   string r = CharArrayToString(result, 0, WHOLE_ARRAY, CP_UTF8);
+   StringReplace(r, "\"", "");
+   string f[];
+   if(StringSplit(r, '|', f) >= 3 && f[0] == "OK")
+     {
+      g_mode = f[1];
+      if(StringToInteger(f[2]) > 0) Poll();   // er staat een opdracht klaar: meteen ophalen
+     }
   }
 
 void Report(string id, bool ok, ulong ticket, double price, double lots, string info)
@@ -410,6 +455,7 @@ void Poll()
   {
    if(g_inPoll) return;
    g_inPoll = true;
+   g_lastFull = GetTickCount64();
    CheckClosed();
    if(InpSyncOwn) CheckOwnClosed();
    int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
@@ -493,7 +539,7 @@ int OnInit()
       g_mknown[n] = tk;
      }
    InitClosed();
-   EventSetTimer(InpPollSec < 2 ? 2 : InpPollSec);
+   EventSetMillisecondTimer(250);
    g_status = "Verbinden...";
    Show();
    return INIT_SUCCEEDED;
@@ -507,7 +553,11 @@ void OnDeinit(const int reason)
 
 void OnTimer()
   {
-   Poll();
+   ulong now = GetTickCount64();
+   int pxMs = InpPxMs < 250 ? 250 : InpPxMs;
+   int fullMs = (InpFullSec < 10 ? 10 : InpFullSec) * 1000;
+   if(g_lastFull == 0 || now - g_lastFull >= (ulong)fullMs) { g_lastFull = now; Poll(); return; }
+   if(now - g_lastPx >= (ulong)pxMs) SendPx();
   }
 
 void OnTick() { }
@@ -515,6 +565,9 @@ void OnTick() { }
 // direct bijwerken als er in MT5 een deal gebeurt (SL/TP geraakt, eigen trade geopend of gesloten)
 void OnTradeTransaction(const MqlTradeTransaction &trans, const MqlTradeRequest &request, const MqlTradeResult &result)
   {
-   if(trans.type == TRADE_TRANSACTION_DEAL_ADD) Poll();
+   // deal (open/sluit/SL/TP geraakt) of een aangepaste SL/TP op een positie: meteen doorgeven aan de app
+   if(trans.type == TRADE_TRANSACTION_DEAL_ADD) { Poll(); return; }
+   // SL/TP aangepast: MT5 stuurt vaak meerdere meldingen kort na elkaar, dus hooguit één check per seconde
+   if(trans.type == TRADE_TRANSACTION_POSITION && GetTickCount64() - g_lastFull > 1000) Poll();
   }
 //+------------------------------------------------------------------+

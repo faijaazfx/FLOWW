@@ -972,7 +972,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.7";
+const APP_VERSION = "13.8";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2307,12 +2307,19 @@ function wsStart() {
 // ---- snelle stream: Binance XAUUSDT (goud-perpetual, indexprijs elke seconde), gekalibreerd op Twelve Data ----
 const FAST_URLS = ["wss://fstream.binance.com/ws/xauusdt@markPrice@1s", "wss://fstream.binance.com/market/ws/xauusdt@markPrice@1s", "wss://fstream.binance.com/public/ws/xauusdt@bookTicker"];
 const FAST = { u: 0, ws: null, live: false, raw: null, rawAt: 0, off: 0, cal: false, lastPaint: 0, retry: null, watchdog: null, fails: 0 };
-// ---- 4XC-koers via de FLOWW EA: de echte brokerprijs (Bid), elke ±2 seconden. Heeft voorrang op alle andere bronnen. ----
+// ---- 4XC-koers via de FLOWW EA: de echte brokerprijs (Bid), elke ±1 seconde (EA 1.3). Heeft voorrang op alle andere bronnen. ----
 const BRK = { p: null, at: 0, tickAt: 0, acc: null, savedAt: 0 };
 const brkLive = () => !DEMO && BRK.p !== null && Date.now() - BRK.at < 15000;
+// snelle koers (elke ±1 s) uit floww_px: samenvoegen met de EA-rij, alleen als hij nieuwer is
+function pxMerge(x) {
+  if (!x || !x.ea_id) return null;
+  const e = (S.ea || []).find(r => r.id === x.ea_id); if (!e) return null;
+  if (e.tick_at && x.tick_at && Date.parse(x.tick_at) < Date.parse(e.tick_at)) { e.px_at = x.at; return e; }
+  e.bid = x.bid; e.ask = x.ask; e.tick_at = x.tick_at; e.px_at = x.at; return e;
+}
 function brkFeed(e, fromLoad) {
   if (DEMO || !e || n(e.bid) === null || !e.tick_at) return;
-  const tickAt = Date.parse(e.tick_at), seenAt = e.last_seen ? Date.parse(e.last_seen) : 0;
+  const tickAt = Date.parse(e.tick_at), seenAt = eaSeen(e);
   if (Date.now() - seenAt > 20000) return;                    // EA offline: niet gebruiken
   const fresh = Date.now() - tickAt < 120000;                  // markt open (nieuwe ticks)
   BRK.acc = e.account_id;
@@ -2819,7 +2826,9 @@ async function loadAll() {
     }
   }
   S.orders = od.error ? [] : (od.data || []);
-  { const ea = await sb.from("floww_ea").select("*"); S.ea = ea.error ? [] : (ea.data || []); const on = S.ea.filter(x => x.tick_at).sort((a, b) => Date.parse(b.last_seen || 0) - Date.parse(a.last_seen || 0))[0]; if (on) setTimeout(() => brkFeed(on, true), 0); }
+  { const ea = await sb.from("floww_ea").select("*"); S.ea = ea.error ? [] : (ea.data || []);
+    if (S.ea.length) { const px = await sb.from("floww_px").select("*"); if (!px.error) (px.data || []).forEach(pxMerge); }
+    const on = S.ea.filter(x => x.tick_at).sort((a, b) => eaSeen(b) - eaSeen(a))[0]; if (on) setTimeout(() => brkFeed(on, true), 0); }
   const ac = await sb.from("floww_accounts").select("*").order("sort").order("created_at");
   S.accounts = ac.error ? [] : (ac.data || []);
   const wl = await sb.from("floww_webhook_log").select("*").order("received_at", { ascending: false }).limit(12);
@@ -3047,7 +3056,8 @@ const ACTION_TXT = { open: "Openen", modify_sl: "SL verplaatsen", close: "Sluite
 const ordersFor = (t) => S.orders.filter(o => o.trade_id === t.trade_id).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
 // ===== FLOWW EA: koppeling met MetaTrader 5 per account =====
 const eaFor = (a) => (S.ea || []).find(e => e.account_id === (typeof a === "string" ? a : a?.id));
-const eaFresh = (e, ms) => !!(e && e.last_seen && Date.now() - Date.parse(e.last_seen) < ms);
+const eaSeen = (e) => e ? Math.max(e.last_seen ? Date.parse(e.last_seen) : 0, e.px_at ? Date.parse(e.px_at) : 0) : 0;   // laatste teken van leven: volledige check of snelle koers
+const eaFresh = (e, ms) => { const t = eaSeen(e); return !!t && Date.now() - t < ms; };
 const eaOnline = (e) => eaFresh(e, 30000);
 const EA_MODES = [["off", "Uit", "De EA doet niets."], ["sync", "Alleen saldo", "De EA stuurt alleen je echte saldo, equity en open trades naar de app. Hij plaatst niets."], ["confirm", "Eén tik", "Bij een nieuw signaal tik jij in de app op Uitvoeren; daarna plaatst de EA de trade. SL verplaatsen na TP1 en sluiten gaan automatisch."], ["auto", "Automatisch", "Elk signaal van de scanners die je hieronder aanzet, gaat direct naar MT5. Jij hoeft niets te doen."]];
 function eaPill(e) {
@@ -3080,7 +3090,7 @@ function eaLiveInner(e) {
     <div><small>Saldo</small><b class="num">${m(e.balance)}</b><span class="small muted">equity ${m(e.equity)}</span></div>
     <div><small>Open via EA</small><b class="num">${pos.length}</b><span class="small muted">${pos.map(p => `${esc(p.side)} ${nl(n(p.lots) || 0, 2)}`).join(" · ") || "geen"}</span></div>
     <div><small>4XC-koers</small><b class="num">${n(e.bid) !== null ? nl(n(e.bid), 2) : "—"}</b><span class="small muted">${n(e.ask) !== null ? "ask " + nl(n(e.ask), 2) + " · " : ""}${esc(e.symbol || "")} · EA ${esc(e.ea_version || "—")}</span></div></div>
-    ${e.ea_version && e.ea_version < "1.2" ? `<div class="warn blue small" style="margin:10px 0 0"><b>Nieuwe EA-versie 1.2:</b> live 4XC-koers, een harde risicogrens en je eigen MT5-trades automatisch in je journal. Vervang de code en compileer opnieuw; je koppelcode blijft hetzelfde.</div>` : ""}
+    ${e.ea_version && e.ea_version < "1.3" ? `<div class="warn blue small" style="margin:10px 0 0"><b>Nieuwe EA-versie 1.3:</b> live 4XC-koers elke seconde, en als je in MT5 je SL of TP aanpast of een trade sluit, past de app dat vanzelf aan. Vervang de code en compileer opnieuw; je koppelcode blijft hetzelfde.</div>` : ""}
     ${e.last_error ? `<div class="warn gold small" style="margin:10px 0 0"><b>Melding van de EA:</b> ${esc(e.last_error)}</div>` : ""}`;
 }
 const EA_ST = { pending: ["b-tp1", "Wacht op jou"], approved: ["b-open", "Wordt geplaatst"], sent: ["b-open", "Bij de EA"], filled: ["b-buy", "Uitgevoerd"], rejected: ["b-sell", "Niet uitgevoerd"], cancelled: ["b-closed", "Overgeslagen"], expired: ["b-closed", "Verlopen"], closed: ["b-closed", "Gesloten"] };
@@ -4057,7 +4067,7 @@ function viewPrivacy() {
     <li><b>Apple / de pushdienst van je browser</b>: bezorgt meldingen op je toestel.</li></ul>
     <p>Er zit geen reclame, geen tracking en geen analytics in de app. Je gegevens worden niet verkocht of gedeeld voor marketing.</p>`)}
   ${sec("Jouw rechten", `<p>Je kunt je gegevens altijd inzien, laten aanpassen of laten verwijderen. Neem daarvoor contact op met de beheerder van deze FLOWW-app (SkyRunners). Trades en journal-notities kun je ook zelf in de app wijzigen of verwijderen.</p>`)}
-  <p class="small muted" style="text-align:center;margin:6px 0 18px">FLOWW v${APP_VERSION} · laatst bijgewerkt 17 december 2026</p>`;
+  <p class="small muted" style="text-align:center;margin:6px 0 18px">FLOWW v${APP_VERSION} · laatst bijgewerkt 18 december 2026</p>`;
 }
 function viewLogin() {
   return `<div class="login-hero" id="loginLogo">${srLogo(150)}<h1 class="gradtext">FLOWW</h1><div class="by">BY SKYRUNNERS</div></div>
@@ -6798,9 +6808,14 @@ async function start() {
   .on("postgres_changes", { event: "*", schema: "public", table: "floww_ea" }, (payload) => {
     const e = payload.new || {}; S.ea = S.ea || [];
     if (payload.eventType === "DELETE") { S.ea = S.ea.filter(x => x.id !== (payload.old || {}).id); rerender(); return; }
-    const i = S.ea.findIndex(x => x.id === e.id), wasNew = i < 0; if (wasNew) S.ea.push(e); else S.ea[i] = { ...S.ea[i], ...e };
+    const i = S.ea.findIndex(x => x.id === e.id), wasNew = i < 0;
+    if (wasNew) S.ea.push(e); else { const old = S.ea[i], keepPx = old.tick_at && e.tick_at && Date.parse(old.tick_at) > Date.parse(e.tick_at); S.ea[i] = { ...old, ...e, ...(keepPx ? { bid: old.bid, ask: old.ask, tick_at: old.tick_at } : {}) }; }
     if (wasNew) rerender(); else eaPaint();
     brkFeed(S.ea.find(x => x.id === e.id));
+  })
+  .on("postgres_changes", { event: "*", schema: "public", table: "floww_px" }, (payload) => {
+    const e = pxMerge(payload.new); if (!e) return;
+    brkFeed(e); if (Date.now() - (BRK.paintAt || 0) > 4000) { BRK.paintAt = Date.now(); try { eaPaint(); } catch {} }
   })
   .subscribe((status) => { if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") { conn.textContent = "Offline"; conn.className = "pill"; } else if (status === "SUBSCRIBED") { conn.textContent = "Live"; conn.className = "pill live"; } });
 }
