@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//| FLOWW EA 1.1 - FLOWW by SkyRunners                               |
+//| FLOWW EA 1.2 - FLOWW by SkyRunners                               |
 //| Voert de FLOWW-signalen uit die je in de app bevestigt, en       |
 //| stuurt je echte saldo, equity en open trades terug naar de app.  |
 //|                                                                  |
@@ -12,14 +12,16 @@
 //|  - niet instappen als de prijs te ver van de entry ligt          |
 //|  - niet instappen als de prijs al voorbij de stop loss is        |
 //|  - nooit meer lots dan "Max lots per trade"                      |
-//|  - doet niets met trades die niet van de FLOWW EA zijn           |
+//|  - nooit meer risico dan "Max risico per trade" van je saldo      |
+//|  - wijzigt of sluit nooit trades die je zelf in MT5 opent         |
+//| Je eigen MT5-trades op goud gaan (alleen lezen) naar je journal.  |
 //|                                                                  |
 //| Eenmalig nodig: Extra > Opties > Expert Advisors >               |
 //|  "WebRequest toestaan voor deze URL's" met:                      |
 //|  https://jeckhbbhylzbxslcnwnp.supabase.co                        |
 //+------------------------------------------------------------------+
 #property copyright "FLOWW by SkyRunners"
-#property version   "1.10"
+#property version   "1.20"
 #property description "FLOWW EA: voert FLOWW-signalen uit die je in de app bevestigt."
 
 #include <Trade/Trade.mqh>
@@ -28,11 +30,13 @@ input string InpKey      = "";     // Koppelcode uit de FLOWW-app
 input string InpSymbol   = "";     // Symbool (leeg = symbool van deze chart)
 input int    InpPollSec  = 2;      // Elke zoveel seconden checken
 input double InpMaxLots  = 0.50;   // Veiligheid: max lots per trade
+input double InpMaxRisk  = 50.0;   // Veiligheid: max risico per trade (% van saldo)
+input bool   InpSyncOwn  = true;   // Eigen MT5-trades op goud naar het FLOWW-journal
 input int    InpSlipPts  = 50;     // Max slippage (points)
 input long   InpMagic    = 20261217; // Magic number (niet veranderen)
 
 #define FLOWW_URL "https://jeckhbbhylzbxslcnwnp.supabase.co/functions/v1/floww-ea"
-#define FLOWW_VER "1.1"
+#define FLOWW_VER "1.2"
 
 CTrade   g_trade;
 string   g_sym      = "";
@@ -44,6 +48,9 @@ datetime g_lastOk   = 0;
 ulong    g_known[];          // posities van de EA bij de vorige check
 string   g_closedJson = "";  // net gesloten posities die nog naar de app moeten
 int      g_okCount  = 0;
+ulong    g_mknown[];         // eigen (handmatige) goudposities bij de vorige check
+string   g_mclosedJson = ""; // net gesloten eigen posities die nog naar de app moeten
+bool     g_inPoll   = false;
 
 //--- hulpfuncties ----------------------------------------------------
 string Esc(string s)
@@ -71,6 +78,7 @@ void Show()
    t += "Status: " + g_status + "\n";
    t += "Modus: " + ModeName(g_mode) + "\n";
    if(g_lastOk > 0) t += "Laatste verbinding: " + TimeToString(g_lastOk, TIME_SECONDS) + "\n";
+   t += "Max risico per trade: " + D(InpMaxRisk, 1) + "%  |  eigen trades naar journal: " + (InpSyncOwn ? "aan" : "uit") + "\n";
    if(g_err != "") t += "Let op: " + g_err + "\n";
    Comment(t);
   }
@@ -200,6 +208,17 @@ void DoOpen(string id, string side, double lots, double entry, double sl, double
    if(MathAbs(px - sl) < stopLvl) { Report(id, false, 0, 0, 0, "stop loss te dicht bij de prijs voor de broker"); return; }
    sl = NormalizeDouble(sl, dg);
    tp = tp > 0 ? NormalizeDouble(tp, dg) : 0;
+   // risico in geld (zoals de broker het rekent) tegen je saldo
+   double loss = 0, bal = AccountInfoDouble(ACCOUNT_BALANCE);
+   if(OrderCalcProfit(buy ? ORDER_TYPE_BUY : ORDER_TYPE_SELL, g_sym, lots, px, sl, loss) && bal > 0)
+     {
+      double pct = -loss / bal * 100.0;
+      if(pct > InpMaxRisk + 1e-9)
+        {
+         Report(id, false, 0, 0, 0, "risico " + D(-loss) + " " + AccountInfoString(ACCOUNT_CURRENCY) + " = " + D(pct, 1) + "% van je saldo, boven je maximum van " + D(InpMaxRisk, 1) + "% in de EA");
+         return;
+        }
+     }
    // 3. plaatsen
    bool ok = buy ? g_trade.Buy(lots, g_sym, 0, sl, tp, tag) : g_trade.Sell(lots, g_sym, 0, sl, tp, tag);
    uint rc = g_trade.ResultRetcode();
@@ -266,23 +285,72 @@ void AddKnown(ulong tk)
    g_known[n] = tk;
   }
 
+long SrvOffset() { return (long)(TimeTradeServer() - TimeGMT()); }   // brokertijd min UTC
 string ClosedItem(ulong posId)
   {
    if(!HistorySelectByPosition(posId)) return "";
-   double profit = 0, price = 0;
-   bool out = false;
+   double profit = 0, price = 0, open = 0, vol = 0;
+   bool out = false, buy = true, byEa = false;
+   datetime tIn = 0, tOut = 0;
    for(int i = 0; i < HistoryDealsTotal(); i++)
      {
       ulong d = HistoryDealGetTicket(i);
       if(d == 0) continue;
       profit += HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) + HistoryDealGetDouble(d, DEAL_COMMISSION);
       long en = HistoryDealGetInteger(d, DEAL_ENTRY);
-      if(en == DEAL_ENTRY_OUT || en == DEAL_ENTRY_OUT_BY) { out = true; price = HistoryDealGetDouble(d, DEAL_PRICE); }
+      if(en == DEAL_ENTRY_IN) { byEa = HistoryDealGetInteger(d, DEAL_MAGIC) == InpMagic; open = HistoryDealGetDouble(d, DEAL_PRICE); vol = HistoryDealGetDouble(d, DEAL_VOLUME); tIn = (datetime)HistoryDealGetInteger(d, DEAL_TIME); buy = HistoryDealGetInteger(d, DEAL_TYPE) == DEAL_TYPE_BUY; }
+      if(en == DEAL_ENTRY_OUT || en == DEAL_ENTRY_OUT_BY) { out = true; price = HistoryDealGetDouble(d, DEAL_PRICE); tOut = (datetime)HistoryDealGetInteger(d, DEAL_TIME); }
      }
    if(!out) return "";
-   return "{\"ticket\":\"" + IntegerToString((long)posId) + "\",\"price\":" + D(price, (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS)) + ",\"profit\":" + D(profit) + "}";
+   int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
+   long off = SrvOffset();
+   return "{\"ticket\":\"" + IntegerToString((long)posId) + "\",\"price\":" + D(price, dg) + ",\"profit\":" + D(profit) + ",\"side\":\"" + (buy ? "BUY" : "SELL") + "\",\"lots\":" + D(vol) + ",\"open\":" + D(open, dg)
+          + ",\"t_open\":" + IntegerToString((long)tIn - off) + ",\"t_close\":" + IntegerToString((long)tOut - off) + ",\"ea\":" + (byEa ? "true" : "false") + "}";
   }
 
+bool IsOwnGold()   // eigen trade: goud op dit account, niet geopend door de FLOWW EA
+  {
+   return StringFind(PositionGetString(POSITION_SYMBOL), "XAU") >= 0 && PositionGetInteger(POSITION_MAGIC) != InpMagic;
+  }
+void CheckOwnClosed()
+  {
+   ulong now[];
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong tk = PositionGetTicket(i);
+      if(tk == 0 || !IsOwnGold()) continue;
+      int n = ArraySize(now);
+      ArrayResize(now, n + 1);
+      now[n] = tk;
+     }
+   for(int i = 0; i < ArraySize(g_mknown); i++)
+     {
+      bool still = false;
+      for(int j = 0; j < ArraySize(now); j++) if(now[j] == g_mknown[i]) { still = true; break; }
+      if(still) continue;
+      string it = ClosedItem(g_mknown[i]);
+      if(it != "") g_mclosedJson += (g_mclosedJson == "" ? "" : ",") + it;
+     }
+   ArrayResize(g_mknown, ArraySize(now));
+   for(int j = 0; j < ArraySize(now); j++) g_mknown[j] = now[j];
+  }
+string OwnOpenJson()
+  {
+   string s = "";
+   long off = SrvOffset();
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong tk = PositionGetTicket(i);
+      if(tk == 0 || !IsOwnGold()) continue;
+      int dg = (int)SymbolInfoInteger(PositionGetString(POSITION_SYMBOL), SYMBOL_DIGITS);
+      if(s != "") s += ",";
+      s += "{\"ticket\":\"" + IntegerToString((long)tk) + "\",\"side\":\"" + (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? "BUY" : "SELL") + "\"";
+      s += ",\"lots\":" + D(PositionGetDouble(POSITION_VOLUME)) + ",\"open\":" + D(PositionGetDouble(POSITION_PRICE_OPEN), dg);
+      s += ",\"sl\":" + D(PositionGetDouble(POSITION_SL), dg) + ",\"tp\":" + D(PositionGetDouble(POSITION_TP), dg);
+      s += ",\"profit\":" + D(PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP)) + ",\"t_open\":" + IntegerToString((long)PositionGetInteger(POSITION_TIME) - off) + "}";
+     }
+   return s;
+  }
 void CheckClosed()
   {
    ulong now[];
@@ -316,7 +384,8 @@ void InitClosed()
      {
       ulong d = HistoryDealGetTicket(i);
       if(d == 0) continue;
-      if(HistoryDealGetInteger(d, DEAL_MAGIC) != InpMagic) continue;
+      bool mine = HistoryDealGetInteger(d, DEAL_MAGIC) == InpMagic;
+      if(!mine && (!InpSyncOwn || StringFind(HistoryDealGetString(d, DEAL_SYMBOL), "XAU") < 0)) continue;
       long en = HistoryDealGetInteger(d, DEAL_ENTRY);
       if(en != DEAL_ENTRY_OUT && en != DEAL_ENTRY_OUT_BY) continue;
       ulong pid = (ulong)HistoryDealGetInteger(d, DEAL_POSITION_ID);
@@ -327,17 +396,22 @@ void InitClosed()
       ArrayResize(ids, m + 1);
       ids[m] = pid;
      }
-   for(int k = 0; k < ArraySize(ids) && k < 20; k++)
+   for(int k = 0; k < ArraySize(ids) && k < 30; k++)
      {
       string it = ClosedItem(ids[k]);
-      if(it != "") g_closedJson += (g_closedJson == "" ? "" : ",") + it;
+      if(it == "") continue;
+      if(StringFind(it, "\"ea\":true") >= 0) g_closedJson += (g_closedJson == "" ? "" : ",") + it;
+      else if(InpSyncOwn) g_mclosedJson += (g_mclosedJson == "" ? "" : ",") + it;
      }
   }
 
 //--- één check -------------------------------------------------------------
 void Poll()
   {
+   if(g_inPoll) return;
+   g_inPoll = true;
    CheckClosed();
+   if(InpSyncOwn) CheckOwnClosed();
    int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
    string pos = "";
    for(int i = PositionsTotal() - 1; i >= 0; i--)
@@ -362,6 +436,8 @@ void Poll()
       if(age < 0) age = 0;
       body += ",\"bid\":" + D(tk.bid, dg) + ",\"ask\":" + D(tk.ask, dg) + ",\"tick_age\":" + IntegerToString(age);
      }
+   body += ",\"max_risk\":" + D(InpMaxRisk, 1) + ",\"sync_own\":" + (InpSyncOwn ? "true" : "false");
+   if(InpSyncOwn) body += ",\"own\":[" + OwnOpenJson() + "],\"own_closed\":[" + g_mclosedJson + "]";
    body += ",\"err\":\"" + Esc(g_err) + "\",\"positions\":[" + pos + "],\"closed\":[" + g_closedJson + "]}";
    string resp;
    int code = Http(body, resp);
@@ -369,9 +445,11 @@ void Poll()
      {
       g_status = (code == 401) ? "Koppelcode klopt niet: maak een nieuwe in de app" : (code == -1 ? resp : "Serverfout " + IntegerToString(code) + ": " + StringSubstr(resp, 0, 80));
       Show();
+      g_inPoll = false;
       return;
      }
    g_closedJson = "";
+   g_mclosedJson = "";
    g_err = "";
    g_lastOk = TimeLocal();
    g_status = "Verbonden met de FLOWW-app";
@@ -391,6 +469,7 @@ void Poll()
       else if(act == "close") DoClose(id, ticket, ref);
      }
    Show();
+   g_inPoll = false;
   }
 
 //--- MetaTrader-gebeurtenissen ------------------------------------------------
@@ -405,6 +484,14 @@ int OnInit()
    g_trade.SetTypeFillingBySymbol(g_sym);
    g_trade.SetAsyncMode(false);
    for(int i = PositionsTotal() - 1; i >= 0; i--) { ulong tk = PositionGetTicket(i); if(tk > 0 && IsMine()) AddKnown(tk); }
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong tk = PositionGetTicket(i);
+      if(tk == 0 || !IsOwnGold()) continue;
+      int n = ArraySize(g_mknown);
+      ArrayResize(g_mknown, n + 1);
+      g_mknown[n] = tk;
+     }
    InitClosed();
    EventSetTimer(InpPollSec < 2 ? 2 : InpPollSec);
    g_status = "Verbinden...";
@@ -424,4 +511,10 @@ void OnTimer()
   }
 
 void OnTick() { }
+
+// direct bijwerken als er in MT5 een deal gebeurt (SL/TP geraakt, eigen trade geopend of gesloten)
+void OnTradeTransaction(const MqlTradeTransaction &trans, const MqlTradeRequest &request, const MqlTradeResult &result)
+  {
+   if(trans.type == TRADE_TRANSACTION_DEAL_ADD) Poll();
+  }
 //+------------------------------------------------------------------+
