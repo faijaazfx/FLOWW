@@ -3080,7 +3080,7 @@ function eaLiveInner(e) {
     <div><small>Saldo</small><b class="num">${m(e.balance)}</b><span class="small muted">equity ${m(e.equity)}</span></div>
     <div><small>Open via EA</small><b class="num">${pos.length}</b><span class="small muted">${pos.map(p => `${esc(p.side)} ${nl(n(p.lots) || 0, 2)}`).join(" · ") || "geen"}</span></div>
     <div><small>4XC-koers</small><b class="num">${n(e.bid) !== null ? nl(n(e.bid), 2) : "—"}</b><span class="small muted">${n(e.ask) !== null ? "ask " + nl(n(e.ask), 2) + " · " : ""}${esc(e.symbol || "")} · EA ${esc(e.ea_version || "—")}</span></div></div>
-    ${e.ea_version && e.ea_version < "1.1" ? `<div class="warn blue small" style="margin:10px 0 0"><b>Nieuwe EA-versie 1.1:</b> stuurt ook de live 4XC-koers naar de app. Vervang het bestand en compileer opnieuw (stap 4 van het stappenplan); je koppelcode blijft hetzelfde.</div>` : ""}
+    ${e.ea_version && e.ea_version < "1.2" ? `<div class="warn blue small" style="margin:10px 0 0"><b>Nieuwe EA-versie 1.2:</b> live 4XC-koers, een harde risicogrens en je eigen MT5-trades automatisch in je journal. Vervang de code en compileer opnieuw; je koppelcode blijft hetzelfde.</div>` : ""}
     ${e.last_error ? `<div class="warn gold small" style="margin:10px 0 0"><b>Melding van de EA:</b> ${esc(e.last_error)}</div>` : ""}`;
 }
 const EA_ST = { pending: ["b-tp1", "Wacht op jou"], approved: ["b-open", "Wordt geplaatst"], sent: ["b-open", "Bij de EA"], filled: ["b-buy", "Uitgevoerd"], rejected: ["b-sell", "Niet uitgevoerd"], cancelled: ["b-closed", "Overgeslagen"], expired: ["b-closed", "Verlopen"], closed: ["b-closed", "Gesloten"] };
