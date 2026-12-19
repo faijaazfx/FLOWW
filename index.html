@@ -972,7 +972,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.9";
+const APP_VERSION = "13.10";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -3128,7 +3128,7 @@ function openVpsSheet() {
   const list = (S.ea || []); if (!list.length) return;
   openSheet(`<h2 style="margin:0 0 4px">VPS en FLOWW EA</h2><p class="small muted" style="margin:0 0 12px;line-height:1.5">Groen = de EA in MT5 op je VPS heeft de afgelopen 30 seconden contact gehad. Valt hij langer dan 3 minuten weg, dan krijg je een pushmelding, en ook als hij weer terug is.</p>
     ${list.map(e => { const a = S.accounts.find(x => x.id === e.account_id), on = eaOnline(e);
-      return `<a class="card mmrow" href="#/ea/${encodeURIComponent(e.account_id)}" data-close style="margin-bottom:10px"><span class="grow"><b>${esc(a?.name || e.account_id)}</b><small>${on ? "Laatste contact " + Math.max(1, Math.round((Date.now() - Date.parse(e.last_seen)) / 1000)) + " sec geleden" : e.last_seen ? "Geen contact sinds " + dt(e.last_seen) : "Nog nooit verbonden"}${n(e.bid) !== null && on ? " · 4XC " + nl(n(e.bid), 2) : ""}${n(e.balance) !== null ? " · saldo " + (e.ccy === "EUR" ? "€" : "$") + nl(n(e.balance), 2) : ""}</small></span>${eaPill(e)}<span class="mchev" aria-hidden="true">›</span></a>`; }).join("")}
+      return `<a class="card mmrow" href="#/ea/${encodeURIComponent(e.account_id)}" data-close style="margin-bottom:10px"><span class="grow"><b>${esc(a?.name || e.account_id)}</b><small>${on ? "Laatste contact " + Math.max(1, Math.round((Date.now() - eaSeen(e)) / 1000)) + " sec geleden" : e.last_seen ? "Geen contact sinds " + dt(new Date(eaSeen(e)).toISOString()) : "Nog nooit verbonden"}${n(e.bid) !== null && on ? " · 4XC " + nl(n(e.bid), 2) : ""}${n(e.balance) !== null ? " · saldo " + (e.ccy === "EUR" ? "€" : "$") + nl(n(e.balance), 2) : ""}</small></span>${eaPill(e)}<span class="mchev" aria-hidden="true">›</span></a>`; }).join("")}
     ${list.some(e => !eaOnline(e) && e.last_seen) ? `<div class="warn gold small" style="margin:4px 0 0;line-height:1.5"><b>Offline?</b> Open Windows App en kijk of MT5 nog draait en Algo Trading groen is. Is de VPS herstart, start dan 4xCube MT5 Terminal; de EA start vanzelf mee op de goudchart.</div>` : ""}`);
 }
 setInterval(() => { try { paintVps(!!(S.user || DEMO)); } catch {} }, 10000);
@@ -6913,6 +6913,14 @@ async function start() {
   loadNotifs().then(rerender).catch(() => {});
   setTimeout(czCheck, 5000);
   conn.textContent = "Live"; conn.className = "pill live";
+  rtStart();
+}
+// ---- live verbinding (realtime): opnieuw opbouwen na wegvallen, bv. als de iPhone de app in de achtergrond zet ----
+const RT = { state: "", fails: 0, timer: null, gen: 0 };
+function rtRetry() { clearTimeout(RT.timer); RT.fails++; RT.timer = setTimeout(() => { if (!document.hidden && RT.state !== "SUBSCRIBED") rtStart(); }, Math.min(30000, 2000 * RT.fails)); }
+function rtStart() {
+  const conn = $("#conn"); if (DEMO || !sb || !S.user) return;
+  const gen = ++RT.gen; RT.state = "";   // meldingen van een oude verbinding negeren
   if (channel) sb.removeChannel(channel);
   channel = sb.channel("floww-trades").on("postgres_changes", { event: "INSERT", schema: "public", table: "floww_webhook_log" }, async (payload) => { const w = payload.new || {}; S.wlog = [w, ...S.wlog].slice(0, 12); if (w.status !== 200) toast("TradingView-alert geweigerd: " + (w.info || "")); rerender(); }).on("postgres_changes", { event: "*", schema: "public", table: "floww_trades" }, async (payload) => {
     const t = payload.new || {}, prev = S.trades.find(x => x.trade_id === t.trade_id)?.status;
@@ -6929,7 +6937,7 @@ async function start() {
     await loadAll(); rerender();
   }).on("postgres_changes", { event: "*", schema: "public", table: "floww_strategies" }, async () => { await loadAll(); rerender(); })
   .on("postgres_changes", { event: "*", schema: "public", table: "floww_ea" }, (payload) => {
-    const e = payload.new || {}; S.ea = S.ea || [];
+    const e = payload.new || {}; S.ea = S.ea || []; eaRtAt = Date.now();
     if (payload.eventType === "DELETE") { S.ea = S.ea.filter(x => x.id !== (payload.old || {}).id); rerender(); return; }
     const i = S.ea.findIndex(x => x.id === e.id), wasNew = i < 0;
     if (wasNew) S.ea.push(e); else { const old = S.ea[i], keepPx = old.tick_at && e.tick_at && Date.parse(old.tick_at) > Date.parse(e.tick_at); S.ea[i] = { ...old, ...e, ...(keepPx ? { bid: old.bid, ask: old.ask, tick_at: old.tick_at } : {}) }; }
@@ -6937,10 +6945,10 @@ async function start() {
     brkFeed(S.ea.find(x => x.id === e.id));
   })
   .on("postgres_changes", { event: "*", schema: "public", table: "floww_px" }, (payload) => {
-    const e = pxMerge(payload.new); if (!e) return;
+    eaRtAt = Date.now(); const e = pxMerge(payload.new); if (!e) return;
     brkFeed(e); if (Date.now() - (BRK.paintAt || 0) > 4000) { BRK.paintAt = Date.now(); try { eaPaint(); } catch {} }
   })
-  .subscribe((status) => { if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") { conn.textContent = "Offline"; conn.className = "pill"; } else if (status === "SUBSCRIBED") { conn.textContent = "Live"; conn.className = "pill live"; } });
+  .subscribe((status) => { if (gen !== RT.gen) return; RT.state = status; if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") { conn.textContent = "Offline"; conn.className = "pill"; rtRetry(); } else if (status === "SUBSCRIBED") { RT.fails = 0; conn.textContent = "Live"; conn.className = "pill live"; } });
 }
 $("#refresh").addEventListener("click", () => refresh(true));
 // ---- zijmenu ----
@@ -7020,7 +7028,21 @@ $("#privBtn").addEventListener("click", () => { PRIV = !PRIV; try { localStorage
     ind.style.transform = "translate(-50%, -50px)"; ind.style.opacity = 0; ind.classList.remove("ready"); dy = 0; });
 })();
 $("#sheetBody").addEventListener("click", (e) => { const pk = e.target.closest("[data-accpick]"); if (pk) { e.preventDefault(); pickAccount(pk.dataset.accpick); return; } if (e.target.closest("[data-closesheet]")) closeSheet(); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && (S.user || DEMO)) { refresh(false); resumeLive(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && (S.user || DEMO)) { refresh(false); resumeLive(); if (!DEMO && RT.state !== "SUBSCRIBED") rtStart(); eaPoll(true); } });
+// ---- vangnet: komt er via de live verbinding even niets van de EA binnen, dan zelf kort ophalen (2 kleine verzoeken) ----
+let eaRtAt = 0, eaPollAt = 0;
+async function eaPoll(force) {
+  if (DEMO || !sb || !S.user || document.hidden || !(S.ea || []).length) return;
+  if (!force && (Date.now() - eaRtAt < 20000 || Date.now() - eaPollAt < 12000)) return; eaPollAt = Date.now();
+  try {
+    const [ea, px] = await Promise.all([sb.from("floww_ea").select("*"), sb.from("floww_px").select("*")]);
+    if (ea.error || !ea.data) return;
+    ea.data.forEach(e => { const i = S.ea.findIndex(x => x.id === e.id); if (i < 0) S.ea.push(e); else { const old = S.ea[i], keep = old.tick_at && e.tick_at && Date.parse(old.tick_at) > Date.parse(e.tick_at); S.ea[i] = { ...old, ...e, ...(keep ? { bid: old.bid, ask: old.ask, tick_at: old.tick_at } : {}) }; } });
+    if (!px.error) (px.data || []).forEach(pxMerge);
+    try { eaPaint(); } catch {} const on = S.ea.slice().sort((a, b) => eaSeen(b) - eaSeen(a))[0]; if (on) brkFeed(on);
+  } catch { /* volgende keer */ }
+}
+setInterval(() => eaPoll(false), 5000);
 setInterval(() => { const h = location.hash || "#/home"; if (!document.hidden && (S.user || DEMO) && (h.startsWith("#/home") || h.startsWith("#/vandaag"))) rerender(); }, 60000);
 $("#sheetClose").addEventListener("click", closeSheet);
 $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") closeSheet(); });
