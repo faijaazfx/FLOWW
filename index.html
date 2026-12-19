@@ -972,7 +972,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.8";
+const APP_VERSION = "13.9";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1804,14 +1804,16 @@ function statusCard() {
   const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : tvOk ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
   if (!adm) tv.splice(0, 3, "ok", "Signalen van de FLOWW-scanners", "De beheerder koppelt TradingView. Je krijgt elk signaal als je scanner op Kopiëren of Automatisch staat (Scanners).");
   const pm = { on: ["ok", "Meldingen staan aan", "Je krijgt een melding bij elk signaal, TP1 en exit."], off: ["bad", "Meldingen staan uit", "Zet ze aan om niets te missen."], denied: ["bad", "Meldingen geblokkeerd", "Zet ze aan in iPhone-instellingen → Meldingen → FLOWW."], homescreen: ["bad", "Meldingen werken nog niet", "Open FLOWW via het icoon op je beginscherm."], unsupported: ["bad", "Meldingen niet beschikbaar", "Deze browser ondersteunt geen pushmeldingen."], demo: ["wait", "Meldingen", "In de demo staan meldingen uit."] }[DEMO ? "demo" : S.push] || ["wait", "Meldingen", "Status wordt gecontroleerd…"];
-  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : brkLive() ? ["ok", "Live koers: 4XC via de FLOWW EA", "Dezelfde prijs als in je MT5, elke seconde (EA 1.3)."] : FAST.live && MCAL ? ["ok", "Live koers: elke seconde", "Gelijkgezet met je MT5-prijs."] : FAST.live ? ["ok", "Live koers: elke seconde", tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Goudstream (vul je Twelve Data-sleutel in voor exacte spotprijs)."] : !tdKey() ? ["bad", "Geen live koers", "Vul je Twelve Data-sleutel in bij Koersdata."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
+  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : brkLive() ? ["ok", "Live koers: 4XC via de FLOWW EA", "Dezelfde prijs als in je MT5, elke seconde."] : FAST.live && MCAL ? ["ok", "Live koers: elke seconde", "Gelijkgezet met je MT5-prijs."] : FAST.live ? ["ok", "Live koers: elke seconde", eacEa() ? "De EA stuurt nu geen koers (VPS of MT5 uit?). Reserve: de Binance goud-index, gelijkgezet met je MT5-prijs." : tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Binance goud-index, gelijkgezet met je MT5-prijs."] : !tdKey() ? ["bad", "Geen live koers", eacEa() ? "De EA stuurt geen koers en de reservebron is niet bereikbaar. Controleer je VPS en je internet." : "Geen koersbron bereikbaar. Controleer je internet."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
   const ic = (k) => k === "ok" ? `<span class="sti ok">✓</span>` : k === "bad" ? `<span class="sti bad">!</span>` : `<span class="sti">•</span>`;
   const row = ([k, t, sub], extra = "") => `<div class="strow">${ic(k)}<div class="grow"><b>${t}</b><div class="small muted" style="line-height:1.45;margin-top:1px">${sub}</div>${extra}</div></div>`;
-  const allOk = [tv[0], pm[0], kd[0]].every(k => k === "ok");
+  const kc = candleStatus();
+  const allOk = [tv[0], pm[0], kd[0], kc[0]].every(k => k === "ok");
   return `<div class="card"><div class="row" style="margin-bottom:6px"><h2>Status</h2><span class="badge ${allOk ? "b-buy" : "b-tp1"}">${allOk ? "Alles werkt" : "Actie nodig"}</span></div>
     ${row(pm, S.push === "off" ? `<button class="btn primary" data-push="on" style="min-height:38px;margin-top:8px">Aanzetten</button>` : S.push === "on" ? `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-push="test" style="min-height:36px;font-size:13px">Testmelding</button><button class="btn" data-push="off" style="min-height:36px;font-size:13px">Uitzetten</button></div>` : "")}
     ${row(tv, !adm ? "" : `<button class="btn" id="whPing" style="min-height:36px;font-size:13px;margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>`)}
     ${row(kd)}
+    ${row(kc)}
     <details class="fold" data-admin style="margin-top:6px"><summary>Webhook-URL voor TradingView</summary>
       <div style="padding-top:6px">
       <div class="small muted" style="line-height:1.5;margin-bottom:8px">Jouw webhook-URL. Plak deze in TradingView bij elke FLOWW-alert: Alert bewerken → <b>Notifications</b> → <b>Webhook URL</b>. Houd hem geheim.</div>
@@ -2329,11 +2331,57 @@ function brkFeed(e, fromLoad) {
   if (FAST.raw !== null && Date.now() - FAST.rawAt < 5000) MCAL = { off: p - FAST.raw, at: Date.now(), src: "fast", auto: "4xc" };
   else if (PX.tdRaw && Date.now() - (PX.tdAt || 0) < 120000 && !FAST.live) MCAL = { off: p - PX.tdRaw, at: Date.now(), src: "td", auto: "4xc" };
   if (MCAL && MCAL.auto && Date.now() - BRK.savedAt > 6e5) { BRK.savedAt = Date.now(); try { localStorage.setItem("floww-mcal", JSON.stringify(MCAL)); } catch {} }
-  BRK.p = p; BRK.at = Date.now(); BRK.tickAt = tickAt;
+  BRK.p = p; BRK.at = Date.now(); BRK.tickAt = tickAt; eacPrevClose();
   if (p !== PX.p || fromLoad) applyTick(p, tickAt);
   if (!wasLive) { try { chartInfo(); paintStatusRows(); } catch {} }
 }
 setInterval(() => { if (BRK.p !== null && !brkLive()) { BRK.p = null; try { chartInfo(); paintStatusRows(); } catch {} if (LIVE.mode === "poll") schedulePoll(0); } }, 5000);
+// ---- 4XC-candles via de FLOWW EA (1.4+): grafiek, dagverandering en replay op de koers van je eigen broker ----
+const EAC = { id: null, ok: null, at: 0, last: {}, err: "" };   // ok: true = candles komen binnen, false = niet, null = nog onbekend
+const CSRC = {};   // per tijdvak: "ea", "td" of "bn"
+const TFMS2 = { "5": 3e5, "30": 18e5, "60": 36e5, "240": 144e5, D: 864e5 };
+function eacEa() { const l = (S.ea || []).filter(e => e && e.id); if (!l.length) return null; return l.find(e => e.account_id === BRK.acc) || l.slice().sort((a, b) => eaSeen(b) - eaSeen(a))[0]; }
+// is de laatste candle recent genoeg? (in het weekend en 's nachts als de markt dicht is altijd)
+function eacFresh(tf, lastT) { return !marketOpen(new Date()) || Date.now() - lastT < TFMS2[tf] * 2 + (tf === "D" ? 2 * 864e5 : 0) + 3 * 6e4; }
+async function eacFetch(tf, size, from, to) {
+  const e = eacEa(); if (DEMO || !e) return null; EAC.id = e.id;
+  const map = (rows) => (rows || []).map(r => ({ t: Date.parse(r.t), o: +r.o, h: +r.h, l: +r.l, c: +r.c })).filter(b => isFinite(b.t) && isFinite(b.c));
+  if (!from) {
+    const { data, error } = await sb.from("floww_candles").select("t,o,h,l,c").eq("ea_id", e.id).eq("tf", tf).order("t", { ascending: false }).limit(Math.min(size, 1000));
+    if (error) throw new Error(error.message);
+    return map(data).sort((a, b) => a.t - b.t);
+  }
+  let out = [];
+  for (let pg = 0; pg < 6; pg++) {   // per 1000 candles
+    let q = sb.from("floww_candles").select("t,o,h,l,c").eq("ea_id", e.id).eq("tf", tf).gte("t", new Date(from).toISOString());
+    if (to) q = q.lte("t", new Date(to).toISOString());
+    const { data, error } = await q.order("t", { ascending: true }).range(pg * 1000, pg * 1000 + 999);
+    if (error) throw new Error(error.message);
+    out = out.concat(map(data)); if (!data || data.length < 1000 || out.length >= (size || 6000)) break;
+  }
+  return out;
+}
+// dagverandering uit de daycandles van 4XC (slotkoers van de vorige handelsdag)
+let eacPcAt = 0;
+async function eacPrevClose(force) {
+  if (DEMO || !eacEa() || (!force && Date.now() - eacPcAt < 10 * 6e4)) return; eacPcAt = Date.now();
+  try { const d = await eacFetch("D", 2); if (d && d.length === 2 && eacFresh("D", d[1].t)) { PX.prevClose = d[0].c; PX.pcEa = Date.now(); if (PX.p !== null) { PX.chg = 100 * (PX.p - PX.prevClose) / PX.prevClose; paintLive(false); } } } catch {}
+}
+const pcEaOk = () => PX.pcEa && Date.now() - PX.pcEa < 36e5;
+// waar komen de candles nu vandaan, en werkt alles? [status, titel, uitleg]
+function candleStatus() {
+  if (DEMO) return ["wait", "Grafiek: demo", "Voorbeeldkoersen"];
+  const e = eacEa(), src = CSRC[CH.tf] || CSRC["60"] || Object.values(CSRC).find(Boolean), mo = marketOpen(new Date());
+  if (src === "ea") return ["ok", "Grafiek: 4XC-candles via de EA", "Dezelfde candles als in je MT5."];
+  if (e) {
+    if (e.ea_version && e.ea_version < "1.4") return ["bad", "Grafiek: reservebron", `Je EA (versie ${esc(e.ea_version)}) stuurt nog geen candles. Installeer EA 1.4 via Instellingen → FLOWW EA. Tot die tijd komen de candles van een reservebron en kunnen ze iets afwijken van MT5.`];
+    if (EAC.ok === false && !EAC.last[CH.tf] && eaOnline(e)) return ["wait", "Grafiek: candles worden geladen", "De EA stuurt de geschiedenis. Dat duurt bij de eerste keer ongeveer een minuut."];
+    if (!eaOnline(e) && mo) return ["bad", "EA offline: grafiek via reservebron", "De EA stuurt niets meer. De candles en de koers komen nu van een reservebron en kunnen iets afwijken van MT5. Controleer je VPS en of MT5 en de EA nog draaien."];
+    if (EAC.ok === false && mo) return ["bad", "Grafiek: candles van de EA lopen achter", "De EA is online, maar er komen geen nieuwe candles binnen. Haal de EA in MT5 van de chart en zet hem er opnieuw op. Tot die tijd komen de candles van een reservebron."];
+  }
+  if (!src) return ["wait", "Grafiek", "Nog niet geladen."];
+  return [e ? "wait" : "ok", "Grafiek: " + (src === "td" ? "Twelve Data" : "Binance goud-index"), "Gelijkgezet met je MT5-prijs; kan een paar tienden afwijken." + (e ? "" : " Met de FLOWW EA krijg je de candles van je eigen broker.")];
+}
 // ---- gelijkzetten met de broker (MT5): vaste correctie op de goudstream ----
 let MCAL = null; try { MCAL = JSON.parse(localStorage.getItem("floww-mcal") || "null"); } catch {}
 if (MCAL && Date.now() - MCAL.at > 14 * 864e5) MCAL = null;
@@ -2400,6 +2448,7 @@ function pollEvery() { const used = creditsToday(); if (brkLive()) return used >
 function schedulePoll(delay) { clearTimeout(LIVE.poll); LIVE.poll = setTimeout(async () => { if (LIVE.mode !== "poll") return; if (!document.hidden) await pollOnce(); schedulePoll(); }, delay ?? pollEvery()); }
 async function pollOnce() {
   if (!tdKey()) return;
+  if (brkLive() && pcEaOk()) return;   // koers en dagverandering komen al van de EA: geen Twelve Data nodig
   if (onChartPage() || PX.prevClose) {
     try { const r = await fetch(`https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`); credit(); const j = await r.json(); const v = Number(j.price); if (isFinite(v)) { fastCalib(v); PX.tdRaw = v; PX.tdAt = Date.now(); if (!FAST.live && !brkLive()) applyTick(tdAdj(v)); } } catch {}
   } else if (await fetchPrice() && !brkLive()) applyTick(PX.p);
@@ -2407,12 +2456,13 @@ async function pollOnce() {
 function tickDemo() { const d = DEMO_CANDLES["30"], last = d[d.length - 1]; PX.prevClose = PX.prevClose || d[d.length - 48][4]; const base = PX.p ?? last[4]; const p = Math.round((base + (Math.random() - 0.5) * 1.4 + (last[4] - base) * 0.05) * 100) / 100; applyTick(p, last[0] * 1000 + 60000); }
 async function fetchPrice() {
   if (DEMO) { const d = DEMO_CANDLES["30"], last = d[d.length - 1], base = last[4] + Math.sin(Date.now() / 9000) * 1.6 + Math.sin(Date.now() / 2300) * 0.4; PX.prev = PX.p; PX.p = Math.round(base * 100) / 100; PX.chg = 100 * (PX.p - d[d.length - 48][4]) / d[d.length - 48][4]; PX.at = Date.now(); return true; }
+  if (brkLive() && pcEaOk() && PX.p !== null) return true;   // alles al van de EA
   if (!tdKey()) return false;
   try {
     const r = await fetch(`https://api.twelvedata.com/quote?symbol=XAU/USD&apikey=${encodeURIComponent(tdKey())}`), j = await r.json();
     const v = Number(j.close); if (!isFinite(v) || j.status === "error") return false;
-    credit(); PX.prevClose = isFinite(Number(j.previous_close)) ? Number(j.previous_close) : PX.prevClose; PX.quoteAt = Date.now();
-    fastCalib(v); PX.tdRaw = v; PX.tdAt = Date.now(); PX.prev = PX.p; PX.p = FAST.live || brkLive() ? PX.p ?? v : tdAdj(v); PX.chg = isFinite(Number(j.percent_change)) ? Number(j.percent_change) : null; PX.at = Date.now(); return true;
+    credit(); if (!pcEaOk()) PX.prevClose = isFinite(Number(j.previous_close)) ? Number(j.previous_close) : PX.prevClose; PX.quoteAt = Date.now();
+    fastCalib(v); PX.tdRaw = v; PX.tdAt = Date.now(); PX.prev = PX.p; PX.p = FAST.live || brkLive() ? PX.p ?? v : tdAdj(v); PX.chg = pcEaOk() && PX.p !== null ? 100 * (PX.p - PX.prevClose) / PX.prevClose : isFinite(Number(j.percent_change)) ? Number(j.percent_change) : null; PX.at = Date.now(); return true;
   } catch { return false; }
 }
 function floatOf(t, p = PX.p) {
@@ -2427,7 +2477,7 @@ function floatOf(t, p = PX.p) {
 }
 const floatTxt = (f, now = true) => !f ? "" : `${now ? `<span class="muted">Nu ${px(PX.p)}</span>` : ""}<span>${f.m !== null ? `<b style="color:${rColor(f.m)}">${fmtMoney(f.m)}</b> · ` : ""}<b style="color:${rColor(f.pts)}">${f.R !== null ? fmtR(f.R) + " · " : ""}${fmtPips(f.pips)}</b></span>`;
 const pxChip = () => `<span class="pl pxchip" data-livepx>${pxChipInner()}</span>`;
-function pxChipInner() { if (PX.p === null) return `XAU/USD <span class="muted">${tdKey() || DEMO ? "laden…" : "geen koersdata"}</span>`; const up = (PX.chg ?? 0) >= 0; return `XAU/USD <b>${nl(PX.p)}</b>${PX.chg !== null ? ` <span class="ch" style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>` : ""}`; }
+function pxChipInner() { if (PX.p === null) return `XAU/USD <span class="muted">laden…</span>`; const up = (PX.chg ?? 0) >= 0; return `XAU/USD <b>${nl(PX.p)}</b>${PX.chg !== null ? ` <span class="ch" style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>` : ""}`; }
 function openPnl() { const a = activeAcc(); return S.trades.filter(t => t.status !== "closed" && takenOf(t) === true && inAcc(t, a)).map(t => floatOf(t)).filter(f => f && f.m !== null).reduce((x, f) => x + f.m, 0); }
 function paintLive(flash) {
   $$("[data-livepx]").forEach(el => { el.innerHTML = pxChipInner(); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("flash-up", "flash-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); } });
@@ -2439,7 +2489,7 @@ function paintLive(flash) {
   $$("[data-apnl]").forEach(el => { const t = S.trades.find(x => x.trade_id === el.dataset.apnl); el.innerHTML = t ? miniPnl(t) : ""; });
   $$("[data-floatmini]").forEach(el => { const t0 = S.trades.find(x => x.trade_id === el.dataset.floatmini), t = t0 && el.dataset.floatsv ? stratView(t0) : t0, f = t && floatOf(t); el.innerHTML = f ? inTradeCcy(t0, () => `<b style="color:${rColor(f.pts)}">${f.m !== null ? fmtMoney(f.m) : fmtPips(f.pips)}</b>${f.m !== null ? `<div style="color:${rColor(f.pts)}">${fmtPips(f.pips)}</div>` : ""}<div class="muted">live</div>`) : ""; });
   $$("[data-agrp]").forEach(el => { el.innerHTML = agrpSum(el.dataset.agrp); });
-  $$("[data-pxtop]").forEach(el => { el.textContent = PX.p === null ? (tdKey() || DEMO ? "laden…" : "—") : nl(PX.p); const a = el.closest(".pxtop"); if (a && PX.chg !== null) { a.classList.toggle("dup", PX.chg >= 0); a.classList.toggle("ddn", PX.chg < 0); }
+  $$("[data-pxtop]").forEach(el => { el.textContent = PX.p === null ? "laden…" : nl(PX.p); const a = el.closest(".pxtop"); if (a && PX.chg !== null) { a.classList.toggle("dup", PX.chg >= 0); a.classList.toggle("ddn", PX.chg < 0); }
     if (a && flash && PX.prev !== null && PX.p !== PX.prev && Date.now() - (a._fl || 0) > 2500) { a._fl = Date.now(); a.classList.remove("flash-up", "flash-dn"); void a.offsetWidth; a.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove("flash-up", "flash-dn"), 900); } });
   $$("[data-pxtopc]").forEach(el => { if (PX.chg === null) { el.textContent = "Goud"; return; } const up = PX.chg >= 0; el.innerHTML = `Goud <span style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>`; });
   $$("[data-livebig]").forEach(el => { el.textContent = PX.p === null ? "—" : nl(PX.p); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("tick-up", "tick-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "tick-up" : "tick-dn"); } });
@@ -2471,7 +2521,7 @@ function tradeLiveCard(t) {
     <div style="text-align:right"><div class="small muted">${t._sv ? "De strategie nu" : takenOf(t) === true ? "Jouw trade nu" : "Als je erin zat"}</div><div data-float="${esc(t.trade_id)}"${t._sv ? ' data-floatsv="1"' : ""} data-nonow class="livepl" style="border:0;margin:0;padding:0;flex-direction:column;align-items:flex-end;gap:2px"></div></div></div>
     ${PX.p !== null && sl !== null && tp !== null ? (() => { const tot = Math.abs(tp - sl), pos = Math.max(0, Math.min(1, (PX.p - sl) * dir(t) / tot)), ep = Math.max(0, Math.min(1, (e - sl) * dir(t) / tot));
       return `<div style="margin-top:12px"><div style="position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--sell) 0%,var(--sell) ${ep * 100}%,var(--buy) ${ep * 100}%,var(--buy) 100%);opacity:.85"><span style="position:absolute;top:-4px;left:calc(${(pos * 100).toFixed(1)}% - 8px);width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--ink)"></span></div><div class="row small muted" style="margin-top:6px"><span>SL ${px(sl)}</span><span>Entry ${px(e)}</span><span>TP2 ${px(tp)}</span></div></div>`; })() : ""}
-    ${!tdKey() && !DEMO ? `<p class="small muted" style="margin:10px 0 0">Voor live koersen: vul je Twelve Data-sleutel in bij Instellingen.</p>` : ""}
+
     ${t.source === "manual" ? `<a class="btn block" href="#/eigen-trade/${encodeURIComponent(t.trade_id)}" style="margin-top:12px">Trade bijwerken of sluiten</a>` : ""}</div>`;
 }
 // ---------- eigen trades invoeren ----------
@@ -2828,6 +2878,7 @@ async function loadAll() {
   S.orders = od.error ? [] : (od.data || []);
   { const ea = await sb.from("floww_ea").select("*"); S.ea = ea.error ? [] : (ea.data || []);
     if (S.ea.length) { const px = await sb.from("floww_px").select("*"); if (!px.error) (px.data || []).forEach(pxMerge); }
+    if (S.ea.length) setTimeout(() => eacPrevClose(), 0);
     const on = S.ea.filter(x => x.tick_at).sort((a, b) => eaSeen(b) - eaSeen(a))[0]; if (on) setTimeout(() => brkFeed(on, true), 0); }
   const ac = await sb.from("floww_accounts").select("*").order("sort").order("created_at");
   S.accounts = ac.error ? [] : (ac.data || []);
@@ -3090,7 +3141,7 @@ function eaLiveInner(e) {
     <div><small>Saldo</small><b class="num">${m(e.balance)}</b><span class="small muted">equity ${m(e.equity)}</span></div>
     <div><small>Open via EA</small><b class="num">${pos.length}</b><span class="small muted">${pos.map(p => `${esc(p.side)} ${nl(n(p.lots) || 0, 2)}`).join(" · ") || "geen"}</span></div>
     <div><small>4XC-koers</small><b class="num">${n(e.bid) !== null ? nl(n(e.bid), 2) : "—"}</b><span class="small muted">${n(e.ask) !== null ? "ask " + nl(n(e.ask), 2) + " · " : ""}${esc(e.symbol || "")} · EA ${esc(e.ea_version || "—")}</span></div></div>
-    ${e.ea_version && e.ea_version < "1.3" ? `<div class="warn blue small" style="margin:10px 0 0"><b>Nieuwe EA-versie 1.3:</b> live 4XC-koers elke seconde, en als je in MT5 je SL of TP aanpast of een trade sluit, past de app dat vanzelf aan. Vervang de code en compileer opnieuw; je koppelcode blijft hetzelfde.</div>` : ""}
+    ${e.ea_version && e.ea_version < "1.4" ? `<div class="warn blue small" style="margin:10px 0 0"><b>Nieuwe EA-versie 1.4:</b> de grafiek, de dagverandering en de replay op de candles van je eigen broker (4XC), plus de live koers elke seconde. Vervang de code en compileer opnieuw; je koppelcode blijft hetzelfde.</div>` : ""}
     ${e.last_error ? `<div class="warn gold small" style="margin:10px 0 0"><b>Melding van de EA:</b> ${esc(e.last_error)}</div>` : ""}`;
 }
 const EA_ST = { pending: ["b-tp1", "Wacht op jou"], approved: ["b-open", "Wordt geplaatst"], sent: ["b-open", "Bij de EA"], filled: ["b-buy", "Uitgevoerd"], rejected: ["b-sell", "Niet uitgevoerd"], cancelled: ["b-closed", "Overgeslagen"], expired: ["b-closed", "Verlopen"], closed: ["b-closed", "Gesloten"] };
@@ -3425,10 +3476,28 @@ async function loadReplay(t, day) {
   const fill = n(t.fill_price) ?? n(t.entry);
   let start = Date.parse(t.opened_at), end = Date.parse(t.closed_at || 0) || Date.now();
   if (day) { start = amsMidnight(Date.parse(day + "T12:00:00Z")); end = Math.min(Date.now(), start + 864e5); }
+  try { const ea = await rpEa(t, start, end, iv, day); if (ea) return (RPC[ck] = ea); } catch { /* dan de reservebron */ }
   const { data, error } = await sb.functions.invoke("floww-mae", { region: MAE_REGION, body: { replay: { start, end, fill, pxOff: n(t.px_off), ...(iv ? { iv } : {}) } } });
   if (error || !data?.ok || !data.bars?.length) throw new Error(data?.error || "geen koersen beschikbaar");
   let bars = data.bars; if (day) { const b2 = bars.filter(b => b[0] + data.step > start - 2 * data.step && b[0] <= end); if (b2.length >= 10) bars = b2; }
   return (RPC[ck] = { bars, step: data.step, interval: data.interval });
+}
+// replay op de 4XC-candles van de EA: 5m (15m = drie 5m-candles samen), 30m, 1h, 4h
+const RP_EA = [["15m", 9e5, "5", 3], ["30m", 18e5, "30", 1], ["1h", 36e5, "60", 1], ["4h", 144e5, "240", 1]];
+async function rpEa(t, start, end, iv, day) {
+  const e = eacEa(); if (!e) return null;
+  const dur = Math.max(end - start, 6e4), want = 150, pick = (iv && RP_EA.find(x => x[0] === iv)) || RP_EA.find(([, ms]) => dur / ms <= want * 0.75) || RP_EA[RP_EA.length - 1];
+  const [lbl, ms, tf, k] = pick, from = start - Math.round(want * 0.35) * ms, to = Math.min(Date.now(), end + Math.round(want * 0.12) * ms);
+  const raw = await eacFetch(tf, 6000, from, to); if (!raw || raw.length < 10) return null;
+  let bars = raw;
+  if (k > 1) { const g = new Map(); raw.forEach(b => { const key = Math.floor(b.t / ms) * ms, x = g.get(key); if (!x) g.set(key, { t: key, o: b.o, h: b.h, l: b.l, c: b.c }); else { x.h = Math.max(x.h, b.h); x.l = Math.min(x.l, b.l); x.c = b.c; } }); bars = [...g.values()].sort((a, b) => a.t - b.t); }
+  // dekken de candles de trade? anders liever de reservebron
+  if (bars[0].t > start + ms || bars[bars.length - 1].t < Math.min(end, Date.now()) - 3 * ms) return null;
+  const off = t.account_id && t.account_id === e.account_id ? 0 : (n(t.px_off) ?? 0);   // ander account (bv. FTMO): jouw vaste correctie
+  const r2 = (v) => Math.round((v + off) * 100) / 100;
+  let out = bars.map(b => [b.t, r2(b.o), r2(b.h), r2(b.l), r2(b.c)]);
+  if (day) { const b2 = out.filter(b => b[0] + ms > start - 2 * ms && b[0] <= end); if (b2.length >= 10) out = b2; }
+  return { bars: out, step: ms, interval: lbl, src: "4XC" };
 }
 function bindReplay(t, day) {
   const box = $(`[data-rp="${CSS.escape(t.trade_id)}"]`); if (!box) return;
@@ -3490,7 +3559,7 @@ function bindReplay(t, day) {
   const play = () => { if (pos >= 1) pos = 0; playing = true; last = 0; tog.textContent = "❚❚"; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
   const pause = () => { playing = false; tog.textContent = "▶"; cancelAnimationFrame(raf); };
   const start = async () => { ov.innerHTML = `<span class="spin1"></span><span>Koersen laden…</span>`;
-    try { D = await loadReplay(t, day); ov.classList.add("hide"); info.textContent = D.interval ? `${RP_LBL[D.interval] || D.interval}-candles` : DEMO ? "demo" : ""; pos = 0; draw(); play(); }
+    try { D = await loadReplay(t, day); ov.classList.add("hide"); info.textContent = D.interval ? `${RP_LBL[D.interval] || D.interval}-candles${D.src ? " · " + D.src : ""}` : DEMO ? "demo" : ""; pos = 0; draw(); play(); }
     catch (err) { ov.innerHTML = `<span>Replay niet beschikbaar: ${esc(err.message)}</span>`; } };
   $("[data-rpgo]", box).addEventListener("click", start);
   $$("[data-rptf]", box).forEach(b => b.addEventListener("click", () => { RPTF[t.trade_id] = b.dataset.rptf; $$("[data-rptf]", box).forEach(x => x.classList.toggle("on", x === b)); pause(); D = null; ov.classList.remove("hide"); haptic(); start(); }));
@@ -4067,7 +4136,7 @@ function viewPrivacy() {
     <li><b>Apple / de pushdienst van je browser</b>: bezorgt meldingen op je toestel.</li></ul>
     <p>Er zit geen reclame, geen tracking en geen analytics in de app. Je gegevens worden niet verkocht of gedeeld voor marketing.</p>`)}
   ${sec("Jouw rechten", `<p>Je kunt je gegevens altijd inzien, laten aanpassen of laten verwijderen. Neem daarvoor contact op met de beheerder van deze FLOWW-app (SkyRunners). Trades en journal-notities kun je ook zelf in de app wijzigen of verwijderen.</p>`)}
-  <p class="small muted" style="text-align:center;margin:6px 0 18px">FLOWW v${APP_VERSION} · laatst bijgewerkt 18 december 2026</p>`;
+  <p class="small muted" style="text-align:center;margin:6px 0 18px">FLOWW v${APP_VERSION} · laatst bijgewerkt 19 december 2026</p>`;
 }
 function viewLogin() {
   return `<div class="login-hero" id="loginLogo">${srLogo(150)}<h1 class="gradtext">FLOWW</h1><div class="by">BY SKYRUNNERS</div></div>
@@ -5010,27 +5079,62 @@ const TF_OPTS = [["30", "30m", "30min"], ["60", "1H", "1h"], ["240", "4H", "4h"]
 const CH = { hist: true, tf: "60", strat: "alle", focus: null, cache: {}, view: {}, cross: null, hold: false, ema: true, fib: true, sig: true, timer: null, updated: null, candles: (() => { try { return localStorage.getItem("floww-chstyle") === "candles"; } catch { return false; } })() };
 function tdKey() { let k = ""; try { k = localStorage.getItem("floww-td-key") || ""; } catch {} return k || S.settings?.td_key || ""; }
 function setTdKey(k) { try { if (k) localStorage.setItem("floww-td-key", k); else localStorage.removeItem("floww-td-key"); } catch {} if (!DEMO && S.settings && S.settings.td_key !== (k || null)) saveSettings({ td_key: k || null }); }
-const hasData = () => DEMO || !!tdKey();
+const hasData = () => true;   // er is altijd een bron: de EA, Twelve Data of de gratis Binance-reserve
 
 async function fetchCandles(tf, size) {
   if (DEMO) return (DEMO_CANDLES[tf] || []).map(([t, o, h, l, c]) => ({ t: t * 1000, o, h, l, c }));
+  // 1. de candles van je eigen broker (4XC), via de FLOWW EA
+  if (eacEa()) {
+    try {
+      const d = await eacFetch(tf, size);
+      if (d && d.length >= Math.min(size, 30)) {
+        const lastT = d[d.length - 1].t; EAC.last[tf] = lastT; EAC.at = Date.now();
+        if (eacFresh(tf, lastT)) { EAC.ok = true; EAC.err = ""; CSRC[tf] = "ea"; return d; }
+        EAC.ok = false; EAC.err = "achter";
+      } else if (d) { EAC.ok = false; EAC.err = d.length ? "kort" : "leeg"; }
+    } catch (err) { EAC.ok = false; EAC.err = String(err?.message || err); }
+  }
+  // 2. reserve: Twelve Data (als je een sleutel hebt), 3. reserve zonder sleutel: Binance goud-index
+  let why = "";
+  if (tdKey()) { try { const d = await tdCandles(tf, size); CSRC[tf] = "td"; return d; } catch (err) { why = String(err?.message || err); } }
+  try { const d = await bnCandles(tf, size); CSRC[tf] = "bn"; return d; }
+  catch (err) { CSRC[tf] = null; throw new Error(why || String(err?.message || err)); }
+}
+async function tdCandles(tf, size) {
   const iv = (TF_OPTS.find(x => x[0] === tf) || TF_OPTS[1])[2];
   const r = await fetch(`https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=${iv}&outputsize=${size}&timezone=UTC&apikey=${encodeURIComponent(tdKey())}`); credit();
   const j = await r.json();
   if (j.status === "error" || !Array.isArray(j.values)) throw new Error(j.message || "Geen koersdata ontvangen");
-  return j.values.map(v => { const x = String(v.datetime); return { t: Date.parse(x.length <= 10 ? x + "T00:00:00Z" : x.replace(" ", "T") + "Z"), o: +v.open, h: +v.high, l: +v.low, c: +v.close }; })
+  const a = (v) => Math.round(tdAdj(+v) * 100) / 100;   // gelijkgezet met je MT5-prijs
+  return j.values.map(v => { const x = String(v.datetime); return { t: Date.parse(x.length <= 10 ? x + "T00:00:00Z" : x.replace(" ", "T") + "Z"), o: a(v.open), h: a(v.high), l: a(v.low), c: a(v.close) }; })
     .filter(b => isFinite(b.t) && isFinite(b.c) && !(b.h - b.l < 0.005 && !marketOpen(new Date(b.t + 60000)))).sort((a, b) => a.t - b.t);
+}
+async function bnCandles(tf, size) {
+  const iv = { "5": "5m", "30": "30m", "60": "1h", "240": "4h", D: "1d" }[tf] || "1h"; let why = "";
+  for (const host of ["fapi.binance.com", "fapi1.binance.com"]) {
+    try {
+      const r = await fetch(`https://${host}/fapi/v1/indexPriceKlines?pair=XAUUSDT&interval=${iv}&limit=${Math.min(1500, Math.max(3, Math.round(size * 1.4)))}`);
+      if (!r.ok) { why = "Binance " + r.status; continue; }
+      const j = await r.json(); if (!Array.isArray(j) || !j.length) { why = "Binance gaf geen koersen"; continue; }
+      const off = MCAL || FAST.cal ? effOff() : 0, a = (v) => Math.round((+v + off) * 100) / 100;
+      return j.map(k => ({ t: +k[0], o: a(k[1]), h: a(k[2]), l: a(k[3]), c: a(k[4]) }))
+        .filter(b => isFinite(b.t) && isFinite(b.c) && (tf === "D" || marketOpen(new Date(b.t + 60000)))).slice(-size);
+    } catch (err) { why = String(err?.message || err); }
+  }
+  throw new Error(why || "Geen koersbron bereikbaar");
 }
 async function loadChart(tf, update) {
   const c = CH.cache[tf];
   if (c && (DEMO || !update)) return c;
   if (c && update) {
     const upd = await fetchCandles(tf, 3), d = c.data;
+    if (CSRC[tf] !== c.src) { const data = await fetchCandles(tf, 500); return (CH.cache[tf] = { data, at: Date.now(), ema: null, fib: undefined, src: CSRC[tf] }); }   // andere bron: alles opnieuw, zodat de candles niet gemengd worden
     upd.forEach(b => { const i = d.length - 1; if (i >= 0 && d[i].t === b.t) d[i] = b; else if (i < 0 || b.t > d[i].t) d.push(b); });
     c.ema = null; c.fib = undefined; c.at = Date.now(); return c;
   }
   const data = await fetchCandles(tf, 500);
-  return (CH.cache[tf] = { data, at: Date.now(), ema: null, fib: undefined });
+  if (tf === "D" && CSRC.D === "ea" && data.length > 1) { PX.prevClose = data[data.length - 2].c; PX.pcEa = Date.now(); }
+  return (CH.cache[tf] = { data, at: Date.now(), ema: null, fib: undefined, src: CSRC[tf] });
 }
 function emaArr(d, len) { const k = 2 / (len + 1); let e = d.length ? d[0].c : 0; return d.map((b, i) => (e = i ? b.c * k + e * (1 - k) : b.c)); }
 function fibSetup(d) {
@@ -5329,7 +5433,9 @@ function chartInfo() {
   const el = $("#chartInfo"), c = CH.cache[CH.tf]; if (!el || !c || !c.data.length) return;
   const last = c.data[c.data.length - 1];
   const mode = DEMO ? ["on", "Demo · beweegt live"] : brkLive() ? ["on", "4XC-koers · live via de EA"] : FAST.live ? ["on", "Realtime · elke seconde"] : LIVE.mode === "ws" ? ["on", "Realtime"] : LIVE.mode === "poll" ? ["on", `Ververst elke ${Math.round(pollEvery() / 1000)} sec`] : LIVE.mode === "connecting" || LIVE.mode === "reconnect" ? ["off", "Verbinden…"] : ["off", "Geen live koers"];
-  el.innerHTML = `<div style="display:flex;align-items:center;gap:6px;justify-content:flex-end"><span class="live-dot ${mode[0]} ${mode[0] === "on" ? "pulse" : ""}"></span>${mode[1]}</div><div id="chartCd" style="margin-top:3px"></div>`;
+  const cs = candleStatus(), src = DEMO ? "" : CSRC[CH.tf] === "ea" ? "4XC-candles" : CSRC[CH.tf] === "td" ? "Reserve: Twelve Data" : CSRC[CH.tf] === "bn" ? "Reserve: Binance" : "";
+  el.innerHTML = `<div style="display:flex;align-items:center;gap:6px;justify-content:flex-end"><span class="live-dot ${mode[0]} ${mode[0] === "on" ? "pulse" : ""}"></span>${mode[1]}</div>${src ? `<div style="margin-top:3px${cs[0] === "bad" ? ";color:var(--sell);font-weight:600" : ""}">${src}</div>` : ""}<div id="chartCd" style="margin-top:3px"></div>`;
+  const w = $("#chartWarn"); if (w) { const show = cs[0] === "bad"; w.classList.toggle("hide", !show); if (show) w.innerHTML = `<b>${cs[1]}</b><br>${cs[2]}`; }
   chartCountdown();
 }
 function chartCountdown() {
@@ -5348,15 +5454,17 @@ async function startChart() {
     if (CH.tf !== tf || !$("#chartCanvas")) return;
     msg.classList.add("hide"); chartInfo(); schedule();
   } catch (e) {
-    if (!have) { msg.innerHTML = `<div>Kon geen koersen laden.<br><span class="small">${esc(e.message)}</span><br><br><span class="small">Controleer je datasleutel bij Instellingen (tandwiel rechtsboven).</span></div>`; msg.classList.remove("hide"); }
+    if (!have) { msg.innerHTML = `<div>Kon geen koersen laden.<br><span class="small">${esc(e.message)}</span><br><br><span class="small">Geen enkele koersbron gaf candles. Controleer je internet, en of de VPS en de EA aan staan (Instellingen → Status).</span></div>`; msg.classList.remove("hide"); }
   }
   clearInterval(CH.timer); clearInterval(CH.cd);
   CH.cd = setInterval(chartCountdown, 1000);
   if (LIVE.mode === "poll") schedulePoll(0);
-  if (!DEMO) CH.timer = setInterval(async () => {
+  if (!DEMO) { let lastUpd = Date.now(); CH.timer = setInterval(async () => {
     if (document.hidden || !onChartPage()) return;
-    try { await loadChart(CH.tf, true); chartInfo(); schedule(); } catch { /* volgende poging later */ }
-  }, 5 * 6e4);
+    const ea = CSRC[CH.tf] === "ea" || (eacEa() && eaOnline(eacEa())), every = ea ? 30000 : 5 * 6e4;   // candles van de EA: elke 30 s bijwerken
+    if (Date.now() - lastUpd < every) return; lastUpd = Date.now();
+    try { await loadChart(CH.tf, true); chartInfo(); schedule(); } catch { chartInfo(); /* volgende poging later */ }
+  }, 15000); }
 }
 function bindChart() {
   const cv = $("#chartCanvas"); if (!cv) return;
@@ -5468,7 +5576,7 @@ function viewChart() {
   if (CH.ck) return viewCockpit(act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)));
   const moved = CH.view[CH.tf]?.right != null || (CH.view[CH.tf]?.yo || 0) !== 0 || (CH.view[CH.tf]?.yz || 1) !== 1;
   return `${phead("Grafiek", "XAU/USD met de signalen van je scanners")}
-  ${hasData() ? `<div class="livebar"><div><div class="lp" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="small" data-livechg></div></div><div class="small muted" id="chartInfo" style="text-align:right"></div></div>` : ""}
+  ${hasData() ? `<div class="livebar"><div><div class="lp" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="small" data-livechg></div></div><div class="small muted" id="chartInfo" style="text-align:right"></div></div><div class="warn small hide" id="chartWarn" style="margin:0 0 10px;line-height:1.45"></div>` : ""}
   <div class="tfbar">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now class="now">Naar nu ›</button>` : ""}</div>
   ${hasData() ? `<div class="chartbar"><button type="button" data-lagen><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>Lagen <small>${["ema", "fib", "sig", "hist", "drv"].filter(k => CH[k]).length} aan</small></button><button type="button" data-ck aria-label="Grafiek op volledig scherm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Volledig scherm</button></div>` : ""}
   <div class="showing">Je ziet: <b style="color:${CH.strat === "alle" ? "var(--ink)" : esc(stratById(CH.strat).color)}">${CH.strat === "alle" ? "alle scanners" : esc(stratById(CH.strat).name)}</b> op ${(TF_OPTS.find(x => x[0] === CH.tf) || [])[1]}${CH.fib ? (act.some(t => fibOfTrade(t)) ? " · Golden Zone van de actieve trade" : " · Fibonacci van de laatste swing") : ""}</div>
@@ -5751,7 +5859,7 @@ function route() {
     window._newsT = setInterval(() => { if (document.hidden) return; $$("[data-cd]").forEach(el => { const t = +el.dataset.cd; el.textContent = durTxt(t - Date.now()); }); if ($$(".nrow").some(r => { const c = r.querySelector("[data-cd]"); return c && +c.dataset.cd - Date.now() < 45 * 6e4 && !r.classList.contains("isLive"); })) rerender(); }, 30000);
     $$("[data-nall]").forEach(b => b.addEventListener("click", () => { S.newsAll = b.dataset.nall === "1"; rerender(); }));
     const nr = $("#newsRefresh"); if (nr) nr.addEventListener("click", async () => { nr.textContent = "Bezig…"; await loadNews(true); rerender(); toast("Nieuws bijgewerkt"); });
-    if (!DEMO && tdKey() && !CH.cache["30"] && (S.news || []).some(e => new Date(e.at) < new Date())) loadChart("30").then(() => { if ((location.hash || "").startsWith("#/nieuws")) rerender(); }).catch(() => {});
+    if (!DEMO && !CH.cache["30"] && (S.news || []).some(e => new Date(e.at) < new Date())) loadChart("30").then(() => { if ((location.hash || "").startsWith("#/nieuws")) rerender(); }).catch(() => {});
     if (DEMO && !CH.cache["30"]) loadChart("30").then(() => rerender());
   }
 }
@@ -6690,10 +6798,25 @@ document.addEventListener("toggle", (e) => {
   const t = S.trades.find(x => x.trade_id === id); if (!t) return;
   czReview(t).then(h => { CZRV.html[id] = h; const b = $(`details[data-czrv="${CSS.escape(id)}"] [data-czrvb]`); if (b) { b.innerHTML = h; trNode(b); } });
 }, true);
+let CZSRC = {};
 async function czBars(t) {
-  if (DEMO || !tdKey()) return null;
+  if (DEMO) return null;
   const ck = "floww-czbars:" + t.trade_id, cl = Date.parse(t.closed_at), end = Math.min(Date.now(), cl + 4 * 36e5), done = end >= cl + 4 * 36e5;
-  try { const c = JSON.parse(localStorage.getItem(ck) || "null"); if (c && (c.done || Date.now() - c.at < 15 * 6e4)) return c.bars; } catch {}
+  try { const c = JSON.parse(localStorage.getItem(ck) || "null"); if (c && (c.done || Date.now() - c.at < 15 * 6e4)) { CZSRC[t.trade_id] = c.src || "td"; return c.bars; } } catch {}
+  const e = eacEa();
+  if (e) {   // eerst de 5m-candles van 4XC uit de EA
+    try {
+      const st = Date.parse(t.opened_at) - 36e5, raw = await eacFetch("5", 6000, st, end);
+      if (raw && raw.length >= 5 && raw[0].t <= Date.parse(t.opened_at) + 6e5) {
+        const off = t.account_id === e.account_id ? 0 : (n(t.px_off) ?? 0), r2 = (v) => Math.round((v + off) * 100) / 100;
+        const bars = raw.map(b => [b.t, r2(b.h), r2(b.l), r2(b.c)]);
+        try { localStorage.setItem(ck, JSON.stringify({ at: Date.now(), done, bars, src: "ea" })); } catch {}
+        CZSRC[t.trade_id] = "ea"; return bars;
+      }
+    } catch { /* dan Twelve Data */ }
+  }
+  if (!tdKey()) return null;
+  CZSRC[t.trade_id] = "td";
   const f = (ms) => new Date(ms).toISOString().slice(0, 19).replace("T", " ");
   try {
     const r = await fetch(`https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=5min&start_date=${encodeURIComponent(f(Date.parse(t.opened_at) - 36e5))}&end_date=${encodeURIComponent(f(end))}&timezone=UTC&order=ASC&outputsize=5000&apikey=${encodeURIComponent(tdKey())}`); credit();
@@ -6729,7 +6852,7 @@ async function czReview(t) {
   (S.news || []).filter(x => x.impact === "High" && Date.parse(x.at) >= op - 45 * 6e4 && Date.parse(x.at) <= cl).slice(0, 2).forEach(x => (res !== null && res < 0 ? bad : good).push(res !== null && res < 0 ? `Tijdens je trade kwam ${x.title} (${hm(Date.parse(x.at))}). Rond groot nieuws springt goud alle kanten op: dat speelde mee in dit verlies.` : `Je trade overleefde ${x.title} (${hm(Date.parse(x.at))}): je stop stond ruim genoeg.`));
   const bars = await czBars(t); let src = "";
   if (bars && bars.length && e0 !== null && sl0 !== null) {
-    src = "5-minuten-candles XAU/USD van Twelve Data, gelijkgezet met je MT5-prijs";
+    src = CZSRC[t.trade_id] === "ea" ? "5-minuten-candles van 4XC via de FLOWW EA" : "5-minuten-candles XAU/USD van Twelve Data, gelijkgezet met je MT5-prijs";
     const after = bars.filter(b => b[0] >= cl), hitTp = tp2 !== null ? after.find(b => (d === 1 ? b[1] >= tp2 : b[2] <= tp2)) : null, far = sl0 - d * rk, hitFar = after.find(b => (d === 1 ? b[2] <= far : b[1] >= far));
     const early = !["TP", "TP2", "SL", "PROTECTED", "BE"].includes(t.result);
     if (t.result === "SL" || (res !== null && res < 0)) {
@@ -6750,7 +6873,7 @@ async function czReview(t) {
   return `<div class="czrv-v ${verdict[0]}">${esc(verdict[1])}</div>
     ${good.length ? `<div class="czrv-g"><div class="kicker">Goed${money !== null && money > 0 ? " · " + esc(fmtMoney(money, 0)) : ""}</div>${good.map(x => row("bull", x)).join("")}</div>` : ""}
     ${bad.length ? `<div class="czrv-g"><div class="kicker">Kan beter</div>${bad.map(x => row("bear", x)).join("")}</div>` : ""}
-    <p class="small muted" style="margin:10px 0 0;line-height:1.5">Bron: je trade, je regels${maeOf(t) ? ", MAE/MFE" : ""}${src ? ", " + src : ""}. ${!src && !DEMO && !tdKey() ? "Vul je Twelve Data-sleutel in om ook te zien wat de koers na je trade deed." : ""}</p>`;
+    <p class="small muted" style="margin:10px 0 0;line-height:1.5">Bron: je trade, je regels${maeOf(t) ? ", MAE/MFE" : ""}${src ? ", " + src : ""}. ${!src && !DEMO && !tdKey() ? (eacEa() ? "De 5-minuten-candles van deze trade staan (nog) niet in de app: de EA bewaart ze vanaf ±3 maanden terug." : "Met de FLOWW EA of een Twelve Data-sleutel zie je ook wat de koers na je trade deed.") : ""}</p>`;
 }
 function czActArt(score) {
   if (!window.FLOWW_COACH) return "";
