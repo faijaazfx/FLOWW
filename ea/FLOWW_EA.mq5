@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//| FLOWW EA 1.3 - FLOWW by SkyRunners                               |
+//| FLOWW EA 1.4 - FLOWW by SkyRunners                               |
 //| Voert de FLOWW-signalen uit die je in de app bevestigt, en       |
 //| stuurt je echte saldo, equity en open trades terug naar de app.  |
 //|                                                                  |
@@ -17,13 +17,14 @@
 //| Je eigen MT5-trades op goud gaan (alleen lezen) naar je journal,  |
 //| ook als je in MT5 de SL/TP aanpast of de trade sluit.             |
 //| Live koers elke seconde naar de app (instelbaar).                 |
+//| Candles van 4XC (5m, 30m, 1H, 4H, 1D) naar de grafiek in de app.  |
 //|                                                                  |
 //| Eenmalig nodig: Extra > Opties > Expert Advisors >               |
 //|  "WebRequest toestaan voor deze URL's" met:                      |
 //|  https://jeckhbbhylzbxslcnwnp.supabase.co                        |
 //+------------------------------------------------------------------+
 #property copyright "FLOWW by SkyRunners"
-#property version   "1.30"
+#property version   "1.40"
 #property description "FLOWW EA: voert FLOWW-signalen uit die je in de app bevestigt."
 
 #include <Trade/Trade.mqh>
@@ -40,8 +41,10 @@ input long   InpMagic    = 20261217; // Magic number (niet veranderen)
 
 #define FLOWW_URL "https://jeckhbbhylzbxslcnwnp.supabase.co/functions/v1/floww-ea"
 #define FLOWW_PX  "https://jeckhbbhylzbxslcnwnp.supabase.co/rest/v1/rpc/floww_ea_px"
+#define FLOWW_BARS "https://jeckhbbhylzbxslcnwnp.supabase.co/rest/v1/rpc/floww_ea_bars"
+#define FLOWW_LAST "https://jeckhbbhylzbxslcnwnp.supabase.co/rest/v1/rpc/floww_ea_bars_last"
 #define FLOWW_PUB "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx"   // openbare sleutel van de app (geen geheim)
-#define FLOWW_VER "1.3"
+#define FLOWW_VER "1.4"
 
 CTrade   g_trade;
 string   g_sym      = "";
@@ -60,7 +63,19 @@ ulong    g_lastPx   = 0;     // laatste keer koers verstuurd (ms)
 ulong    g_lastFull = 0;     // laatste volledige check (ms)
 double   g_lastBid  = 0;
 int      g_pxFail   = 0;
+//--- candles naar de app
+string          g_tfName[5] = {"5", "30", "60", "240", "D"};
+ENUM_TIMEFRAMES g_tfPer[5]  = {PERIOD_M5, PERIOD_M30, PERIOD_H1, PERIOD_H4, PERIOD_D1};
+int             g_tfHist[5] = {26000, 2500, 2500, 1200, 700};   // hoeveel candles terug bij de eerste keer (5m: ±90 dagen)
+datetime        g_tfFrom[5];       // vanaf hier (servertijd) nog versturen
+int             g_barState = 0;    // 0 = vragen wat de app al heeft, 1 = geschiedenis sturen, 2 = alleen bijwerken
+int             g_barIdx   = 0;
+int             g_barSent  = 0;
+int             g_barTotal = 0;
+ulong           g_lastBars = 0;
+int             g_barFail  = 0;
 
+string BarsStatus();
 void Poll();   // vooruit gedeclareerd: de snelle koers-update roept hem aan als er een opdracht klaarstaat
 
 //--- hulpfuncties ----------------------------------------------------
@@ -91,6 +106,7 @@ void Show()
    if(g_lastOk > 0) t += "Laatste verbinding: " + TimeToString(g_lastOk, TIME_SECONDS) + "\n";
    t += "Max risico per trade: " + D(InpMaxRisk, 1) + "%  |  eigen trades naar journal: " + (InpSyncOwn ? "aan" : "uit") + "\n";
    t += "Live koers: elke " + IntegerToString(InpPxMs < 250 ? 250 : InpPxMs) + " ms" + (g_pxFail > 3 ? "  (lukt nu niet)" : "") + "\n";
+   t += "Candles naar de app: " + BarsStatus() + "\n";
    if(g_err != "") t += "Let op: " + g_err + "\n";
    Comment(t);
   }
@@ -118,12 +134,12 @@ int Http(string body, string &resp)
   }
 
 // snelle koers-update: één klein verzoek rechtstreeks naar de database (geen zware check)
-void SendPx()
+bool SendPx()   // true = er is echt iets verstuurd
   {
    MqlTick tk;
-   if(!SymbolInfoTick(g_sym, tk) || tk.bid <= 0) return;
+   if(!SymbolInfoTick(g_sym, tk) || tk.bid <= 0) return false;
    ulong now = GetTickCount64();
-   if(tk.bid == g_lastBid && now - g_lastPx < 10000) return;   // niets veranderd: alleen elke 10 s een teken van leven
+   if(tk.bid == g_lastBid && now - g_lastPx < 10000) return false;   // niets veranderd: alleen elke 10 s een teken van leven
    int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
    long age = (long)(TimeTradeServer() - tk.time);
    if(age < 0) age = 0;
@@ -137,7 +153,7 @@ void SendPx()
    ResetLastError();
    int code = WebRequest("POST", FLOWW_PX, headers, 3000, data, result, rh);
    g_lastPx = now;
-   if(code != 200) { g_pxFail++; return; }
+   if(code != 200) { g_pxFail++; return true; }
    g_pxFail = 0;
    g_lastBid = tk.bid;
    string r = CharArrayToString(result, 0, WHOLE_ARRAY, CP_UTF8);
@@ -148,6 +164,7 @@ void SendPx()
       g_mode = f[1];
       if(StringToInteger(f[2]) > 0) Poll();   // er staat een opdracht klaar: meteen ophalen
      }
+   return true;
   }
 
 void Report(string id, bool ok, ulong ticket, double price, double lots, string info)
@@ -450,6 +467,138 @@ void InitClosed()
      }
   }
 
+//--- candles van 4XC naar de app (grafiek, dagverandering, replay) ------------
+int Rest(string url, string body, int timeoutMs, string &resp)
+  {
+   char data[];
+   char result[];
+   string rh;
+   int n = StringToCharArray(body, data, 0, WHOLE_ARRAY, CP_UTF8);
+   if(n > 0) ArrayResize(data, n - 1);
+   string headers = "Content-Type: application/json\r\napikey: " + FLOWW_PUB + "\r\n";
+   ResetLastError();
+   int code = WebRequest("POST", url, headers, timeoutMs, data, result, rh);
+   resp = code > 0 ? CharArrayToString(result, 0, WHOLE_ARRAY, CP_UTF8) : "";
+   StringReplace(resp, "\"", "");
+   return code;
+  }
+
+long BarOff() { long o = SrvOffset(); return (long)MathRound(o / 900.0) * 900; }   // brokertijd min UTC, afgerond op een kwartier
+
+// candle-tijd naar UTC; daycandles houden hun datum (zoals in MT5)
+long BarUtc(int i, datetime t) { return i == 4 ? (long)t : (long)t - BarOff(); }
+
+string BarJson(int i, MqlRates &r, int dg)
+  {
+   return "[\"" + g_tfName[i] + "\"," + IntegerToString(BarUtc(i, r.time)) + "," + D(r.open, dg) + "," + D(r.high, dg) + "," + D(r.low, dg) + "," + D(r.close, dg) + "]";
+  }
+
+bool SendBarJson(string arr)
+  {
+   string resp;
+   int code = Rest(FLOWW_BARS, "{\"p_key\":\"" + Esc(InpKey) + "\",\"p_bars\":[" + arr + "]}", 15000, resp);
+   if(code == 200 && StringFind(resp, "OK") == 0) { g_barFail = 0; return true; }
+   g_barFail++;
+   if(g_barFail == 3 || g_barFail % 20 == 0) Print("FLOWW candles: versturen lukt niet (", code, ") ", StringSubstr(resp, 0, 120));
+   return false;
+  }
+
+// stap 0: vragen tot waar de app al candles heeft, zodat we niet alles opnieuw sturen
+void BarsStart()
+  {
+   string resp;
+   int code = Rest(FLOWW_LAST, "{\"p_key\":\"" + Esc(InpKey) + "\"}", 8000, resp);
+   if(code != 200 || StringFind(resp, "OK") != 0) { g_barFail++; return; }
+   string f[];
+   int k = StringSplit(resp, '|', f);
+   datetime now = TimeTradeServer();
+   g_barTotal = 0;
+   g_barSent = 0;
+   for(int i = 0; i < 5; i++)
+     {
+      int ps = PeriodSeconds(g_tfPer[i]);
+      datetime from = now - (datetime)((long)g_tfHist[i] * ps);
+      if(i == 0) from = now - 92 * 86400;
+      for(int j = 1; j < k; j++)
+        {
+         string kv[];
+         if(StringSplit(f[j], '=', kv) == 2 && kv[0] == g_tfName[i])
+           {
+            long last = StringToInteger(kv[1]);
+            if(last > 0)
+              {
+               datetime srv = (datetime)(i == 4 ? last : last + BarOff());
+               datetime f2 = srv - (datetime)(2 * ps);   // de laatste 2 opnieuw, voor de zekerheid
+               if(f2 > from) from = f2;
+              }
+           }
+        }
+      g_tfFrom[i] = from;
+      g_barTotal += (int)MathMax(1.0, (double)((long)(now - from) / ps));
+     }
+   g_barIdx = 0;
+   g_barState = 1;
+   g_barFail = 0;
+  }
+
+// stap 1: de geschiedenis in stukjes van 1000 candles
+void BarsBackfill()
+  {
+   if(g_barIdx >= 5) { g_barState = 2; Print("FLOWW candles: geschiedenis compleet in de app"); return; }
+   int i = g_barIdx;
+   MqlRates r[];
+   ArraySetAsSeries(r, false);
+   ResetLastError();
+   int n = CopyRates(g_sym, g_tfPer[i], g_tfFrom[i], TimeTradeServer() + PeriodSeconds(g_tfPer[i]), r);
+   if(n < 0)
+     {
+      // MT5 is de geschiedenis nog aan het laden: straks opnieuw
+      g_barFail++;
+      if(g_barFail > 40) { g_barIdx++; g_barFail = 0; }
+      return;
+     }
+   int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
+   int cnt = n < 1000 ? n : 1000;
+   if(cnt == 0) { g_barIdx++; return; }
+   string arr = "";
+   for(int j = 0; j < cnt; j++) arr += (j > 0 ? "," : "") + BarJson(i, r[j], dg);
+   if(!SendBarJson(arr)) return;   // straks opnieuw hetzelfde stuk
+   g_barSent += cnt;
+   g_tfFrom[i] = r[cnt - 1].time + 1;
+   if(n <= 1000) g_barIdx++;
+  }
+
+// stap 2: elke paar seconden de lopende en de vorige candle van elk tijdvak
+void BarsLive()
+  {
+   int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
+   string arr = "";
+   for(int i = 0; i < 5; i++)
+     {
+      MqlRates r[];
+      ArraySetAsSeries(r, false);
+      int n = CopyRates(g_sym, g_tfPer[i], 0, 2, r);
+      for(int j = 0; j < n; j++) arr += (arr == "" ? "" : ",") + BarJson(i, r[j], dg);
+     }
+   if(arr != "") SendBarJson(arr);
+  }
+
+void SendBars()
+  {
+   g_lastBars = GetTickCount64();
+   if(g_barState == 0) BarsStart();
+   else if(g_barState == 1) BarsBackfill();
+   else BarsLive();
+  }
+
+string BarsStatus()
+  {
+   if(g_barFail >= 3) return "lukt nu niet";
+   if(g_barState == 0) return "starten...";
+   if(g_barState == 1) return "geschiedenis laden " + IntegerToString(g_barTotal > 0 ? (int)MathMin(99, 100.0 * g_barSent / g_barTotal) : 0) + "%";
+   return "bijgewerkt";
+  }
+
 //--- één check -------------------------------------------------------------
 void Poll()
   {
@@ -557,7 +706,11 @@ void OnTimer()
    int pxMs = InpPxMs < 250 ? 250 : InpPxMs;
    int fullMs = (InpFullSec < 10 ? 10 : InpFullSec) * 1000;
    if(g_lastFull == 0 || now - g_lastFull >= (ulong)fullMs) { g_lastFull = now; Poll(); return; }
-   if(now - g_lastPx >= (ulong)pxMs) SendPx();
+   if(now - g_lastPx >= (ulong)pxMs && SendPx()) return;
+   // candles: geschiedenis zo snel als het kan, daarna elke 3 seconden bijwerken
+   ulong barMs = g_barState == 1 ? (g_barFail > 0 ? 5000 : 0) : (g_barState == 0 ? (g_barFail > 0 ? 15000 : 0) : 3000);
+   if(g_barState == 2 && g_barFail >= 3) barMs = 15000;
+   if(now - g_lastBars >= barMs) SendBars();
   }
 
 void OnTick() { }
