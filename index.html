@@ -977,7 +977,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.12";
+const APP_VERSION = "13.13";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1809,12 +1809,16 @@ function statusCard() {
   const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : tvOk ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
   if (!adm) tv.splice(0, 3, "ok", "Signalen van de FLOWW-scanners", "De beheerder koppelt TradingView. Je krijgt elk signaal als je scanner op Kopiëren of Automatisch staat (Scanners).");
   const pm = { on: ["ok", "Meldingen staan aan", "Je krijgt een melding bij elk signaal, TP1 en exit."], off: ["bad", "Meldingen staan uit", "Zet ze aan om niets te missen."], denied: ["bad", "Meldingen geblokkeerd", "Zet ze aan in iPhone-instellingen → Meldingen → FLOWW."], homescreen: ["bad", "Meldingen werken nog niet", "Open FLOWW via het icoon op je beginscherm."], unsupported: ["bad", "Meldingen niet beschikbaar", "Deze browser ondersteunt geen pushmeldingen."], demo: ["wait", "Meldingen", "In de demo staan meldingen uit."] }[DEMO ? "demo" : S.push] || ["wait", "Meldingen", "Status wordt gecontroleerd…"];
-  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : brkLive() ? ["ok", "Live koers: 4XC via de FLOWW EA", "Dezelfde prijs als in je MT5, elke seconde."] : FAST.live && MCAL ? ["ok", "Live koers: elke seconde", "Gelijkgezet met je MT5-prijs."] : FAST.live ? ["ok", "Live koers: elke seconde", eacEa() ? "De EA stuurt nu geen koers (VPS of MT5 uit?). Reserve: de Binance goud-index, gelijkgezet met je MT5-prijs." : tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Binance goud-index, gelijkgezet met je MT5-prijs."] : !tdKey() ? ["bad", "Geen live koers", eacEa() ? "De EA stuurt geen koers en de reservebron is niet bereikbaar. Controleer je VPS en je internet." : "Geen koersbron bereikbaar. Controleer je internet."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
+  const nx = !DEMO && !marketOpen(new Date()) ? nextChange(new Date()) : null;
+  const kd = DEMO ? ["wait", "Koersdata: demo", "Voorbeeldkoersen"] : nx && BRK.shut !== null ? ["ok", "Markt dicht: slotkoers van 4XC", `Goud handelt weer vanaf ${nx.toLocaleString(LOC, { timeZone: TZ, weekday: "long", hour: "2-digit", minute: "2-digit" })}. Tot dan staat de laatste prijs uit je MT5 stil, net als in MT5.`] : brkLive() ? ["ok", "Live koers: 4XC via de FLOWW EA", "Dezelfde prijs als in je MT5, elke seconde."] : FAST.live && MCAL ? ["ok", "Live koers: elke seconde", "Gelijkgezet met je MT5-prijs."] : FAST.live ? ["ok", "Live koers: elke seconde", eacEa() ? "De EA stuurt nu geen koers (VPS of MT5 uit?). Reserve: de Binance goud-index, gelijkgezet met je MT5-prijs." : tdKey() ? "Goudstream, gecontroleerd met Twelve Data." : "Binance goud-index, gelijkgezet met je MT5-prijs."] : !tdKey() ? ["bad", "Geen live koers", eacEa() ? "De EA stuurt geen koers en de reservebron is niet bereikbaar. Controleer je VPS en je internet." : "Geen koersbron bereikbaar. Controleer je internet."] : LIVE.mode === "ws" ? ["ok", "Live koers: realtime", "Elke prijsbeweging direct in beeld."] : LIVE.mode === "poll" ? ["ok", "Live koers: elke " + Math.round(pollEvery() / 1000) + " sec", "Twelve Data levert goud niet als stream; de app ververst zelf."] : ["wait", "Live koers", "Verbinden…"];
   const ic = (k) => k === "ok" ? `<span class="sti ok">✓</span>` : k === "bad" ? `<span class="sti bad">!</span>` : `<span class="sti">•</span>`;
   const row = ([k, t, sub], extra = "") => `<div class="strow">${ic(k)}<div class="grow"><b>${t}</b><div class="small muted" style="line-height:1.45;margin-top:1px">${sub}</div>${extra}</div></div>`;
   const kc = candleStatus();
-  const allOk = [tv[0], pm[0], kd[0], kc[0]].every(k => k === "ok");
-  return `<div class="card"><div class="row" style="margin-bottom:6px"><h2>Status</h2><span class="badge ${allOk ? "b-buy" : "b-tp1"}">${allOk ? "Alles werkt" : "Actie nodig"}</span></div>
+  if (!DEMO && eacEa() && CSRC["60"] !== "ea" && Date.now() - (EAC.probeAt || 0) > 60000) eacProbe();   // nog niet zeker waar de candles vandaan komen: nu even controleren
+  const rows4 = [pm, tv, kd, kc], bad = rows4.filter(r => r[0] === "bad"), warn = rows4.filter(r => r[0] === "wait");
+  const allOk = !bad.length && !warn.length;
+  return `<div class="card"><div class="row" style="margin-bottom:6px"><h2>Status</h2><span class="badge ${allOk ? "b-buy" : bad.length ? "b-sell" : "b-tp1"}">${allOk ? "Alles werkt" : bad.length ? "Actie nodig" : "Let op"}</span></div>
+    ${allOk ? "" : `<div class="warn ${bad.length ? "red" : "gold"} small" style="margin:2px 0 8px;line-height:1.5"><b>${bad.length ? "Dit moet je oplossen:" : "Dit werkt, maar niet optimaal:"}</b> ${[...bad, ...warn].map(r => esc(String(r[1]).replace(/<[^>]+>/g, ""))).join(" · ")}. De uitleg staat hieronder bij het punt zelf.</div>`}
     ${row(pm, S.push === "off" ? `<button class="btn primary" data-push="on" style="min-height:38px;margin-top:8px">Aanzetten</button>` : S.push === "on" ? `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-push="test" style="min-height:36px;font-size:13px">Testmelding</button><button class="btn" data-push="off" style="min-height:36px;font-size:13px">Uitzetten</button></div>` : "")}
     ${row(tv, !adm ? "" : `<button class="btn" id="whPing" style="min-height:36px;font-size:13px;margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>`)}
     ${row(kd)}
@@ -2382,6 +2386,8 @@ async function eacPrevClose(force) {
   try { const d = await eacFetch("D", 2); if (d && d.length === 2 && eacFresh("D", d[1].t)) { PX.prevClose = d[0].c; PX.pcEa = Date.now(); if (PX.p !== null) { PX.chg = 100 * (PX.p - PX.prevClose) / PX.prevClose; paintLive(false); } } } catch {}
 }
 const pcEaOk = () => PX.pcEa && Date.now() - PX.pcEa < 36e5;
+// controleer (stil) of de candles van de EA er zijn, en ververs de status
+async function eacProbe() { EAC.probeAt = Date.now(); try { await fetchCandles("60", 3); } catch {} for (const [tf, c] of Object.entries(CH.cache)) if (c && c.src !== "ea" && CSRC["60"] === "ea") delete CH.cache[tf]; try { paintStatusRows(); chartInfo(); } catch {} }
 // waar komen de candles nu vandaan, en werkt alles? [status, titel, uitleg]
 function candleStatus() {
   if (DEMO) return ["wait", "Grafiek: demo", "Voorbeeldkoersen"];
@@ -2892,7 +2898,7 @@ async function loadAll() {
   S.orders = od.error ? [] : (od.data || []);
   { const ea = await sb.from("floww_ea").select("*"); S.ea = ea.error ? [] : (ea.data || []);
     if (S.ea.length) { const px = await sb.from("floww_px").select("*"); if (!px.error) (px.data || []).forEach(pxMerge); }
-    if (S.ea.length) setTimeout(() => { eacPrevClose(); if (CH.kick && onChartPage() && CSRC[CH.tf] && CSRC[CH.tf] !== "ea") CH.kick(); }, 0);   // grafiek eerder geladen dan de EA-gegevens: nu alsnog op 4XC-candles
+    if (S.ea.length) setTimeout(async () => { eacPrevClose(); await eacProbe(); if (CH.kick && onChartPage() && CSRC[CH.tf] !== "ea") CH.kick(); }, 0);   // EA-gegevens net binnen: candles van andere bronnen weggooien en op 4XC laden   // grafiek eerder geladen dan de EA-gegevens: nu alsnog op 4XC-candles
     const on = S.ea.filter(x => x.tick_at).sort((a, b) => eaSeen(b) - eaSeen(a))[0]; if (on) setTimeout(() => brkFeed(on, true), 0); }
   const ac = await sb.from("floww_accounts").select("*").order("sort").order("created_at");
   S.accounts = ac.error ? [] : (ac.data || []);
@@ -6485,7 +6491,7 @@ function errorsCard() {
   if (DEMO || !S.admin) return "";
   if (!S.cerrs && !S.cerrsBusy) { S.cerrsBusy = true; loadErrors().then(() => { S.cerrsBusy = false; if ((location.hash || "").startsWith("#/meer")) rerender(); }); }
   const l = S.cerrs || [];
-  return `<div class="card"><div class="row"><div><h2>Foutmeldingen</h2><div class="small muted" style="margin-top:2px">Fouten die de app op een telefoon tegenkwam. Zo kunnen ze snel opgelost worden.</div></div><span class="badge ${l.length ? "b-tp1" : "b-buy"}">${S.cerrs ? l.length : "…"}</span></div>
+  return `<div class="card"><div class="row"><div><h2>Foutmeldingen</h2><div class="small muted" style="margin-top:2px">Fouten die de app op een telefoon tegenkwam. Zo kunnen ze snel opgelost worden. Problemen met koppelingen (TradingView, de EA, koersen) staan niet hier maar bovenaan bij Status.</div></div><span class="badge ${l.length ? "b-tp1" : "b-buy"}">${S.cerrs ? l.length : "…"}</span></div>
     ${l.length ? `<details class="fold" style="margin-top:8px"><summary>Laatste ${l.length} bekijken</summary>${l.map(e => `<div class="small" style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(e.message)}</b><div class="muted">${new Date(e.at).toLocaleString(LOC, { timeZone: TZ, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · v${esc(e.version || "")} · ${esc(e.route || "")}</div></div>`).join("")}
       <button class="btn block" id="errClear" style="margin-top:10px">Alles wissen</button></details>` : `<div class="small muted" style="margin-top:8px">${S.cerrs ? "Geen fouten gemeld." : "Laden…"}</div>`}</div>`;
 }
