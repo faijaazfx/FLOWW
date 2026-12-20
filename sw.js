@@ -6,7 +6,9 @@ const isSignal = (d) => /#\/trade\//.test(d.url || "") && /^(Entry |Order )/.tes
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { title: "FLOWW", body: e.data ? e.data.text() : "" }; }
-  const sig = isSignal(d), url = sig ? String(d.url).replace("#/trade/", "#/snel/") : (d.url || "./");
+  let url = isSignal(d) ? String(d.url).replace("#/trade/", "#/snel/") : (d.url || "./"); const sig = isSignal(d);
+  // weekrapport: open het rapport van die week (niet alleen de coach)
+  if (/^week-\d{4}-\d{2}-\d{2}$/.test(d.tag || "") && /#\/tradecoach$/.test(url)) url = "./#/week/" + d.tag.slice(5);
   const opt = { body: d.body || "", icon: "icon-192-v5.png", badge: "icon-192-v5.png", tag: d.tag || undefined, renotify: !!d.tag, data: { url } };
   // knoppen in de melding (Android en desktop; iOS toont ze niet en opent dan het snelscherm)
   if (sig) opt.actions = [{ action: "take", title: "Getraded" }, { action: "skip", title: "Niet getraded" }];
