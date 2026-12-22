@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.14"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.17"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -929,6 +929,7 @@ svg.cz{display:block;overflow:visible}
 .nrow b{display:block;font-size:14px;line-height:1.35}.nrow .nb{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;color:var(--ink2);margin-top:2px}
 .nrow.new b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin:0 6px 2px 0}
 .nrow .chev{color:var(--mute);padding-top:2px}
+.nrow.old{opacity:.62}
 .stratout,.owntr{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
 .ownsum .chev{color:var(--mute);font-size:20px}
 </style>
@@ -977,7 +978,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.16";
+const APP_VERSION = "13.17";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1019,18 +1020,19 @@ const DEFAULT_STRATS = [
   { id: "floww-main", name: "FLOWW Main", description: "D1→H4 · Golden Zone · XAU/USD", color: "#5B4BDB", mode: "manual", risk_pct: null, sort: 1 },
   { id: "floww-mini-v2", name: "FLOWW Mini v2", description: "4H-setup → 30m-entry, alleen met de D1-trend · XAU/USD", color: "#C4A45C", mode: "manual", risk_pct: null, sort: 2 },
   { id: "sr-combi", name: "SR Combinatie", description: "Breakout + retest met trend en impuls · 4H en 1H", color: "#E8B04B", mode: "manual", risk_pct: null, sort: 3 },
-  { id: "sr-omkering", name: "SR Omkering", description: "Double top/bottom + head & shoulders · 4H", color: "#14B8A6", mode: "manual", risk_pct: null, sort: 4 },
-  { id: "sr-vlag", name: "SR Vlag", description: "Bull/bear flag · 1H, alleen 08:00–22:00", color: "#F97316", mode: "manual", risk_pct: null, sort: 5 },
-  { id: "sr-londen", name: "SR Londen-uitbraak", description: "Uitbraak van de Aziatische range · 30m", color: "#38BDF8", mode: "manual", risk_pct: 0.5, sort: 6 },
-  { id: "sr-ny", name: "SR NY-uitbraak", description: "Uitbraak van de Londen-range · 30m", color: "#E879F9", mode: "manual", risk_pct: 0.5, sort: 7 },
+  { id: "sr-vlag", name: "SR Vlag", description: "Bull/bear flag · 1H, alleen 08:00–22:00", color: "#F97316", mode: "manual", risk_pct: null, sort: 4 },
 ];
-// verwijderd na de 4XC-backtest (dec 2026): niet meer tonen of aanbieden, oude trades blijven in het journaal
-const RETIRED = ["floww-mini", "sr-retest"];
+// verwijderd na de backtest van 22 dec 2026: niet meer tonen of aanbieden, oude trades blijven in het journaal
+const RETIRED = ["floww-mini", "sr-retest", "sr-omkering", "sr-londen", "sr-ny"];
+// tijdvakken die de test niet doorstonden (zelfde lijst als in de webhook): tellen niet mee in de cijfers van een scanner
+const DROPPED = /^(M30_(OMK|CMB|RET|VLAG|LON|NYB)|H1_(OMK|RET|M30_MINI)|H4_(OMK|RET|VLAG|H1))$/;
+const scanOk = (t) => !DROPPED.test(t.path || "");
+const scanStrats = () => S.strategies.filter(x => !RETIRED.includes(x.id));
 const BUILTIN = [...DEFAULT_STRATS.map(s => s.id), ...RETIRED];
 const SCAN_INSTALL = [
-  "Open TradingView → <b>Pine Editor</b> → nieuw script → plak de code uit <b>FLOWW_Scanners_v1_5.pine</b> → <b>Save</b> → <b>Add to chart</b>.",
-  "Zet het script op je <b>4H-</b>, <b>1H-</b> en <b>30m-chart</b> van XAUUSD (naast FLOWW). Laat <b>Welke scanners</b> op <i>Automatisch per timeframe</i>: 4H = Omkering + Combinatie, 1H = Combinatie + Vlag, 30m = Londen- en NY-uitbraak.",
-  "Maak per chart één alert: Condition <b>FLOWW SCAN 1.5</b> → <b>alert() function calls only</b>. Bij Notifications: <b>Webhook URL</b> = hetzelfde FLOWW-webhookadres als bij FLOWW. Eén alert dekt alle scanners op die chart.",
+  "Open TradingView → <b>Pine Editor</b> → nieuw script → plak de code uit <b>FLOWW_Scanners_v1_6.pine</b> → <b>Save</b> → <b>Add to chart</b>.",
+  "Zet het script op je <b>4H-</b> en <b>1H-chart</b> van XAUUSD (naast FLOWW). Laat <b>Welke scanners</b> op <i>Automatisch per timeframe</i>: 4H = Combinatie, 1H = Combinatie + Vlag.",
+  "Maak per chart één alert: Condition <b>FLOWW SCAN 1.6</b> → <b>alert() function calls only</b>. Bij Notifications: <b>Webhook URL</b> = hetzelfde FLOWW-webhookadres als bij FLOWW. Eén alert dekt alle scanners op die chart.",
   "Klaar. Het eerste signaal verschijnt vanzelf in de app onder deze strategie.",
 ];
 const STRAT_INFO = {
@@ -1038,9 +1040,9 @@ const STRAT_INFO = {
     buy: ["Trend omhoog: hogere toppen en hogere bodems, met een uitbraak (BOS) en 3-punts bevestiging.", "De prijs zakt terug in de Golden Zone (55,9–70,2%, kern 61,8%).", "EMA 5 ligt boven EMA 10 en de candle sluit erboven.", "Risico/rendement tot TP2 minimaal 1:2. Instappen op een gesloten candle."],
     sell: ["Trend omlaag: lagere toppen en lagere bodems, met uitbraak en 3-punts bevestiging.", "De prijs stijgt terug in de Golden Zone (55,9–70,2%).", "EMA 5 ligt onder EMA 10 en de candle sluit eronder.", "Risico/rendement tot TP2 minimaal 1:2."],
     wait: ["De prijs is nog niet in de zone, of er is nog geen EMA-bevestiging.", "De candle sluit nog niet voorbij de kern 61,8% (BUY: erboven, SELL: eronder).", "Een candle sluit voorbij 78,6%: de setup vervalt.", "Rond groot Amerikaans nieuws (zie Vandaag)."],
-    bt: [{ tf: "D1 → 4H", period: "25 mei 2020 – 20 dec 2026", n: 13, pm: 0.16, win: 61.5, pf: 2.82, net: 9.16, dd: 3.02, streak: 3, dur: 585.2, durMed: 388.0 }],
-    note: "Getest op 4XC-candles uit je eigen MT5, met $0,30 kosten per trade. Het pad 4H → 1H is verwijderd: op 4XC verliesgevend (−4,6R). De 4H-setups gaan nu via FLOWW Mini v2. Weinig trades (13 in 6,5 jaar): een aanwijzing, geen bewijs.",
-    install: ["Staat al op je 4H- en 1H-chart (FLOWW 5.5, preset <b>Backtest-advies</b>, JSON-alerts aan) met een alert naar de webhook."] },
+    bt: [{ tf: "D1 → 4H", period: "25 mei 2020 – 22 dec 2026", n: 12, pm: 0.15, win: 50.0, pf: 1.73, net: 4.5, dd: 3.1, streak: 3, dur: 597.3, durMed: 248.0 }],
+    note: "Winstgevend vóór én na 2024, met een kleine terugval (3R). Let op: maar 12 trades in 6,5 jaar en gevoelig voor de instellingen. Zie hem als aanwijzing, niet als bewijs. Getest op 4XC-candles tot 22 dec 2026, met spread, slippage en swap.",
+    install: ["Zet FLOWW <b>5.6</b> op je <b>4H-chart</b> (preset <b>Backtest-advies</b>, JSON-alerts aan) en maak een alert: <b>alert() function calls only</b>, zelfde webhook."] },
   "floww-mini": { short: "Dezelfde FLOWW-regels, één timeframe lager (meer trades)", tfs: "1H → 30m",
     buy: ["Zelfde regels als FLOWW, maar de setup komt van de 1H en de entry van de 30m.", "Strenger: altijd 3-punts structuur, swing 5/5 en 2 candles EMA-bevestiging.", "Kleiner risico per trade (standaard 0,5%)."], sell: ["Spiegelbeeld van BUY: trend omlaag, terug in de Golden Zone, EMA 5 onder EMA 10."],
     wait: ["Zelfde als FLOWW.", "Let extra op de spread: op 30m zijn de stops kleiner."],
@@ -1051,43 +1053,43 @@ const STRAT_INFO = {
     buy: ["Op de 4H: trend omhoog (hogere toppen en bodems, uitbraak en 3-punts bevestiging) en de prijs zakt terug in de Golden Zone (55,9–70,2%).", "De D1-trend wijst omhoog: EMA 50 boven EMA 200 op de daggrafiek.", "Op de 30m: EMA 5 boven EMA 10, de candle sluit erboven en voorbij 70,2%.", "SL voorbij 78,6%, TP1/TP2 met de Fibonacci-expansie (61,8% / 100%). Minimaal 1:2.", "Na een close voorbij TP1 gaat de SL naar TP1."],
     sell: ["Spiegelbeeld: 4H-trend omlaag, terug in de Golden Zone, D1-trend omlaag (EMA 50 onder 200), op 30m EMA 5 onder EMA 10."],
     wait: ["De D1-trend wijst de andere kant op: geen trade, ook al is de 4H-setup goed.", "De prijs is nog niet in de zone of er is nog geen 30m-bevestiging.", "Een candle sluit voorbij 78,6%: de setup vervalt."],
-    bt: [{ tf: "4H → 30m", period: "7 apr 2021 – 21 dec 2026", n: 17, pm: 0.25, win: 47.1, pf: 1.54, net: 4.95, dd: 2.26, streak: 2, dur: 61.5, durMed: 24.0 }],
-    note: "Vervangt de oude Mini (1H-setup), die in alle 27 geteste varianten verloor. Getest op 4XC-candles met $0,30 kosten: winstgevend vóór én na 2024. Weinig trades (±3 per jaar): eerst op demo volgen.",
+    bt: [{ tf: "4H → 30m", period: "7 apr 2021 – 22 dec 2026", n: 18, pm: 0.26, win: 50.0, pf: 1.58, net: 5.35, dd: 3.02, streak: 3, dur: 97.2, durMed: 30.0 }],
+    note: "Winstgevend vóór én na 2024, maar maar 18 trades in 5,7 jaar en gevoelig voor de instellingen. Nog weinig bewijs: volg hem eerst op demo. Getest op 4XC-candles tot 22 dec 2026, met spread, slippage en swap.",
     install: ["Zet FLOWW <b>5.6</b> op een <b>30m-chart</b> (FLOWW Mini v2 staat standaard aan) en maak een alert: <b>alert() function calls only</b>, zelfde webhook."] },
   "sr-londen": { short: "Uitbraak van de Aziatische range bij de opening van Londen, met de trend mee", tfs: "30m",
     buy: ["Tussen 01:00 en 08:00 (Amsterdam) vormt de Aziatische range: de hoogste en laagste koers.", "Tussen 08:00 en 12:00 sluit een 30m-candle <b>boven de range</b>.", "De 1H-trend wijst omhoog (EMA 50 boven EMA 200).", "SL net onder de range (0,1 × ATR), TP2 = 2 × risico. Staat de trade om 22:00 nog open, dan sluit hij."],
     sell: ["Spiegelbeeld: een 30m-candle sluit onder de range, 1H-trend omlaag, SL net boven de range."],
     wait: ["De eerste uitbraak gaat tegen de 1H-trend in: die dag geen trade.", "De Aziatische range is groter dan 3 × ATR: die dag overslaan.", "Na 12:00 geen nieuwe entries meer. Hooguit één trade per dag."],
-    bt: [{ tf: "30m", period: "7 apr 2021 – 21 dec 2026", n: 194, pm: 2.83, win: 46.9, pf: 1.29, net: 26.94, dd: 15.0, streak: 13, dur: 7.9, durMed: 7.5 }],
-    note: "Nieuw (v1.5). Getest op 4XC-candles met $0,30 kosten: winstgevend vóór én na 2024 en in beide richtingen. Let op: verliesreeksen tot 13 trades en een terugval van 15R. Gebruik 0,5% risico en volg hem eerst op demo.",
-    install: SCAN_INSTALL },
+    bt: [{ tf: "30m", period: "7 apr 2021 – 22 dec 2026", n: 175, pm: 2.56, win: 44.6, pf: 1.19, net: 16.36, dd: 20.43, streak: 13, dur: 7.8, durMed: 7.0 }],
+    note: "Verwijderd op 22 dec 2026: in de eerdere test stonden zomercandles een uur verkeerd. Met de juiste tijden is de terugval 20R, te veel voor FTMO.",
+    install: ["Verwijderd: deze scanner geeft geen signalen meer in de app."] },
   "sr-ny": { short: "Uitbraak van de Londen-range bij de opening van New York, met de trend mee", tfs: "30m",
     buy: ["Tussen 08:00 en 14:00 (Amsterdam) vormt de Londen-range.", "Tussen 14:00 en 18:00 sluit een 30m-candle <b>boven de range</b>.", "De 1H-trend wijst omhoog (EMA 50 boven EMA 200).", "SL net onder de range (0,1 × ATR), TP2 = 2 × risico. Sluiten om 22:00 als hij nog open staat."],
     sell: ["Spiegelbeeld: een 30m-candle sluit onder de range, 1H-trend omlaag, SL net boven de range."],
     wait: ["De eerste uitbraak gaat tegen de 1H-trend in: die dag geen trade.", "De Londen-range is groter dan 3 × ATR: overslaan.", "Na 18:00 geen nieuwe entries. Hooguit één trade per dag."],
-    bt: [{ tf: "30m", period: "7 apr 2021 – 21 dec 2026", n: 211, pm: 3.08, win: 51.7, pf: 1.32, net: 24.79, dd: 6.69, streak: 9, dur: 5.1, durMed: 6.0 }],
-    note: "Nieuw (v1.5). Getest op 4XC-candles met $0,30 kosten: winstgevend vóór én na 2024 (PF 1,26 en 1,39). 2026 was licht negatief (−2,8R). Gebruik 0,5% risico en volg hem eerst op demo.",
-    install: SCAN_INSTALL },
+    bt: [{ tf: "30m", period: "7 apr 2021 – 22 dec 2026", n: 210, pm: 3.07, win: 46.2, pf: 0.98, net: -1.84, dd: 11.58, streak: 10, dur: 6.2, durMed: 6.5 }],
+    note: "Verwijderd op 22 dec 2026: in de eerdere test stonden zomercandles een uur verkeerd. Met de juiste tijden verliest hij geld (−1,8R).",
+    install: ["Verwijderd: deze scanner geeft geen signalen meer in de app."] },
   "sr-omkering": { short: "Double top/bottom en head & shoulders: omkering na een trend", tfs: "4H",
     buy: ["Na een daling maakt de prijs twee bodems op ongeveer hetzelfde niveau (double bottom), of een inverse head & shoulders.", "Instappen zodra een candle sluit <b>boven de neklijn</b> (de top tussen de bodems).", "SL onder de laagste low van de laatste 3 candles.", "TP2 = 1,618 × de hoogte van het patroon boven de neklijn, TP1 halverwege. Minimaal 1:2.", "Alleen als de trend op de hogere timeframe omhoog wijst (EMA 50 boven 200 op D1 voor 4H, 4H voor 1H, 1H voor 30m).", "Na een close voorbij TP1: SL naar entry + 25% van de weg naar TP1."],
     sell: ["Na een stijging maakt de prijs twee toppen op ongeveer hetzelfde niveau (double top), of een head & shoulders.", "Instappen zodra een candle sluit <b>onder de neklijn</b>.", "SL boven de hoogste high van de laatste 3 candles.", "TP2 = 1,618 × de patroonhoogte onder de neklijn, TP1 halverwege.", "Alleen als de trend op de hogere timeframe omlaag wijst."],
     wait: ["De neklijn is nog niet gebroken (in TradingView staat hij als stippellijn).", "De prijs gaat eerst door de toppen of bodems heen: het patroon vervalt.", "Na 40 candles zonder breuk vervalt het patroon.", "De hogere timeframe wijst de andere kant op: geen trade.", "RR kleiner dan 1:2: geen trade."],
-    bt: [{ tf: "4H", period: "25 mei 2020 – 20 dec 2026", n: 38, pm: 0.48, win: 44.7, pf: 1.91, net: 19.51, dd: 7.3, streak: 4, dur: 115.9, durMed: 76.0 }],
-    note: "v1.5: alleen nog op 4H. Op 1H en 30m was hij wel winstgevend, maar met terugvallen van 22–28R (te groot voor FTMO). Getest op 4XC-candles met $0,30 kosten per trade.",
-    install: SCAN_INSTALL },
+    bt: [{ tf: "4H", period: "25 mei 2020 – 22 dec 2026", n: 40, pm: 0.51, win: 37.5, pf: 1.39, net: 9.96, dd: 7.44, streak: 6, dur: 118.7, durMed: 66.0 }],
+    note: "Verwijderd op 22 dec 2026: op de candles van TradingView, waar je alerts op draaien, verloor hij vóór 2024 geld (−3,2R).",
+    install: ["Verwijderd: deze scanner geeft geen signalen meer in de app."] },
   "sr-vlag": { short: "Bull/bear flag en pennant: meegaan met een sterke beweging, met de trend mee", tfs: "1H (08:00–22:00)",
     buy: ["Eerst een sterke stijging: de <b>mast</b> (minstens 3,5 × ATR in hooguit 8 candles).", "Daarna 3–10 candles rustig zijwaarts of iets omlaag: de <b>vlag</b>, niet dieper dan de helft van de mast.", "Instappen zodra een candle sluit <b>boven de top van de mast</b>.", "SL onder de vlag. TP2 = lengte van de mast vanaf de uitbraak. Minimaal 1:2.", "Alleen als de trend op de hogere timeframe omhoog wijst."],
     sell: ["Eerst een sterke daling (de mast).", "Daarna 3–10 candles zijwaarts of iets omhoog (de vlag), niet hoger dan de helft van de mast.", "Instappen zodra een candle sluit <b>onder de bodem van de mast</b>.", "SL boven de vlag. TP2 = lengte van de mast vanaf de uitbraak.", "Alleen als de trend op de hogere timeframe omlaag wijst."],
     wait: ["De vlag zakt dieper dan de helft van de mast.", "Alleen een lont door het niveau, zonder slotkoers erdoorheen.", "RR kleiner dan 1:2: geen trade."],
-    bt: [{ tf: "1H", period: "25 mei 2020 – 21 dec 2026", n: 25, pm: 0.32, win: 64.0, pf: 2.61, net: 15.0, dd: 3.11, streak: 3, dur: 21.5, durMed: 11.0 }],
-    note: "v1.5: alleen op 1H en alleen tussen 08:00 en 22:00 (Amsterdam). Vlaggen in de Aziatische nacht verloren −16,3R over 49 trades; overdag zijn ze winstgevend. 30m is verwijderd (na 2024 verliesgevend). Getest op 4XC-candles met $0,30 kosten.",
+    bt: [{ tf: "1H", period: "25 mei 2020 – 22 dec 2026", n: 24, pm: 0.3, win: 58.3, pf: 1.97, net: 9.92, dd: 4.14, streak: 4, dur: 19.0, durMed: 11.0 }],
+    note: "Alleen op 1H en alleen tussen 08:00 en 22:00 (Amsterdam). Winstgevend vóór én na 2024 en in alle 13 varianten die we probeerden, maar het blijven 24 trades in 6,5 jaar. Getest op 4XC-candles tot 22 dec 2026, met spread, slippage en swap.",
     install: SCAN_INSTALL },
   "sr-combi": { short: "Breakout + retest, alleen met trend en een krachtige uitbraak", tfs: "4H en 1H",
     buy: ["Een candle sluit boven een weerstand (een eerdere swing-top). De uitbraakcandle is krachtig: body minstens 60% van de candle en minstens 1,2 × ATR (vraag-impuls).", "De prijs zakt binnen 20 candles terug naar het niveau (de retest) en sluit er niet ver onder.", "Instappen op een <b>engulfing of pin bar</b> die weer boven het niveau sluit.", "Trend mee: EMA 50 boven EMA 200 op deze chart én op de hogere timeframe (D1 voor 4H, 4H voor 1H, 1H voor 30m).", "SL onder de pullback, TP2 = 2,5 × risico, TP1 halverwege."],
     sell: ["Spiegelbeeld: een krachtige candle sluit onder een steun, de prijs test het niveau van onderen, een bearish engulfing of pin bar sluit eronder, EMA 50 onder EMA 200 op beide timeframes."],
     wait: ["Er is nog geen retest, of de bevestigingscandle ontbreekt.", "De prijs sluit 0,5 × ATR terug door het niveau: valse uitbraak, setup vervalt.", "De trend op de hogere timeframe gaat de andere kant op.", "Na 20 candles zonder entry vervalt de setup."],
-    bt: [{ tf: "4H", period: "25 mei 2020 – 20 dec 2026", n: 58, pm: 0.74, win: 53.4, pf: 2.17, net: 32.08, dd: 5.41, streak: 3, dur: 211.7, durMed: 70.0 }, { tf: "1H", period: "25 mei 2020 – 21 dec 2026", n: 210, pm: 2.66, win: 51.4, pf: 1.48, net: 49.64, dd: 9.39, streak: 5, dur: 74.5, durMed: 28.0 }],
-    note: "De sterkste scanner: 1H was in alle 7 jaren winstgevend. Winstbescherming: na een close voorbij TP1 gaat de SL naar entry + 25% van de weg naar TP1. 30m is verwijderd (grote terugval). Getest op 4XC-candles met $0,30 kosten.",
+    bt: [{ tf: "4H", period: "25 mei 2020 – 22 dec 2026", n: 60, pm: 0.76, win: 51.7, pf: 1.8, net: 23.92, dd: 6.87, streak: 4, dur: 189.3, durMed: 82.0 }, { tf: "1H", period: "25 mei 2020 – 22 dec 2026", n: 211, pm: 2.68, win: 51.2, pf: 1.37, net: 38.87, dd: 9.62, streak: 5, dur: 73.6, durMed: 28.0 }],
+    note: "De best bewezen scanner: 271 trades, de 1H was in alle 7 jaren winstgevend en hij bleef winnen in alle 24 varianten die we probeerden. Het meeste kwam uit BUY-trades: goud steeg in deze periode hard. Getest op 4XC-candles tot 22 dec 2026, met spread, slippage en swap.",
     install: SCAN_INSTALL },
   "sr-retest": { short: "Breakout + retest van support en weerstand (Academie III)", tfs: "4H, 1H en 30m",
     buy: ["Een candle sluit boven een weerstand (een eerdere swing-top).", "De prijs zakt binnen 20 candles terug naar het niveau (de retest).", "Instappen op een <b>engulfing of pin bar</b> die weer boven het niveau sluit, met EMA 50 boven EMA 200.", "SL onder de pullback, TP2 = 2,5 × risico, TP1 halverwege."],
@@ -1576,7 +1578,7 @@ function demoData() {
     .sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at));
 }
 
-// ---------- Backtest-historie (4XC-candles uit MT5, kosten $0,30 per trade, t/m 21 dec 2026) ----------
+// ---------- Backtest-historie (4XC-candles uit MT5, strenge test, t/m 22 dec 2026) ----------
 let BT_CACHE = null;
 function btData() {
   if (BT_CACHE) return BT_CACHE;
@@ -2586,7 +2588,7 @@ function viewManual(id) {
     <div class="card stack">
       <div class="seg" id="sideSeg">${[["BUY", "Buy"], ["SELL", "Sell"]].map(([k, l]) => `<button type="button" data-mside="${k}" class="${v.side === k ? "on" : ""}" style="flex:1">${l}</button>`).join("")}</div><input type="hidden" name="side" value="${esc(v.side)}">
       <div class="grid2"><label class="f">Account<select class="in" name="account_id">${S.accounts.map(x => `<option value="${esc(x.id)}" ${v.account_id === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("") || `<option value="">—</option>`}</select></label>
-        <label class="f">Strategie<select class="in" name="strategy"><option value="eigen" ${v.strategy === "eigen" ? "selected" : ""}>Eigen trade</option>${S.strategies.map(x => `<option value="${esc(x.id)}" ${v.strategy === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label></div>
+        <label class="f">Strategie<select class="in" name="strategy"><option value="eigen" ${v.strategy === "eigen" ? "selected" : ""}>Eigen trade</option>${S.strategies.filter(x => !RETIRED.includes(x.id) || v.strategy === x.id).map(x => `<option value="${esc(x.id)}" ${v.strategy === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label></div>
       <div class="grid2"><label class="f">Symbool<input class="in" name="symbol" value="${esc(v.symbol || "XAUUSD")}" autocapitalize="characters"></label>${fld("lots", "Lots", v.lots, "0.10")}</div>
       <div class="grid3">${fld("entry", "Entry", v.fill_price ?? v.entry ?? (PX.p !== null ? PX.p.toFixed(2) : ""), PX.p !== null ? PX.p.toFixed(2) : "bijv. 3770.00")}${fld("sl", "Stop loss", v.sl_current ?? v.sl_initial, PX.p !== null ? "bijv. " + (PX.p - 15).toFixed(2) : "bijv. 3755.00")}${fld("tp", "Take profit", v.tp2, "optioneel")}</div>
       <label class="f">Geopend op<input class="in" type="datetime-local" name="opened_at" value="${esc(localDT(v.opened_at))}"></label>
@@ -2818,7 +2820,7 @@ function weekReport(compact) {
 function liveVsBt(id, info) {
   if (!info?.bt?.length) return "";
   const N = info.bt.reduce((x, b) => x + b.n, 0), bt = { pm: info.bt.reduce((x, b) => x + b.pm, 0), win: info.bt.reduce((x, b) => x + b.win * b.n, 0) / N, pf: info.bt.reduce((x, b) => x + b.pf * b.n, 0) / N, avg: info.bt.reduce((x, b) => x + b.net, 0) / N };
-  const lv = S.trades.filter(t => stratOf(t) === id && !isManual(t) && !t.copy_of).map(stratView), ls = stats(lv);
+  const lv = S.trades.filter(t => stratOf(t) === id && (scanOk(t) || RETIRED.includes(id)) && !isManual(t) && !t.copy_of).map(stratView), ls = stats(lv);
   const row = (k, b, l, better) => `<tr><td>${k}</td><td class="r">${b}</td><td class="r" style="color:${better === null ? "inherit" : better ? "var(--buy)" : "var(--sell)"}">${l}</td></tr>`;
   const cmp = (lval, bval) => ls.n >= 5 && lval !== null ? lval >= bval : null;
   return `<div class="card"><h2 style="margin-bottom:6px">Live vs backtest</h2>
@@ -2855,7 +2857,7 @@ const perDates = () => `<div class="perdates"><label class="f">Van<input type="d
 const perSel = () => `<select class="in" data-sel="period" aria-label="Periode">${PERIODS.map(([k, l]) => `<option value="${k}" ${S.period === k ? "selected" : ""}>${l}</option>`).join("")}</select>`;
 const inDays = (t, days) => !days || new Date(t.closed_at || t.opened_at || 0).getTime() >= Date.now() - days * 864e5;
 const srcSeg = () => `<div class="seg" role="group" aria-label="Bron" style="margin-bottom:10px"><button data-src="live" class="${S.src === "live" ? "on" : ""}">Live trades</button><button data-src="bt" class="${S.src === "bt" ? "on" : ""}">Backtest-historie</button></div>
-  ${S.src === "bt" ? `<div class="warn blue small" style="margin-bottom:12px">Backtest-historie: zo zouden de scanners gehandeld hebben op echte XAU/USD-koersen (4XC, met $0,30 kosten per trade), t/m 21 dec 2026. Dit zijn geen echte trades. Kleine verschillen met de TradingView Strategy Tester zijn mogelijk.</div>` : ""}`;
+  ${S.src === "bt" ? `<div class="warn blue small" style="margin-bottom:12px">Backtest-historie: zo zouden de scanners gehandeld hebben op echte XAU/USD-koersen (4XC, met spread, slippage en swap), t/m 22 dec 2026. Dit zijn geen echte trades. Kleine verschillen met de TradingView Strategy Tester zijn mogelijk.</div>` : ""}`;
 const periodSeg = () => `<div class="fbar" style="grid-template-columns:1fr;margin-bottom:12px">${perSel()}</div>${S.period === "eigen" ? perDates() : ""}`;
 function wlCard(list) {
   const row = (label, days) => { const s = stats(list.filter(t => t.status === "closed" && inDays(t, days)));
@@ -4581,7 +4583,7 @@ function filterScanBlock() {
 function scanPickSheet() {
   const sel = S.stratSel || [];
   return `<h2 style="margin-bottom:4px">Welke scanners?</h2><p class="small muted" style="margin:0 0 12px">Vink aan wat je wilt zien. Niets aangevinkt = alle scanners.</p>
-    <div class="lgl">${S.strategies.map(x => `<button type="button" class="lgsw ${sel.includes(x.id) ? "on" : ""}" data-spick="${esc(x.id)}"><span class="grow"><b><i class="sdot" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:${esc(x.color)}"></i>${esc(x.name)}</b></span><i class="tg" aria-hidden="true"></i></button>`).join("")}</div>
+    <div class="lgl">${scanStrats().map(x => `<button type="button" class="lgsw ${sel.includes(x.id) ? "on" : ""}" data-spick="${esc(x.id)}"><span class="grow"><b><i class="sdot" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:${esc(x.color)}"></i>${esc(x.name)}</b></span><i class="tg" aria-hidden="true"></i></button>`).join("")}</div>
     <div class="grid2" style="margin-top:14px"><button type="button" class="btn" data-spick-all>Alle scanners</button><button type="button" class="btn primary" data-close>Klaar</button></div>`;
 }
 // accountfilter (zelfde keuze op Trades, Inzicht en dagoverzicht)
@@ -4622,7 +4624,7 @@ function viewTrades() {
   const ps = stats(list);
   return `<h1>Trades</h1><p class="sub">${S.src === "bt" ? "Backtest-historie" : "Je live trades"} · ${list.length} van ${all.length} getoond</p>
   ${srcSeg()}${liveEmpty()}
-  <div class="seg" style="margin-bottom:8px">${[["alle", "Alle strategieën"], ...S.strategies.map(x => [x.id, x.name])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+  <div class="seg" style="margin-bottom:8px">${[["alle", "Alle strategieën"], ...scanStrats().map(x => [x.id, x.name])].map(([k, l]) => `<button data-sf="${esc(k)}" class="${sf === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
   ${periodSeg()}
   ${takenSeg()}
   ${wlCard(byStrat)}
@@ -4898,14 +4900,14 @@ function viewDashboard() {
 }
 
 // ---------- Strategieën ----------
-function stratStats(id) { return stats(tradesNow().filter(t => stratOf(t) === id)); }
+function stratStats(id) { return stats(tradesNow().filter(t => stratOf(t) === id && scanOk(t))); }
 const netTxt = (s) => s.n ? `<span style="color:${rColor(s.net)}">${fmtR(s.net)}</span>` : s.nPts ? `<span style="color:${rColor(s.netPts)}">${s.netPts > 0 ? "+" : ""}${nl(s.netPts)} pt</span>` : `<span class="muted">—</span>`;
 const winTxt = (s) => s.win !== null ? nl(s.win, 0) + "%" : s.winPts !== null ? nl(s.winPts, 0) + "%" : "—";
 // Eén vergelijking van alle scanners, te sorteren op resultaat, win rate, profit factor of per maand (backtest met jouw inzet)
 const SCMP_SORT = [["net", "Resultaat"], ["win", "Win rate"], ["pf", "PF"], ["pm", "Per maand"]];
 function scanCompare() {
   const st = ST(), eq = n(st.account_equity) || 0, rr = riskRows(st).rows, sort = S.scmpSort || "net";
-  const rows = S.strategies.map(x => {
+  const rows = scanStrats().map(x => {
     const s = stratStats(x.id), mine = rr.filter(r => r.x.id === x.id);
     const rpm = mine.length ? mine.reduce((a, r) => a + r.b.pm * r.b.net / r.b.n, 0) : null, mpm = mine.length ? mine.reduce((a, r) => a + r.b.pm * r.b.net / r.b.n * eq * r.rp / 100, 0) : null;
     const win = s.win ?? s.winPts, pf = s.pf, net = s.n ? s.net : s.nPts ? s.netPts : null;
@@ -4918,13 +4920,13 @@ function scanCompare() {
   const sub = (r) => sort === "pm" ? (r.mpm === null ? "geen backtest" : fmtMoney(r.mpm) + " per maand") : `${r.n} trades`;
   return `<div class="sec"><h2>Scanners vergelijken</h2>${infoBtn("pf")}</div>
   <div class="card scmp"><div class="scmp-s" role="group" aria-label="Sorteren op">${SCMP_SORT.map(([k, l]) => `<button type="button" data-scmp="${k}" class="${sort === k ? "on" : ""}">${l}</button>`).join("")}</div>
-    ${rows.map((r, i) => `<a class="scmp-r" href="#/strategie/${encodeURIComponent(r.x.id)}"><span class="scmp-i">${i + 1}</span><span class="scmp-n"><b><i class="sdot" style="background:${esc(r.x.color)}"></i>${esc(r.x.name)}</b><small>${r.win === null ? "—" : nl(r.win, 0) + "% win"} · PF ${r.pf === null ? "—" : r.pf === Infinity ? "∞" : nl(r.pf)} · ${r.n} trades</small></span><span class="scmp-v"><b style="color:${col(r)}">${big(r)}</b><small>${sort === "pm" ? sub(r) : sort === "pf" ? "profit factor" : SCMP_SORT.find(z => z[0] === sort)[1].toLowerCase()}</small></span></a>`).join("")}
-    <p class="muted small" style="margin:8px 0 2px;line-height:1.5">${S.src === "bt" ? "Backtest" : "Live"}: resultaat, win rate en profit factor van de scanner zelf. Per maand = gemiddeld resultaat uit de backtest × hoe vaak de scanner een signaal geeft, met jouw inzet. Tik op een scanner voor alles.</p></div>`;
+    ${rows.map((r, i) => `<a class="scmp-r" href="#/strategie/${encodeURIComponent(r.x.id)}"><span class="scmp-i">${i + 1}</span><span class="scmp-n"><b><i class="sdot" style="background:${esc(r.x.color)}"></i>${esc(r.x.name)}</b><small>${r.win === null ? "—" : nl(r.win, 0) + "% win"} · PF ${r.pf === null ? "—" : r.pf === Infinity ? "∞" : nl(r.pf)} · ${r.n} ${r.n === 1 ? "trade" : "trades"}</small></span><span class="scmp-v"><b style="color:${col(r)}">${big(r)}</b><small>${sort === "pm" ? sub(r) : sort === "pf" ? "profit factor" : SCMP_SORT.find(z => z[0] === sort)[1].toLowerCase()}</small></span></a>`).join("")}
+    <p class="muted small" style="margin:8px 0 2px;line-height:1.5">${S.src === "bt" ? "Backtest" : "Live"}: resultaat, win rate en profit factor van de scanner zelf. Per maand = gemiddeld resultaat uit de backtest × hoe vaak de scanner een signaal geeft, met jouw inzet. Tik op een scanner voor alles.</p>${oldSigNote(null)}</div>`;
 }
 function compareTable() {
   return `<div class="card"><h2 style="margin-bottom:6px">Strategieën vergelijken</h2>
   <div style="overflow-x:auto"><table class="t"><thead><tr><th>Strategie</th><th>Modus</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">PF</th><th class="r">Netto</th></tr></thead><tbody>
-  ${S.strategies.map(x => { const s = stratStats(x.id); return `<tr><td><a href="#/strategie/${encodeURIComponent(x.id)}" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px"><span class="sdot" style="background:${esc(x.color)}"></span>${esc(x.name)}</a></td><td class="small">${MODES[x.mode] || x.mode}</td><td class="r">${s.n + s.nPts}</td><td class="r">${winTxt(s)}</td><td class="r">${s.pf === null ? "—" : s.pf === Infinity ? "∞" : nl(s.pf)}</td><td class="r">${netTxt(s)}</td></tr>`; }).join("")}
+  ${scanStrats().map(x => { const s = stratStats(x.id); return `<tr><td><a href="#/strategie/${encodeURIComponent(x.id)}" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px"><span class="sdot" style="background:${esc(x.color)}"></span>${esc(x.name)}</a></td><td class="small">${MODES[x.mode] || x.mode}</td><td class="r">${s.n + s.nPts}</td><td class="r">${winTxt(s)}</td><td class="r">${s.pf === null ? "—" : s.pf === Infinity ? "∞" : nl(s.pf)}</td><td class="r">${netTxt(s)}</td></tr>`; }).join("")}
   </tbody></table></div></div>`;
 }
 function sparkline(curve, color) {
@@ -4966,28 +4968,28 @@ function scanArt(x, big) {
 }
 function scannerCard(x, all) {
   // live: de strategie zelf (alle signalen met de oorspronkelijke SL/TP), niet jouw eigen aanpassingen
-  const live = S.src === "live", sigs = live ? S.trades.filter(t => stratOf(t) === x.id && !t.copy_of && !isManual(t) && t.opened_at).map(stratView) : null;
+  const live = S.src === "live", sigs = live ? S.trades.filter(t => stratOf(t) === x.id && scanOk(t) && !t.copy_of && !isManual(t) && t.opened_at).map(stratView) : null;
   const info = STRAT_INFO[x.id], list = sigs ?? all.filter(t => stratOf(t) === x.id && counts(t)), s = stats(list);
-  const act = live ? sigs.some(t => t.status !== "closed") : S.trades.some(t => stratOf(t) === x.id && t.status !== "closed"), lastS = S.trades.filter(t => stratOf(t) === x.id).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
+  const act = live ? sigs.some(t => t.status !== "closed") : S.trades.some(t => stratOf(t) === x.id && t.status !== "closed"), lastS = S.trades.filter(t => stratOf(t) === x.id && scanOk(t)).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
   return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>${scanArt(x)}
     <div class="row" style="align-items:flex-start"><div class="grow"><div class="status" style="gap:8px"><span class="live-dot ${act || lastS ? "on" : "off"}"></span><b style="font-size:17px">${esc(x.name)}</b>${x.mode === "off" ? `<span class="badge b-closed">Uit</span>` : x.mode === "auto" ? `<span class="badge b-open">Auto</span>` : ""}</div>
       <div class="small muted" style="margin-top:4px">${esc(info ? info.short : (x.description || ""))}</div>${info ? `<div style="margin-top:6px">${liveBadge(x.id)}</div>` : ""}</div>${sparkline(s.moneyCurve, x.color)}</div>
     <div class="m3"><div><span>Netto</span><b style="color:${s.nMoney ? rColor(s.netMoney) : "var(--mute)"}">${s.nMoney ? fmtMoney(s.netMoney) : "—"}</b></div><div><span>Win rate</span><b>${winTxt(s)}</b></div><div><span>Profit factor</span><b>${pfTxt(s.pf)}</b></div></div>
-    <div class="row small" style="margin-top:12px"><span class="muted">${info ? esc(info.tfs) : ""}</span>${btDur(info) ? `<span class="muted">Ø duur ${durH(btDur(info).avg)}</span>` : ""}<span class="muted">${act ? "Trade actief" : lastS ? "Signaal " + ago(signalTime(lastS)) : "Nog geen live signaal"}</span></div></a>`;
+    ${btDur(info) ? `<div class="small muted" style="margin-top:12px"><span>Een trade duurt gemiddeld</span> <b style="color:var(--ink2)">${durH(btDur(info).avg)}</b></div>` : ""}<div class="row small" style="margin-top:6px"><span class="muted">${info ? esc(info.tfs) : ""}</span><span class="muted">${act ? "Trade actief" : lastS ? "Signaal " + ago(signalTime(lastS)) : "Nog geen live signaal"}</span></div></a>`;
 }
 function viewScanners() {
   const all = tradesNow();
-  return `${phead("Scanners", `${S.strategies.filter(x => x.mode !== "off" && !RETIRED.includes(x.id)).length} actief op XAU/USD`, srcSwitchMini())}${subtabs(SCAN_TABS, "scanners")}
+  return `${phead("Scanners", `${scanStrats().filter(x => x.mode !== "off").length} actief op XAU/USD`, srcSwitchMini())}${subtabs(SCAN_TABS, "scanners")}
   ${S.src === "bt" ? `<div class="btnote">Backtest: gesimuleerde historie ${infoBtn("backtest")}</div>` : ""}
   ${S.stratTableMissing ? `<div class="warn red" style="margin-bottom:12px">De strategie-tabel bestaat nog niet in Supabase. Draai eerst <b>02_strategies.sql</b>.</div>` : ""}
-  <div class="scgrid">${S.strategies.filter(x => !RETIRED.includes(x.id)).map(x => scannerCard(x, all)).join("")}</div>
+  <div class="scgrid">${scanStrats().map(x => scannerCard(x, all)).join("")}</div>
   ${scanCompare()}`;
 }
 function stratCard(x) { return scannerCard(x, tradesNow()); }
 function viewStrategies() { return viewScanners(); }
 
 // hoe lang een trade duurt (klokuren, weekend telt mee)
-const durH = (h) => !isFinite(h) || h === null ? "—" : h < 1 ? `${Math.max(5, Math.round(h * 60 / 5) * 5)} min` : h < 36 ? `${nl(h < 10 ? Math.round(h * 2) / 2 : Math.round(h), h < 10 && h % 1 ? 1 : 0)} uur` : `${nl(h / 24, h / 24 < 10 ? 1 : 0)} dagen`;
+const durH = (h) => { if (!isFinite(h) || h === null) return "—"; const d1 = (v) => { const r = v < 10 ? Math.round(v * 10) / 10 : Math.round(v); return nl(r, r % 1 ? 1 : 0); }; return h < 1 ? `${Math.max(5, Math.round(h * 60 / 5) * 5)} min` : h < 36 ? `${d1(h < 10 ? Math.round(h * 2) / 2 : h)} uur` : `${d1(h / 24)} dagen`; };
 function btDur(info) { const b = (info?.bt || []).filter(x => x.dur); if (!b.length) return null; const N = b.reduce((a, x) => a + x.n, 0); return { avg: b.reduce((a, x) => a + x.dur * x.n, 0) / N, med: b.reduce((a, x) => a + x.durMed * x.n, 0) / N }; }
 function liveDur(id) { const c = S.trades.filter(t => stratOf(t) === id && !isManual(t) && !t.copy_of && t.status === "closed" && t.opened_at && t.closed_at).map(t => (Date.parse(t.closed_at) - Date.parse(t.opened_at)) / 36e5).filter(h => h >= 0); return c.length ? c.reduce((a, b) => a + b, 0) / c.length : null; }
 function btBlock(b) {
@@ -5003,10 +5005,18 @@ function btBlock(b) {
     </div></div>`;
 }
 
+// signalen van verwijderde scanners of tijdvakken: tellen niet mee in de cijfers, maar we laten ze wel zien
+function oldSigs(id) { return S.src !== "live" ? [] : S.trades.filter(t => !isManual(t) && !t.copy_of && t.opened_at && (id ? stratOf(t) === id && !RETIRED.includes(id) && !scanOk(t) : !scanOk(t) || RETIRED.includes(stratOf(t)))).map(stratView); }
+function oldSigNote(id) {
+  const L = oldSigs(id), cl = L.filter(t => t.status === "closed" && t.result !== "NOT_FILLED"); if (!L.length) return "";
+  const R = cl.reduce((a, t) => a + (n(t.result_r) ?? 0), 0);
+  return `<div class="small muted" style="margin:0 2px 12px;line-height:1.5"><b>${L.length}</b> <span>oude signalen van verwijderde scanners en tijdvakken tellen hier niet mee.</span> <span>Resultaat daarvan:</span> <b>${fmtR(R)}</b>. <span>Je vindt ze nog bij Trades.</span></div>`;
+}
+
 function viewStrategy(id) {
   const x = S.strategies.find(s => s.id === id);
   if (!x) return `<a class="back" href="#/scanners">‹ Scanners</a><div class="empty">Scanner niet gevonden.</div>`;
-  const sigLive = S.src === "live" ? S.trades.filter(t => stratOf(t) === id && !t.copy_of && !isManual(t) && t.opened_at).map(stratView) : null;
+  const sigLive = S.src === "live" ? S.trades.filter(t => stratOf(t) === id && (scanOk(t) || RETIRED.includes(id)) && !t.copy_of && !isManual(t) && t.opened_at).map(stratView) : null;
   const own = S.src === "live" ? S.trades.filter(t => stratOf(t) === id && counts(t)) : [];
   const info = STRAT_INFO[id], all = (sigLive ?? tradesNow().filter(t => stratOf(t) === id && counts(t))).filter(inPer), s = stats(all), so = stats(own.filter(inPer));
   const last = S.trades.filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
@@ -5015,7 +5025,7 @@ function viewStrategy(id) {
   const tab = tabs.some(t => t[0] === S.stab) ? S.stab : "overzicht";
   const ul = (arr) => `<ul class="rules small" style="padding-left:18px;margin:6px 0 0">${arr.map(r => `<li>${r}</li>`).join("")}</ul>`;
   let body = "";
-  if (tab === "overzicht") body = `
+  if (tab === "overzicht") body = `${oldSigNote(id)}
     <div class="tiles">
       <div class="tile"><div class="k">Netto ${infoBtn("saldo")}</div><div class="v" style="color:${s.nMoney ? rColor(s.netMoney) : "var(--mute)"}">${s.nMoney ? fmtMoney(s.netMoney) : "—"}</div><div class="s">${s.n ? fmtR(s.net) + " · " + fmtPips(s.netPips) : "geen gesloten trades"}</div></div>
       <div class="tile"><div class="k">Win rate ${infoBtn("winrate")}</div><div class="ringwrap">${ringSvg(s.win, x.color)}<div><div class="v">${s.win === null ? "—" : nl(s.win, 0) + "%"}</div><div class="s">${s.wins}W · ${s.losses}L</div></div></div></div>
@@ -5905,7 +5915,7 @@ function route() {
   const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", doelen: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sentiment: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", meldingen: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal", tradecoach: "journaal", simulatie: "journaal", dag: "journaal", rapport: "journaal", snel: "journaal", dagplan: "home" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
-  const act = S.trades.filter(mineOpen).length, c = $("#cntActive"); c.textContent = act; c.classList.toggle("hide", !act);
+  const act = S.src === "bt" ? 0 : nUnread().length, c = $("#cntActive"); c.textContent = act > 9 ? "9+" : act; c.classList.toggle("hide", !act);   // ongelezen meldingen
   document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sentiment","sessies","accounts","eigen-trade","account","account-hub","compound","privacy","analyse","doelen","tradecoach","simulatie","dag","week","rapporten","rapport","snel","dagplan","meldingen"].includes(page));
   { const ni = newsInfo(new Date()), cn = $("#cntNews"); if (cn) { cn.textContent = "!"; cn.classList.toggle("hide", !ni.active); } }
   const v = $("#view");
@@ -6551,7 +6561,7 @@ function btRef(id) {
   return { n: N, pm: bt.reduce((a, b) => a + b.pm, 0), win: bt.reduce((a, b) => a + b.win * b.n, 0) / N, avgR: bt.reduce((a, b) => a + b.net, 0) / N, pf: bt.reduce((a, b) => a + b.pf * b.n, 0) / N };
 }
 function liveStats(id) {
-  const since = liveSince(id), sig = S.trades.filter(t => stratOf(t) === id && !t.copy_of && !isManual(t) && t.opened_at && new Date(t.opened_at) >= since).map(stratView);
+  const since = liveSince(id), sig = S.trades.filter(t => stratOf(t) === id && scanOk(t) && !t.copy_of && !isManual(t) && t.opened_at && new Date(t.opened_at) >= since).map(stratView);
   const cl = sig.filter(t => t.status === "closed" && t.result !== "NOT_FILLED"), rs = cl.map(t => n(t.result_r) ?? 0);
   const gp = rs.filter(r => r > 0).reduce((a, b) => a + b, 0), gl = -rs.filter(r => r < 0).reduce((a, b) => a + b, 0), days = (Date.now() - since) / 864e5;
   return { since, signals: sig.length, n: cl.length, open: sig.filter(t => t.status !== "closed").length, win: cl.length ? rs.filter(r => r > 0).length / cl.length * 100 : null,
@@ -6618,7 +6628,7 @@ async function doExport(kind) {
   }
   const X = await loadXlsx(), wb = X.utils.book_new();
   const t = X.utils.json_to_sheet(expRows(), { header: EXP_COLS, cellDates: true }); t["!cols"] = EXP_COLS.map(c => ({ wch: /notes/.test(c) ? 40 : /_at$|trade_id/.test(c) ? 18 : 11 })); X.utils.book_append_sheet(wb, t, "Trades");
-  const sc = S.strategies.map(x => { const L = liveStats(x.id), B = btRef(x.id), all = S.trades.filter(tr => stratOf(tr) === x.id && counts(tr)), s = stats(all);
+  const sc = scanStrats().map(x => { const L = liveStats(x.id), B = btRef(x.id), all = S.trades.filter(tr => stratOf(tr) === x.id && counts(tr)), s = stats(all);
     return { Scanner: x.name, Stand: MODES[x.mode] || x.mode, "Live sinds": STRAT_INFO[x.id] ? liveSince(x.id) : "", Fase: STRAT_INFO[x.id] ? liveStage(x.id).txt.replace(/^\S+\s/, "") : "", "Live gesloten": L.n, "Live win %": L.win === null ? "" : +L.win.toFixed(1), "Live gem. R": L.avgR === null ? "" : +L.avgR.toFixed(2), "Live PF": L.pf === null || L.pf === Infinity ? "" : +L.pf.toFixed(2),
       "Totaal trades": s.n, "Totaal netto R": +(s.net || 0).toFixed(2), "BT trades": B ? B.n : "", "BT win %": B ? +B.win.toFixed(1) : "", "BT gem. R": B ? +B.avgR.toFixed(2) : "", "BT signalen/mnd": B ? +B.pm.toFixed(1) : "" }; });
   X.utils.book_append_sheet(wb, X.utils.json_to_sheet(sc, { cellDates: true }), "Scanners");
@@ -6781,6 +6791,28 @@ function stratOutcomeCard(t) {
 }
 // ============ MELDINGEN: alles wat FLOWW je stuurde, terug te zien ============
 S.notifs = S.notifs || [];
+// Gelezen: tik je een melding aan (of open je de pagina waar hij over gaat), dan verdwijnt hij uit de lijst en staat hij onder "Gelezen". Werkt op al je apparaten (read_at).
+const nReadLoc = () => { try { return JSON.parse(localStorage.getItem("floww-nread") || "[]"); } catch { return []; } };
+const nRead = (x) => !!x.read_at || nReadLoc().includes(String(x.id));
+const nUnread = () => S.notifs.filter(x => !nRead(x));
+async function notifRead(ids) {
+  ids = ids.map(String); const L = S.notifs.filter(x => ids.includes(String(x.id)) && !nRead(x)); if (!L.length) return;
+  const at = new Date().toISOString(); L.forEach(x => { x.read_at = at; });
+  try { localStorage.setItem("floww-nread", JSON.stringify([...new Set([...nReadLoc(), ...L.map(x => String(x.id))])].slice(-200))); } catch {}
+  notifCloseOs(L);
+  if (!DEMO && sb && S.user) { try { await sb.from("floww_notifications").update({ read_at: at }).in("id", L.map(x => x.id)); } catch {} }
+}
+// dezelfde melding ook uit het meldingencentrum van je telefoon halen (als het toestel dat toelaat)
+async function notifCloseOs(L) {
+  try { const reg = await navigator.serviceWorker?.ready; if (!reg?.getNotifications) return; const os = await reg.getNotifications();
+    for (const o of os) { const u = notifHref(String(o.data?.url || "").replace("#/snel/", "#/trade/")); if (L.some(x => (x.title || "") === o.title || notifHref(x.url, x) === u)) o.close(); } } catch {}
+}
+// op de pagina waar een melding over gaat? Dan is hij gelezen (ook als je hem in het meldingencentrum aantikte)
+function notifReadHere() { const h = (location.hash || "#/home").replace("#/snel/", "#/trade/").split("?")[0]; if (h === "#/home" || h === "#/meldingen" || !S.notifs?.length) return; const L = S.notifs.filter(x => !nRead(x) && notifHref(x.url, x) === h); if (L.length) notifRead(L.map(x => x.id)); }
+document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-nid]"); if (!a) return; const h = location.hash; notifRead([a.dataset.nid]); setTimeout(() => { if (location.hash === h) rerender(); }, 60); });
+addEventListener("hashchange", () => setTimeout(notifReadHere, 400));
+document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-nreadall]"); if (!b) return; haptic(); notifRead(nUnread().map(x => x.id)); rerender(); });
+document.addEventListener("toggle", (e) => { if (e.target?.matches?.("[data-nold]")) S.nOld = e.target.open; }, true);
 const notifSeenAt = () => { try { return +localStorage.getItem("floww-nseen") || 0; } catch { return 0; } };
 function notifSeen() { try { localStorage.setItem("floww-nseen", String(Date.now())); } catch {} }
 async function loadNotifs() {
@@ -6790,11 +6822,11 @@ async function loadNotifs() {
     { id: 3, at: m(60 * 20), title: "Goedemorgen · let op nieuws om 14:30", body: "Core Retail Sales 14:30. Niet instappen 13:45–16:00.", url: "./#/dagplan" }]; } return; }
   if (!sb || !S.user) return;
   const { data } = await sb.from("floww_notifications").select("*").order("at", { ascending: false }).limit(150);
-  if (data) S.notifs = data; S.notifsLoaded = true;
+  if (data) S.notifs = data; S.notifsLoaded = true; notifReadHere();
 }
 const notifHref = (u, x) => { const h = String(u || "").replace(/^\.\//, ""); if (x && h === "#/tradecoach" && /weekrapport|weekly report/i.test(x.title || "")) return "#/week/" + mondayOf(dayKey(x.at)); return h.startsWith("#/") ? h : "#/home"; };
 const notifTime = (at) => { const d = new Date(at), today = dayKey(Date.now()) === dayKey(d.getTime()); return today ? d.toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) : dt(at); };
-const notifRow = (x, seen, hmOnly) => `<a class="nrow ${Date.parse(x.at) > seen ? "new" : ""}" href="${notifHref(x.url, x)}" data-nid="${esc(String(x.id))}"><span class="nt">${esc(hmOnly ? new Date(x.at).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) : notifTime(x.at))}</span><span class="grow"><b>${esc(x.title || "")}</b><span class="nb">${esc(x.body || "")}</span></span><span class="chev" aria-hidden="true">›</span></a>`;
+const notifRow = (x, seen, hmOnly) => `<a class="nrow ${nRead(x) ? "old" : "new"}" href="${notifHref(x.url, x)}" data-nid="${esc(String(x.id))}"><span class="nt">${esc(hmOnly ? new Date(x.at).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) : notifTime(x.at))}</span><span class="grow"><b>${esc(x.title || "")}</b><span class="nb">${esc(x.body || "")}</span></span><span class="chev" aria-hidden="true">›</span></a>`;
 async function notifDel(ids, row) {
   ids = ids.map(String); const keep = S.notifs; S.notifs = S.notifs.filter(x => !ids.includes(String(x.id)));
   const go = () => rerender();
@@ -6806,21 +6838,22 @@ async function notifDel(ids, row) {
 function notifBlock() {
   if (S.src === "bt") return "";
   if (DEMO && !S.notifs.length) loadNotifs();
-  const seen = notifSeenAt(), list = S.notifs.slice(0, 3), nNew = S.notifs.filter(x => Date.parse(x.at) > seen).length;
-  return hsec("notif", "Meldingen", nNew ? `<b>${nNew} nieuw</b>` : list.length ? `laatste ${esc(notifTime(list[0].at))}` : "nog geen", list.length
-    ? `<div class="card list nlist" style="padding:2px 14px">${list.map(x => notifRow(x, seen)).join("")}</div><a class="btn block" href="#/meldingen" style="margin:-4px 0 12px">Alle meldingen</a>`
-    : `<div class="card small muted" style="padding:14px 16px;margin-bottom:12px">Hier zie je straks elke melding terug die FLOWW je stuurt, met tijd en een link naar de trade of het nieuws.</div>`);
+  const un = nUnread(), list = un.slice(0, 3);
+  return hsec("notif", "Meldingen", un.length ? `<b>${un.length} nieuw</b>` : "alles gelezen", `${list.length
+    ? `<div class="card list nlist" style="padding:2px 14px">${list.map(x => notifRow(x)).join("")}</div>`
+    : `<div class="card small muted" style="padding:14px 16px;margin-bottom:12px">${S.notifs.length ? "Geen nieuwe meldingen. Wat je al gelezen hebt, vind je bij Alle meldingen." : "Hier zie je straks elke melding terug die FLOWW je stuurt, met tijd en een link naar de trade of het nieuws."}</div>`}${S.notifs.length ? `<a class="btn block" href="#/meldingen" style="margin:-4px 0 12px">Alle meldingen</a>` : ""}`);
 }
 function viewNotifs() {
   if (DEMO && !S.notifs.length) loadNotifs();
   if (!S.notifsLoaded && !DEMO) return `<a class="back" href="#/home">‹ Home</a>${phead("Meldingen", "Alles wat FLOWW je stuurde. Tik om naar de trade of het nieuws te gaan.")}${skCard(4)}`;
-  const seen = notifSeenAt(), days = {};
-  S.notifs.forEach(x => { const k = dayKey(Date.parse(x.at)); (days[k] = days[k] || []).push(x); });
   const label = (k) => k === dayKey(Date.now()) ? "Vandaag" : k === dayKey(Date.now() - 864e5) ? "Gisteren" : new Date(k + "T12:00:00").toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
-  return `<a class="back" href="#/home">‹ Home</a>${phead("Meldingen", "Alles wat FLOWW je stuurde. Tik om naar de trade of het nieuws te gaan.")}
-    ${S.notifs.length ? Object.keys(days).map(k => `<div class="sec"><h2>${esc(label(k))}</h2><span class="small muted">${days[k].length}</span></div><div class="card list nlist" style="padding:2px 14px">${days[k].map(x => notifRow(x, seen, true)).join("")}</div>`).join("")
-      : `<div class="empty">Nog geen meldingen. Zodra FLOWW je iets stuurt (signalen, TP/SL, nieuws, je dagafsluiting), staat het hier.</div>`}
-    ${S.notifs.length ? `<button type="button" class="btn block" data-nclear style="margin-top:6px;color:var(--sell)">${S.nclear ? "Tik nogmaals: alle meldingen wissen" : "Alle meldingen wissen"}</button>` : ""}
+  const byDay = (L) => { const days = {}; L.forEach(x => { const k = dayKey(Date.parse(x.at)); (days[k] = days[k] || []).push(x); });
+    return Object.keys(days).map(k => `<div class="sec"><h2>${esc(label(k))}</h2><span class="small muted">${days[k].length}</span></div><div class="card list nlist" style="padding:2px 14px">${days[k].map(x => notifRow(x, 0, true)).join("")}</div>`).join(""); };
+  const un = nUnread(), old = S.notifs.filter(nRead);
+  return `<a class="back" href="#/home">‹ Home</a>${phead("Meldingen", "Tik op een melding om hem te openen. Daarna staat hij bij Gelezen.")}
+    ${un.length ? `<button type="button" class="btn block" data-nreadall style="margin:0 0 4px">Alles gelezen</button>${byDay(un)}` : `<div class="empty">${S.notifs.length ? "Geen nieuwe meldingen." : "Nog geen meldingen. Zodra FLOWW je iets stuurt (signalen, TP/SL, nieuws, je dagafsluiting), staat het hier."}</div>`}
+    ${old.length ? `<details data-nold ${S.nOld ? "open" : ""} style="margin-top:10px"><summary class="btn block" style="list-style:none"><span>Gelezen</span> <span class="muted">${old.length}</span></summary>${byDay(old)}</details>` : ""}
+    ${S.notifs.length ? `<button type="button" class="btn block" data-nclear style="margin-top:10px;color:var(--sell)">${S.nclear ? "Tik nogmaals: alle meldingen wissen" : "Alle meldingen wissen"}</button>` : ""}
     <p class="small muted" style="text-align:center;margin:8px 8px 16px;line-height:1.5">Veeg een melding naar links om hem te verwijderen. De laatste 150 staan hier.</p>`;
 }
 // ============ COACHES: STIER (MENTOR) EN BEER (RISK MANAGER) ============
