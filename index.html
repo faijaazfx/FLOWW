@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.19"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.20"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -979,7 +979,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.19";
+const APP_VERSION = "13.20";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1022,12 +1022,12 @@ const DEFAULT_STRATS = [
   { id: "floww-mini-v2", name: "FLOWW Mini v2", description: "4H-setup → 30m-entry, alleen met de D1-trend · XAU/USD", color: "#C4A45C", mode: "manual", risk_pct: null, sort: 2 },
   { id: "sr-combi", name: "SR Combinatie", description: "Breakout + retest met trend en impuls · 4H en 1H", color: "#E8B04B", mode: "manual", risk_pct: null, sort: 3 },
   { id: "sr-vlag", name: "SR Vlag", description: "Bull/bear flag · 1H, alleen 08:00–22:00", color: "#F97316", mode: "manual", risk_pct: null, sort: 4 },
-  { id: "floww-dag", name: "FLOWW Dag", description: "Dagtrades op 15m: ochtend, middag en New York · om 22:00 alles dicht", color: "#38BDF8", mode: "manual", risk_pct: 0.4, sort: 5 },
+  { id: "sky-scalper", name: "Sky Scalper", description: "Moment + momentum + uitbraak op 15m · om 22:00 alles dicht", color: "#38BDF8", mode: "manual", risk_pct: 0.5, sort: 5 },
 ];
 // verwijderd na de backtest van 22 dec 2026: niet meer tonen of aanbieden, oude trades blijven in het journaal
 const RETIRED = ["floww-mini", "sr-retest", "sr-omkering", "sr-londen", "sr-ny"];
 // tijdvakken die de test niet doorstonden (zelfde lijst als in de webhook): tellen niet mee in de cijfers van een scanner
-const DROPPED = /^(M30_(OMK|CMB|RET|VLAG|LON|NYB)|H1_(OMK|RET|M30_MINI)|H4_(OMK|RET|VLAG|H1))$/;
+const DROPPED = /^(M30_(OMK|CMB|RET|VLAG|LON|NYB)|H1_(OMK|RET|M30_MINI)|H4_(OMK|RET|VLAG|H1)|M15_(OCH|MID|NYC))$/;
 const scanOk = (t) => !DROPPED.test(t.path || "");
 const scanStrats = () => S.strategies.filter(x => !RETIRED.includes(x.id));
 const BUILTIN = [...DEFAULT_STRATS.map(s => s.id), ...RETIRED];
@@ -1101,14 +1101,14 @@ const STRAT_INFO = {
     note: "Verwijderd in v1.5: dezelfde setup als Combinatie, maar losser en met grotere terugvallen (tot 22% op 1H).",
     install: SCAN_INSTALL },
 };
-STRAT_INFO["floww-dag"] = { short: "Dagtrades op drie vaste momenten. Alles gaat dezelfde dag weer dicht", tfs: "15m",
-    buy: ["<b>Ochtend</b> (07:00–10:00): een 15m-candle sluit boven de hoogste koers van de nacht (01:00–07:00). SL net onder de laagste koers van de nacht. Hooguit één per dag.", "<b>Middag</b> (13:30): goud staat minstens 3 × ATR boven de openingskoers van 00:00. SL = 4 × ATR.", "<b>New York</b> (14:00–21:00): een 15m-candle sluit boven de hoogste koers van de laatste 128 candles (32 uur). SL = 3 × ATR.", "Altijd met de trend mee: EMA 50 boven EMA 200, op de 1H voor ochtend en middag, op de 4H voor New York.", "Het doel is 3 × je risico. Er is één doel, geen TP1. Om 22:00 sluit alles wat nog open staat."],
-    sell: ["<b>Ochtend</b>: een 15m-candle sluit onder de laagste koers van de nacht. SL net boven de hoogste koers van de nacht.", "<b>Middag</b>: goud staat om 13:30 minstens 3 × ATR onder de openingskoers van 00:00. SL = 4 × ATR.", "<b>New York</b>: een 15m-candle sluit onder de laagste koers van de laatste 128 candles. SL = 3 × ATR.", "Trend omlaag: EMA 50 onder EMA 200."],
-    wait: ["De trend wijst de andere kant op: geen trade.", "De nacht was te druk (range groter dan 7 × ATR): die ochtend geen trade.", "Een lont voorbij het niveau telt niet: de candle moet erbuiten sluiten.", "Rond groot Amerikaans nieuws (zie Vandaag)."],
-    manage: ["Zet SL en TP meteen en laat ze staan. Deze scanner verplaatst de SL niet.", "Staat de trade om 22:00 nog open? Dan sluit je hem. Je krijgt daar een melding van.", "Er kunnen drie trades tegelijk open staan. Houd daarom 0,4% per trade aan. Op €10.000 is dat ongeveer 0,01 lot.", "Markeer de trade als genomen en vul het journaal in."],
-    bt: [{ tf: "Ochtend", period: "13 feb 2024 – 22 dec 2026", n: 208, pm: 6.08, win: 48.6, pf: 1.39, net: 35.14, dd: 7.53, streak: 6, dur: 11.3, durMed: 12.5 }, { tf: "Middag", period: "13 feb 2024 – 22 dec 2026", n: 238, pm: 6.95, win: 51.7, pf: 1.27, net: 27.49, dd: 11.02, streak: 5, dur: 7.0, durMed: 8.8 }, { tf: "New York", period: "13 feb 2024 – 22 dec 2026", n: 249, pm: 7.27, win: 47.8, pf: 1.21, net: 19.67, dd: 6.99, streak: 9, dur: 5.1, durMed: 5.0 }],
-    note: "Eerst gekozen uit ruim 11.000 varianten op koersen van 2012–2018, daarna gecontroleerd op latere jaren. Alle drie de momenten wonnen in 2012–2018, 2019–2022 en 2024–2026. Reken live op minder: wie zoveel varianten test, kiest ook een beetje geluk. New York is de zwakste van de drie. De kosten zijn meegeteld ($0,30 spread en $0,10 slippage per kant); bij dubbele kosten blijft de profit factor 1,21.",
-    install: ["Open TradingView → <b>Pine Editor</b> → nieuw script → plak de code uit <b>FLOWW_Dag_v1_0.pine</b> → <b>Save</b> → <b>Add to chart</b>.", "Zet het script op je <b>15m-chart</b> van XAUUSD. Rechtsonder staat een paneel met Ochtend, Middag en New York.", "Maak één alert: Condition <b>FLOWW DAG 1.0</b> → <b>alert() function calls only</b>. Bij Notifications: <b>Webhook URL</b> = hetzelfde FLOWW-webhookadres als bij je andere alerts. Eén alert dekt alle drie de momenten.", "Volg hem eerst op demo. De EA plaatst deze trades pas als je de scanner aanzet bij je MetaTrader-koppeling."] };
+STRAT_INFO["sky-scalper"] = { short: "Korte trades op goud. Alleen als moment, momentum en uitbraak alle drie kloppen", tfs: "15m",
+    buy: ["<b>1. Moment</b>: het is Londen (07:00–10:00) of New York (13:00–21:00). Dan is er genoeg volume.", "<b>2. Momentum</b>: goud staat minstens 4 × ATR boven de openingskoers van 00:00 en de 1H-trend wijst omhoog (EMA 50 boven EMA 200).", "<b>3. Uitbraak</b>: een 15m-candle sluit boven de nachtrange (01:00–07:00) én boven de hoogste koers van de laatste 128 candles (32 uur).", "Kloppen ze alle drie? Dan instappen. SL = 3 × ATR, doel = 3 × je risico.", "Er is één doel, geen TP1. Om 22:00 sluit alles wat nog open staat."],
+    sell: ["<b>1. Moment</b>: dezelfde tijden als bij BUY.", "<b>2. Momentum</b>: goud staat minstens 4 × ATR onder de openingskoers van 00:00 en de 1H-trend wijst omlaag.", "<b>3. Uitbraak</b>: een 15m-candle sluit onder de nachtrange én onder de laagste koers van de laatste 128 candles."],
+    wait: ["Eén van de drie kenmerken ontbreekt. Twee van de drie is niet genoeg: in de test was hij dan zwakker.", "Tussen 10:00 en 13:00 en na 21:00: geen nieuwe trades.", "Er staat al een trade open van deze scanner.", "Rond groot Amerikaans nieuws (zie Vandaag)."],
+    manage: ["Zet SL en TP meteen en laat ze staan. Deze scanner verplaatst de SL niet.", "Staat de trade om 22:00 nog open? Dan sluit je hem. Je krijgt daar een melding van.", "Er staat hooguit één trade tegelijk open.", "Markeer de trade als genomen en vul het journaal in."],
+    bt: [{ tf: "15m", period: "13 feb 2024 – 22 dec 2026", n: 283, pm: 8.27, win: 49.8, pf: 1.45, net: 51.61, dd: 7.89, streak: 5, dur: 6.5, durMed: 5.8 }],
+    note: "Op oudere koersen bleef hij winnen: profit factor 1,38 in 2012–2018 (585 trades) en 1,15 in 2019–2022 (289 trades). De grootste terugval was toen 16% bij 1% inzet. Reken live op minder: de regels zijn gekozen uit heel veel varianten. De kosten zijn meegeteld ($0,30 spread en $0,10 slippage per kant); bij dubbele kosten is de profit factor 1,36. Tempo Snel geeft meer en kortere trades (367, meestal 2 uur), maar is zwakker: profit factor 1,24.",
+    install: ["Open TradingView → <b>Pine Editor</b> → nieuw script → plak de code uit <b>Sky_Scalper_v1_0.pine</b> → <b>Save</b> → <b>Add to chart</b>.", "Zet het script op je <b>15m-chart</b> van XAUUSD. Rechtsonder zie je welke van de drie kenmerken al kloppen.", "Maak één alert: Condition <b>SKY SCALPER 1.0</b> → <b>alert() function calls only</b>. Bij Notifications: <b>Webhook URL</b> = hetzelfde FLOWW-webhookadres als bij je andere alerts.", "Volg hem eerst op demo. De EA plaatst deze trades pas als je de scanner aanzet bij je MetaTrader-koppeling."] };
 const stratOf = (t) => t.strategy || (t.is_mini ? "floww-mini" : "floww-main");
 const stratById = (id) => S.strategies.find(s => s.id === id) || (id === "eigen" ? { id, name: "Eigen trade", color: "#94A3B8", mode: "manual" } : { id, name: id, color: "#6B7280", mode: "manual" });
 const stratChip = (id) => { const s = stratById(id); return `<span class="badge" style="background:color-mix(in srgb, ${esc(s.color)} 18%, transparent);color:${esc(s.color)}">${esc(s.name)}</span>`; };
@@ -1151,7 +1151,7 @@ let _ccyOv = null;
 const ccySym = () => _ccyOv || (ST().account_ccy === "EUR" ? "€" : "$");
 function inTradeCcy(t, fn) { const prev = _ccyOv; _ccyOv = t && !t.bt ? (stFor(accFor(t)).account_ccy === "EUR" ? "€" : "$") : null; try { return fn(); } finally { _ccyOv = prev; } }
 const dt = (v, opt = {}) => v ? new Date(v).toLocaleString(LOC, { timeZone: TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", ...opt }) : "—";
-const PATHS = { D1_H4: "D1 → H4", H4_H1: "H4 → H1", H1_M30_MINI: "H1 → M30 Mini", H4_OMK: "Omkering 4H", M30_OMK: "Omkering 30m", H1_OMK: "Omkering 1H", H1_VLAG: "Vlag 1H", M30_VLAG: "Vlag 30m", H4_VLAG: "Vlag 4H", H4_RET: "Retest 4H", H1_RET: "Retest 1H", M30_RET: "Retest 30m", H4_CMB: "Combinatie 4H", H1_CMB: "Combinatie 1H", M30_CMB: "Combinatie 30m", H4_M30_MINI: "H4 → M30 Mini v2", M30_LON: "Londen-uitbraak 30m", M30_NYB: "NY-uitbraak 30m", M15_OCH: "Ochtend 15m", M15_MID: "Middag 15m", M15_NYC: "New York 15m" };
+const PATHS = { D1_H4: "D1 → H4", H4_H1: "H4 → H1", H1_M30_MINI: "H1 → M30 Mini", H4_OMK: "Omkering 4H", M30_OMK: "Omkering 30m", H1_OMK: "Omkering 1H", H1_VLAG: "Vlag 1H", M30_VLAG: "Vlag 30m", H4_VLAG: "Vlag 4H", H4_RET: "Retest 4H", H1_RET: "Retest 1H", M30_RET: "Retest 30m", H4_CMB: "Combinatie 4H", H1_CMB: "Combinatie 1H", M30_CMB: "Combinatie 30m", H4_M30_MINI: "H4 → M30 Mini v2", M30_LON: "Londen-uitbraak 30m", M30_NYB: "NY-uitbraak 30m", M15_SKY: "Uitbraak 15m" };
 const pathName = (p) => PATHS[p] || p || "—";
 const tfMin = (t) => n(t.tf) ?? ({ D1_H4: 240, H4_H1: 60, H1_M30_MINI: 30 }[t.path] || ({ H4: 240, H1: 60, M30: 30, M15: 15 }[String(t.path || "").split("_")[0]]) || 60);
 const dir = (t) => t.side === "SELL" ? -1 : 1;
@@ -1333,7 +1333,7 @@ function viewCompound() {
 }
 // ============ TAAL (NL/EN) ============
 const I18N_EN = Object.assign({}, window.FLOWW_EN || {});   // vertalingen staan in data-en.js
-const I18N_W = [["Omkering", "Reversal"], ["Vlag", "Flag"], ["Combinatie", "Combination"], ["Ochtend 15m", "Morning 15m"], ["Middag 15m", "Midday 15m"], ["Uitleg", "Explanation:"], ["wijzigen", "change"], ["Procenten", "Percentages"], ["signaal", "signal"], ["geleden", "ago"], ["dagen", "days"], ["uur", "hours"], ["minuten", "minutes"], ["Eigen trade", "Own trade"], ["gesloten", "closed"], ["vandaag", "today"], ["gisteren", "yesterday"], ["bijgekocht", "added"], ["advies", "advice"], ["Gesloten op", "Closed at"], ["winst", "profit"], ["verlies", "loss"], ["Nog", "Still"], ["tot", "to"], ["boven", "above"], ["onder", "below"], ["geen", "no"], ["Volgende", "Next"], ["en", "and"], ["verliezers", "losers"], ["per dag", "per day"], ["saldo", "balance"], ["bevestigd", "confirmed"], ["naar", "to"]].map(([a, b]) => [new RegExp("(^|[^A-Za-zÀ-ÿ])" + a.replace(/ /g, "\\s") + "(?=$|[^A-Za-zÀ-ÿ])", "g"), "$1" + b]);
+const I18N_W = [["Omkering", "Reversal"], ["Vlag", "Flag"], ["Combinatie", "Combination"], ["Uitbraak 15m", "Breakout 15m"], ["Uitleg", "Explanation:"], ["wijzigen", "change"], ["Procenten", "Percentages"], ["signaal", "signal"], ["geleden", "ago"], ["dagen", "days"], ["uur", "hours"], ["minuten", "minutes"], ["Eigen trade", "Own trade"], ["gesloten", "closed"], ["vandaag", "today"], ["gisteren", "yesterday"], ["bijgekocht", "added"], ["advies", "advice"], ["Gesloten op", "Closed at"], ["winst", "profit"], ["verlies", "loss"], ["Nog", "Still"], ["tot", "to"], ["boven", "above"], ["onder", "below"], ["geen", "no"], ["Volgende", "Next"], ["en", "and"], ["verliezers", "losers"], ["per dag", "per day"], ["saldo", "balance"], ["bevestigd", "confirmed"], ["naar", "to"]].map(([a, b]) => [new RegExp("(^|[^A-Za-zÀ-ÿ])" + a.replace(/ /g, "\\s") + "(?=$|[^A-Za-zÀ-ÿ])", "g"), "$1" + b]);
 const I18N_NUM = /[+−\-]?[€$]?\d[\d.,:]*%?/g;
 const I18N_MON = /(^|[^A-Za-zÀ-ÿ])(jan|feb|mrt|mar|apr|mei|may|jun|jul|aug|sep|okt|oct|nov|dec)[a-z]*\.?(?=$|[^A-Za-zÀ-ÿ])/gi;
 const I18N_EN2 = {}; Object.entries(I18N_EN).forEach(([k, v]) => { const k2 = k.replace(I18N_MON, "$1@"); if (k2 !== k && /[A-Za-zÀ-ÿ]{3}/.test(k2.replace(/@/g, ""))) I18N_EN2[k2] = v.replace(I18N_MON, "$1@"); });
@@ -1584,7 +1584,7 @@ function demoMae(list) {   // alleen voor de demo: geloofwaardige MAE/MFE uit ee
     const mae = res < 0 ? Math.max(-res, rk * (0.9 + r() * 0.15)) : rk * (0.1 + r() * 0.6), mfe = res > 0 ? res * (1.05 + r() * 0.6) : rk * (r() * 1.4); return { ...t, mae: Math.round(mae * 100) / 100, mfe: Math.round(mfe * 100) / 100 }; });
 }
 function demoData() {
-  const SRN = ["sr-omkering", "sr-vlag", "sr-retest", "sr-combi", "sr-londen", "sr-ny", "floww-dag", "floww-dag", "floww-dag"], CODE = ["OMK", "VLAG", "RET", "CMB", "LON", "NYB", "OCH", "MID", "NYC"], TFM = { H4: "240", H1: "60", M30: "30", M15: "15" }, RES = { T: "TP2", P: "PROTECTED", S: "SL", X: "TIME" };
+  const SRN = ["sr-omkering", "sr-vlag", "sr-retest", "sr-combi", "sr-londen", "sr-ny", "sky-scalper"], CODE = ["OMK", "VLAG", "RET", "CMB", "LON", "NYB", "SKY"], TFM = { H4: "240", H1: "60", M30: "30", M15: "15" }, RES = { T: "TP2", P: "PROTECTED", S: "SL", X: "TIME" };
   const sr = DEMO_SR.map(([si, tf, d, e, sl, tp1, tp2, x, R, res, o, c], i) => ({ trade_id: "sr_" + i, strategy: SRN[si], path: tf + "_" + CODE[si], tf: TFM[tf], is_mini: false, side: d === 1 ? "BUY" : "SELL", status: "closed",
     entry: e, sl_initial: sl, sl_current: sl, tp1, tp2, rr: Math.round(100 * Math.abs(tp2 - e) / Math.abs(e - sl)) / 100, opened_at: new Date(o * 1000).toISOString(), closed_at: new Date(c * 1000).toISOString(), exit_price: x, result: RES[res], result_r: R,
     taken: i % 4 !== 3, emotion: i % 4 === 3 ? "Gemist" : "Volgens plan" }));
@@ -1607,7 +1607,7 @@ let BT_CACHE = null;
 function btData() {
   if (BT_CACHE) return BT_CACHE;
   if (!BT_READY && !useBtData()) { loadBtData(); return []; }
-  const SRN = ["sr-omkering", "sr-vlag", "sr-retest", "sr-combi", "sr-londen", "sr-ny", "floww-dag", "floww-dag", "floww-dag"], CODE = ["OMK", "VLAG", "RET", "CMB", "LON", "NYB", "OCH", "MID", "NYC"], TFM = { H4: "240", H1: "60", M30: "30", M15: "15" }, RES = { T: "TP2", P: "PROTECTED", S: "SL", X: "TIME" };
+  const SRN = ["sr-omkering", "sr-vlag", "sr-retest", "sr-combi", "sr-londen", "sr-ny", "sky-scalper"], CODE = ["OMK", "VLAG", "RET", "CMB", "LON", "NYB", "SKY"], TFM = { H4: "240", H1: "60", M30: "30", M15: "15" }, RES = { T: "TP2", P: "PROTECTED", S: "SL", X: "TIME" };
   const sr = DEMO_SR.map(([si, tf, d, e, sl, tp1, tp2, x, R, res, o, c], i) => ({ trade_id: "sr_" + i, strategy: SRN[si], path: tf + "_" + CODE[si], tf: TFM[tf], is_mini: false, side: d === 1 ? "BUY" : "SELL", status: "closed",
     entry: e, sl_initial: sl, sl_current: sl, tp1, tp2, rr: Math.round(100 * Math.abs(tp2 - e) / Math.abs(e - sl)) / 100, opened_at: new Date(o * 1000).toISOString(), closed_at: new Date(c * 1000).toISOString(), exit_price: x, result: RES[res], result_r: R }));
   const fl = DEMO_TRADES.map(t => ({ ...t, strategy: t.strategy || (t.is_mini ? "floww-mini" : "floww-main") }));
@@ -2841,7 +2841,7 @@ document.addEventListener("visibilitychange", () => {
   if (away < 900) { el.className = "hide"; return; }   // heel kort weg (bijv. meldingencentrum): geen intro
   rsmPlay();
 });
-const stratCode = (id) => ({ "floww-main": "FLOWW", "floww-mini": "MINI", "sr-omkering": "OMK", "sr-vlag": "VLAG", "sr-retest": "RET", "sr-combi": "CMB", "floww-mini-v2": "MINI2", "sr-londen": "LON", "sr-ny": "NYB", "floww-dag": "DAG", eigen: "EIGEN" }[id] || String(stratById(id).name || id).slice(0, 5).toUpperCase());
+const stratCode = (id) => ({ "floww-main": "FLOWW", "floww-mini": "MINI", "sr-omkering": "OMK", "sr-vlag": "VLAG", "sr-retest": "RET", "sr-combi": "CMB", "floww-mini-v2": "MINI2", "sr-londen": "LON", "sr-ny": "NYB", "sky-scalper": "SKY", eigen: "EIGEN" }[id] || String(stratById(id).name || id).slice(0, 5).toUpperCase());
 function chartLegend() {
   const sw = (style, label) => `<span class="lg"><i style="${style}"></i>${label}</span>`;
   const strats = CH.strat === "alle" ? S.strategies.filter(x => x.mode !== "off") : [stratById(CH.strat)];
@@ -5030,7 +5030,7 @@ const btShort = (info) => info?.bt ? info.bt.map(b => `${b.tf}: PF ${nl(b.pf)} �
 const IC = {"coin": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5\"/></svg>", "stop": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M8 3h8l5 5v8l-5 5H8l-5-5V8z\"/><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"/></svg>", "down": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 7 9 13 13 9 21 17\"/><polyline points=\"15 17 21 17 21 11\"/></svg>", "scale": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"/><path d=\"M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0zM8 21h8\"/></svg>", "up": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 17 9 11 13 15 21 7\"/><polyline points=\"15 7 21 7 21 13\"/></svg>", "half": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 1 0 16z\" fill=\"currentColor\"/></svg>"};
 // ============ SCANNER-ILLUSTRATIES ============
 // Per scanner een kleine geanimeerde tekening van het patroon waar de scanner op let (vector, dus altijd scherp).
-function scanKind(id) { id = String(id || ""); return /retest|combi/.test(id) ? "ret" : /omker|reversal|double|hs/.test(id) ? "omk" : /vlag|flag/.test(id) ? "vlag" : /mini/.test(id) ? "mini" : /dag/.test(id) ? "dag" : /floww/.test(id) ? "fib" : "gen"; }
+function scanKind(id) { id = String(id || ""); return /retest|combi/.test(id) ? "ret" : /omker|reversal|double|hs/.test(id) ? "omk" : /vlag|flag/.test(id) ? "vlag" : /mini/.test(id) ? "mini" : /scalp/.test(id) ? "dag" : /floww/.test(id) ? "fib" : "gen"; }
 function scanArt(x, big) {
   const k = scanKind(x.id), c = x.color || "#8B7BFF", H = big ? 170 : 96, uid = "sa" + String(x.id).replace(/\W/g, "") + (big ? "b" : "");
   const P = {
@@ -5039,7 +5039,7 @@ function scanArt(x, big) {
     omk: { path: "M0 150 L50 110 L90 60 L120 92 L160 56 L196 96 L230 100 L262 128 L300 118 L340 150 L400 166", neck: 96, dot: [230, 100], lab: "Dubbele top → omkering" },
     vlag: { path: "M0 160 L40 150 L80 70 L110 40 L132 56 L150 46 L172 64 L190 54 L212 70 L236 32 L280 16 L330 10 L400 4", flag: [[110, 40], [212, 70]], dot: [212, 70], lab: "Vlag → uitbraak" },
     ret: { path: "M0 150 L40 140 L70 118 L100 126 L130 100 L160 108 L190 98 L214 60 L240 44 L262 70 L280 92 L300 86 L320 62 L350 40 L400 18", neck: 96, dot: [300, 86], lab: /combi/.test(String(x.id)) ? "Impuls-uitbraak → retest" : "Uitbraak → retest" },
-    dag: { path: "M0 120 L40 126 L80 112 L120 122 L150 116 L176 78 L206 88 L236 60 L262 68 L296 38 L330 46 L366 22 L400 26", neck: 108, dot: [176, 78], lab: "Ochtend · middag · New York" },
+    dag: { path: "M0 120 L40 126 L80 112 L120 122 L150 116 L176 78 L206 88 L236 60 L262 68 L296 38 L330 46 L366 22 L400 26", neck: 108, dot: [176, 78], lab: "Moment · momentum · uitbraak" },
     gen: { path: "M0 140 L60 120 L110 128 L170 84 L220 96 L280 56 L340 64 L400 30", dot: [220, 96], lab: "" } }[k];
   let extra = "";
   if (P.zone) { const [hi, , a, b] = P.zone, lo = 150, y559 = hi + (lo - hi) * a, y702 = hi + (lo - hi) * b;   // band = terugval tussen 55,9% en 70,2% van de swing
