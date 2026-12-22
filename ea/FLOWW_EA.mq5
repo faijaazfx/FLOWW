@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//| FLOWW EA 1.5 - FLOWW by SkyRunners                               |
+//| FLOWW EA 1.6 - FLOWW by SkyRunners                               |
 //| Voert de FLOWW-signalen uit die je in de app bevestigt, en       |
 //| stuurt je echte saldo, equity en open trades terug naar de app.  |
 //|                                                                  |
@@ -13,7 +13,8 @@
 //|  - niet instappen als de prijs al voorbij de stop loss is        |
 //|  - nooit meer lots dan "Max lots per trade"                      |
 //|  - nooit meer risico dan "Max risico per trade" van je saldo      |
-//|  - wijzigt of sluit nooit trades die je zelf in MT5 opent         |
+//|  - sluit nooit trades die je zelf in MT5 opent; hun SL/TP past    |
+//|    hij alleen aan als jij dat in de app doet (uit te zetten)      |
 //| Je eigen MT5-trades op goud gaan (alleen lezen) naar je journal,  |
 //| ook als je in MT5 de SL/TP aanpast of de trade sluit.             |
 //| Live koers elke seconde naar de app (instelbaar).                 |
@@ -25,7 +26,7 @@
 //|  https://jeckhbbhylzbxslcnwnp.supabase.co                        |
 //+------------------------------------------------------------------+
 #property copyright "FLOWW by SkyRunners"
-#property version   "1.50"
+#property version   "1.60"
 #property description "FLOWW EA: voert FLOWW-signalen uit die je in de app bevestigt."
 
 #include <Trade/Trade.mqh>
@@ -39,13 +40,14 @@ input double InpMaxRisk  = 50.0;   // Veiligheid: max risico per trade (% van sa
 input bool   InpSyncOwn  = true;   // Eigen MT5-trades op goud naar het FLOWW-journal
 input int    InpSlipPts  = 50;     // Max slippage (points)
 input long   InpMagic    = 20261217; // Magic number (niet veranderen)
+input bool   InpEditOwn  = true;     // SL/TP van je eigen MT5-trades aanpassen als jij dat in de app doet
 
 #define FLOWW_URL "https://jeckhbbhylzbxslcnwnp.supabase.co/functions/v1/floww-ea"
 #define FLOWW_PX  "https://jeckhbbhylzbxslcnwnp.supabase.co/rest/v1/rpc/floww_ea_px"
 #define FLOWW_BARS "https://jeckhbbhylzbxslcnwnp.supabase.co/rest/v1/rpc/floww_ea_bars"
 #define FLOWW_LAST "https://jeckhbbhylzbxslcnwnp.supabase.co/rest/v1/rpc/floww_ea_bars_last"
 #define FLOWW_PUB "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx"   // openbare sleutel van de app (geen geheim)
-#define FLOWW_VER "1.5"
+#define FLOWW_VER "1.6"
 
 CTrade   g_trade;
 string   g_sym      = "";
@@ -84,6 +86,7 @@ int             g_barFail  = 0;    // versturen mislukt
 int             g_cpFail   = 0;    // MT5 had de geschiedenis nog niet klaar
 
 string BarsStatus();
+bool IsOwnGold();
 void Poll();   // vooruit gedeclareerd: de snelle koers-update roept hem aan als er een opdracht klaarstaat
 
 //--- hulpfuncties ----------------------------------------------------
@@ -307,32 +310,53 @@ void DoOpen(string id, string side, double lots, double entry, double sl, double
    AddKnown(tk);
   }
 
-void DoModify(string id, string ticket, string ref, double sl)
+// SL en/of TP aanpassen. Komt van de strategie (winstbescherming na TP1) of van jou in de app.
+// sl of tp = 0 betekent: die laten staan.
+void DoModify(string id, string ticket, string ref, double sl, double tp)
   {
    string tag = ref != "" ? "FLOWW#" + ref : "";
    ulong tk = FindPos(ticket, tag);
+   bool own = false;
+   if(tk == 0 && ticket != "")   // eigen MT5-trade (niet door de EA geopend)
+     {
+      ulong t2 = (ulong)StringToInteger(ticket);
+      if(t2 > 0 && PositionSelectByTicket(t2) && IsOwnGold())
+        {
+         if(!InpEditOwn) { Report(id, false, t2, 0, 0, "aanpassen van eigen trades staat uit in de EA-instellingen"); return; }
+         if(PositionGetString(POSITION_SYMBOL) != g_sym) { Report(id, false, t2, 0, 0, "trade staat op " + PositionGetString(POSITION_SYMBOL) + ", de EA op " + g_sym); return; }
+         tk = t2; own = true;
+        }
+     }
    if(tk == 0) { Report(id, true, 0, 0, 0, "positie is al gesloten"); return; }
    if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) { g_err = "Algo Trading staat uit: zet de knop Algo Trading aan"; return; }
    int dg = (int)SymbolInfoInteger(g_sym, SYMBOL_DIGITS);
+   double pt = SymbolInfoDouble(g_sym, SYMBOL_POINT);
    bool buy = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY;
-   double tp = PositionGetDouble(POSITION_TP);
-   double cur = PositionGetDouble(POSITION_SL);
+   double curTp = PositionGetDouble(POSITION_TP);
+   double curSl = PositionGetDouble(POSITION_SL);
    MqlTick tick;
    if(!SymbolInfoTick(g_sym, tick)) return;
    double px = buy ? tick.bid : tick.ask;
-   sl = NormalizeDouble(sl, dg);
-   if(MathAbs(cur - sl) < SymbolInfoDouble(g_sym, SYMBOL_POINT)) { Report(id, true, tk, 0, 0, "SL stond al goed"); return; }
-   // prijs al voorbij de nieuwe SL: dan sluiten (zo houd je de winst die de strategie wilde beschermen)
-   if((buy && px <= sl) || (!buy && px >= sl))
+   double nSl = sl > 0 ? NormalizeDouble(sl, dg) : curSl;
+   double nTp = tp > 0 ? NormalizeDouble(tp, dg) : curTp;
+   bool slCh = MathAbs(curSl - nSl) >= pt, tpCh = MathAbs(curTp - nTp) >= pt;
+   if(!slCh && !tpCh) { Report(id, true, tk, 0, 0, "SL en TP stonden al goed"); return; }
+   // prijs al voorbij de nieuwe SL
+   if(slCh && nSl > 0 && ((buy && px <= nSl) || (!buy && px >= nSl)))
      {
+      if(own) { Report(id, false, tk, 0, 0, "nieuwe SL ligt al voorbij de prijs; je eigen trade sluit de EA niet"); return; }
+      // strategie-trade: sluiten (zo houd je de winst die de strategie wilde beschermen)
       if(g_trade.PositionClose(tk, InpSlipPts)) Report(id, true, tk, g_trade.ResultPrice(), 0, "prijs al voorbij nieuwe SL: gesloten");
       else Report(id, false, tk, 0, 0, "sluiten mislukt: " + g_trade.ResultRetcodeDescription());
       return;
      }
-   double stopLvl = SymbolInfoInteger(g_sym, SYMBOL_TRADE_STOPS_LEVEL) * SymbolInfoDouble(g_sym, SYMBOL_POINT);
-   if(MathAbs(px - sl) < stopLvl) { Report(id, false, tk, 0, 0, "nieuwe SL te dicht bij de prijs voor de broker"); return; }
-   if(g_trade.PositionModify(tk, sl, tp)) Report(id, true, tk, 0, 0, "SL naar " + D(sl, dg));
-   else Report(id, false, tk, 0, 0, "SL verplaatsen mislukt: " + g_trade.ResultRetcodeDescription());
+   if(tpCh && nTp > 0 && ((buy && nTp <= px) || (!buy && nTp >= px))) { Report(id, false, tk, 0, 0, "nieuwe TP ligt al voorbij de prijs"); return; }
+   double stopLvl = SymbolInfoInteger(g_sym, SYMBOL_TRADE_STOPS_LEVEL) * pt;
+   if(slCh && nSl > 0 && MathAbs(px - nSl) < stopLvl) { Report(id, false, tk, 0, 0, "nieuwe SL te dicht bij de prijs voor de broker"); return; }
+   if(tpCh && nTp > 0 && MathAbs(px - nTp) < stopLvl) { Report(id, false, tk, 0, 0, "nieuwe TP te dicht bij de prijs voor de broker"); return; }
+   if(g_trade.PositionModify(tk, nSl, nTp))
+      Report(id, true, tk, 0, 0, (slCh ? "SL naar " + D(nSl, dg) : "") + (slCh && tpCh ? ", " : "") + (tpCh ? "TP naar " + D(nTp, dg) : ""));
+   else Report(id, false, tk, 0, 0, "aanpassen mislukt: " + g_trade.ResultRetcodeDescription());
   }
 
 void DoClose(string id, string ticket, string ref)
@@ -706,7 +730,7 @@ void Poll()
       string id = f[1], act = f[2], side = f[3], ticket = f[8], ref = (k >= 11 ? f[10] : "");
       double lots = StringToDouble(f[4]), entry = StringToDouble(f[5]), sl = StringToDouble(f[6]), tp = StringToDouble(f[7]);
       if(act == "open") DoOpen(id, side, lots, entry, sl, tp);
-      else if(act == "modify_sl") DoModify(id, ticket, ref, sl);
+      else if(act == "modify_sl") DoModify(id, ticket, ref, sl, tp);
       else if(act == "close") DoClose(id, ticket, ref);
      }
    Show();

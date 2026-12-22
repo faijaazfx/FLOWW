@@ -977,7 +977,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.14";
+const APP_VERSION = "13.15";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -3064,15 +3064,15 @@ function slTpCheck(t, sl, tp) {
 async function slTpApply(t, sl, tp, withGroup) {   // past SL/TP aan op deze trade (en evt. de kopieën), oude waarden blijven in sl_log
   const patch = { sl_current: sl, tp2: tp }; if (n(t.sl_initial) === null) patch.sl_initial = sl;
   const ids = [t.trade_id, ...(withGroup ? slGroup(t).filter(x => x.trade_id !== t.trade_id && (x.taken === true || x.copy_of)).map(x => x.trade_id) : [])];
-  let ok = true;
+  let ok = true; const changed = [];
   for (const id of ids) {
     const x = S.trades.find(y => y.trade_id === id); if (!x) continue; const p = { ...patch }; if (n(x.sl_initial) !== null) delete p.sl_initial;
     const from = n(x.sl_current) ?? n(x.sl_initial), tpFrom = n(x.tp2);
     if (from === sl && tpFrom === tp) continue;   // niets veranderd
     p.sl_log = [...(Array.isArray(x.sl_log) ? x.sl_log : []), { at: new Date().toISOString(), sl_from: from, sl_to: sl, tp_from: tpFrom, tp_to: tp }];
-    ok = (await saveTrade(id, p)) && ok;
+    const okx = await saveTrade(id, p); ok = okx && ok; if (okx) changed.push(x);
   }
-  return { ok, n: ids.length };
+  return { ok, n: ids.length, changed };
 }
 document.addEventListener("submit", async (ev) => {
   const f = ev.target; if (!f || f.id !== "slEdit") return; ev.preventDefault();
@@ -3084,7 +3084,21 @@ document.addEventListener("submit", async (ev) => {
   const b = f.querySelector("button"); b.disabled = true;
   const r = await slTpApply(t, sl, tp, !!f.elements.all?.checked);
   b.disabled = false; if (r.ok) { haptic(); toast(r.n > 1 ? `Opgeslagen op ${r.n} accounts` : "Stop loss en take profit opgeslagen"); rerender(); }
+  // staat de trade echt open in MT5 (ticket + EA op dat account)? Dan de nieuwe SL/TP ook naar MT5 sturen.
+  const live = (r.changed || []).filter(x => x.ticket && ["open", "tp1"].includes(x.status) && eaFor(x.account_id));
+  if (!DEMO && live.length) {
+    const msgs = [];
+    for (const x of live) {
+      const { data, error } = await sb.rpc("floww_app_modify", { p_trade: x.trade_id, p_sl: sl, p_tp: tp });
+      const why = error ? "verbinding mislukt" : MT5_MOD[data];
+      msgs.push(!error && data === "OK" ? "Naar MT5 gestuurd: de EA past SL en TP aan" : `Niet naar MT5: ${why || data}`);
+    }
+    setTimeout(() => toast([...new Set(msgs)].join(" · ")), 1600);
+  }
 });
+// antwoorden van floww_app_modify (SL/TP uit de app naar MT5)
+const MT5_MOD = { NO_ACCESS: "geen schrijfrechten", NO_TRADE: "trade niet gevonden", CLOSED: "trade is al gesloten", NO_TICKET: "geen MT5-ticket bekend", NO_EA: "geen EA gekoppeld",
+  EA_SYNC_ONLY: "de EA staat op alleen meelezen: zet hem op Bevestigen of Automatisch", OLD_EA: "update de EA naar versie 1.6" };
 
 document.addEventListener("click", (ev) => {
   const x = ev.target.closest("[data-atx]"); if (x) { ev.preventDefault(); const k = x.dataset.atx; if (ATX[k]) delete ATX[k]; else ATX[k] = 1; try { sessionStorage.setItem("floww-atx", JSON.stringify(ATX)); } catch {} haptic(); rerender(); return; }
@@ -3149,7 +3163,7 @@ function statusBadge(t) {
   return `<span class="badge ${c}">${l}</span>`;
 }
 const ORDER_TXT = { pending: ["b-open", "Wacht op EA"], sent: ["b-open", "Verstuurd"], filled: ["b-buy", "Uitgevoerd"], rejected: ["b-sell", "Geweigerd"], cancelled: ["b-closed", "Geannuleerd"], expired: ["b-closed", "Verlopen"] };
-const ACTION_TXT = { open: "Openen", modify_sl: "SL verplaatsen", close: "Sluiten" };
+const ACTION_TXT = { open: "Openen", modify_sl: "SL/TP aanpassen", close: "Sluiten" };
 const ordersFor = (t) => S.orders.filter(o => o.trade_id === t.trade_id).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
 // ===== FLOWW EA: koppeling met MetaTrader 5 per account =====
 const eaFor = (a) => (S.ea || []).find(e => e.account_id === (typeof a === "string" ? a : a?.id));
