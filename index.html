@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.25"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.26"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -64,7 +64,7 @@ h2{font-size:15px;margin:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
 .muted{color:var(--mute)} .small{font-size:12px} .num{font-variant-numeric:tabular-nums}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.stack{display:flex;flex-direction:column;gap:10px}
+[hidden]{display:none!important}.stack{display:flex;flex-direction:column;gap:10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .badge{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;display:inline-block}
@@ -930,7 +930,8 @@ svg.cz{display:block;overflow:visible}
 /* meldingen */
 .nlist .nrow{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.nlist .nrow:first-child{border-top:0}
 .nrow .nt{flex:0 0 auto;min-width:46px;font-size:12px;font-weight:700;color:var(--mute);padding-top:2px;font-variant-numeric:tabular-nums}
-.nrow b{display:block;font-size:14px;line-height:1.35}.nrow .nb{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;color:var(--ink2);margin-top:2px}
+.jbanner,.jtodo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.jbanner{border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--gold) 9%,var(--card));border-radius:14px;padding:12px 14px;margin-bottom:12px}.jbanner b,.jtodo b{display:block;font-size:14.5px;line-height:1.35}.jbanner small,.jtodo small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}.jtodo{padding:13px 0;border-top:1px solid var(--line2)}.jtodo:first-child{border-top:0}.jtodo .jm{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.jtodo .sd{font-size:12px;font-weight:800;margin-left:4px}.jtodo .sd.s{color:var(--sell)}.jtodo .sd.b{color:var(--buy)}
+.nrow b{display:block;font-size:14px;line-height:1.35}.nrow .nb{white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;color:var(--ink2);margin-top:2px}
 .nrow.new b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin:0 6px 2px 0}
 .nrow .chev{color:var(--mute);padding-top:2px}
 .nrow.old{opacity:.62}
@@ -982,7 +983,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.25";
+const APP_VERSION = "13.26";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1629,7 +1630,7 @@ const tradesNow = () => S.src === "bt" ? btData() : S.trades;
 // ---------- pips en genomen/niet genomen ----------
 function pipSize() { try { const v = Number(localStorage.getItem("floww-pip")); return v > 0 ? v : 0.1; } catch { return 0.1; } }
 function setPipSize(v) { try { localStorage.setItem("floww-pip", String(v)); } catch {} }
-const pipsOf = (t) => { const e = n(t.entry), x = n(t.exit_price); return t.status === "closed" && e !== null && x !== null ? (x - e) * dir(t) / pipSize() : null; };
+const pipsOf = (t) => { const e = (!t.bt && !t._sv && t.taken === true ? n(t.fill_price) : null) ?? n(t.entry), x = n(t.exit_price); return t.status === "closed" && e !== null && x !== null ? (x - e) * dir(t) / pipSize() : null; };
 const fmtPips = (v) => v === null || v === undefined ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v)).toLocaleString(LOC) + " pips";
 const takenOf = (t) => t.bt ? null : (t.taken ?? null);   // "getraded" bestaat alleen bij live signalen; een backtest-trade is nooit echt geplaatst
 // Jouw eigen open trades: zelf genomen (Getraded), eigen trades en kopieën. Scanner-signalen die je niet nam staan hier niet tussen.
@@ -4714,6 +4715,28 @@ function scanPickSheet() {
 }
 // accountfilter (zelfde keuze op Trades, Inzicht en dagoverzicht)
 function accChips() { return S.src === "live" && S.accounts.length > 1 ? `<div class="chipscroll accf">${[["alle", "Alle accounts"], ...S.accounts.map(a => [a.id, a.name])].map(([k, l]) => `<button data-accf="${esc(k)}" class="${(S.accFilter || activeAcc()?.id) === k ? "on" : ""}">${k === "alle" ? "" : `<span class="sdot" style="display:inline-block;background:${accColor(S.accounts.find(a => a.id === k))};margin-right:6px"></span>`}${esc(l)}</button>`).join("")}</div>` : ""; }
+// Nog in te vullen: alleen trades die je zelf nam (eigen trades en getradede scannersignalen), gesloten in de laatste 7 dagen en zonder journaal. Zelfde regel als de avondmelding (floww-alerts).
+const jrFilled = (t) => !!(t.rating || (t.tags || []).length || t.notes || t.review || t.emotion);
+function jrTodo(now = Date.now()) {
+  const rows = S.trades.filter(t => !t.bt && t.taken === true && t.status === "closed" && t.result !== "NOT_FILLED" && t.closed_at && Date.parse(t.closed_at) >= now - 7 * 864e5), root = (t) => String(t.copy_of ?? t.trade_id);
+  const done = new Set(rows.filter(jrFilled).map(root)), seen = new Set();
+  return [...rows.filter(t => !t.copy_of), ...rows.filter(t => t.copy_of)].filter(t => { const k = root(t); if (done.has(k) || seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => Date.parse(b.closed_at) - Date.parse(a.closed_at));
+}
+const jrTrades = (k) => `${k} trade${k === 1 ? "" : "s"}`;
+const jrTodoRow = (t) => inTradeCcy(t, () => jrTodoRow0(t));
+function jrTodoRow0(t) {
+  const m = moneyOf(t), d = new Date(t.closed_at), today = dayKey(+d) === dayKey(Date.now());
+  return `<a class="jtodo" href="#/trade/${encodeURIComponent(t.trade_id)}/journaal"><span class="grow"><b><span>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)}</span> <span class="sd ${t.side === "SELL" ? "s" : "b"}">${esc(t.side)}</span></b><small><span>${today ? "Vandaag" : d.toLocaleDateString(LOC, { timeZone: TZ, weekday: "short", day: "numeric", month: "short" })}</span> · ${esc(accOf(t)?.name || "")}</small></span><span class="jm" style="color:${rColor(m ?? n(t.result_pts) ?? 0)}">${m !== null ? fmtMoney(m) : fmtPips((n(t.result_pts) || 0) * 10)}</span><span class="chev" aria-hidden="true">›</span></a>`;
+}
+function jrBanner() {
+  if (S.src !== "live" || S.ro) return ""; const k = jrTodo().length; if (!k) return "";
+  return `<a class="jbanner" href="#/journaal/invullen"><span class="grow"><b>${k === 1 ? "1 trade nog niet in je journaal" : `${k} trades nog niet in je journaal`}</b><small>Vul ze in nu je het nog weet</small></span><span class="chev" aria-hidden="true">›</span></a>`;
+}
+function viewJrTodo() {
+  const l = jrTodo();
+  return `<a class="back" href="#/journaal">‹ Trades</a>${phead("Nog invullen", l.length ? jrTrades(l.length) : "")}
+  ${l.length ? `<p class="sub">Trades die je zelf hebt genomen en die nog niet in je journaal staan. Van de laatste 7 dagen.</p><div class="card list" style="padding:2px 14px">${l.map(jrTodoRow).join("")}</div>` : `<div class="card empty"><b>Je journaal is bij</b><br>Alle trades van de laatste 7 dagen zijn ingevuld.</div>`}`;
+}
 function viewJournal() { _hideAccMark = S.accFilter !== "alle" && S.accounts.length > 1; try { return viewJournal0(); } finally { _hideAccMark = false; } }
 function viewJournal0() {
   const f = S.filter, sf = S.stratFilter, all = tradesNow().filter(accMatch);
@@ -4730,6 +4753,7 @@ function viewJournal0() {
   const sel = (name, opts, cur) => `<select data-sel="${name}" aria-label="${name}">${opts.map(([k, l]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${l}</option>`).join("")}</select>`;
   const fOn = [S.kindSel === "eigen" ? "Eigen trades" : S.kindSel === "scan" ? "Scanners" : "", (S.stratSel || []).length && S.kindSel !== "eigen" ? stratSelLabel() : "", S.period !== "alles" ? perLabel() : "", takenF() !== "alle" ? (takenF() === "genomen" ? "Getraded" : "Niet getraded") : "", f !== "alle" ? (f === "actief" ? "Actief" : "Gesloten") : ""].filter(Boolean);
   return `${phead("Trades", `${list.length} trades ${S.src === "bt" ? "" : infoBtn("genomen")}`, S.src === "live" && !S.ro ? `<a class="addbtn" href="#/eigen-trade" aria-label="Eigen trade toevoegen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Trade</a>` : "")}${tiltBanner(true)}${tradeNav("journaal")}
+  ${jrBanner()}
   ${S.src === "bt" ? `<div class="btnote">Je bekijkt de backtest ${infoBtn("backtest")}<button type="button" class="btlive" data-src="live">Terug naar live</button></div>` : ""}${liveEmpty()}
   ${accChips()}
   ${S.src === "live" && S.trades.some(t => mineOpen(t) && accMatch(t)) ? `<div class="sec"><h2>Nu actief</h2><span class="muted small">live</span></div><div class="card list" style="padding:2px 14px;margin-bottom:14px">${S.trades.filter(t => mineOpen(t) && accMatch(t)).map(tradeRow).join("")}</div><div class="sec"><h2>Alle trades</h2></div>` : ""}
@@ -6096,8 +6120,9 @@ function route() {
   const v = $("#view");
   if (window._lastPage !== undefined && window._lastPage !== page + "/" + (arg || "")) { v.classList.remove("vt", "fwd", "bck"); void v.offsetWidth; v.classList.add("vt"); if (NAVDIR) v.classList.add(NAVDIR); }
   window._lastPage = page + "/" + (arg || "");
+  if (page === "trade" && h.split("/")[3] === "journaal") { S.tPaneId = decodeURIComponent(arg || ""); S.tPane = "journal"; history.replaceState(null, "", "#/trade/" + encodeURIComponent(S.tPaneId)); }
   if (page === "trade") v.innerHTML = viewTrade(decodeURIComponent(arg || ""));
-  else if (page === "journaal") v.innerHTML = viewJournal();
+  else if (page === "journaal") v.innerHTML = arg === "invullen" ? viewJrTodo() : viewJournal();
   else if (page === "stats") v.innerHTML = viewDashboard();
   else if (page === "tools") { v.innerHTML = viewCoach(); setTimeout(() => { const el = $("#lotsCalc"); if (el) el.scrollIntoView({ block: "start" }); }, 60); }
   else if (page === "coach") v.innerHTML = viewCoach();
@@ -6509,7 +6534,8 @@ function bind(page, arg) {
       jf.addEventListener("submit", async (e) => {
         e.preventDefault(); const fd = new FormData(jf);
         const patch = { emotion: emo, notes: fd.get("notes") || null, review: fd.get("review") || null, rating, tags: tags.length ? tags : null };
-        if (await saveTrade(jf.dataset.id, patch)) { toast("Traders POV opgeslagen"); rerender(); }
+        const was = jrTodo().some(x => x.trade_id === jf.dataset.id);
+        if (await saveTrade(jf.dataset.id, patch)) { const left = was ? jrTodo() : []; toast(!was ? "Traders POV opgeslagen" : left.length ? (left.length === 1 ? "Opgeslagen · nog 1 trade invullen" : `Opgeslagen · nog ${left.length} trades invullen`) : "Opgeslagen · je journaal is bij"); if (left.length) location.hash = "#/journaal/invullen"; else rerender(); }
       });
     }
   }
