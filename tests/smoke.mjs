@@ -47,6 +47,14 @@ for (const lang of ["nl", "en"]) {
   // ---- live of backtest, nooit allebei op één kaart ----
   const dub = await page.evaluate(() => { const o = []; for (const m of ["live", "bt"]) { S.src = m; const d = document.createElement("div"); for (const x of scanStrats()) { d.innerHTML = scannerCard(x); if (/backtest/i.test(d.textContent) || d.querySelectorAll(".m3").length > 1) o.push(m + " " + x.id); d.innerHTML = viewStrategy(x.id); if ([...d.querySelectorAll("[data-stab]")].some((b) => b.dataset.stab === "backtest")) o.push("tab " + x.id); } } S.src = "live"; return o; }); if (dub.length) fail("backtest staat dubbel: " + dub);
   // ---- open signaal: overal een knop Uitvoeren, ook als de scanner bij de EA uit staat; geplaatst of dubbel = geen knop en telt niet dubbel ----
+  // ---- live-test: elke scannerkaart toont het rondje met het juiste aantal, op de backtestkaart juist niet, en klaar = klaar ----
+  const lt = await page.evaluate(() => { const o = [], T0 = S.trades, d = document.createElement("div"), P = PX.p; try { S.src = "live"; S.trades = [];
+    for (const x of scanStrats()) for (const k of [0, 3, 20]) { const p0 = Object.keys(PATHS).find((q) => PATHS[q].strat === x.id || stratOf({ path: q, strategy: x.id }) === x.id && scanOk({ path: q, strategy: x.id })) || null;
+      S.trades = Array.from({ length: k }, (_, i) => ({ trade_id: "L" + i, strategy: x.id, source: "signal", path: p0, symbol: "XAUUSD", side: "BUY", status: "closed", result: "TP2", result_r: 1, entry: P, sl_initial: P - 10, opened_at: new Date(Date.now() - (i + 1) * 6e4).toISOString(), closed_at: new Date().toISOString() }));
+      const st = S.strategies.find((q) => q.id === x.id), ls = st?.live_since; if (st) st.live_since = new Date(Date.now() - 864e5).toISOString();
+      d.innerHTML = scannerCard(x); const g = d.querySelector(".tring"), tx = g?.textContent || "geen"; if (st) st.live_since = ls; if (k < 20 ? tx !== k + "/20" : tx !== "✓") o.push([x.name, k, tx]); }
+    S.src = "bt"; d.innerHTML = viewScanners(); if (d.querySelector(".tring")) o.push("rondje in backtest"); } finally { S.trades = T0; S.src = "live"; } return o; });
+  if (lt.length) fail("live-test: " + JSON.stringify(lt));
   // ---- elke scanner dezelfde knop: Home, tradepagina, en een tik op de melding opent het plaatsscherm ----
   for (const [sid, path, tf] of [["floww-main", "D1_H4", "240"], ["floww-mini-v2", "H4_M30", "30"], ["sr-combi", "H1_CMB", "60"], ["sr-combi", "H4_CMB", "240"], ["sr-vlag", "H1_VLAG", "60"], ["sky-scalper", "M15_SKY", "15"]]) {
     const u = await page.evaluate(async ([sid, path, tf]) => { window.__T = window.__T || [S.trades, S.ea, S.orders, S.settings.active_account]; const P = PX.p, acc = S.accounts[0], iso = (m) => new Date(Date.now() - m * 6e4).toISOString(), id = "T_" + path, o = []; S.src = "live"; S.settings.active_account = acc.id; S.orders = [];
