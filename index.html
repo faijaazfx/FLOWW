@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.22"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.23"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -99,7 +99,7 @@ html[data-theme="light"] .srl2 img{content:url(brand/logo-l-r512.png)}@media (pr
 .mmenu{padding:4px 16px}.mmrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line2);text-decoration:none;color:inherit;text-align:left}.mmrow:first-child{border-top:0}.mchev{flex:none;color:var(--mute);font-size:20px;line-height:1}
 .mic{flex:none;width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accbg);color:var(--acc)}.mmrow .grow{display:flex;flex-direction:column;min-width:0}.mmrow b{font-size:15px}.mmrow small{color:var(--mute);font-size:12.5px;margin-top:1px}
 .chal{position:absolute;right:70px;z-index:3;display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--acc);color:#0B1220;font:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;-webkit-tap-highlight-color:transparent}html[data-theme="light"] .chal{color:#fff}@media (prefers-color-scheme:light){html[data-theme="auto"] .chal{color:#fff}}
-.sct{margin-top:12px;font-variant-numeric:tabular-nums}.sct-r{display:grid;grid-template-columns:1.35fr 1fr .8fr .6fr;gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--line2);font-size:14.5px}.sct-r>*:not(:first-child){text-align:right}.sct-r.h{border-top:0;padding:0 0 4px;font-size:12px;color:var(--mute);font-weight:600}.sct-r small{display:block;font-size:12px;color:var(--mute);font-weight:500}.scf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:8px;padding-top:9px;border-top:1px solid var(--line2)}.scf .eaon{color:var(--buy);font-weight:700}.lowlot{font-style:normal;color:var(--sell)}
+.scf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:8px;padding-top:9px;border-top:1px solid var(--line2)}.scf .eaon{color:var(--buy);font-weight:700}.lowlot{font-style:normal;color:var(--sell)}
 .chartbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 8px}.chartbar button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.chartbar small{color:var(--mute);font-weight:600;font-size:12px}
 .lgl{display:flex;flex-direction:column;gap:6px}.lgsw{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}.lgsw .grow{display:flex;flex-direction:column}.lgsw small{color:var(--mute);font-size:12px}
 .tg{flex:none;width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}.lgsw.on .tg{background:var(--acc)}.lgsw.on .tg::after{transform:translateX(16px)}
@@ -981,7 +981,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.22";
+const APP_VERSION = "13.23";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1643,10 +1643,10 @@ function stratView(t) {
 }
 // Getraded of niet getraded: allebei telt mee in de scannertest (live tegenover backtest); alleen getradede trades tellen in je saldo
 function openDecideSheet(t) {
-  const cur = takenOf(t);
-  openSheet(`<h2 style="margin:0 0 4px">Heb je deze trade getraded?</h2>
-    <p class="small muted" style="margin:0 0 14px;line-height:1.5">${esc(t.side || "")} ${px(entryOf(t))} · ${esc(stratById(stratOf(t)).name)}. Het signaal blijft hoe dan ook bewaard in de test van de scanner; alleen trades die je echt hebt geplaatst tellen mee in je saldo en resultaat.</p>
-    <div class="stack"><button type="button" class="btn good block" data-dec="yes">${cur === true ? "✓ " : ""}Ja, getraded</button>
+  const cur = takenOf(t), fire = eaFire(t);
+  openSheet(`<h2 style="margin:0 0 4px">${fire ? "Wat wil je met dit signaal?" : "Heb je deze trade getraded?"}</h2>
+    <p class="small muted" style="margin:0 0 14px;line-height:1.5">${esc(t.side || "")} ${px(entryOf(t))} · ${esc(stratById(stratOf(t)).name)}. <span>Het signaal blijft hoe dan ook bewaard in de test van de scanner; alleen trades die je echt hebt geplaatst tellen mee in je saldo en resultaat.</span></p>
+    <div class="stack">${fire ? `<button type="button" class="btn good block" data-eafire="${esc(fire.o.trade_id)}">Uitvoeren in MT5</button>` : ""}<button type="button" class="btn ${fire ? "" : "good"} block" data-dec="yes">${cur === true ? "✓ " : ""}${fire ? "Zelf al geplaatst" : "Ja, getraded"}</button>
       <button type="button" class="btn block" data-dec="no">${cur === false ? "✓ " : ""}Niet getraded</button>
       ${cur !== null && cur !== undefined ? `<button type="button" class="linkbtn" data-dec="clear" style="margin-top:4px">Keuze wissen</button>` : ""}</div>`);
   $$("[data-dec]", $("#sheetBody")).forEach(b => b.addEventListener("click", async () => {
@@ -1979,7 +1979,7 @@ const dayKey = (v) => { const ms = typeof v === "number" ? v : new Date(v).getTi
 function tzOffset(ms) { return _offAt(ms); }
 function amsMidnight(ms) { const [y, m, d] = dayKey(ms).split("-").map(Number), g = Date.UTC(y, m - 1, d); return g - tzOffset(g); }
 function openRiskOf(t, st) {
-  if (t.status === "closed") return 0;
+  if (t.status === "closed" || noMt5(t)) return 0;
   const lots = n(t.lots), fill = n(t.fill_price) ?? n(t.entry), sl = n(t.sl_current) ?? n(t.sl_initial), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1;
   if (lots && fill !== null && sl !== null) return Math.max(0, -(sl - fill) * dir(t) * lots * (n(st.contract_size) || 100) / toUsd);
   return t.status === "tp1" ? 0 : (n(st.account_equity) || 0) * riskPctFor(t) / 100;
@@ -2577,7 +2577,7 @@ function floatOf(t, p = PX.p) {
 const floatTxt = (f, now = true) => !f ? "" : `${now ? `<span class="muted">Nu ${px(PX.p)}</span>` : ""}<span>${f.m !== null ? `<b style="color:${rColor(f.m)}">${fmtMoney(f.m)}</b> · ` : ""}<b style="color:${rColor(f.pts)}">${f.pct !== null ? fmtR(f.pct) + " · " : ""}${fmtPips(f.pips)}</b></span>`;
 const pxChip = () => `<span class="pl pxchip" data-livepx>${pxChipInner()}</span>`;
 function pxChipInner() { if (PX.p === null) return `XAU/USD <span class="muted">laden…</span>`; const up = (PX.chg ?? 0) >= 0; return `XAU/USD <b>${nl(PX.p)}</b>${PX.chg !== null ? ` <span class="ch" style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>` : ""}`; }
-function openPnl() { const a = activeAcc(); return S.trades.filter(t => t.status !== "closed" && takenOf(t) === true && inAcc(t, a)).map(t => floatOf(t)).filter(f => f && f.m !== null).reduce((x, f) => x + f.m, 0); }
+function openPnl() { const a = activeAcc(); return S.trades.filter(t => t.status !== "closed" && takenOf(t) === true && inAcc(t, a) && !noMt5(t)).map(t => floatOf(t)).filter(f => f && f.m !== null).reduce((x, f) => x + f.m, 0); }
 function paintLive(flash) {
   $$("[data-livepx]").forEach(el => { el.innerHTML = pxChipInner(); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("flash-up", "flash-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); } });
   $$("[data-float]").forEach(el => { const t0 = S.trades.find(x => x.trade_id === el.dataset.float), t = t0 && el.dataset.floatsv ? stratView(t0) : t0, f = t && floatOf(t); el.innerHTML = f ? inTradeCcy(t0, () => floatTxt(f, !el.hasAttribute("data-nonow"))) : ""; });
@@ -2706,8 +2706,8 @@ function bindBijkoop() {
     haptic(); ADDV = {}; await addWait(data.id, src); delete go.dataset.busy; paint(); });
 }
 // wachten op het antwoord van MT5
-async function addWait(id, src) {
-  const show = (h) => openSheet(`<h2 style="margin:0 0 6px">Bijkopen</h2><div id="addSt" data-oid="${id}">${h}</div>`), upd = (h) => { const b = $("#addSt"); if (b && b.dataset.oid === String(id)) b.innerHTML = h; };
+async function addWait(id, src, title = "Bijkopen") {
+  const show = (h) => openSheet(`<h2 style="margin:0 0 6px">${title}</h2><div id="addSt" data-oid="${id}">${h}</div>`), upd = (h) => { const b = $("#addSt"); if (b && b.dataset.oid === String(id)) b.innerHTML = h; };
   show(`<p style="margin:0;line-height:1.5"><span class="spin1"></span> <span>Onderweg naar MT5…</span></p>`);
   const end = Date.now() + 135e3;
   while (Date.now() < end) {
@@ -3330,11 +3330,63 @@ function eaExecSheet(oid) {
   $("#eaGo").addEventListener("click", async () => { $("#eaGo").disabled = true; if (await eaOrderSet(o.id, "approved")) { haptic(); toast("Naar de EA gestuurd"); } closeSheet(); rerender(); });
   $("#eaSkip").addEventListener("click", async () => { if (await eaOrderSet(o.id, "cancelled")) toast("Overgeslagen"); closeSheet(); rerender(); });
 }
+// Open signaal dat de EA nu nog kan plaatsen: account met een EA die mag plaatsen, trade staat er nog niet in en er loopt geen opdracht.
+function eaFire(t) {
+  if (!t || t.bt || S.ro || S.src === "bt") return null;
+  const o = S.trades.find(x => x.trade_id === (t.copy_of || t.trade_id)); if (!o || isManual(o) || !["open", "tp1"].includes(o.status) || stratView(o).status === "closed") return null;
+  const fam = [o, ...S.trades.filter(c => c.copy_of === o.trade_id)];
+  for (const e of (S.ea || [])) {
+    const a = S.accounts.find(q => q.id === e.account_id); if (!a || !eaPlaces(e)) continue;
+    if (fam.some(x => x.ticket && accFor(x)?.id === a.id)) continue;
+    if ((S.orders || []).some(q => q.ea_id === e.id && q.action === "open" && q.trade_id === o.trade_id && ["pending", "approved", "sent", "filled"].includes(q.status) && !eaExpired(q))) continue;
+    return { o, e, a, cfg: (e.strats || {})[stratOf(o)] || {} };
+  }
+  return null;
+}
+const eaFresh2 = (t) => scanOk(t) && !t.copy_of && takenOf(t) !== false && Date.now() - signalTime(t).getTime() < Math.max(60, tfMin(t)) * 6e4;   // zolang een nieuw signaal op Home blijft staan
+// Trade die jij als getraded markeerde, maar die niet in MT5 staat: telt niet mee in je open resultaat.
+function noMt5(t) { if (t.bt || t.ticket || t.status === "closed" || t.status === "pending" || takenOf(t) !== true) return false; const a = accFor(t), e = a && eaFor(a); return !!e && e.mode !== "off" && eaFresh(e, 180000); }
+const FIRE_WHY = { NO_TRADE: "Dit signaal is niet gevonden.", CLOSED: "Dit signaal is al gesloten.", PASSED: "De koers is al voorbij de stop loss of take profit.", ALREADY: "Deze trade staat al in MT5." };
+const eaFireCard = (q) => `<div class="card eahome"><div class="row" style="margin-bottom:6px"><h2>Uitvoeren in MT5</h2>${eaPill(q.e)}</div><p class="small muted" style="margin:0 0 10px;line-height:1.45">Eén tik en de EA plaatst deze trade met de stop loss en take profit van het signaal.</p><button class="btn good block" type="button" data-eafire="${esc(q.o.trade_id)}">Uitvoeren…</button></div>`;
+function eaFireSheet(tid) {
+  const q = eaFire(S.trades.find(x => x.trade_id === tid)); if (!q) { toast("Dit signaal is al geplaatst of gesloten."); return; }
+  const { o, e, a, cfg } = q, d = dir(o), sid = stratOf(o), sn = stratById(sid).name, sl = n(o.sl_current) ?? n(o.sl_initial), tp = n(o.tp2), old = Date.now() - signalTime(o).getTime() > tfMin(o) * 6e4;
+  openSheet(`<h2 style="margin:0 0 4px">Uitvoeren in MT5?</h2><p class="small muted" style="margin:0 0 12px"><span>${esc(sn)}</span> · <span>${esc(a.name)}</span></p>
+    <div class="eaexec"><span class="badge ${d > 0 ? "b-buy" : "b-sell"}">${esc(o.side)}</span><div><small>Koers nu</small><b class="num" id="efP">—</b></div><div><small>Stop loss</small><b class="num" style="color:var(--sell)">${px(sl)}</b></div><div><small>Take profit</small><b class="num" style="color:var(--buy)">${px(tp)}</b></div></div>
+    <label class="f" style="margin-top:12px">Lots<input class="in num" id="efL" inputmode="decimal" value="${String(n(cfg.lots) || 0.01).replace(".", ",")}"></label>
+    ${old ? `<div class="warn gold small" style="margin-top:12px"><span>Dit signaal is van</span> <b>${ago(signalTime(o))}</b>. <span>Kijk of de prijs nog klopt.</span></div>` : ""}
+    <div id="efOut"></div>
+    ${cfg.on ? "" : `<label class="row small" style="gap:10px;margin-top:12px;align-items:center;justify-content:flex-start"><input type="checkbox" id="efOn" style="width:22px;height:22px;flex:none"><span><span>${e.mode === "auto" ? "Laat de EA voortaan elk signaal zelf plaatsen van" : "Zet voortaan elk signaal klaar van"}</span> <b>${esc(sn)}</b></span></label>`}
+    <div class="grid2" style="margin-top:14px"><button class="btn good" type="button" id="efGo" disabled>Uitvoeren</button><button class="btn" type="button" id="efSelf">Zelf al geplaatst</button></div>`);
+  let ack = false; const go = $("#efGo");
+  const calc = () => { const E = (S.ea || []).find(x => x.id === e.id) || e, p = addPx(o, E), lots = num($("#efL").value), r = riskInfo(a, p, sl, lots);
+    const err = !eaOnline(E) ? "De EA is nu offline. Er kan niets geplaatst worden." : p === null ? ADD_WHY.NO_PRICE : !lots || lots < 0.01 || lots > 10 ? ADD_WHY.BAD_LOTS : (p - sl) * d <= 0 || (tp !== null && (tp - p) * d <= 0) ? FIRE_WHY.PASSED
+      : n(E.max_risk) !== null && r && r.pct !== null && r.pct > n(E.max_risk) ? `Te groot: ${nl(r.pct, 0)}% van je saldo. De EA weigert alles boven ${nl(n(E.max_risk), 0)}%.` : "";
+    return { p, lots, r, err }; };
+  const paint = () => { if (!document.contains(go)) { clearInterval(iv); return; } const c = calc(), need = !c.err && c.r && c.r.over, out = $("#efOut"); $("#efP").textContent = px(c.p); if (!go.dataset.busy) go.disabled = !!c.err || (need && !ack);
+    const df = c.p === null ? null : (c.p - n(o.entry)) * -d, rr = c.p !== null && tp !== null && c.p !== sl ? Math.abs(tp - c.p) / Math.abs(c.p - sl) : null, key = [c.err, need, ack, c.r && nl(c.r.pct, 0), df !== null && df.toFixed(1)].join("|"); if (out.dataset.key === key) return; out.dataset.key = key;
+    out.innerHTML = `${df !== null ? `<p class="small muted" style="margin:10px 0 8px;line-height:1.5"><span>Signaal op ${px(o.entry)}.</span> <span>${Math.abs(df) < 0.05 ? "Je krijgt nu dezelfde prijs." : df > 0 ? `Je krijgt nu ${nl(Math.abs(df), 2)} betere prijs.` : `Je krijgt nu ${nl(Math.abs(df), 2)} slechtere prijs.`}</span>${rr ? ` <span>Winst tegenover risico: ${nl(rr, 1)} keer.</span>` : ""}</p>` : ""}${c.r ? riskLine(a, c.r) : ""}${c.err ? `<div class="warn red small" style="margin-top:10px">${c.err}</div>` : need ? `<div style="margin-top:10px">${riskWarn(c.r.pct)}</div><label class="row small" style="gap:10px;margin-top:10px;align-items:center;justify-content:flex-start"><input type="checkbox" id="efAck" ${ack ? "checked" : ""} style="width:22px;height:22px;flex:none"><span>Ik weet het en wil deze trade toch plaatsen.</span></label>` : ""}`;
+    $("#efAck")?.addEventListener("change", (ev) => { ack = ev.target.checked; paint(); }); };
+  const iv = setInterval(paint, 1000); paint(); $("#efL").addEventListener("input", () => { ack = false; paint(); });
+  $("#efSelf").addEventListener("click", () => { closeSheet(); openTakeSheet(o); });
+  go.addEventListener("click", async () => { if (go.dataset.busy) return; const c = calc(); if (c.err) { toast(c.err); return; } if (c.r && c.r.over && !ack) return; if (!tiltOk()) return;
+    go.dataset.busy = "1"; go.disabled = true; const keep = !!$("#efOn")?.checked;
+    if (DEMO) { toast("Demo: er wordt niets geplaatst"); delete go.dataset.busy; paint(); return; }
+    const { data, error } = await sb.rpc("floww_app_open", { p_trade: o.trade_id, p_ea: e.id, p_lots: c.lots, p_price: Math.round(c.p * 100) / 100 });
+    if (error || data?.code !== "OK") { toast(error ? "Verbinding mislukt. Kijk in MT5 voordat je het opnieuw probeert." : FIRE_WHY[data?.code] || ADD_WHY[data?.code] || String(data?.code)); delete go.dataset.busy; paint(); return; }
+    haptic(); if (keep) await eaSave(e.id, { strats: { ...(e.strats || {}), [sid]: { on: true, lots: c.lots } } });
+    await addWait(data.id, o, "Uitvoeren in MT5"); rerender(); });
+}
+document.addEventListener("click", async (ev) => {
+  const el = ev.target.closest && ev.target.closest("[data-eafire],[data-eanosig]"); if (!el) return; ev.preventDefault(); ev.stopPropagation();
+  if (S.ro) { toast("Alleen lezen"); return; } haptic();
+  if (el.dataset.eafire) eaFireSheet(el.dataset.eafire); else { const t = S.trades.find(x => x.trade_id === el.dataset.eanosig); if (t && await setTaken(t, false)) { toast("Overgeslagen"); rerender(); } }
+});
 const eaPending = () => (S.orders || []).filter(o => o.ea_id && o.action === "open" && o.status === "pending" && !eaExpired(o));
 function eaHomeCard() {
-  const ps = eaPending(); if (!ps.length) return "";
-  return `<div class="card eahome"><div class="row" style="margin-bottom:6px"><h2>Klaar om te plaatsen</h2><span class="badge b-tp1">${ps.length}</span></div>
-    <p class="small muted" style="margin:0 0 8px;line-height:1.45">Tik op Uitvoeren; de FLOWW EA plaatst de trade dan in MT5 met de SL en TP van het signaal.</p>${ps.map(o => eaOrderRow(o, true)).join("")}</div>`;
+  const ps = eaPending(), fs = S.trades.filter(t => t.status !== "closed" && !isManual(t) && t.opened_at && eaFresh2(t)).map(eaFire).filter(Boolean); if (!ps.length && !fs.length) return "";
+  return `<div class="card eahome"><div class="row" style="margin-bottom:6px"><h2>Klaar om te plaatsen</h2><span class="badge b-tp1">${ps.length + fs.length}</span></div>
+    <p class="small muted" style="margin:0 0 8px;line-height:1.45">Tik op Uitvoeren; de FLOWW EA plaatst de trade dan in MT5 met de SL en TP van het signaal.</p>${ps.map(o => eaOrderRow(o, true)).join("")}${fs.map(({ o }) => `<div class="eaord"><div class="grow"><b>${esc(o.side)} ${px(o.entry)}</b><small><a href="#/trade/${encodeURIComponent(o.trade_id)}">${esc(stratById(stratOf(o)).name)}</a> · ${ago(signalTime(o))}</small></div></div><div class="grid2" style="margin:2px 0 10px"><button class="btn good" type="button" data-eafire="${esc(o.trade_id)}">Uitvoeren…</button><button class="btn" type="button" data-eanosig="${esc(o.trade_id)}">Overslaan</button></div>`).join("")}</div>`;
 }
 function eaTradeCard(t) {
   const tid = t.copy_of || t.trade_id, os = (S.orders || []).filter(o => o.ea_id && (o.trade_id === tid || (o.parent_id === tid && !["filled", "closed"].includes(o.status)))).sort((a, b) => a.id - b.id);
@@ -4416,6 +4468,7 @@ function miniPnl(t) { return inTradeCcy(t, () => miniPnl0(t)); }
 function miniPnl0(t) {   // live resultaat in één regel
   const p = PX.p, e = n(t.fill_price) ?? n(t.entry); if (p === null || e === null) return "";
   if (t.status === "pending") return `<span class="muted">wacht op entry</span>`;
+  if (noMt5(t)) return `<span class="muted">telt niet mee</span>`;
   const st = stFor(accFor(t)), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, lots = takenOf(t) === true && n(t.lots) ? n(t.lots) : lotsFor(t).lots, pts = (p - e) * dir(t), m = lots ? pts * lots * (n(st.contract_size) || 100) / toUsd : null;
   return `<b style="color:${rColor(pts)}">${m !== null ? fmtMoney(m) : (pts >= 0 ? "+" : "−") + "$" + nl(Math.abs(pts))}</b><small>${pts >= 0 ? "+" : "−"}${Math.round(Math.abs(pts) / pipSize()).toLocaleString(LOC)} pips</small>`;
 }
@@ -4431,16 +4484,18 @@ function activeTradesBlock(active) {
   return groups.map(g => `<div class="agrp${g.a?.id === cur?.id ? " cur" : ""}"><div class="agrp-h">${accMark(g.a, true)}<span class="agrp-n">${esc(accRest(g.a) || "Account")}</span><span class="agrp-s" data-agrp="${esc(g.a?.id || "")}">${agrpSum(g.a?.id || "")}</span></div>${g.list.map(activeTradeRow).join("")}</div>`).join("");
 }
 function agrpSum(id) {
-  const list = S.trades.filter(t => mineOpen(t) && (accFor(t)?.id || "") === id); if (!list.length) return "";
+  const list = S.trades.filter(t => mineOpen(t) && (accFor(t)?.id || "") === id && !noMt5(t)); if (!list.length) return "";
   let m = 0, ok = true; for (const t of list) { const f = floatOf(t); if (f && f.m !== null) m += f.m; else ok = false; }
   return `<span>${list.length} open</span>${ok && PX.p !== null ? ` · <b style="color:${rColor(m)}">${inTradeCcy(list[0], () => fmtMoney(m))}</b>` : ""}`;
 }
+// staat de trade in MT5, dan telt alleen de stop loss die daar echt staat
+const slShow = (t) => t.ticket && !t.bt ? t.sl_current : t.sl_current ?? t.sl_initial;
 function activeTradeRow(t) { return inTradeCcy(t, () => activeTradeRow0(t)); }
 function activeTradeRow0(t) {
   const open = !!ATX[t.trade_id], b = dir(t) === 1;
   return `<div class="atr ${open ? "open" : ""}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}"><button type="button" class="atr-h" data-atx="${esc(t.trade_id)}" aria-expanded="${open}">
       <span class="side ${b ? "b-buy" : "b-sell"}">${esc(t.side || "?")}</span>
-      <span class="grow"><b class="num">${px(entryOf(t))}</b><small>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)} · SL <span style="color:${slColor(t)}">${px(t.sl_current ?? t.sl_initial)}</span>${t.parent_id ? " · bijgekocht" : ""}</small></span>
+      <span class="grow"><b class="num">${px(entryOf(t))}</b><small>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)} · SL <span style="color:${slColor(t)}">${px(slShow(t))}</span>${t.parent_id ? " · bijgekocht" : ""}${noMt5(t) ? ` · <b style="color:var(--gold)">niet in MT5</b>` : ""}</small></span>
       <span class="atr-p" data-apnl="${esc(t.trade_id)}">${miniPnl(t)}</span><span class="hs-c" aria-hidden="true">›</span></button>
     ${open ? activeTradeCard(t) : ""}</div>`;
 }
@@ -4455,7 +4510,7 @@ function dagplanMini() {
 function activeTradeCard(t) { const L = lotsFor(t), b = dir(t) === 1;
   return `<a class="atrade" href="#/trade/${encodeURIComponent(t.trade_id)}" style="--sidec:${b ? "var(--buy)" : "var(--sell)"}">
       <div class="row"><div class="status">${sideBadge(t)}<b>${esc(symOf(t))}</b>${srcTag(t)}${gradePills(t)}</div>${statusBadge(t)}</div>
-      <div class="lv3"><div><span>Entry</span><b>${px(entryOf(t))}</b></div><div><span>Stop loss</span><b style="color:${slColor(t)}">${px(t.sl_current ?? t.sl_initial)}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
+      <div class="lv3"><div><span>Entry</span><b>${px(entryOf(t))}</b></div><div><span>Stop loss</span><b style="color:${slColor(t)}">${px(slShow(t))}</b></div><div><span>${isManual(t) ? "Take profit" : "Doel (TP2)"}</span><b style="color:var(--buy)">${px(t.tp2)}</b></div></div>
       <div class="row small" style="margin-top:10px"><span class="muted">${ago(signalTime(t))} · ${(takenOf(t) === true || isManual(t)) && !n(t.lots) ? `<b style="color:var(--gold)">lots ontbreken</b>` : (n(t.lots) ?? L.lots) === null ? "—" : (n(t.lots) ?? L.lots).toFixed(2) + " lot"}${t.parent_id ? " · bijgekocht" : ""}${multiAcc() && (t.taken === true || isManual(t) || t.copy_of) ? ` · ${esc(accOf(t)?.name || "")}` : ""}</span><b style="color:var(--acc)">Open ›</b></div>
       <div class="tprog" data-tprog="${esc(t.trade_id)}">${tradeProgress(t)}</div>
       ${posGroupLine(t)}
@@ -4775,10 +4830,11 @@ function viewTrade0(id) {
     ${autoBox(t)}
     ${ordersFor(t).filter(o => o.status === "pending").map(o => `<button class="btn block" style="margin-top:10px" data-cancel="${o.id}">Annuleer: ${ACTION_TXT[o.action] || o.action}</button>`).join("")}
     <p class="small muted" style="margin:10px 0 0">Orders worden uitgevoerd door de FLOWW EA in MetaTrader 5. Zonder actieve EA blijven ze op "Wacht op EA" staan. Wil je zelf handelen, zet de strategie dan op <a href="#/strategie/${encodeURIComponent(stratOf(t))}">Kopiëren</a>.</p>
-  </div>` : !closed && isManual(t) ? "" : !closed ? `
+  </div>` : !closed && (isManual(t) || t.ticket) ? "" : !closed ? `
   ${t.status === "tp1" && !isDz("tp1:" + t.trade_id + ":" + t.sl_current) ? `<div class="warn gold dzw" style="margin-bottom:12px">${dz("tp1:" + t.trade_id + ":" + t.sl_current)}<b>TP1 bevestigd.</b> Verplaats je SL naar <b class="num">${px(t.sl_current)}</b> (winstbescherming).<div style="margin-top:8px"><button class="copy" data-copy="${px(t.sl_current)}">Kopieer nieuwe SL</button></div></div>` : ""}
   ${stale && t.taken == null && !isDz("stale:" + t.trade_id) ? `<div class="warn gold dzw" style="margin-bottom:12px">${dz("stale:" + t.trade_id)}Dit signaal is ouder dan één candle. Controleer de prijs extra goed voordat je instapt.</div>` : ""}
 
+  ${(() => { const q = eaFire(t); return q ? eaFireCard(q) + `<details class="fold" id="selfFold"><summary>Liever zelf plaatsen in MetaTrader</summary><div style="height:10px"></div>` : ""; })()}
   <div class="card">
     <div class="step" style="margin-bottom:10px"><span class="stepn">1</span><div class="grow"><h2>Prijscheck</h2><div class="small muted">Vul de huidige prijs uit MetaTrader in</div></div></div>
     <div class="row" style="gap:8px"><input class="in num grow" inputmode="decimal" id="nowPrice" placeholder="bijv. ${px(t.entry)}" aria-label="Huidige prijs">${PX.p !== null ? `<button class="btn" type="button" id="useLive" style="min-height:46px;white-space:nowrap">Live prijs</button>` : ""}</div>
@@ -4798,7 +4854,7 @@ function viewTrade0(id) {
   <div class="card">
     <div class="step" style="margin-bottom:10px"><span class="stepn ${t.taken != null ? "ok" : ""}">3</span><div class="grow"><h2>Bevestigen</h2><div class="small muted">${t.taken === true ? "Geplaatst ✓" : t.taken === false ? "Overgeslagen" : "Heb je de trade geplaatst?"}</div></div></div>
     <div class="grid2"><button class="btn good" id="btnTaken">Ik heb hem geplaatst</button><button class="btn" id="btnSkip">Overgeslagen</button></div>
-  </div>` : `
+  </div>${eaFire(t) ? "</details>" : ""}` : `
   <div class="warn ${(n(t.result_r) ?? n(t.result_pts)) > 0 ? "green" : (n(t.result_r) ?? n(t.result_pts)) < 0 ? "red" : "gold"}" style="margin-bottom:12px">Gesloten op <b class="num">${px(t.exit_price)}</b> · ${esc({ TP2: "TP2 geraakt", PROTECTED: "beschermd gesloten", SL: "stop loss", TIME: "einde sessie (22:00)", TP: "TP geraakt", WIN: "winst", LOSS: "verlies" }[t.result] || t.result || "")} ${(() => { const m = (t.bt || takenOf(t) === true) ? moneyOf(t) : null; return m !== null ? ` · <b class="num">${fmtMoney(m, 2)}</b>` : ""; })()} · <b class="num">${fmtPips(pipsOf(t))}</b> · ${resultTxt(t)}${resPct(t) !== null && ownPct(t) === null ? ` <span>bij 1% inzet</span>` : ""}<br><span class="small">${dt(t.closed_at)}</span>
     ${resPct(t) !== null ? `<details class="fold" style="margin-top:6px"><summary class="small">Wat betekent ${fmtR(resPct(t))}?</summary><p class="small" style="margin:6px 0 0;line-height:1.5">${ownPct(t) !== null ? `<span>Zoveel veranderde je account door deze trade:</span> <b class="num">${fmtMoney(moneyOf(t), 2)}</b> <span>op een saldo van</span> <b class="num">${money(balFor(accOf(t), Date.parse(t.opened_at)), 2)}</b>.` : `Zoveel verandert je account als je per trade 1% inzet. Raakt de koers je stop loss, dan verlies je precies 1%. +2% betekent: je won twee keer je inzet. Zet je de helft in, dan is het ook de helft.`}</p></details>` : ""}</div>
   ${S.accounts.length > 1 && !t.bt && !isManual(t) ? `<button type="button" class="btn block" id="takeAccBtn" style="margin-bottom:12px">Accounts: ${esc([t, ...S.trades.filter(c => c.copy_of === (t.copy_of || t.trade_id)), ...(t.copy_of ? S.trades.filter(c => c.trade_id === t.copy_of) : [])].filter(x => x.taken === true).map(x => accOf(x)?.name).filter(Boolean).join(" + ") || "nog geen")} · wijzigen</button>` : ""}
@@ -5019,8 +5075,8 @@ function scanCompare() {
   const sub = (r) => sort === "pm" ? (r.mpm === null ? "geen backtest" : fmtMoney(r.mpm) + " per maand") : `${r.n} trades`;
   return `<div class="sec"><h2>Scanners vergelijken</h2>${infoBtn("r")}</div>
   <div class="card scmp"><div class="scmp-s" role="group" aria-label="Sorteren op">${SCMP_SORT.map(([k, l]) => `<button type="button" data-scmp="${k}" class="${sort === k ? "on" : ""}">${l}</button>`).join("")}</div>
-    ${rows.map((r, i) => `<a class="scmp-r" href="#/strategie/${encodeURIComponent(r.x.id)}"><span class="scmp-i">${r.few && sort !== "pm" ? "·" : i + 1}</span><span class="scmp-n"><b><i class="sdot" style="background:${esc(r.x.color)}"></i>${esc(r.x.name)}</b><small>${r.few ? `<span>${r.n} live</span> · <span>backtest PF ${r.ref ? nl(r.ref.pf) : "—"}, ${r.ref ? nl(r.ref.win, 0) : "—"}% win</span>` : `${r.win === null ? "—" : nl(r.win, 0) + "% win"} · PF ${r.pf === null ? "—" : r.pf === Infinity ? "∞" : nl(r.pf)} · ${r.n} ${r.n === 1 ? "trade" : "trades"}`}</small></span><span class="scmp-v"><b style="color:${col(r)}">${big(r)}</b><small>${sort === "pm" ? sub(r) : sort === "pf" ? "profit factor" : SCMP_SORT.find(z => z[0] === sort)[1].toLowerCase()}</small></span></a>`).join("")}
-    <p class="muted small" style="margin:8px 0 2px;line-height:1.5"><span>Resultaat bij 1% inzet per trade. Per maand = de backtest met jouw inzet.</span>${rows.some(r => r.few) ? ` <span>Een scanner krijgt pas een plek na 5 gesloten live signalen; tot dan staat de backtest erbij.</span>` : ""}</p>${oldSigNote(null)}</div>`;
+    ${rows.map((r, i) => `<a class="scmp-r" href="#/strategie/${encodeURIComponent(r.x.id)}"><span class="scmp-i">${r.few && sort !== "pm" ? "·" : i + 1}</span><span class="scmp-n"><b><i class="sdot" style="background:${esc(r.x.color)}"></i>${esc(r.x.name)}</b><small>${r.few ? `${r.n} van ${MIN_LIVE} signalen` : `${r.win === null ? "—" : nl(r.win, 0) + "% win"} · PF ${r.pf === null ? "—" : r.pf === Infinity ? "∞" : nl(r.pf)} · ${r.n} ${r.n === 1 ? "trade" : "trades"}`}</small></span><span class="scmp-v"><b style="color:${col(r)}">${big(r)}</b><small>${sort === "pm" ? sub(r) : sort === "pf" ? "profit factor" : SCMP_SORT.find(z => z[0] === sort)[1].toLowerCase()}</small></span></a>`).join("")}
+    <p class="muted small" style="margin:8px 0 2px;line-height:1.5"><span>Resultaat bij 1% inzet per trade. Per maand = de backtest met jouw inzet.</span>${rows.some(r => r.few) ? ` <span>Een scanner krijgt pas een plek na 5 gesloten live signalen.</span>` : ""}</p>${oldSigNote(null)}</div>`;
 }
 function compareTable() {
   return `<div class="card"><h2 style="margin-bottom:6px">Strategieën vergelijken</h2>
@@ -5071,14 +5127,13 @@ const eaPlaces = (e) => ["confirm", "auto"].includes(e.mode);
 function scannerCard(x) {
   const live = S.src === "live", sigs = scanSigs(x.id), info = STRAT_INFO[x.id], s = stats(sigs), ref = btRef(x.id), few = live && s.n < MIN_LIVE;
   const act = live && sigs.some(t => t.status !== "closed"), lastS = live ? sigs.slice().sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0] : null, on = eaScan(x.id).find(q => q.c.on && eaPlaces(q.e));
-  const tr = (l, sub, net, win, pf) => `<div class="sct-r"><span><b>${l}</b><small>${sub}</small></span><b style="color:${net === null ? "var(--mute)" : rColor(net)}">${net === null ? "—" : fmtR(net)}</b><b>${win}</b><b>${pf}</b></div>`, sgn = (k) => `${k} ${k === 1 ? "signaal" : "signalen"}`;
+  const cell = (l, v, c) => `<div><span>${l}</span><b${c ? ` style="color:${c}"` : ""}>${v}</b></div>`, sgn = (k) => `${k} ${k === 1 ? "signaal" : "signalen"}`;
+  const nums = !live ? (ref ? cell("Resultaat", fmtR(ref.net), rColor(ref.net)) + cell("Win rate", nl(ref.win, 0) + "%") + cell("Profit factor", nl(ref.pf)) : "") : !s.n ? "" : few ? cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Gesloten signalen", s.n) : cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Win rate", winTxt(s)) + cell("Profit factor", pfTxt(s.pf));
   return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>${scanArt(x)}
     <div class="row" style="align-items:flex-start"><div class="grow"><div class="status" style="gap:8px"><span class="live-dot ${x.mode === "off" ? "off" : "on"}"></span><b style="font-size:17px">${esc(x.name)}</b><span class="muted small">${info ? esc(info.tfs) : ""}</span>${x.mode === "off" ? `<span class="badge b-closed">Uit</span>` : act ? `<span class="badge b-open">Trade actief</span>` : ""}</div>
       <div class="small muted" style="margin-top:4px">${esc(info ? info.short : (x.description || ""))}</div></div>${few ? "" : sparkline(s.curve, x.color)}</div>
-    <div class="sct"><div class="sct-r h"><span></span><span>Resultaat</span><span>Win rate</span><span>PF</span></div>
-      ${live ? tr("Live", sgn(s.n), s.n ? s.net : null, few ? "—" : winTxt(s), few ? "—" : pfTxt(s.pf)) : ""}${ref ? tr("Backtest", sgn(ref.n), ref.net, nl(ref.win, 0) + "%", nl(ref.pf)) : ""}</div>
-    <div class="scf small muted"><span>${ref ? `± ${nl(ref.pm, 1)} signalen per maand` : ""}</span><span>${btDur(info) ? `<span>duurt gemiddeld</span> ${durH(btDur(info).avg)}` : ""}</span>
-      ${live ? `<span>${lastS ? "<span>Laatste signaal</span> " + ago(signalTime(lastS)) : "Nog geen live signaal"}</span>${eaScan(x.id).length ? `<span class="${on ? "eaon" : ""}">${on ? `MT5 aan · ${nl(n(on.c.lots) || 0.01, 2)} lot` : "MT5 uit"}</span>` : ""}` : ""}</div></a>`;
+    ${nums ? `<div class="m3">${nums}</div>` : ""}
+    <div class="scf small muted">${live ? `<span>${lastS ? "<span>Laatste signaal</span> " + ago(signalTime(lastS)) : "Nog geen live signaal"}</span>${eaScan(x.id).length ? `<span class="${on ? "eaon" : ""}">${on ? `MT5 aan · ${nl(n(on.c.lots) || 0.01, 2)} lot` : "MT5 uit"}</span>` : ""}` : `<span>${ref ? `${sgn(ref.n)} · ± ${nl(ref.pm, 1)} per maand` : ""}</span><span>${btDur(info) ? `<span>duurt gemiddeld</span> ${durH(btDur(info).avg)}` : ""}</span>`}</div></a>`;
 }
 function viewScanners() {
   return `${phead("Scanners", `${scanStrats().filter(x => x.mode !== "off").length} actief op XAU/USD`, srcSwitchMini())}${subtabs(SCAN_TABS, "scanners")}
@@ -5122,7 +5177,7 @@ function viewStrategy(id) {
   const own = S.src === "live" ? S.trades.filter(t => stratOf(t) === id && counts(t)) : [];
   const info = STRAT_INFO[id], all = (sigLive ?? tradesNow().filter(t => stratOf(t) === id && counts(t))).filter(inPer), s = stats(all), so = stats(own.filter(inPer));
   const last = S.trades.filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
-  const tabs = [["overzicht", "Overzicht"], ["trades", "Trades"], ...(info ? [["backtest", "Backtest"], ["regels", "Regels"], ["installeren", "Koppelen"]] : [])];
+  const tabs = [["overzicht", "Overzicht"], ["trades", "Trades"], ...(info ? [["regels", "Regels"], ["installeren", "Koppelen"]] : [])];
   const tab = tabs.some(t => t[0] === S.stab) ? S.stab : "overzicht";
   const ul = (arr) => `<ul class="rules small" style="padding-left:18px;margin:6px 0 0">${arr.map(r => `<li>${r}</li>`).join("")}</ul>`;
   let body = "";
@@ -5134,18 +5189,18 @@ function viewStrategy(id) {
       <div class="tile"><div class="k">Profit factor ${infoBtn("pf")}</div><div class="v">${pfTxt(s.pf)}</div><div class="s">${nl(s.perMonth, 1)} signalen/mnd</div></div>
       <div class="tile"><div class="k">Max drawdown ${infoBtn("dd")}</div><div class="v" style="color:${s.dd ? "var(--sell)" : "inherit"}">${s.n ? nl(s.dd, 1) + "%" : "—"}</div><div class="s">verliesreeks max ${s.maxLoseStreak}</div></div>
     </div>
-    ${few ? `<p class="small muted" style="margin:-4px 2px 12px;line-height:1.5">Nog te weinig live signalen om iets te zeggen. Wat je kunt verwachten staat bij Backtest.</p>` : ""}
+    ${few ? `<p class="small muted" style="margin:-4px 2px 12px;line-height:1.5">Nog te weinig live signalen om iets te zeggen. Tik rechtsboven op Backtest voor wat je kunt verwachten.</p>` : ""}
     ${sigLive ? scanControl(x) : ""}
     ${sigLive ? `<button type="button" class="card row ownsum" data-stab="trades" style="width:100%;text-align:left;cursor:pointer"><div class="grow"><div class="kicker">Jouw eigen trades met deze scanner</div><b>${own.length ? `${own.length} trade${own.length === 1 ? "" : "s"}${so.nMoney ? " · " + fmtMoney(so.netMoney) : ""}${so.win !== null ? " · win rate " + nl(so.win, 0) + "%" : ""}` : "Nog geen trades genomen"}</b><div class="small muted">Met je eigen instap, lots en SL/TP-aanpassingen</div></div><span class="chev" aria-hidden="true">›</span></button>` : ""}
     ${sigLive ? liveCard(id) : ""}
     ${few ? "" : `<div class="card">${curveSvg(s.moneyCurve, 140)}</div>`}
+    ${!sigLive && info ? `${info.bt.length > 1 ? `<div class="sec"><h2>Per tijdvak</h2></div>${info.bt.map(btBlock).join("")}` : ""}<div class="small muted" style="margin:12px 2px;line-height:1.5"><span>${esc(info.bt[0].period)}.</span> <span>${esc(info.note || "")}</span> <span>Geen garantie voor de toekomst.</span></div>` : ""}
     ${oldSigNote(id)}`;
   if (tab === "regels") body = `
     <div class="card"><div class="status"><span class="badge b-buy">BUY</span><b>Kopen</b></div>${ul(info.buy)}</div>
     <div class="card"><div class="status"><span class="badge b-sell">SELL</span><b>Verkopen</b></div>${ul(info.sell)}</div>
     <div class="card"><div class="status"><span class="badge b-closed">WACHT</span><b>Niet instappen als</b></div>${ul(info.wait)}</div>
     <div class="card"><div class="status"><span class="badge b-tp1">NA ENTRY</span><b>Trade beheren</b></div>${ul(info.manage || ["Sluit een candle voorbij TP1? Dan gaat de SL naar TP1 en is je winst beschermd.", "Laat de trade verder lopen tot TP2 of de stop.", "Markeer de trade als genomen en vul het journaal in."])}</div>`;
-  if (tab === "backtest") body = `<p class="small muted" style="margin:0 2px 10px;line-height:1.5">Procenten: wat je account doet als je per trade 1% inzet.</p>${info.bt.map(btBlock).join("")}<div class="small muted" style="margin:12px 2px;line-height:1.5"><span>${esc(info.note || "")}</span> <span>Geen garantie voor de toekomst.</span></div>`;
   const tl = S.src === "live" ? all.slice().sort((a, b) => Date.parse(b.opened_at) - Date.parse(a.opened_at)) : all;
   const ownL = own.filter(inPer).sort((a, b) => Date.parse(b.opened_at) - Date.parse(a.opened_at));
   if (tab === "trades") body = (tl.length ? `${S.src === "live" ? `<div class="sec"><h2>Strategie</h2><span class="small muted">${tl.length} signa${tl.length === 1 ? "al" : "len"}</span></div><p class="small muted" style="margin:0 2px 8px;line-height:1.5">Hoe elk signaal volgens de regels afloopt, met de oorspronkelijke SL en TP. Ook als jij hem anders hebt beheerd of niet hebt genomen.</p>` : ""}<div class="card list" style="padding:4px 14px">${scanRows(tl.slice(0, 60))}</div>${tl.length > 60 ? `<a class="btn block" href="#/journaal" data-sfgo="${esc(id)}">Alle ${tl.length} trades in het journaal</a>` : ""}` : `<div class="empty">${S.src === "live" ? "Nog geen live trades. Ze verschijnen hier zodra de scanner een signaal stuurt." : "Geen trades."}</div>`)
