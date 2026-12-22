@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.20"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.21"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -979,7 +979,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.20";
+const APP_VERSION = "13.21";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1018,22 +1018,26 @@ const S = { trades: [], strategies: [], orders: [], settings: null, filter: "all
 const MODES = { manual: "Kopiëren", auto: "Automatisch", off: "Uit" };
 const COLORS = ["#5B4BDB", "#C4A45C", "#17835A", "#C62F3A", "#2F80ED", "#E07A1F", "#8E44AD", "#11A3A3"];
 const DEFAULT_STRATS = [
-  { id: "floww-main", name: "FLOWW Main", description: "D1→H4 · Golden Zone · XAU/USD", color: "#5B4BDB", mode: "manual", risk_pct: null, sort: 1 },
-  { id: "floww-mini-v2", name: "FLOWW Mini v2", description: "4H-setup → 30m-entry, alleen met de D1-trend · XAU/USD", color: "#C4A45C", mode: "manual", risk_pct: null, sort: 2 },
-  { id: "sr-combi", name: "SR Combinatie", description: "Breakout + retest met trend en impuls · 4H en 1H", color: "#E8B04B", mode: "manual", risk_pct: null, sort: 3 },
-  { id: "sr-vlag", name: "SR Vlag", description: "Bull/bear flag · 1H, alleen 08:00–22:00", color: "#F97316", mode: "manual", risk_pct: null, sort: 4 },
+  { id: "floww-main", name: "FLOWW Main", description: "Golden Zone met trend en EMA-bevestiging · D1 → 4H", color: "#5B4BDB", mode: "manual", risk_pct: null, sort: 1 },
+  { id: "floww-mini-v2", name: "FLOWW Pulse", description: "Golden Zone van de 4H, instap op 30m, met de dagtrend mee", color: "#C4A45C", mode: "manual", risk_pct: null, sort: 2 },
+  { id: "sr-combi", name: "Sky Rebound", description: "Uitbraak en retest met trend en impuls · 4H en 1H", color: "#E8B04B", mode: "manual", risk_pct: null, sort: 3 },
+  { id: "sr-vlag", name: "Sky Sprint", description: "Vlag na een sterke beweging · 1H, alleen 08:00–22:00", color: "#F97316", mode: "manual", risk_pct: null, sort: 4 },
   { id: "sky-scalper", name: "Sky Scalper", description: "Moment + momentum + uitbraak op 15m · om 22:00 alles dicht", color: "#38BDF8", mode: "manual", risk_pct: 0.5, sort: 5 },
 ];
 // verwijderd na de backtest van 22 dec 2026: niet meer tonen of aanbieden, oude trades blijven in het journaal
-const RETIRED = ["floww-mini", "sr-retest", "sr-omkering", "sr-londen", "sr-ny"];
+const RETIRED = ["floww-mini", "sr-retest", "sr-omkering", "sr-londen", "sr-ny", "floww-dag"];
 // tijdvakken die de test niet doorstonden (zelfde lijst als in de webhook): tellen niet mee in de cijfers van een scanner
 const DROPPED = /^(M30_(OMK|CMB|RET|VLAG|LON|NYB)|H1_(OMK|RET|M30_MINI)|H4_(OMK|RET|VLAG|H1)|M15_(OCH|MID|NYC))$/;
 const scanOk = (t) => !DROPPED.test(t.path || "");
-const scanStrats = () => S.strategies.filter(x => !RETIRED.includes(x.id));
+// de enige lijst die schermen mogen gebruiken: goedgekeurde scanners (en eventueel je eigen TradingView-strategieën), nooit S.strategies rechtstreeks
+const APPROVED = new Set(DEFAULT_STRATS.map(x => x.id));
+const scanShown = (id) => APPROVED.has(id) || !(RETIRED.includes(id) || /^(floww|sr|sky)-/.test(id));
+const scanStrats = () => S.strategies.filter(x => scanShown(x.id));
+const scanOn = () => scanStrats().filter(x => x.mode !== "off");
 const BUILTIN = [...DEFAULT_STRATS.map(s => s.id), ...RETIRED];
 const SCAN_INSTALL = [
   "Open TradingView → <b>Pine Editor</b> → nieuw script → plak de code uit <b>FLOWW_Scanners_v1_6.pine</b> → <b>Save</b> → <b>Add to chart</b>.",
-  "Zet het script op je <b>4H-</b> en <b>1H-chart</b> van XAUUSD (naast FLOWW). Laat <b>Welke scanners</b> op <i>Automatisch per timeframe</i>: 4H = Combinatie, 1H = Combinatie + Vlag.",
+  "Zet het script op je <b>4H-</b> en <b>1H-chart</b> van XAUUSD (naast FLOWW). Laat <b>Welke scanners</b> op <i>Automatisch per timeframe</i>: 4H = Combinatie, 1H = Combinatie + Vlag. In TradingView staan nog de oude namen: <b>Combinatie</b> is Sky Rebound, <b>Vlag</b> is Sky Sprint.",
   "Maak per chart één alert: Condition <b>FLOWW SCAN 1.6</b> → <b>alert() function calls only</b>. Bij Notifications: <b>Webhook URL</b> = hetzelfde FLOWW-webhookadres als bij FLOWW. Eén alert dekt alle scanners op die chart.",
   "Klaar. Het eerste signaal verschijnt vanzelf in de app onder deze strategie.",
 ];
@@ -1050,14 +1054,14 @@ const STRAT_INFO = {
     wait: ["Zelfde als FLOWW.", "Let extra op de spread: op 30m zijn de stops kleiner."],
     bt: [{ tf: "1H → 30m", period: "6 mei 2026 – 7 dec 2026", n: 5, pm: 0.7, win: 60, pf: 2.86, net: 3.73, dd: 1.0, streak: 1 }],
     note: "Kleine steekproef (5 trades). Zie het als veelbelovend, nog niet bewezen.",
-    install: ["Verwijderd: vervangen door FLOWW Mini v2."] },
-  "floww-mini-v2": { short: "FLOWW-regels op een 4H-setup, instap op 30m, alleen met de daytrend mee", tfs: "4H → 30m",
+    install: ["Verwijderd: vervangen door FLOWW Pulse."] },
+  "floww-mini-v2": { short: "FLOWW-regels op een 4H-setup, instap op 30m, alleen met de dagtrend mee", tfs: "4H → 30m",
     buy: ["Op de 4H: trend omhoog (hogere toppen en bodems, uitbraak en 3-punts bevestiging) en de prijs zakt terug in de Golden Zone (55,9–70,2%).", "De D1-trend wijst omhoog: EMA 50 boven EMA 200 op de daggrafiek.", "Op de 30m: EMA 5 boven EMA 10, de candle sluit erboven en voorbij 70,2%.", "SL voorbij 78,6%, TP1/TP2 met de Fibonacci-expansie (61,8% / 100%). Minimaal 1:2.", "Na een close voorbij TP1 gaat de SL naar TP1."],
     sell: ["Spiegelbeeld: 4H-trend omlaag, terug in de Golden Zone, D1-trend omlaag (EMA 50 onder 200), op 30m EMA 5 onder EMA 10."],
     wait: ["De D1-trend wijst de andere kant op: geen trade, ook al is de 4H-setup goed.", "De prijs is nog niet in de zone of er is nog geen 30m-bevestiging.", "Een candle sluit voorbij 78,6%: de setup vervalt."],
     bt: [{ tf: "4H → 30m", period: "7 apr 2021 – 22 dec 2026", n: 18, pm: 0.26, win: 50.0, pf: 1.58, net: 5.35, dd: 3.02, streak: 3, dur: 97.2, durMed: 30.0 }],
     note: "Winstgevend vóór én na 2024, en ook op oudere koersen (2012–2020): 34 trades, profit factor 1,23. Het blijven weinig trades: volg hem eerst op demo. Getest op 4XC-candles tot 22 dec 2026, met spread, slippage en swap.",
-    install: ["Zet FLOWW <b>5.6</b> op een <b>30m-chart</b> (FLOWW Mini v2 staat standaard aan) en maak een alert: <b>alert() function calls only</b>, zelfde webhook."] },
+    install: ["Zet FLOWW <b>5.6</b> op een <b>30m-chart</b> (in het script heet FLOWW Pulse nog Mini v2; die staat standaard aan) en maak een alert: <b>alert() function calls only</b>, zelfde webhook."] },
   "sr-londen": { short: "Uitbraak van de Aziatische range bij de opening van Londen, met de trend mee", tfs: "30m",
     buy: ["Tussen 01:00 en 08:00 (Amsterdam) vormt de Aziatische range: de hoogste en laagste koers.", "Tussen 08:00 en 12:00 sluit een 30m-candle <b>boven de range</b>.", "De 1H-trend wijst omhoog (EMA 50 boven EMA 200).", "SL net onder de range (0,1 × ATR), TP2 = 2 × risico. Staat de trade om 22:00 nog open, dan sluit hij."],
     sell: ["Spiegelbeeld: een 30m-candle sluit onder de range, 1H-trend omlaag, SL net boven de range."],
@@ -1098,7 +1102,7 @@ const STRAT_INFO = {
     sell: ["Spiegelbeeld: candle sluit onder een steun, retest van onderen, bearish engulfing of pin bar, EMA 50 onder EMA 200."],
     wait: ["Geen retest of geen bevestigingscandle.", "Close 0,5 × ATR terug door het niveau: valse uitbraak.", "Na 20 candles zonder entry vervalt de setup."],
     bt: [{ tf: "4H", period: "2 jan 2020 – 7 dec 2026", n: 140, pm: 1.68, win: 49.3, pf: 1.58, net: 41.36, dd: 9.44, streak: 7 }, { tf: "1H", period: "2 jan 2025 – 7 dec 2026", n: 138, pm: 5.97, win: 48.6, pf: 1.45, net: 32.14, dd: 10.07, streak: 5 }, { tf: "30m", period: "6 mei 2026 – 7 dec 2026", n: 62, pm: 8.82, win: 48.4, pf: 1.51, net: 16.37, dd: 8.93, streak: 6 }],
-    note: "Verwijderd in v1.5: dezelfde setup als Combinatie, maar losser en met grotere terugvallen (tot 22% op 1H).",
+    note: "Verwijderd in v1.5: dezelfde setup als Sky Rebound, maar losser en met grotere terugvallen (tot 22% op 1H).",
     install: SCAN_INSTALL },
 };
 STRAT_INFO["sky-scalper"] = { short: "Korte trades op goud. Alleen als moment, momentum en uitbraak alle drie kloppen", tfs: "15m",
@@ -1151,7 +1155,7 @@ let _ccyOv = null;
 const ccySym = () => _ccyOv || (ST().account_ccy === "EUR" ? "€" : "$");
 function inTradeCcy(t, fn) { const prev = _ccyOv; _ccyOv = t && !t.bt ? (stFor(accFor(t)).account_ccy === "EUR" ? "€" : "$") : null; try { return fn(); } finally { _ccyOv = prev; } }
 const dt = (v, opt = {}) => v ? new Date(v).toLocaleString(LOC, { timeZone: TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", ...opt }) : "—";
-const PATHS = { D1_H4: "D1 → H4", H4_H1: "H4 → H1", H1_M30_MINI: "H1 → M30 Mini", H4_OMK: "Omkering 4H", M30_OMK: "Omkering 30m", H1_OMK: "Omkering 1H", H1_VLAG: "Vlag 1H", M30_VLAG: "Vlag 30m", H4_VLAG: "Vlag 4H", H4_RET: "Retest 4H", H1_RET: "Retest 1H", M30_RET: "Retest 30m", H4_CMB: "Combinatie 4H", H1_CMB: "Combinatie 1H", M30_CMB: "Combinatie 30m", H4_M30_MINI: "H4 → M30 Mini v2", M30_LON: "Londen-uitbraak 30m", M30_NYB: "NY-uitbraak 30m", M15_SKY: "Uitbraak 15m" };
+const PATHS = { D1_H4: "Main D1 → 4H", H4_H1: "Main 4H → 1H", H1_M30_MINI: "H1 → M30 Mini", H4_OMK: "Omkering 4H", M30_OMK: "Omkering 30m", H1_OMK: "Omkering 1H", H1_VLAG: "Sprint 1H", M30_VLAG: "Sprint 30m", H4_VLAG: "Sprint 4H", H4_RET: "Retest 4H", H1_RET: "Retest 1H", M30_RET: "Retest 30m", H4_CMB: "Rebound 4H", H1_CMB: "Rebound 1H", M30_CMB: "Rebound 30m", H4_M30_MINI: "Pulse 4H → 30m", M30_LON: "Londen-uitbraak 30m", M30_NYB: "NY-uitbraak 30m", M15_SKY: "Scalper 15m" };
 const pathName = (p) => PATHS[p] || p || "—";
 const tfMin = (t) => n(t.tf) ?? ({ D1_H4: 240, H4_H1: 60, H1_M30_MINI: 30 }[t.path] || ({ H4: 240, H1: 60, M30: 30, M15: 15 }[String(t.path || "").split("_")[0]]) || 60);
 const dir = (t) => t.side === "SELL" ? -1 : 1;
@@ -1333,7 +1337,7 @@ function viewCompound() {
 }
 // ============ TAAL (NL/EN) ============
 const I18N_EN = Object.assign({}, window.FLOWW_EN || {});   // vertalingen staan in data-en.js
-const I18N_W = [["Omkering", "Reversal"], ["Vlag", "Flag"], ["Combinatie", "Combination"], ["Uitbraak 15m", "Breakout 15m"], ["Uitleg", "Explanation:"], ["wijzigen", "change"], ["Procenten", "Percentages"], ["signaal", "signal"], ["geleden", "ago"], ["dagen", "days"], ["uur", "hours"], ["minuten", "minutes"], ["Eigen trade", "Own trade"], ["gesloten", "closed"], ["vandaag", "today"], ["gisteren", "yesterday"], ["bijgekocht", "added"], ["advies", "advice"], ["Gesloten op", "Closed at"], ["winst", "profit"], ["verlies", "loss"], ["Nog", "Still"], ["tot", "to"], ["boven", "above"], ["onder", "below"], ["geen", "no"], ["Volgende", "Next"], ["en", "and"], ["verliezers", "losers"], ["per dag", "per day"], ["saldo", "balance"], ["bevestigd", "confirmed"], ["naar", "to"]].map(([a, b]) => [new RegExp("(^|[^A-Za-zÀ-ÿ])" + a.replace(/ /g, "\\s") + "(?=$|[^A-Za-zÀ-ÿ])", "g"), "$1" + b]);
+const I18N_W = [["Omkering", "Reversal"], ["Vlag", "Flag"], ["Combinatie", "Combination"], ["Uitleg", "Explanation:"], ["wijzigen", "change"], ["Procenten", "Percentages"], ["signaal", "signal"], ["geleden", "ago"], ["dagen", "days"], ["uur", "hours"], ["minuten", "minutes"], ["Eigen trade", "Own trade"], ["gesloten", "closed"], ["vandaag", "today"], ["gisteren", "yesterday"], ["bijgekocht", "added"], ["advies", "advice"], ["Gesloten op", "Closed at"], ["winst", "profit"], ["verlies", "loss"], ["Nog", "Still"], ["tot", "to"], ["boven", "above"], ["onder", "below"], ["geen", "no"], ["Volgende", "Next"], ["en", "and"], ["verliezers", "losers"], ["per dag", "per day"], ["saldo", "balance"], ["bevestigd", "confirmed"], ["naar", "to"]].map(([a, b]) => [new RegExp("(^|[^A-Za-zÀ-ÿ])" + a.replace(/ /g, "\\s") + "(?=$|[^A-Za-zÀ-ÿ])", "g"), "$1" + b]);
 const I18N_NUM = /[+−\-]?[€$]?\d[\d.,:]*%?/g;
 const I18N_MON = /(^|[^A-Za-zÀ-ÿ])(jan|feb|mrt|mar|apr|mei|may|jun|jul|aug|sep|okt|oct|nov|dec)[a-z]*\.?(?=$|[^A-Za-zÀ-ÿ])/gi;
 const I18N_EN2 = {}; Object.entries(I18N_EN).forEach(([k, v]) => { const k2 = k.replace(I18N_MON, "$1@"); if (k2 !== k && /[A-Za-zÀ-ÿ]{3}/.test(k2.replace(/@/g, ""))) I18N_EN2[k2] = v.replace(I18N_MON, "$1@"); });
@@ -2614,7 +2618,7 @@ function viewManual(id) {
     <div class="card stack">
       <div class="seg" id="sideSeg">${[["BUY", "Buy"], ["SELL", "Sell"]].map(([k, l]) => `<button type="button" data-mside="${k}" class="${v.side === k ? "on" : ""}" style="flex:1">${l}</button>`).join("")}</div><input type="hidden" name="side" value="${esc(v.side)}">
       <div class="grid2"><label class="f">Account<select class="in" name="account_id">${S.accounts.map(x => `<option value="${esc(x.id)}" ${v.account_id === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("") || `<option value="">—</option>`}</select></label>
-        <label class="f">Strategie<select class="in" name="strategy"><option value="eigen" ${v.strategy === "eigen" ? "selected" : ""}>Eigen trade</option>${S.strategies.filter(x => !RETIRED.includes(x.id) || v.strategy === x.id).map(x => `<option value="${esc(x.id)}" ${v.strategy === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label></div>
+        <label class="f">Strategie<select class="in" name="strategy"><option value="eigen" ${v.strategy === "eigen" ? "selected" : ""}>Eigen trade</option>${S.strategies.filter(x => scanShown(x.id) || v.strategy === x.id).map(x => `<option value="${esc(x.id)}" ${v.strategy === x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label></div>
       <div class="grid2"><label class="f">Symbool<input class="in" name="symbol" value="${esc(v.symbol || "XAUUSD")}" autocapitalize="characters"></label>${fld("lots", "Lots", v.lots, "0.10")}</div>
       <div class="grid3">${fld("entry", "Entry", v.fill_price ?? v.entry ?? (PX.p !== null ? PX.p.toFixed(2) : ""), PX.p !== null ? PX.p.toFixed(2) : "bijv. 3770.00")}${fld("sl", "Stop loss", v.sl_current ?? v.sl_initial, PX.p !== null ? "bijv. " + (PX.p - 15).toFixed(2) : "bijv. 3755.00")}${fld("tp", "Take profit", v.tp2, "optioneel")}</div>
       <label class="f">Geopend op<input class="in" type="datetime-local" name="opened_at" value="${esc(localDT(v.opened_at))}"></label>
@@ -2841,10 +2845,10 @@ document.addEventListener("visibilitychange", () => {
   if (away < 900) { el.className = "hide"; return; }   // heel kort weg (bijv. meldingencentrum): geen intro
   rsmPlay();
 });
-const stratCode = (id) => ({ "floww-main": "FLOWW", "floww-mini": "MINI", "sr-omkering": "OMK", "sr-vlag": "VLAG", "sr-retest": "RET", "sr-combi": "CMB", "floww-mini-v2": "MINI2", "sr-londen": "LON", "sr-ny": "NYB", "sky-scalper": "SKY", eigen: "EIGEN" }[id] || String(stratById(id).name || id).slice(0, 5).toUpperCase());
+const stratCode = (id) => ({ "floww-main": "MAIN", "floww-mini": "MINI", "sr-omkering": "OMK", "sr-vlag": "SPRINT", "sr-retest": "RET", "sr-combi": "REBND", "floww-mini-v2": "PULSE", "sr-londen": "LON", "sr-ny": "NYB", "sky-scalper": "SCALP", eigen: "EIGEN" }[id] || String(stratById(id).name || id).slice(0, 5).toUpperCase());
 function chartLegend() {
   const sw = (style, label) => `<span class="lg"><i style="${style}"></i>${label}</span>`;
-  const strats = CH.strat === "alle" ? S.strategies.filter(x => x.mode !== "off") : [stratById(CH.strat)];
+  const strats = CH.strat === "alle" ? scanOn() : [stratById(CH.strat)];
   return `<div class="legend2">
     <div class="lgrow"><b>Signalen</b>${strats.map(x => sw(`background:${esc(x.color)};clip-path:polygon(50% 0,100% 100%,0 100%)`, `${esc(x.name)} <span class="muted">(${stratCode(x.id)})</span>`)).join("")}</div>
     <div class="lgrow"><b>Lijnen</b>${CH.ema ? sw("background:#22D3EE;height:3px", "EMA 5") + sw("background:#9CA3AF;height:3px", "EMA 10") : ""}${CH.fib ? sw("background:rgba(226,182,91,.35);height:10px", "Golden Zone 55,9–70,2%") + sw("background:repeating-linear-gradient(90deg,#E2B65B 0 5px,transparent 5px 9px);height:2px", "61,8%") + sw("background:repeating-linear-gradient(90deg,#FF5D6C 0 2px,transparent 2px 5px);height:2px", "78,6% ongeldig") : ""}</div>
@@ -2963,10 +2967,9 @@ function glossary() {
     ["SL", "Stop loss: hier stopt de trade met verlies."],
     ["Beschermd", "De trade sloot via de opgeschoven SL op TP1: winst, maar TP2 niet gehaald."],
     ["4H / 1H / 30m / 1D", "Timeframe: één candle = 4 uur, 1 uur, 30 minuten of 1 dag."],
-    ["Omkering", "SR Omkering: double top/bottom of head & shoulders. Instap als de prijs door de neklijn breekt."],
-    ["Vlag", "SR Vlag: na een sterke beweging (mast) een rustige pauze (vlag), dan de uitbraak."],
-    ["Retest", "SR Retest: de prijs breekt door support of weerstand, komt terug om het niveau te testen en gaat dan verder. Instap op een engulfing of pin bar."],
-    ["Combinatie", "SR Combinatie: dezelfde retest, maar alleen na een krachtige uitbraakcandle en met de trend van de hogere timeframe mee."],
+    ["Retest", "De prijs breekt door steun of weerstand, komt terug om het niveau te testen en gaat dan verder. Hierop werkt Sky Rebound."],
+    ["Vlag", "Na een sterke beweging (de mast) een rustige pauze (de vlag), dan de uitbraak. Hierop werkt Sky Sprint."],
+    ["ATR", "Hoeveel een candle gemiddeld beweegt. 3 × ATR is dus drie keer een normale candle."],
     ["Golden Zone", "Het FLOWW-instapgebied: 55,9–70,2% terugval van de laatste beweging. Voorbij 78,6% vervalt de setup."]];
   return `<details class="card" style="padding-top:12px;padding-bottom:12px"><summary style="cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center">Wat betekenen de afkortingen?</summary>
     <div class="stack small" style="margin-top:10px;line-height:1.45">${g.map(([k, v]) => `<div><b>${k}</b><br><span class="muted">${v}</span></div>`).join("")}</div></details>`;
@@ -2997,9 +3000,6 @@ async function loadAll() {
   S.strategies = sg.error ? DEFAULT_STRATS.map(s => ({ ...s })) : (sg.data?.length ? sg.data : DEFAULT_STRATS.map(s => ({ ...s })));
   S.stratTableMissing = !!sg.error;
   if (!sg.error) {
-    const have = new Set((sg.data || []).map(x => x.id)), missing = DEFAULT_STRATS.filter(d => !have.has(d.id));
-    if (missing.length && S.admin) { const ins = await sb.from("floww_strategies").insert(missing.map(d => ({ ...d }))); if (!ins.error) S.strategies = [...(sg.data || []), ...missing.map(d => ({ ...d }))]; }
-    for (const d of DEFAULT_STRATS) { const x = S.strategies.find(y => y.id === d.id); if (S.admin && x && x.color === "#5B4BDB" && d.color !== "#5B4BDB") { x.color = d.color; x.name = d.name; x.description = d.description; x.sort = d.sort; sb.from("floww_strategies").update({ color: d.color, name: d.name, description: d.description, sort: d.sort }).eq("id", d.id).then(() => {}); } }
     S.strategies.sort((a, b) => (a.sort ?? 100) - (b.sort ?? 100));
     if (!S.admin) {   // gebruiker/lezer: eigen stand en risico per scanner (zonder keuze: Kopiëren, of Uit als de beheerder hem uit heeft)
       const us = await sb.from("floww_user_strategies").select("*");
@@ -3363,7 +3363,7 @@ function viewEa(accId) {
     <button class="btn primary block" type="button" data-ealink="${esc(a.id)}">Koppelcode maken</button>
     <a class="btn block" href="#/ea-gids">Stappenplan: EA installeren</a></div>`;
   const os = (S.orders || []).filter(o => o.ea_id === e.id).sort((x, y) => y.id - x.id).slice(0, 15);
-  const strats = S.strategies.filter(s => s.mode !== "off" || (e.strats || {})[s.id]?.on);
+  const strats = scanStrats().filter(s => s.mode !== "off" || (e.strats || {})[s.id]?.on);
   return `${head}
   <div class="card"><div class="row" style="margin-bottom:10px"><h2>Status</h2>${eaPill(e)}</div><div id="eaLive" data-acc="${esc(a.id)}">${eaLiveInner(e)}</div>
     ${!e.last_seen ? `<p class="small muted" style="margin:10px 0 0;line-height:1.5">Nog geen contact. Zet de EA op een XAUUSD-chart met de koppelcode die eindigt op <b>${esc(e.key_hint || "")}</b>. <a href="#/ea-gids">Stappenplan</a></p>` : ""}</div>
@@ -3415,7 +3415,7 @@ const resultPlain = (t) => resPct(t) !== null ? fmtR(resPct(t)) : n(t.result_pts
 const resultTxt = (t, style = "") => resPct(t) !== null
   ? `<b class="num" style="color:${rColor(resPct(t))};${style}">${fmtR(resPct(t))}</b>`
   : n(t.result_pts) !== null ? `<b class="num" style="color:${rColor(n(t.result_pts))};${style}">${n(t.result_pts) > 0 ? "+" : ""}${nl(n(t.result_pts))} pt</b>` : `<b class="num muted" style="${style}">—</b>`;
-const miniBadge = (t) => t.is_mini ? ` <span class="badge b-mini">MINI</span>` : "";
+const miniBadge = (t) => t.is_mini && stratOf(t) === "floww-mini" ? ` <span class="badge b-mini">MINI</span>` : "";
 const copyLvl = (k, v, raw, extra = "") => `<div class="lvl"><div><div class="k">${k}</div><div class="v num" ${extra}>${v}</div></div>${raw ? `<button class="copy" data-copy="${esc(raw)}">Kopieer</button>` : ""}</div>`;
 // resultaat in de lijst: het bedrag (genomen trades) met pips eronder; het percentage staat in de trade zelf
 function rowResult(t, pp) {
@@ -3435,7 +3435,7 @@ function tradeRow0(t) {
     ${t.status === "closed" ? rowResult(t, pp) : t.bt ? "" : `<span class="rescol small" data-floatmini="${esc(t.trade_id)}"${t._sv ? ' data-floatsv="1"' : ""}></span>`}
   </a>${isManual(t) ? `<span class="tk own" title="Eigen trade: telt altijd mee" aria-label="Eigen trade"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 4-5.2 7-5.2s5.8 1.6 7 5.2"/></svg></span>` : takeMini(t)}</div>`;
 }
-// pad zonder het woord dat al in de scannernaam staat: "SR Combinatie · Combinatie 30m" -> "SR Combinatie · 30m"
+// pad zonder het woord dat al in de scannernaam staat: "Sky Rebound · Rebound 1H" -> "Sky Rebound · 1H"
 function pathShort(t) { const pn = pathName(t.path).replace(" Mini", ""), w = String(stratById(stratOf(t)).name || "").trim().split(/\s+/).pop(); return w && w.length > 2 ? (pn.replace(new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i"), "").replace(/\s{2,}/g, " ").trim() || pn) : pn; }
 // compacte ronde knop in lijsten: ✓ getraded, ✕ niet getraded, ? nog kiezen
 const takeMini = (t) => { const v = takenOf(t); return `<button type="button" class="tk ${v === true ? "yes" : v === false ? "no" : "ask"}" data-take="${esc(t.trade_id)}" aria-label="${v === true ? "Getraded" : v === false ? "Niet getraded" : "Getraded?"}" title="${v === true ? "Getraded" : v === false ? "Niet getraded" : "Getraded?"}">${v === true ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : v === false ? `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>` : "?"}</button>`; };
@@ -4455,7 +4455,7 @@ function lagenSheet() {
   const sw = (k, l, d) => `<button type="button" class="lgsw ${CH[k] ? "on" : ""}" data-lgl="${k}"><span class="grow"><b>${l}</b><small>${d}</small></span><i class="tg" aria-hidden="true"></i></button>`;
   return `<h2 style="margin-bottom:4px">Lagen</h2><p class="small muted" style="margin:0 0 12px">Kies wat je op de grafiek ziet.</p>
     <div class="small muted" style="margin:0 0 6px;font-weight:700">Signalen van</div>
-    <div class="chips" style="margin-bottom:14px">${[["alle", "Alle scanners"], ...S.strategies.filter(x => x.mode !== "off").map(x => [x.id, x.name])].map(([k, l]) => `<button type="button" data-lgs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+    <div class="chips" style="margin-bottom:14px">${[["alle", "Alle scanners"], ...scanOn().map(x => [x.id, x.name])].map(([k, l]) => `<button type="button" data-lgs="${esc(k)}" class="${CH.strat === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
     <div class="small muted" style="margin:0 0 6px;font-weight:700">Op de grafiek</div>
     <div class="lgl">${sw("sig", "Signalen", "pijltjes bij entry en exit")}${sw("ema", "EMA 5/10", "de twee trendlijnen")}${sw("fib", "Fibonacci", "Golden Zone van de setup")}${sw("hist", "Historie (backtest)", "oude signalen uit de backtest")}${sw("drv", "DXY en rente", "dollar en rente eronder")}</div>
     <div class="small muted" style="margin:14px 0 6px;font-weight:700">Weergave</div>
@@ -4519,7 +4519,7 @@ function viewHome() {
   const last = S.trades.filter(t => t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
   const greet = (() => { const h = amsParts(now).min / 60; return h < 6 ? "Goedenacht" : h < 12 ? "Goedemorgen" : h < 18 ? "Goedemiddag" : "Goedenavond"; })();
   const pctTxt = eq ? ((sP.netMoney >= 0 ? "+" : "−") + nl(Math.abs(100 * sP.netMoney / eq), 1) + "%") : "";
-  const scanners = S.strategies.filter(x => x.mode !== "off");
+  const scanners = scanOn();
   return `
   <div class="row" style="align-items:flex-end;margin-bottom:12px"><div class="hello">${profName() || S.settings?.avatar ? `<a href="#/meer" aria-label="Profiel">${avatarHTML(46)}</a>` : ""}<div><h1>${greet}${profName() ? `<span class="gname">, ${esc(profName().split(/\s+/)[0])}</span>` : ""}</h1><div class="kicker">${now.toLocaleDateString(LOC, { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })}</div></div></div><button type="button" class="cmpbtn" id="cmpToggle" aria-pressed="${HS.compact}">${HS.compact ? "Uitgebreid" : "Compact"}</button></div>
   ${tiltBanner()}
@@ -4610,7 +4610,7 @@ function viewVandaag() {
     const L = lotsFor(t);
     return `<a href="#/trade/${encodeURIComponent(t.trade_id)}" style="text-decoration:none;color:inherit;display:block">
     <div class="hero ${t.side === "SELL" ? "sell" : "buy"}">
-      <div class="row" style="margin-bottom:10px"><div class="status" style="flex-wrap:wrap">${sideBadge(t, true)}${stratChip(stratOf(t))}${t.path ? `<span class="small muted">${pathName(t.path).replace(" Mini", "")}</span>` : ""}</div>${statusBadge(t)}</div>
+      <div class="row" style="margin-bottom:10px"><div class="status" style="flex-wrap:wrap">${sideBadge(t, true)}${stratChip(stratOf(t))}${t.path ? `<span class="small muted">${esc(pathShort(t))}</span>` : ""}</div>${statusBadge(t)}</div>
       <div class="grid3" style="margin-bottom:10px">
         <div><div class="small muted">Entry</div><b class="num">${px(entryOf(t))}</b></div>
         <div><div class="small muted">SL</div><b class="num" style="color:var(--sell)">${px(t.sl_current ?? t.sl_initial)}</b></div>
@@ -4742,7 +4742,7 @@ function viewTrade0(id) {
   return `
   <a class="back" href="#/trades">‹ Trades</a>
   <div class="row" style="margin:2px 0 12px">
-    <div><div class="big">${esc(symOf(t))}${multiAcc() && !t.bt && (t.account_id || takenOf(t) === true || isManual(t) || t.copy_of) ? ` <span class="tacc">${accMark(accOf(t), true)}<span>${esc(accRest(accOf(t)))}</span></span>` : ""}</div><div class="small muted"><a href="#/strategie/${encodeURIComponent(stratOf(t))}" style="color:${esc(stratById(stratOf(t)).color)};font-weight:600;text-decoration:none">${esc(stratById(stratOf(t)).name)}</a>${t.path ? " · " + pathName(t.path).replace(" Mini", "") : ""} · ${isManual(t) ? "geopend" : "signaal"} ${dt(sig)} (${ago(sig)})</div></div>
+    <div><div class="big">${esc(symOf(t))}${multiAcc() && !t.bt && (t.account_id || takenOf(t) === true || isManual(t) || t.copy_of) ? ` <span class="tacc">${accMark(accOf(t), true)}<span>${esc(accRest(accOf(t)))}</span></span>` : ""}</div><div class="small muted"><a href="#/strategie/${encodeURIComponent(stratOf(t))}" style="color:${esc(stratById(stratOf(t)).color)};font-weight:600;text-decoration:none">${esc(stratById(stratOf(t)).name)}</a>${t.path ? " · " + esc(pathShort(t)) : ""} · ${isManual(t) ? "geopend" : "signaal"} ${dt(sig)} (${ago(sig)})</div></div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">${sideBadge(t, true)}${statusBadge(sv)}</div>
   </div>
   ${t.auto_closed && !split ? `<div class="warn gold small" style="margin-bottom:12px"><b>Door de app gesloten op basis van de koers.</b> TradingView stuurde geen exit-signaal; de app zag dat de prijs ${t.result === "TP2" ? (isManual(t) ? "TP" : "TP2") : t.result === "NOT_FILLED" ? "de stop loss raakte vóór de entry" : "de stop loss"} ${t.result === "NOT_FILLED" ? "" : "raakte "}op ${dt(new Date(t.closed_at))}. Controleer in MT5 of je trade echt zo gesloten is.</div>` : ""}
@@ -5188,12 +5188,12 @@ function scannerCompare(eq, rows) {
   return `<div class="sec"><h2>Scanners vergeleken</h2><span class="muted small">backtest, jouw inzet</span></div>
   <div class="card cmpt"><div class="cmp-h"><span>Scanner</span><span>Per maand</span><span>Slechtste dip</span></div>
     ${list.map((r, i) => { const f = r.loss / ml, col = f >= .6 ? "var(--sell)" : f >= .3 ? "var(--gold)" : "var(--buy)";
-      return `<div class="cmp-r"><span><i class="sdot" style="background:${esc(r.x.color)}"></i><b>${esc(r.x.name.replace("FLOWW ", "").replace("SR ", ""))}</b> <small>${esc(r.b.tf)}</small>${i === 0 ? ' <em class="best">beste</em>' : ""}</span>
+      return `<div class="cmp-r"><span><i class="sdot" style="background:${esc(r.x.color)}"></i><b>${esc(r.x.name)}</b> <small>${esc(r.b.tf)}</small>${i === 0 ? ' <em class="best">beste</em>' : ""}</span>
         <span style="color:${rColor(r.rpm)}"><b>${fmtR(r.rpm * r.rp)}</b><small>${fmtMoney(r.mpm)}</small></span><span style="color:${col}"><b>−${money(r.loss)}</b><small>${nl(f * 100, 0)}% max loss</small></span></div>`; }).join("")}
     <p class="muted small" style="margin:8px 0 2px">Per maand = gemiddeld resultaat uit de backtest × hoe vaak de scanner een signaal geeft, bij jouw inzet. Slechtste dip = grootste verliesperiode achter elkaar.</p></div>`;
 }
 function riskRows(st = ST()) {
-  const pct = n(st.risk_main_pct) || 1, active = S.strategies.filter(x => x.mode !== "off" && STRAT_INFO[x.id]);
+  const pct = n(st.risk_main_pct) || 1, active = scanOn().filter(x => STRAT_INFO[x.id]);
   return { active, rows: active.flatMap(x => STRAT_INFO[x.id].bt.map(b => ({ x, b, rp: /^floww-mini/.test(x.id) ? (n(x.risk_pct) ?? n(st.risk_mini_pct) ?? pct / 2) : (n(x.risk_pct) ?? pct) }))) };
 }
 function lotsCard(eq, pct, st) {
@@ -5201,7 +5201,7 @@ function lotsCard(eq, pct, st) {
   const L = (d, p) => { const r = lotCalc({ entry: 1000, sl: 1000 - d, pct: p }, st).lots; return r === null ? "—" : r.toFixed(2); };
   return `<section class="card lotcard"><div class="row" style="align-items:flex-end"><div><div class="small muted">Per trade riskeer je</div><div class="lc-amt">${money(amt, 2)}</div><div class="small muted">${nl(pct, 2)}% van ${money(eq)}</div></div>
     <div class="lc-big"><small>bij $10 stop</small><b>${L(10, pct)} lot</b></div></div>
-    <div class="lc-t"><div class="lc-h"><span>Stop-afstand</span><span>Lots</span><span>Mini (${nl(miniPct, 2)}%)</span></div>
+    <div class="lc-t"><div class="lc-h"><span>Stop-afstand</span><span>Lots</span><span>Pulse (${nl(miniPct, 2)}%)</span></div>
     ${D.map(d => `<div class="lc-r"><span>$${d} <small>${Math.round(d / pipS).toLocaleString(LOC)} pips</small></span><b>${L(d, pct)}</b><span>${L(d, miniPct)}</span></div>`).join("")}</div>
     <div class="small muted" style="margin-top:8px">Exacte lots per signaal staan bij de trade zelf. Eigen entry en stop? <a href="#lotsCalc" data-golots style="padding-block:12px;margin-block:-12px">Calculator hieronder ›</a></div></section>`;
 }
@@ -5227,7 +5227,7 @@ function viewCoach() {
     ${(() => { const a = activeAcc(); if (!a || a.kind !== "prop" || !n(a.daily_loss_pct)) return mini("Dagstop", `Stop bij −${money(riskAmt * 3)} (3 verliezers). Weekgrens −${money(riskAmt * 6)}.`); const dl = accState(a).dlAmt, k = Math.floor(dl / Math.max(1, riskAmt) + 1e-9);
       return mini("Per dag", `${esc(a.name)}: daglimiet ${money(dl)} = ${k} stops. Houd één marge: na ${k > 1 ? k - 1 : 0} verlies${k - 1 === 1 ? "" : "zen"} stoppen.${k < 3 ? " <b>Overweeg minder risico.</b>" : ""}`); })()}
     ${mini("Verliesreeks", `Reken op ${maxStreak || "enkele"} verliezers op rij (backtest): −${money(riskAmt * maxStreak)} (${nl(pct * maxStreak, 1)}%). Niet het risico verhogen om terug te halen.`)}
-    ${mini("FLOWW Mini", `Halve inzet (${nl(n(st.risk_mini_pct) ?? pct / 2, 2)}%): kleinere stops, spread telt zwaarder.`)}
+    ${mini("FLOWW Pulse", `Halve inzet (${nl(n(st.risk_mini_pct) ?? pct / 2, 2)}%): kleinere stops, spread telt zwaarder.`)}
     ${mini("Verwachting", `±${nl(tpm, 0)} signalen per maand, gemiddeld ${fmtR(eq ? 100 * mMoney / eq : mR)} (≈ ${fmtMoney(mMoney)}) in de backtest. Live valt het vaak lager uit, met ook verliesmaanden.`)}
   </details>
   ${tiltCard()}
@@ -5266,7 +5266,7 @@ function viewMeer(arg) {
   <a class="card" href="#/accounts" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h2>Accounts</h2><div class="small muted" style="margin-top:2px">${S.accounts.length ? S.accounts.map(a => esc(a.name)).join(" · ") : "Nog geen account"}</div></div><b style="color:var(--acc)">Beheren ›</b></div></a>
   <div class="card" data-owner><h2 style="margin-bottom:12px">Risico & broker</h2>
     <form id="setForm" class="stack">
-      <div class="grid2">${fld("risk_main_pct", "Standaardrisico (%)", (S.settings || DEFAULT_SETTINGS).risk_main_pct)}${fld("risk_mini_pct", "Risico Mini (%)", (S.settings || DEFAULT_SETTINGS).risk_mini_pct)}</div>
+      <div class="grid2">${fld("risk_main_pct", "Standaardrisico (%)", (S.settings || DEFAULT_SETTINGS).risk_main_pct)}${fld("risk_mini_pct", "Risico FLOWW Pulse (%)", (S.settings || DEFAULT_SETTINGS).risk_mini_pct)}</div>
       <div class="grid2">${fld("contract_size", "Oz per lot (broker)", st.contract_size)}${fld("lot_step", "Lot-stap", st.lot_step)}</div>
       <div class="grid2">${fld("eurusd", "EUR/USD-koers", st.eurusd)}${fld("max_deviation_pct", "Max. afwijking (% risico)", st.max_deviation_pct)}</div>
       <button class="btn primary block" type="submit">Opslaan</button>
@@ -5599,7 +5599,7 @@ function drawChart() {
     ctx.closePath(); ctx.fill();
     (CH.marks = CH.marks || []).push({ x, y, id: t.trade_id });
     if (CH.selSig === t.trade_id) {   // details alleen bij het aangetikte signaal
-      const lines = [`${buy ? "BUY" : "SELL"} · ${isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name}${t.path ? " · " + pathName(t.path) : ""}`, `Entry ${px(entryOf(t))}   SL ${px(t.sl_current ?? t.sl_initial)}   ${isManual(t) ? "TP" : "TP2"} ${px(t.tp2)}`, t.status === "closed" ? `Resultaat: ${resultPlain(t)}` : "Nog open · tik nogmaals om te openen"];
+      const lines = [`${buy ? "BUY" : "SELL"} · ${isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name}${t.path ? " · " + pathShort(t) : ""}`, `Entry ${px(entryOf(t))}   SL ${px(t.sl_current ?? t.sl_initial)}   ${isManual(t) ? "TP" : "TP2"} ${px(t.tp2)}`, t.status === "closed" ? `Resultaat: ${resultPlain(t)}` : "Nog open · tik nogmaals om te openen"];
       ctx.font = "600 11px Inter, system-ui, sans-serif"; const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 18, h = lines.length * 16 + 12;
       const bx = Math.max(4, Math.min(PW - w - 4, x - w / 2)), by = buy ? Math.min(PH - h - 4, y + 14) : Math.max(TOP, y - 14 - h);
       ctx.fillStyle = hexA(C.bg.length === 7 ? C.bg : "#0F1333", .94); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, w, h, 9) : ctx.rect(bx, by, w, h); ctx.fill(); ctx.stroke();
@@ -6331,7 +6331,7 @@ function bind(page, arg) {
   $$("[data-stab]").forEach(b => b.addEventListener("click", () => { S.stab = b.dataset.stab; rerender(); }));
   $$("[data-sel]").forEach(el => el.addEventListener("change", () => { const k = el.dataset.sel, v = el.value; if (k === "period") { S.period = v; if (v === "eigen" && !S.perFrom) { S.perFrom = ymd(Date.now() - 30 * 864e5); S.perTo = ymd(Date.now()); } } else if (k === "taken") S.takenFilter = v; else if (k === "status") S.filter = v; rerender(); }));
   $$("[data-ccy]").forEach(b => b.addEventListener("click", async () => { const a = activeAcc(); if (a ? await saveAccount(a.id, { ccy: b.dataset.ccy }) : await saveSettings({ account_ccy: b.dataset.ccy })) { toast("Valuta: " + b.dataset.ccy); rerender(); } }));
-  $$("[data-rpct]").forEach(b => b.addEventListener("click", async () => { const v = Number(b.dataset.rpct); if (await saveSettings({ risk_main_pct: v, risk_mini_pct: v / 2 })) { toast("Risico " + nl(v, 2) + "% per trade (Mini " + nl(v / 2, 2) + "%)"); rerender(); } }));
+  $$("[data-rpct]").forEach(b => b.addEventListener("click", async () => { const v = Number(b.dataset.rpct); if (await saveSettings({ risk_main_pct: v, risk_mini_pct: v / 2 })) { toast("Risico " + nl(v, 2) + "% per trade (Pulse " + nl(v / 2, 2) + "%)"); rerender(); } }));
   const rps = $("#rpctSave"); if (rps) rps.addEventListener("click", async () => { const v = num($("#rpctIn").value); if (v === null || v <= 0 || v > 10) { toast("Vul een percentage tussen 0,05 en 10 in."); return; } if (await saveSettings({ risk_main_pct: v, risk_mini_pct: Math.round(v / 2 * 100) / 100 })) { toast("Risico " + nl(v, 2) + "% per trade"); rerender(); } });
   const cEq = $("#cEq"); if (cEq) cEq.addEventListener("change", async () => { const v = num(cEq.value); if (v === null || v <= 0) { toast("Vul een positief saldo in."); return; } const a = activeAcc(); if (a ? await saveAccount(a.id, { size: v }) : await saveSettings({ account_equity: v })) { toast("Accountgrootte opgeslagen"); rerender(); } });
   $$("[data-takenf]").forEach(b => b.addEventListener("click", () => { S.takenFilter = b.dataset.takenf; rerender(); }));
@@ -7190,7 +7190,7 @@ function rtStart() {
     const t = payload.new || {}, prev = S.trades.find(x => x.trade_id === t.trade_id)?.status;
     if (payload.eventType === "INSERT") setTimeout(() => computeQualities().then(rerender), 1500);
     setTimeout(czCheck, 3000);
-    if (payload.eventType === "INSERT") toast(`Nieuw signaal ${stratById(t.strategy || stratOf(t)).name}: ${t.side || ""} ${px(t.entry)} (${pathName(t.path)})`);
+    if (payload.eventType === "INSERT") toast(`Nieuw signaal ${stratById(t.strategy || stratOf(t)).name}: ${t.side || ""} ${px(t.entry)} (${pathShort(t)})`);
     else if (t.status === "tp1" && prev !== "tp1") toast(`TP1 bevestigd: verplaats SL naar ${px(t.sl_current)}`);
     else if (t.status === "closed" && prev && prev !== "closed") toast(`Trade gesloten: ${t.result || ""} ${fmtR(resPct(t))}`);
     await loadAll(); rerender();
