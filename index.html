@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.24"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.25"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -228,6 +228,7 @@ body.cockpit header.top,body.cockpit nav.bottom,body.cockpit .drawer,body.cockpi
 .tile .v{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tile .s{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .ringwrap{display:flex;align-items:center;gap:10px}
+.trow2{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}.trow2 b{font-size:15px}.trow2 small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}.tring{position:relative;flex:none;width:54px;height:54px;display:grid;place-items:center}.tring svg{position:absolute;inset:0}.tring>b{position:relative;font-size:17px;font-variant-numeric:tabular-nums;line-height:1}.tring>b small{display:inline;font-size:11px;margin:0;font-weight:600}
 .i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:12px;font-weight:800;font-style:italic;font-family:Georgia,serif;cursor:pointer;padding:0;flex:none}
 .sec{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
 .sec h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
@@ -981,7 +982,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.24";
+const APP_VERSION = "13.25";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -5049,7 +5050,7 @@ function scanCompare() {
   const sub = (r) => sort === "pm" ? (r.mpm === null ? "geen backtest" : fmtMoney(r.mpm) + " per maand") : `${r.n} trades`;
   return `<div class="sec"><h2>Scanners vergelijken</h2>${infoBtn("r")}</div>
   <div class="card scmp"><div class="scmp-s" role="group" aria-label="Sorteren op">${SCMP_SORT.map(([k, l]) => `<button type="button" data-scmp="${k}" class="${sort === k ? "on" : ""}">${l}</button>`).join("")}</div>
-    ${rows.map((r, i) => `<a class="scmp-r" href="#/strategie/${encodeURIComponent(r.x.id)}"><span class="scmp-i">${r.few && sort !== "pm" ? "·" : i + 1}</span><span class="scmp-n"><b><i class="sdot" style="background:${esc(r.x.color)}"></i>${esc(r.x.name)}</b><small>${r.few ? `${r.n} van ${MIN_LIVE} signalen` : `${r.win === null ? "—" : nl(r.win, 0) + "% win"} · PF ${r.pf === null ? "—" : r.pf === Infinity ? "∞" : nl(r.pf)} · ${r.n} ${r.n === 1 ? "trade" : "trades"}`}</small></span><span class="scmp-v"><b style="color:${col(r)}">${big(r)}</b><small>${sort === "pm" ? sub(r) : sort === "pf" ? "profit factor" : SCMP_SORT.find(z => z[0] === sort)[1].toLowerCase()}</small></span></a>`).join("")}
+    ${rows.map((r, i) => `<a class="scmp-r" href="#/strategie/${encodeURIComponent(r.x.id)}"><span class="scmp-i">${r.few && sort !== "pm" ? "·" : i + 1}</span><span class="scmp-n"><b><i class="sdot" style="background:${esc(r.x.color)}"></i>${esc(r.x.name)}</b><small>${r.few ? `${r.n} ${r.n === 1 ? "signaal" : "signalen"}` : `${r.win === null ? "—" : nl(r.win, 0) + "% win"} · PF ${r.pf === null ? "—" : r.pf === Infinity ? "∞" : nl(r.pf)} · ${r.n} ${r.n === 1 ? "trade" : "trades"}`}</small></span><span class="scmp-v"><b style="color:${col(r)}">${big(r)}</b><small>${sort === "pm" ? sub(r) : sort === "pf" ? "profit factor" : SCMP_SORT.find(z => z[0] === sort)[1].toLowerCase()}</small></span></a>`).join("")}
     <p class="muted small" style="margin:8px 0 2px;line-height:1.5"><span>Resultaat bij 1% inzet per trade. Per maand = de backtest met jouw inzet.</span>${rows.some(r => r.few) ? ` <span>Een scanner krijgt pas een plek na 5 gesloten live signalen.</span>` : ""}</p>${oldSigNote(null)}</div>`;
 }
 function compareTable() {
@@ -5102,10 +5103,11 @@ function scannerCard(x) {
   const live = S.src === "live", sigs = scanSigs(x.id), info = STRAT_INFO[x.id], s = stats(sigs), ref = btRef(x.id), few = live && s.n < MIN_LIVE;
   const act = live && sigs.some(t => t.status !== "closed"), lastS = live ? sigs.slice().sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0] : null, on = eaScan(x.id).find(q => eaPlaces(q.e));
   const cell = (l, v, c) => `<div><span>${l}</span><b${c ? ` style="color:${c}"` : ""}>${v}</b></div>`, sgn = (k) => `${k} ${k === 1 ? "signaal" : "signalen"}`;
-  const nums = !live ? (ref ? cell("Resultaat", fmtR(ref.net), rColor(ref.net)) + cell("Win rate", nl(ref.win, 0) + "%") + cell("Profit factor", nl(ref.pf)) : "") : !s.n ? "" : few ? cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Gesloten signalen", s.n) : cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Win rate", winTxt(s)) + cell("Profit factor", pfTxt(s.pf));
+  const nums = !live ? (ref ? cell("Resultaat", fmtR(ref.net), rColor(ref.net)) + cell("Win rate", nl(ref.win, 0) + "%") + cell("Profit factor", nl(ref.pf)) : "") : !s.n ? "" : few ? cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Gewonnen", s.wins) + cell("Verloren", s.losses) : cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Win rate", winTxt(s)) + cell("Profit factor", pfTxt(s.pf));
   return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>${scanArt(x)}
     <div class="row" style="align-items:flex-start"><div class="grow"><div class="status" style="gap:8px"><span class="live-dot ${x.mode === "off" ? "off" : "on"}"></span><b style="font-size:17px">${esc(x.name)}</b><span class="muted small">${info ? esc(info.tfs) : ""}</span>${x.mode === "off" ? `<span class="badge b-closed">Uit</span>` : act ? `<span class="badge b-open">Trade actief</span>` : ""}</div>
       <div class="small muted" style="margin-top:4px">${esc(info ? info.short : (x.description || ""))}</div></div>${few ? "" : sparkline(s.curve, x.color)}</div>
+    ${live && x.mode !== "off" ? testRow(x.id, true) : ""}
     ${nums ? `<div class="m3">${nums}</div>` : ""}
     <div class="scf small muted">${live ? `<span>${lastS ? "<span>Laatste signaal</span> " + ago(signalTime(lastS)) : "Nog geen live signaal"}</span>${eaScan(x.id).length ? `<span class="${on ? "eaon" : ""}">${!on ? "MT5 uit" : on.e.mode === "auto" && on.c.on ? `MT5 automatisch · ${nl(n(on.c.lots) || 0.01, 2)} lot` : `MT5 met één tik · ${nl(n(on.c.lots) || 0.01, 2)} lot`}</span>` : ""}` : `<span>${ref ? `${sgn(ref.n)} · ± ${nl(ref.pm, 1)} per maand` : ""}</span><span>${btDur(info) ? `<span>duurt gemiddeld</span> ${durH(btDur(info).avg)}` : ""}</span>`}</div></a>`;
 }
@@ -6755,11 +6757,19 @@ function liveStage(id) {
   const ok = (L.pf ?? 0) >= 1 && (!B || (L.avgR ?? 0) >= 0.5 * B.avgR);
   return ok ? { k: "ok", txt: "✅ Bewezen", cls: "b-buy", L, B } : { k: "af", txt: "⚠️ Wijkt af", cls: "b-sell", L, B };
 }
-function liveBadge(id) {
-  if (!STRAT_INFO[id]) return ""; const g = liveStage(id);
-  if (g.k === "proef") { const p = Math.min(1, g.L.n / TRIAL_N), c = 2 * Math.PI * 7;   // voortgangsring: hoeveel van de eerste live signalen zijn al gesloten
-    return `<span class="lring" title="Live-test: ${g.L.n} van de eerste ${TRIAL_N} signalen gesloten. Daarna vergelijkt de app live met de backtest."><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="var(--line)" stroke-width="2.4"/><circle cx="9" cy="9" r="7" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 9 9)"/></svg><span>Live-test <b>${g.L.n}/${TRIAL_N}</b></span></span>`; }
-  return `<span class="badge ${g.cls}" style="font-size:12px">${g.txt}</span>`;
+// Rondje van de live-test: hoeveel van de eerste signalen zijn gesloten, en hoe lang het nog ongeveer duurt (op het tempo uit de backtest).
+function testRing(g) {
+  const k = Math.min(TRIAL_N, g.L.n), r = 21, c = 2 * Math.PI * r, done = g.k !== "proef", col = g.k === "ok" ? "var(--buy)" : g.k === "af" ? "var(--sell)" : "var(--gold)";
+  return `<span class="tring" role="img" aria-label="Live-test ${k}/${TRIAL_N}"><svg viewBox="0 0 50 50" width="54" height="54" aria-hidden="true"><circle cx="25" cy="25" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/>${k ? `<circle cx="25" cy="25" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c * k / TRIAL_N).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 25 25)"/>` : ""}</svg><b style="${done ? `color:${col}` : ""}">${done ? (g.k === "ok" ? "✓" : "!") : `${k}<small>/${TRIAL_N}</small>`}</b></span>`;
+}
+function testEta(g) {
+  const m = g.B && g.B.pm > 0 ? (TRIAL_N - g.L.n) / g.B.pm : null; if (m === null) return "";
+  return m < 1.5 ? "Nog ongeveer een maand" : m <= 24 ? `Nog ongeveer ${Math.round(m)} maanden` : `Nog ongeveer ${Math.round(m / 12)} jaar: deze scanner geeft weinig signalen`;
+}
+function testRow(id, card) {
+  if (!STRAT_INFO[id]) return ""; const g = liveStage(id), L = g.L;
+  const [t, sub] = g.k === "ok" ? ["Live-test klaar", "Doet live wat de backtest beloofde"] : g.k === "af" ? ["Live-test klaar", "Wijkt af van de backtest: wees voorzichtig"] : [`${L.n} van ${TRIAL_N} signalen getest`, testEta(g)];
+  return `<div class="trow2">${testRing(g)}<div class="grow"><b>${t}</b><small>${sub}</small></div>${L.open && !card ? `<span class="badge b-open">${L.open} loopt nog</span>` : ""}</div>`;
 }
 function liveCard(id) {
   if (!STRAT_INFO[id]) return "";
@@ -6768,7 +6778,7 @@ function liveCard(id) {
   const expl = g.k === "proef" ? `Na ${TRIAL_N} gesloten signalen weet je of de scanner live doet wat de backtest belooft.` : g.k === "ok" ? "Live resultaten zijn in lijn met de backtest: winstgevend en minstens de helft van de verwachte winst per trade." : "Live wijkt af van de backtest. Verlaag het risico of sla signalen over tot het verschil verklaard is.";
   return `<div class="card"><div class="row"><h2>Live vs backtest</h2><span class="badge ${g.cls}">${g.txt}</span></div>
     <div class="small muted" style="margin-top:4px;line-height:1.5"><span>${expl}</span> <span>Telt vanaf ${d}.</span></div>
-    ${g.k === "proef" ? `<div class="tpb-track" style="margin-top:10px;height:8px"><i class="tpb-fill" style="left:0;width:${Math.min(100, L.n / TRIAL_N * 100)}%;background:var(--acc)"></i></div><div class="small muted" style="margin-top:4px">${L.n} van ${TRIAL_N} gesloten${L.open ? ` · ${L.open} open` : ""}</div>` : ""}
+    ${testRow(id)}
     <table class="small" style="width:100%;margin-top:10px;border-collapse:collapse"><thead><tr><th></th><th style="text-align:left">Backtest</th><th style="text-align:left">Live</th></tr></thead><tbody>
       ${row("Signalen/mnd", B ? nl(B.pm, 1) : "—", L.pm === null ? "na 2 weken" : nl(L.pm, 1))}
       ${row("Win rate", B ? nl(B.win, 0) + "%" : "—", L.win === null ? "—" : nl(L.win, 0) + "%")}
