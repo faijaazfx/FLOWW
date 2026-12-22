@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.18"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.19"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -484,6 +484,7 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .accchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;margin:-4px 0 12px;min-height:36px}
 .meter{height:8px;border-radius:99px;background:var(--line2);overflow:hidden;margin:7px 0 5px}.meter span{display:block;height:100%;border-radius:99px}
 .prow{padding:10px 0;border-top:1px solid var(--line2)}.prow:first-of-type{border-top:0;padding-top:2px}.prow .row span{font-size:14px;color:var(--ink2);display:inline-flex;align-items:center;gap:4px}
+.btn:disabled{opacity:.42;filter:saturate(.5);cursor:not-allowed}
 body:not(.admin) [data-admin],body.ro [data-owner],body.ro #manForm button[type=submit],body.ro a[href^="#/eigen-trade"],body.ro [data-scale],body.ro [data-mt5imp],body.ro #stratRisk{display:none!important}
 .linkbtn{background:none;border:0;color:var(--acc);font-weight:600;font-size:13px;padding:10px 0 0;cursor:pointer;min-height:36px}
 
@@ -978,7 +979,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.18";
+const APP_VERSION = "13.19";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2601,11 +2602,12 @@ const fromLocalDT = (s) => { if (!s) return null; const g = Date.parse(s + ":00Z
 function viewManual(id) {
   const src = id && id.startsWith("+") ? S.trades.find(x => x.trade_id === id.slice(1)) : null;
   const t = id && !src ? S.trades.find(x => x.trade_id === id) : null, isNew = !t, a = activeAcc();
+  if (src) { const e = eaFor(src.account_id || a?.id); if (e && ["confirm", "auto"].includes(e.mode)) return viewBijkoop(src, e); }   // account met EA: de app plaatst hem zelf in MT5
   const v = t || (src ? { side: src.side, symbol: src.symbol || "XAUUSD", status: "open", strategy: isManual(src) ? (src.strategy || "eigen") : "eigen", account_id: src.account_id || a?.id, opened_at: new Date().toISOString(),
     lots: src.lots, entry: PX.p !== null ? Math.round(PX.p * 100) / 100 : null, sl_current: n(src.sl_current) ?? n(src.sl_initial), tp2: src.tp2, parent_id: src.parent_id || src.trade_id, notes: "" }
     : { side: "BUY", symbol: "XAUUSD", status: "open", strategy: "eigen", account_id: a?.id, opened_at: new Date().toISOString() });
   const fld = (k, l, val, ph = "") => `<label class="f">${l}<input class="in num" inputmode="decimal" name="${k}" value="${esc(val ?? "")}" placeholder="${esc(ph)}"></label>`;
-  return `<a class="back" href="${isNew ? "#/journaal" : "#/trade/" + encodeURIComponent(t.trade_id)}">‹ ${isNew ? "Journal" : "Trade"}</a><h1>${src ? "Bijkopen" : isNew ? "Eigen trade toevoegen" : "Trade bijwerken"}</h1><div class="kicker" style="margin-bottom:14px">${src ? `Zelfde ${src.side === "SELL" ? "sell" : "buy"} als je trade op ${px(n(src.fill_price) ?? src.entry)}. Entry staat op de huidige prijs; pas aan wat afwijkt.` : "Voor trades die je zelf in MetaTrader hebt gezet"}</div>
+  return `<a class="back" href="${isNew ? "#/journaal" : "#/trade/" + encodeURIComponent(t.trade_id)}">‹ ${isNew ? "Journal" : "Trade"}</a><h1>${src ? "Bijkopen" : isNew ? "Eigen trade toevoegen" : "Trade bijwerken"}</h1><div class="kicker" style="margin-bottom:14px">${src ? `Zelfde ${src.side === "SELL" ? "sell" : "buy"} als je trade op ${px(n(src.fill_price) ?? src.entry)}. Zet hem eerst zelf in MetaTrader en vul hem hier daarna in: op dit account plaatst de app niets.` : "Voor trades die je zelf in MetaTrader hebt gezet"}</div>
   ${t ? "" : tiltBanner(true)}
   <form id="manForm" data-id="${esc(t?.trade_id || "")}" data-parent="${esc(v.parent_id || "")}" class="stack">
     ${src ? "" : `<label class="card shotbtn" style="cursor:pointer;display:flex;gap:12px;align-items:center;margin:0"><span class="mt5ic">📷</span><span class="grow"><b>Automatisch invullen vanaf screenshot</b><small class="muted" style="display:block;margin-top:2px">Maak in MT5 een screenshot van je positie. De app leest richting, lots, entry, SL, TP en tijd. De foto blijft op je telefoon.</small></span><input type="file" id="shotFill" accept="image/*" hidden></label>`}
@@ -2629,6 +2631,64 @@ function viewManual(id) {
     <button class="btn primary block" type="submit">${isNew ? "Trade opslaan" : "Wijzigingen opslaan"}</button>
     ${isNew ? "" : `<button class="btn block" type="button" id="manDel" style="color:var(--sell)">Trade verwijderen</button>`}
   </form>`;
+}
+// ---------- bijkopen: de FLOWW EA opent de extra trade in MT5 ----------
+const ADD_WHY = { NO_ACCESS: "Je hebt geen rechten om te plaatsen.", NO_TRADE: "De eerste trade is niet gevonden.", CLOSED: "De eerste trade is al gesloten.", BAD_LOTS: "Vul een geldig aantal lots in (minimaal 0,01).", NO_PRICE: "Er is nu geen koers. Probeer het zo opnieuw.",
+  BAD_SL: "De stop loss ligt aan de verkeerde kant van de koers.", BAD_TP: "De take profit ligt aan de verkeerde kant van de koers.", NO_EA: "Er is geen EA gekoppeld aan dit account.", EA_SYNC_ONLY: "De EA staat op alleen meelezen. Zet hem op Eén tik.", EA_OFFLINE: "De EA is offline. Er is niets geplaatst.", BUSY: "Er loopt al een opdracht voor deze trade. Wacht even op het antwoord van MT5." };
+// de prijs waarop MT5 nu zou openen: SELL op bid, BUY op ask van je eigen broker
+function addPx(src, e) { const v = eaOnline(e) ? n(dir(src) < 0 ? e.bid : e.ask) : null; return v ?? PX.p; }
+function addCheck(src, e, f) {
+  const a = accOf(src), d = dir(src), px0 = addPx(src, e), lots = num(f.elements.lots.value), sl = num(f.elements.sl.value), tp = num(f.elements.tp.value), r = riskInfo(a, px0, sl, lots), cap = n(e.max_risk);
+  const err = px0 === null ? ADD_WHY.NO_PRICE : !(lots >= 0.01) ? ADD_WHY.BAD_LOTS : sl === null ? "Vul een stop loss in." : (px0 - sl) * d <= 0 ? ADD_WHY.BAD_SL : tp !== null && (tp - px0) * d <= 0 ? ADD_WHY.BAD_TP : !eaOnline(e) ? ADD_WHY.EA_OFFLINE
+    : cap !== null && r && r.pct !== null && r.pct > cap ? `Dit is ${nl(r.pct, 0)}% van je saldo. De EA weigert alles boven ${nl(cap, 0)}%. Zet je stop loss dichterbij.` : "";
+  return { a, d, px0, lots, sl, tp, r, err };
+}
+let ADDV = {};
+function viewBijkoop(src, e) {
+  const a = accOf(src), d = dir(src), sl0 = n(src.sl_current) ?? n(src.sl_initial), tp0 = n(src.tp2), p0 = addPx(src, e), sl = sl0 !== null && p0 !== null && (p0 - sl0) * d <= 0 ? null : sl0, tp = tp0 !== null && p0 !== null && (tp0 - p0) * d <= 0 ? null : tp0, kept = ADDV.id === src.trade_id && Date.now() - ADDV.at < 3e5 ? ADDV.v : {};   // wat je al typte blijft staan als het scherm ververst
+  const fld = (k, l, v, ph) => `<label class="f">${l}<input class="in num" inputmode="decimal" name="${k}" value="${k in kept ? esc(kept[k]) : v === null ? "" : k === "lots" ? nl(v, 2) : v.toFixed(2)}" placeholder="${ph}" autocomplete="off"></label>`;
+  return `<a class="back" href="#/trade/${encodeURIComponent(src.trade_id)}">‹ Trade</a><h1>Bijkopen</h1><div class="kicker" style="margin-bottom:14px"><span>De FLOWW EA opent deze trade meteen in MT5 op</span> <b>${esc(a?.name || "")}</b></div>
+  ${tiltBanner(true)}
+  <form id="addForm" data-addsrc="${esc(src.trade_id)}" class="stack">
+    <div class="card stack">
+      <div class="row"><div class="row" style="gap:10px">${sideBadge(src, true)}<b style="font-size:17px">XAU/USD</b></div><div style="text-align:right"><small class="muted">Koers nu</small><br><b class="num" style="font-size:20px" data-addpx>${px(p0)}</b></div></div>
+      <div class="grid3">${fld("lots", "Lots", n(src.lots) || 0.01, "0,01")}${fld("sl", "Stop loss", sl, "verplicht")}${fld("tp", "Take profit", tp, "optioneel")}</div>
+      <div id="addOut"></div>
+    </div>
+    <button class="btn primary block" type="submit" id="addGo">${d < 0 ? "SELL" : "BUY"} plaatsen in MT5</button>
+    <p class="small muted" style="margin:0 2px;line-height:1.5">Heb je hem al zelf in MT5 gezet? Dan hoef je niets te doen: hij komt binnen een halve minuut vanzelf in de app.</p>
+  </form>`;
+}
+function bindBijkoop() {
+  const f = $("#addForm"); if (!f) return; const src = S.trades.find(x => x.trade_id === f.dataset.addsrc); if (!src) return;
+  const vals = () => Object.fromEntries(["lots", "sl", "tp"].map(k => [k, f.elements[k].value])), keep = (x) => { ADDV = { id: src.trade_id, at: Date.now(), v: vals(), ack: x }; };
+  let ack = ADDV.id === src.trade_id && !!ADDV.ack && Date.now() - ADDV.at < 3e5; const E = () => eaFor(src.account_id || activeAcc()?.id);
+  const paint = () => { if (!document.contains(f)) { clearInterval(iv); return; } const e = E(); if (!e) return; const c = addCheck(src, e, f), pe = $("[data-addpx]", f), go = $("#addGo"), need = c.r && c.r.over && !c.err, key = [c.err, need, c.r && nl(c.r.pct, 0), ack].join("|"); if (pe) pe.textContent = px(c.px0);
+    if (go && !go.dataset.busy) go.disabled = !!c.err || (need && !ack);
+    const out = $("#addOut"); if (!out || out.dataset.key === key) return; out.dataset.key = key;
+    out.innerHTML = `${c.r && c.a ? riskLine(c.a, c.r) : ""}${c.err ? `<div class="warn red small" style="margin-top:10px">${c.err}</div>` : need ? `<div style="margin-top:10px">${riskWarn(c.r.pct)}</div><label class="row small" style="gap:10px;margin-top:10px;align-items:center;justify-content:flex-start"><input type="checkbox" id="addAck" ${ack ? "checked" : ""} style="width:22px;height:22px;flex:none"><span>Ik weet het en wil toch bijkopen.</span></label>` : ""}`;
+    $("#addAck")?.addEventListener("change", (ev) => { ack = ev.target.checked; keep(ack); paint(); }); };
+  const iv = setInterval(paint, 1000); f.addEventListener("input", (ev) => { if (ev.target.name) { ack = false; keep(false); paint(); } }); paint();
+  f.addEventListener("submit", async (ev) => { ev.preventDefault(); const e = E(), go = $("#addGo"); if (!e || go.dataset.busy) return; const c = addCheck(src, e, f);
+    if (c.err) { toast(c.err); return; } if (c.r && c.r.over && !ack) { toast("Vink eerst aan dat je het risico kent."); return; } if (!tiltOk()) return;
+    go.dataset.busy = "1"; go.disabled = true;
+    if (DEMO) { toast("Demo: er wordt niets geplaatst"); delete go.dataset.busy; paint(); return; }
+    const { data, error } = await sb.rpc("floww_app_add", { p_parent: src.trade_id, p_lots: c.lots, p_sl: c.sl, p_tp: c.tp, p_price: Math.round(c.px0 * 100) / 100 });
+    if (error || data?.code !== "OK") { toast(error ? "Verbinding mislukt. Kijk in MT5 voordat je het opnieuw probeert." : ADD_WHY[data?.code] || String(data?.code)); delete go.dataset.busy; paint(); return; }
+    haptic(); ADDV = {}; await addWait(data.id, src); delete go.dataset.busy; paint(); });
+}
+// wachten op het antwoord van MT5
+async function addWait(id, src) {
+  const show = (h) => openSheet(`<h2 style="margin:0 0 6px">Bijkopen</h2><div id="addSt" data-oid="${id}">${h}</div>`), upd = (h) => { const b = $("#addSt"); if (b && b.dataset.oid === String(id)) b.innerHTML = h; };
+  show(`<p style="margin:0;line-height:1.5"><span class="spin1"></span> <span>Onderweg naar MT5…</span></p>`);
+  const end = Date.now() + 135e3;
+  while (Date.now() < end) {
+    await new Promise(r => setTimeout(r, 1500));
+    const { data: o } = await sb.from("floww_orders").select("*").eq("id", id).maybeSingle(); if (!o) continue;
+    if (o.status === "filled" || o.status === "closed") { await loadAll(); haptic(); upd(`<div class="warn green" style="margin:0"><b>Geplaatst in MT5</b><br><span>${esc(o.side)} ${nl(n(o.lots) || 0, 2)} lot · instap ${px(o.fill_price)}</span></div><a class="btn primary block" style="margin-top:12px" data-close href="#/trade/${encodeURIComponent(o.trade_id)}">Bekijk trade</a>`); return; }
+    if (["rejected", "expired", "cancelled"].includes(o.status)) { await loadAll(); upd(`<div class="warn red" style="margin:0"><b>Niet geplaatst</b><br><span>${o.status === "expired" ? "De koers liep te snel weg. Probeer het opnieuw." : esc(o.info || "onbekende reden")}</span></div>`); return; }
+  }
+  upd(`<div class="warn gold" style="margin:0"><b>Nog geen antwoord van MT5</b><br><span>Kijk eerst in MT5 of de trade er staat, voordat je het opnieuw probeert.</span></div>`);
 }
 // ---------- vaste paginakop en sub-tabbladen ----------
 const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}</h1>${sub ? `<div class="kicker">${sub}</div>` : ""}</div>${right}</div>`;
@@ -3268,7 +3328,7 @@ function eaHomeCard() {
     <p class="small muted" style="margin:0 0 8px;line-height:1.45">Tik op Uitvoeren; de FLOWW EA plaatst de trade dan in MT5 met de SL en TP van het signaal.</p>${ps.map(o => eaOrderRow(o, true)).join("")}</div>`;
 }
 function eaTradeCard(t) {
-  const tid = t.copy_of || t.trade_id, os = (S.orders || []).filter(o => o.ea_id && o.trade_id === tid).sort((a, b) => a.id - b.id);
+  const tid = t.copy_of || t.trade_id, os = (S.orders || []).filter(o => o.ea_id && (o.trade_id === tid || (o.parent_id === tid && !["filled", "closed"].includes(o.status)))).sort((a, b) => a.id - b.id);
   if (!os.length) return "";
   return `<div class="card"><div class="row" style="margin-bottom:6px"><h2>FLOWW EA</h2>${eaPill(S.ea?.find(e => e.id === os[0].ea_id))}</div>${os.map(o => eaOrderRow(o, false)).join("")}</div>`;
 }
@@ -6170,6 +6230,7 @@ function bind(page, arg) {
   $$("[data-info]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); const x = INFO[b.dataset.info]; if (x) openSheet(`<h3>${x[0]}</h3>${x.slice(1).map(p => `<p>${p}</p>`).join("")}`); }));
   const cu = $("[data-countup]"); if (cu && !S.counted && !matchMedia("(prefers-reduced-motion: reduce)").matches) { S.counted = true; const to = Number(cu.dataset.countup), from = to * 0.94, t0 = performance.now(); const stepF = (now) => { const k = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - k, 3); cu.textContent = money(from + (to - from) * e); if (k < 1) requestAnimationFrame(stepF); }; requestAnimationFrame(stepF); } else if (cu) S.counted = true;
   const ul = $("#useLive"); if (ul) ul.addEventListener("click", () => { const i = $("#nowPrice"); if (i && PX.p !== null) { i.value = PX.p.toFixed(2); i.dispatchEvent(new Event("input")); } });
+  bindBijkoop();
   const mf = $("#manForm"); if (mf) {
     $("#shotFill")?.addEventListener("change", async (e) => { const fl = e.target.files?.[0]; e.target.value = ""; if (!fl) return;
       try { const o = await fillFromShot(fl, mf); if (!o) return; applyShotToManual(o, mf); toast("Ingevuld: " + shotSummary(o)); haptic(); await maybeBalanceFromShot(o); } catch (er) { toast("Lezen mislukt: " + (er.message || er)); } });
@@ -6181,12 +6242,16 @@ function bind(page, arg) {
       if (entry === null) { toast("Vul de entry in."); return; }
       if (closedNow && fd.get("opened_at") && fd.get("closed_at") && fd.get("opened_at") >= fd.get("closed_at") && !confirm("De openingstijd is gelijk aan (of later dan) de sluitingstijd. Dan klopt de replay niet. Vul bij 'Geopend op' in wanneer je de trade echt opende. Toch opslaan?")) { mf.elements.opened_at.focus(); return; }
       if (!(lots > 0) && !confirm("Je hebt geen lots ingevuld. Zonder lots kan de app je winst, equity en saldo niet uitrekenen. Toch opslaan?")) { mf.elements.lots.focus(); return; }
-      if (sl !== null && (sl - entry) * d >= 0) { toast("De stop loss ligt aan de verkeerde kant voor een " + (d === 1 ? "Buy" : "Sell") + "."); return; }
+      const was = mf.dataset.id ? S.trades.find(x => x.trade_id === mf.dataset.id) : null, wrong = sl !== null && (sl - entry) * d >= 0;   // bij een lopende trade mag de SL al in de winst staan
+      const s0 = was && n(was.sl_initial) !== null && (wrong || n(was.sl_initial) !== n(was.sl_current)) ? n(was.sl_initial) : sl;   // start-SL bewaren zodra hij verplaatst is
+      if (wrong && !was) { toast("De stop loss ligt aan de verkeerde kant voor een " + (d === 1 ? "Buy" : "Sell") + "."); return; }
       if (closedNow && exit === null && nn("profit") === null) { toast("Vul de slotprijs of het resultaat in."); return; }
-      const row = { side, symbol: String(fd.get("symbol") || "XAUUSD").toUpperCase(), strategy: fd.get("strategy") || "eigen", account_id: fd.get("account_id") || null, lots, entry, fill_price: entry, sl_initial: sl, sl_current: sl, tp2: tp, tp1: null,
-        rr: sl !== null && tp !== null ? Math.round(100 * Math.abs(tp - entry) / Math.abs(entry - sl)) / 100 : null, opened_at: fromLocalDT(fd.get("opened_at")) || new Date().toISOString(), notes: fd.get("notes") || null, taken: true, source: "manual", parent_id: mf.dataset.parent || null, filled_at: fromLocalDT(fd.get("opened_at")) || new Date().toISOString(), is_mini: false, updated_at: new Date().toISOString() };
+      { const pr = nn("profit"); if (closedNow && pr !== null && Math.abs(Math.abs(pr) - (exit ?? entry)) < 0.1 * entry) { toast("Bij Resultaat staat een koers. Vul daar het bedrag uit MT5 in, of laat het leeg."); mf.elements.profit.focus(); return; } }
+      { const old = S.trades.find(x => x.trade_id === mf.dataset.id); if (closedNow && old && old.ticket && old.status !== "closed" && eaFor(old.account_id) && !confirm("Dit sluit de trade alleen in de app. In MT5 blijft hij open. Sluit hem liever in MT5: dan komt het resultaat vanzelf in de app.\n\nToch alleen in de app sluiten?")) return; }
+      const row = { side, symbol: String(fd.get("symbol") || "XAUUSD").toUpperCase(), strategy: fd.get("strategy") || "eigen", account_id: fd.get("account_id") || null, lots, entry, fill_price: entry, sl_initial: s0, sl_current: sl, tp2: tp, tp1: null,
+        rr: s0 !== null && tp !== null && s0 !== entry ? Math.round(100 * Math.abs(tp - entry) / Math.abs(entry - s0)) / 100 : null, opened_at: fromLocalDT(fd.get("opened_at")) || new Date().toISOString(), notes: fd.get("notes") || null, taken: true, source: "manual", parent_id: mf.dataset.parent || null, filled_at: fromLocalDT(fd.get("opened_at")) || new Date().toISOString(), is_mini: false, updated_at: new Date().toISOString() };
       if (closedNow) { const pts = exit !== null ? (exit - entry) * d : null, pr = nn("profit"); Object.assign(row, { status: "closed", exit_price: exit, closed_at: fromLocalDT(fd.get("closed_at")) || new Date().toISOString(), profit: pr, result_pts: pts,
-          result_r: pts !== null && sl !== null ? Math.round(100 * pts / Math.abs(entry - sl)) / 100 : null, result: (pr ?? pts) > 0 ? "WIN" : (pr ?? pts) < 0 ? "LOSS" : "BE" }); }
+          result_r: pts !== null && s0 !== null && s0 !== entry ? Math.round(100 * pts / Math.abs(entry - s0)) / 100 : null, result: (pr ?? pts) > 0 ? "WIN" : (pr ?? pts) < 0 ? "LOSS" : "BE" }); }
       else Object.assign(row, { status: "open", exit_price: null, closed_at: null, profit: null, result: null, result_r: null, result_pts: null });
       if (mf.dataset.ticket) row.ticket = mf.dataset.ticket;   // MT5-ticket uit de screenshot: koppelt later bij de MT5-import
       const id = mf.dataset.id;
