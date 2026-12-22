@@ -977,7 +977,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.15";
+const APP_VERSION = "13.16";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -3084,18 +3084,20 @@ document.addEventListener("submit", async (ev) => {
   const b = f.querySelector("button"); b.disabled = true;
   const r = await slTpApply(t, sl, tp, !!f.elements.all?.checked);
   b.disabled = false; if (r.ok) { haptic(); toast(r.n > 1 ? `Opgeslagen op ${r.n} accounts` : "Stop loss en take profit opgeslagen"); rerender(); }
-  // staat de trade echt open in MT5 (ticket + EA op dat account)? Dan de nieuwe SL/TP ook naar MT5 sturen.
-  const live = (r.changed || []).filter(x => x.ticket && ["open", "tp1"].includes(x.status) && eaFor(x.account_id));
-  if (!DEMO && live.length) {
-    const msgs = [];
-    for (const x of live) {
-      const { data, error } = await sb.rpc("floww_app_modify", { p_trade: x.trade_id, p_sl: sl, p_tp: tp });
-      const why = error ? "verbinding mislukt" : MT5_MOD[data];
-      msgs.push(!error && data === "OK" ? "Naar MT5 gestuurd: de EA past SL en TP aan" : `Niet naar MT5: ${why || data}`);
-    }
-    setTimeout(() => toast([...new Set(msgs)].join(" · ")), 1600);
-  }
+  if (r.ok) sendSlTpToMt5(r.changed, sl, tp);
 });
+// staat de trade echt open in MT5 (ticket + EA op dat account)? Dan de nieuwe SL/TP ook naar MT5 sturen.
+async function sendSlTpToMt5(changed, sl, tp) {
+  const live = (changed || []).filter(x => x.ticket && ["open", "tp1"].includes(x.status) && eaFor(x.account_id));
+  if (DEMO || !live.length) return;
+  const msgs = [];
+  for (const x of live) {
+    const { data, error } = await sb.rpc("floww_app_modify", { p_trade: x.trade_id, p_sl: sl, p_tp: tp });
+    const why = error ? "verbinding mislukt" : MT5_MOD[data];
+    msgs.push(!error && data === "OK" ? "Naar MT5 gestuurd: de EA past SL en TP aan" : `Niet naar MT5: ${why || data}`);
+  }
+  setTimeout(() => toast([...new Set(msgs)].join(" · ")), 1600);
+}
 // antwoorden van floww_app_modify (SL/TP uit de app naar MT5)
 const MT5_MOD = { NO_ACCESS: "geen schrijfrechten", NO_TRADE: "trade niet gevonden", CLOSED: "trade is al gesloten", NO_TICKET: "geen MT5-ticket bekend", NO_EA: "geen EA gekoppeld",
   EA_SYNC_ONLY: "de EA staat op alleen meelezen: zet hem op Bevestigen of Automatisch", OLD_EA: "update de EA naar versie 1.6" };
@@ -3148,7 +3150,7 @@ document.addEventListener("submit", async (ev) => {
   let ok = changed ? await saveTrade(t.trade_id, exec) : true;
   // 2) SL/TP via de bestaande route: verloop (sl_log), kopieën op andere accounts, bewaking en meldingen
   let nAcc = 1;
-  if (ok) { const r = await slTpApply(t, sl, tp, !!f.elements.all?.checked); ok = r.ok; nAcc = r.n; }
+  if (ok) { const r = await slTpApply(t, sl, tp, !!f.elements.all?.checked); ok = r.ok; nAcc = r.n; if (ok) sendSlTpToMt5(r.changed, sl, tp); }
   b.disabled = false;
   if (ok) { haptic(); toast(nAcc > 1 ? `Opgeslagen (SL/TP op ${nAcc} accounts)` : "Opgeslagen"); rerender(); }
 });
