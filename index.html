@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.23"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.24"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -981,7 +981,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.23";
+const APP_VERSION = "13.24";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1791,7 +1791,7 @@ const INFO = {
   backtest: ["Backtest-historie", "Zo zouden de scanners gehandeld hebben op echte XAU/USD-koersen, tot en met 22 december 2026. Dit zijn geen echte trades. Kleine verschillen met de TradingView Strategy Tester zijn mogelijk."],
   genomen: ["Getraded", "Markeer bij elke trade of je hem echt hebt geplaatst. Dan zie je je eigen resultaat los van de signalen."],
   plaatsen: ["Een signaal plaatsen", "1. Open de trade en vul de huidige prijs uit MetaTrader in.<br>2. Groen? Kopieer lots, SL en TP naar je order.<br>3. Tik op <b>Ik heb hem geplaatst</b>.<br>4. Melding <b>TP1 bevestigd</b>? Zet je SL op het nieuwe niveau."],
-  modes: ["Signalen en MT5", "<b>Signalen en meldingen</b>: aan = je krijgt een melding bij elk nieuw signaal. Uit = de scanner wordt genegeerd.<br><b>Uitvoeren in MT5</b>: aan = de FLOWW EA mag trades van deze scanner plaatsen, met de lots die je hier invult.", "Of de EA eerst om jouw tik vraagt of alles zelf doet, kies je bij Instellingen → Verbindingen → MetaTrader."],
+  modes: ["Signalen en MT5", "<b>Signalen en meldingen</b>: aan = je krijgt een melding bij elk nieuw signaal. Uit = de scanner wordt genegeerd.<br><b>Uitvoeren in MT5</b>: tik op de melding en daarna op Uitvoeren, dan plaatst de FLOWW EA de trade. De lots die je hier invult staan dan al klaar.", "Wil je dat de EA alles zelf doet, zonder jouw tik? Dat kies je bij Instellingen → Verbindingen → MetaTrader."],
   dd: ["Max drawdown", "De grootste daling van een top naar een dal. Zoveel had je achter elkaar kunnen verliezen voordat het weer beter ging."],
 };
 async function shrinkImage(file, max = 1400) {
@@ -3267,7 +3267,7 @@ const eaFor = (a) => (S.ea || []).find(e => e.account_id === (typeof a === "stri
 const eaSeen = (e) => e ? Math.max(e.last_seen ? Date.parse(e.last_seen) : 0, e.px_at ? Date.parse(e.px_at) : 0) : 0;   // laatste teken van leven: volledige check of snelle koers
 const eaFresh = (e, ms) => { const t = eaSeen(e); return !!t && Date.now() - t < ms; };
 const eaOnline = (e) => eaFresh(e, 30000);
-const EA_MODES = [["off", "Uit", "De EA doet niets."], ["sync", "Alleen saldo", "De EA stuurt alleen je echte saldo, equity en open trades naar de app. Hij plaatst niets."], ["confirm", "Eén tik", "Bij een nieuw signaal tik jij in de app op Uitvoeren; daarna plaatst de EA de trade. SL verplaatsen na TP1 en sluiten gaan automatisch."], ["auto", "Automatisch", "Elk signaal van de scanners die je hieronder aanzet, gaat direct naar MT5. Jij hoeft niets te doen."]];
+const EA_MODES = [["off", "Uit", "De EA doet niets."], ["sync", "Alleen saldo", "De EA stuurt alleen je echte saldo, equity en open trades naar de app. Hij plaatst niets."], ["confirm", "Eén tik", "Bij elk signaal van elke scanner krijg je een melding. Tik op Uitvoeren en de EA plaatst de trade. SL verplaatsen na TP1 en sluiten gaan vanzelf."], ["auto", "Automatisch", "Elk signaal van de scanners die je hieronder aanzet, gaat direct naar MT5. Jij hoeft niets te doen."]];
 function eaPill(e) {
   if (!e) return `<span class="eapill new">Niet gekoppeld</span>`;
   const on = eaOnline(e);
@@ -3308,27 +3308,7 @@ const eaExpired = (o) => o.expires_at && Date.parse(o.expires_at) < Date.now() &
 function eaOrderRow(o, withTrade) {
   const st = eaExpired(o) ? "expired" : o.status, [c, l] = EA_ST[st] || ["b-closed", st], acc = S.accounts.find(a => a.id === o.account_id);
   const what = o.action === "open" ? `${esc(o.side || "")} ${nl(n(o.lots) || 0, 2)} lot${n(o.fill_price) !== null ? " · instap " + px(o.fill_price) : n(o.entry) !== null ? " · entry " + px(o.entry) : ""}` : o.action === "modify_sl" ? `SL naar ${px(o.sl)}` : "Sluiten";
-  return `<div class="eaord"><div class="grow"><b>${what}</b><small>${withTrade ? `<a href="#/trade/${encodeURIComponent(o.trade_id)}">${esc(stratById(o.strategy || "").name || o.strategy || "")}</a> · ` : ""}${acc && multiAcc() ? esc(accShort(acc)) + " · " : ""}${dt(o.created_at)}${o.info ? " · " + esc(o.info) : ""}${n(o.profit) !== null ? " · " + (n(o.profit) >= 0 ? "+" : "") + nl(n(o.profit), 2) : ""}</small></div><span class="badge ${c}">${l}</span></div>
-    ${st === "pending" ? `${(() => { const a = S.accounts.find(x => x.id === o.account_id), r = eaOrderRisk(o); return a && r ? `<div style="margin:-2px 0 8px">${riskLine(a, r)}</div>` : ""; })()}<div class="grid2" style="margin:2px 0 10px"><button class="btn good" type="button" data-eago="${o.id}">Uitvoeren…</button><button class="btn" type="button" data-easkip="${o.id}">Overslaan</button></div>` : ""}`;
-}
-function eaOrderRisk(o) { const a = S.accounts.find(x => x.id === o.account_id); return a ? riskInfo(a, n(o.entry), n(o.sl), n(o.lots)) : null; }
-function eaExecSheet(oid) {
-  const o = (S.orders || []).find(x => x.id === oid); if (!o) { toast("Order niet gevonden"); return; }
-  if (o.status !== "pending" || eaExpired(o)) { toast(eaExpired(o) ? "Deze order is verlopen" : "Deze order is al verwerkt"); return; }
-  const a = S.accounts.find(x => x.id === o.account_id), r = eaOrderRisk(o), e = S.ea?.find(x => x.id === o.ea_id), sn = stratById(o.strategy || "").name || o.strategy;
-  const left = o.expires_at ? Math.max(0, Math.round((Date.parse(o.expires_at) - Date.now()) / 60000)) : null;
-  openSheet(`<h2 style="margin:0 0 4px">Plaatsen op <span>${esc(a?.name || o.account_id)}</span>?</h2>
-    <p class="small muted" style="margin:0 0 12px;line-height:1.5">${esc(sn)} · de FLOWW EA plaatst deze trade in MT5 met de SL en TP van het signaal.${left !== null ? ` Nog ${left} min geldig.` : ""}</p>
-    <div class="eaexec"><span class="badge ${o.side === "BUY" ? "b-buy" : "b-sell"}">${esc(o.side)}</span><b class="num">${nl(n(o.lots) || 0, 2)} lot</b>
-      <div><small>Entry</small><b class="num">${px(o.entry)}</b></div><div><small>Stop loss</small><b class="num" style="color:var(--sell)">${px(o.sl)}</b></div><div><small>Take profit</small><b class="num" style="color:var(--buy)">${px(o.tp)}</b></div></div>
-    ${a && r ? `<div style="margin:12px 0 0">${riskLine(a, r)}</div>` : ""}
-    ${PX.p !== null && n(o.entry) !== null ? `<p class="small muted" style="margin:6px 0 0">Koers nu ${px(PX.p)} · ${nl(Math.abs(PX.p - n(o.entry)), 2)} van de entry${e && n(e.max_dev) !== null ? ` (EA plaatst binnen ${nl(n(e.max_dev), 2)})` : ""}</p>` : ""}
-    ${r && r.over ? `<div style="margin-top:12px">${riskWarn(r.pct)}</div><label class="row small" style="gap:10px;margin-top:10px;align-items:flex-start"><input type="checkbox" id="eaRiskOk" style="width:22px;height:22px;flex:none"><span>Ik weet het en wil deze trade toch plaatsen met ${nl(r.pct, 0)}% risico.</span></label>` : ""}
-    ${e && !eaOnline(e) ? `<div class="warn gold small" style="margin-top:12px">De EA is nu offline. De order wacht tot hij terug is, of verloopt.</div>` : ""}
-    <div class="grid2" style="margin-top:14px"><button class="btn good" type="button" id="eaGo" ${r && r.over ? "disabled" : ""}>Uitvoeren</button><button class="btn" type="button" id="eaSkip">Overslaan</button></div>`);
-  const ok = $("#eaRiskOk"); if (ok) ok.addEventListener("change", () => { $("#eaGo").disabled = !ok.checked; });
-  $("#eaGo").addEventListener("click", async () => { $("#eaGo").disabled = true; if (await eaOrderSet(o.id, "approved")) { haptic(); toast("Naar de EA gestuurd"); } closeSheet(); rerender(); });
-  $("#eaSkip").addEventListener("click", async () => { if (await eaOrderSet(o.id, "cancelled")) toast("Overgeslagen"); closeSheet(); rerender(); });
+  return `<div class="eaord"><div class="grow"><b>${what}</b><small>${withTrade ? `<a href="#/trade/${encodeURIComponent(o.trade_id)}">${esc(stratById(o.strategy || "").name || o.strategy || "")}</a> · ` : ""}${acc && multiAcc() ? esc(accShort(acc)) + " · " : ""}${dt(o.created_at)}${o.info ? " · " + esc(o.info) : ""}${n(o.profit) !== null ? " · " + (n(o.profit) >= 0 ? "+" : "") + nl(n(o.profit), 2) : ""}</small></div><span class="badge ${c}">${l}</span></div>`;
 }
 // Open signaal dat de EA nu nog kan plaatsen: account met een EA die mag plaatsen, trade staat er nog niet in en er loopt geen opdracht.
 function eaFire(t) {
@@ -3338,7 +3318,7 @@ function eaFire(t) {
   for (const e of (S.ea || [])) {
     const a = S.accounts.find(q => q.id === e.account_id); if (!a || !eaPlaces(e)) continue;
     if (fam.some(x => x.ticket && accFor(x)?.id === a.id)) continue;
-    if ((S.orders || []).some(q => q.ea_id === e.id && q.action === "open" && q.trade_id === o.trade_id && ["pending", "approved", "sent", "filled"].includes(q.status) && !eaExpired(q))) continue;
+    if ((S.orders || []).some(q => q.ea_id === e.id && q.action === "open" && q.trade_id === o.trade_id && ["approved", "sent", "filled"].includes(q.status) && !eaExpired(q))) continue;
     return { o, e, a, cfg: (e.strats || {})[stratOf(o)] || {} };
   }
   return null;
@@ -3356,7 +3336,7 @@ function eaFireSheet(tid) {
     <label class="f" style="margin-top:12px">Lots<input class="in num" id="efL" inputmode="decimal" value="${String(n(cfg.lots) || 0.01).replace(".", ",")}"></label>
     ${old ? `<div class="warn gold small" style="margin-top:12px"><span>Dit signaal is van</span> <b>${ago(signalTime(o))}</b>. <span>Kijk of de prijs nog klopt.</span></div>` : ""}
     <div id="efOut"></div>
-    ${cfg.on ? "" : `<label class="row small" style="gap:10px;margin-top:12px;align-items:center;justify-content:flex-start"><input type="checkbox" id="efOn" style="width:22px;height:22px;flex:none"><span><span>${e.mode === "auto" ? "Laat de EA voortaan elk signaal zelf plaatsen van" : "Zet voortaan elk signaal klaar van"}</span> <b>${esc(sn)}</b></span></label>`}
+    ${cfg.on || e.mode !== "auto" ? "" : `<label class="row small" style="gap:10px;margin-top:12px;align-items:center;justify-content:flex-start"><input type="checkbox" id="efOn" style="width:22px;height:22px;flex:none"><span><span>Laat de EA voortaan elk signaal zelf plaatsen van</span> <b>${esc(sn)}</b></span></label>`}
     <div class="grid2" style="margin-top:14px"><button class="btn good" type="button" id="efGo" disabled>Uitvoeren</button><button class="btn" type="button" id="efSelf">Zelf al geplaatst</button></div>`);
   let ack = false; const go = $("#efGo");
   const calc = () => { const E = (S.ea || []).find(x => x.id === e.id) || e, p = addPx(o, E), lots = num($("#efL").value), r = riskInfo(a, p, sl, lots);
@@ -3382,11 +3362,10 @@ document.addEventListener("click", async (ev) => {
   if (S.ro) { toast("Alleen lezen"); return; } haptic();
   if (el.dataset.eafire) eaFireSheet(el.dataset.eafire); else { const t = S.trades.find(x => x.trade_id === el.dataset.eanosig); if (t && await setTaken(t, false)) { toast("Overgeslagen"); rerender(); } }
 });
-const eaPending = () => (S.orders || []).filter(o => o.ea_id && o.action === "open" && o.status === "pending" && !eaExpired(o));
 function eaHomeCard() {
-  const ps = eaPending(), fs = S.trades.filter(t => t.status !== "closed" && !isManual(t) && t.opened_at && eaFresh2(t)).map(eaFire).filter(Boolean); if (!ps.length && !fs.length) return "";
-  return `<div class="card eahome"><div class="row" style="margin-bottom:6px"><h2>Klaar om te plaatsen</h2><span class="badge b-tp1">${ps.length + fs.length}</span></div>
-    <p class="small muted" style="margin:0 0 8px;line-height:1.45">Tik op Uitvoeren; de FLOWW EA plaatst de trade dan in MT5 met de SL en TP van het signaal.</p>${ps.map(o => eaOrderRow(o, true)).join("")}${fs.map(({ o }) => `<div class="eaord"><div class="grow"><b>${esc(o.side)} ${px(o.entry)}</b><small><a href="#/trade/${encodeURIComponent(o.trade_id)}">${esc(stratById(stratOf(o)).name)}</a> · ${ago(signalTime(o))}</small></div></div><div class="grid2" style="margin:2px 0 10px"><button class="btn good" type="button" data-eafire="${esc(o.trade_id)}">Uitvoeren…</button><button class="btn" type="button" data-eanosig="${esc(o.trade_id)}">Overslaan</button></div>`).join("")}</div>`;
+  const fs = S.trades.filter(t => t.status !== "closed" && !isManual(t) && t.opened_at && eaFresh2(t)).map(eaFire).filter(Boolean); if (!fs.length) return "";
+  return `<div class="card eahome"><div class="row" style="margin-bottom:6px"><h2>Klaar om te plaatsen</h2><span class="badge b-tp1">${fs.length}</span></div>
+    <p class="small muted" style="margin:0 0 8px;line-height:1.45">Tik op Uitvoeren; de FLOWW EA plaatst de trade dan in MT5 met de SL en TP van het signaal.</p>${fs.map(({ o }) => `<div class="eaord"><div class="grow"><b>${esc(o.side)} ${px(o.entry)}</b><small><a href="#/trade/${encodeURIComponent(o.trade_id)}">${esc(stratById(stratOf(o)).name)}</a> · ${ago(signalTime(o))}</small></div></div><div class="grid2" style="margin:2px 0 10px"><button class="btn good" type="button" data-eafire="${esc(o.trade_id)}">Uitvoeren…</button><button class="btn" type="button" data-eanosig="${esc(o.trade_id)}">Overslaan</button></div>`).join("")}</div>`;
 }
 function eaTradeCard(t) {
   const tid = t.copy_of || t.trade_id, os = (S.orders || []).filter(o => o.ea_id && (o.trade_id === tid || (o.parent_id === tid && !["filled", "closed"].includes(o.status)))).sort((a, b) => a.id - b.id);
@@ -3410,11 +3389,6 @@ async function eaSave(id, patch) {
   if (!DEMO) { const { error } = await sb.from("floww_ea").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", id); if (error) { toast("Opslaan mislukt: " + error.message); return false; } }
   Object.assign(e, patch); return true;
 }
-async function eaOrderSet(oid, status) {
-  const o = (S.orders || []).find(x => x.id === oid);
-  if (!DEMO) { const { error } = await sb.from("floww_orders").update({ status, updated_at: new Date().toISOString(), ...(status === "cancelled" ? { info: "overgeslagen in de app" } : {}) }).eq("id", oid).eq("status", "pending"); if (error) { toast("Mislukt: " + error.message); return false; } }
-  if (o) o.status = status; return true;
-}
 function viewEa(accId) {
   const a = S.accounts.find(x => x.id === accId) || activeAcc();
   if (!a) return `<a class="back" href="#/accounts">‹ Accounts</a><div class="empty">Account niet gevonden.</div>`;
@@ -3432,13 +3406,13 @@ function viewEa(accId) {
     <div class="seg" style="display:grid;grid-template-columns:1fr 1fr">${EA_MODES.map(([k, l]) => `<button type="button" data-eamode="${k}" data-eaid="${e.id}" class="${e.mode === k ? "on" : ""}">${l}</button>`).join("")}</div>
     <p class="small muted" style="margin:0;line-height:1.5">${(EA_MODES.find(m => m[0] === e.mode) || [])[2] || ""}</p></div>
   <div class="card stack"><h2>Scanners en lots</h2>
-    <p class="small muted" style="margin:0;line-height:1.5">Vink aan van welke scanners de EA trades mag plaatsen, met een vaste lotgrootte per trade. 0,01 lot is bij goud ongeveer $1 per $1 koersbeweging.</p>
-    ${strats.map(s => { const c = (e.strats || {})[s.id] || {}; return `<label class="takeacc ${c.on ? "on" : ""}"><input type="checkbox" data-eaon="${esc(s.id)}" data-eaid="${e.id}" ${c.on ? "checked" : ""}><span class="grow"><b>${esc(s.name)}</b><small>${esc(s.description || "")}</small></span>
+    <p class="small muted" style="margin:0;line-height:1.5"><span>${e.mode === "auto" ? "Vink aan van welke scanners de EA elk signaal zelf mag plaatsen, met een vaste lotgrootte per trade." : "Met hoeveel lots begint het plaatsscherm? Je kunt het per trade nog aanpassen."}</span> <span>0,01 lot is bij goud ongeveer $1 per $1 koersbeweging.</span></p>
+    ${strats.map(s => { const c = (e.strats || {})[s.id] || {}; return `<label class="takeacc ${c.on && e.mode === "auto" ? "on" : ""}">${e.mode === "auto" ? `<input type="checkbox" data-eaon="${esc(s.id)}" data-eaid="${e.id}" ${c.on ? "checked" : ""}>` : ""}<span class="grow"><b>${esc(s.name)}</b><small>${esc(s.description || "")}</small></span>
       <input class="in num" inputmode="decimal" data-ealots="${esc(s.id)}" data-eaid="${e.id}" value="${n(c.lots) ? String(n(c.lots)).replace(".", ",") : ""}" placeholder="0,01" aria-label="Lots ${esc(s.name)}" style="width:84px;min-height:40px"><span class="small muted">lot</span></label>`; }).join("")}</div>
-  <div class="card stack"><h2>Veiligheid</h2>
+  ${e.mode !== "auto" ? "" : `<div class="card stack"><h2>Veiligheid</h2>
     <div class="grid2"><label class="f">Max afstand tot entry ($)<input class="in num" inputmode="decimal" data-eaf="max_dev" data-eaid="${e.id}" value="${nl(n(e.max_dev) ?? 3, 2)}"></label>
     <label class="f">Order geldig (min)<input class="in num" inputmode="numeric" data-eaf="expire_min" data-eaid="${e.id}" value="${n(e.expire_min) ?? 30}"></label></div>
-    <p class="small muted" style="margin:0;line-height:1.5">Ligt de prijs verder van de entry, dan wacht de EA tot de prijs terugkomt, tot de order verloopt. Ook plaatst de EA nooit iets als de prijs al voorbij de stop loss of TP is.</p></div>
+    <p class="small muted" style="margin:0;line-height:1.5">Ligt de prijs verder van de entry, dan wacht de EA tot de prijs terugkomt, tot de order verloopt. Ook plaatst de EA nooit iets als de prijs al voorbij de stop loss of TP is.</p></div>`}
   <div class="card"><h2 style="margin-bottom:6px">Orders</h2>${os.length ? os.map(o => eaOrderRow(o, true)).join("") : `<p class="small muted" style="margin:0">Nog geen orders voor dit account.</p>`}</div>
   <div class="card stack"><a class="btn block" href="#/ea-gids">Stappenplan: EA installeren</a>
     <button class="btn block" type="button" data-ealink="${esc(a.id)}">Nieuwe koppelcode maken</button>
@@ -3455,7 +3429,7 @@ function viewEaGids() {
   ${st("4. Put the EA on the VPS", `Open the browser on the VPS and go to:${box(file, "Copy link")}<br>If the browser asks, choose <b>Keep</b>. <b>FLOWW_EA.mq5</b> lands in Downloads. In MT5: <b>File → Open Data Folder → MQL5 → Experts</b> and put the file there. Double-click it in MT5 (Navigator → Expert Advisors, right-click → Refresh first if needed): MetaEditor opens. Press <b>Compile</b> (F7). The bottom must say <b>0 errors</b>.`)}
   ${st("5. Link", `Open an <b>XAUUSD</b> chart in MT5 (any timeframe). Drag <b>FLOWW_EA</b> from the Navigator onto the chart. Tab <b>Common</b>: allow Algo Trading. Tab <b>Inputs</b>: paste the code from the app at <b>Koppelcode</b> (Settings → account → MetaTrader link). Click OK. Switch the <b>Algo Trading</b> button on at the top (green).`)}
   ${st("6. Check", `The chart shows <b>Verbonden met de FLOWW-app</b> top left, and the app shows the link as <b>Online</b> with your real balance. Done. Afterwards only close Windows App; <b>don't sign out</b> on the VPS, or MT5 stops.`)}
-  ${st("How it works afterwards", `On a new signal from a scanner you switched on, you get a notification. Open the trade or home and tap <b>Execute</b>. The EA places the trade with your fixed lots and the signal's SL and TP. After TP1 it moves the SL, and it closes when the signal closes. Your real result lands in your journal automatically.`)}`;
+  ${st("How it works afterwards", `You get a notification for every new signal. Tap it and then tap <b>Execute</b>. The EA places the trade with your lots and the signal's SL and TP. After TP1 it moves the SL, and it closes when the signal closes. Your real result lands in your journal automatically.`)}`;
   return `<a class="back" href="javascript:history.back()">‹ Terug</a>${phead("FLOWW EA installeren", "Op je 4XC-VPS, vanaf je iPhone")}
   ${st("1. Windows App op je iPhone", `Installeer <b>Windows App</b> van Microsoft uit de App Store. Ga in het VPS-portaal van 4XC naar <b>My VPSs</b> en tik op het <b>sleuteltje</b>: daar staan het IP-adres, de gebruikersnaam en het wachtwoord. In Windows App: <b>+ → PC toevoegen</b> → bij PC-naam het IP-adres → gebruikersaccount toevoegen → opslaan → tik op de PC om te verbinden. Tip: draai je iPhone liggend. Kopiëren en plakken tussen je iPhone en de VPS werkt gewoon.`)}
   ${st("2. MetaTrader 5 openen", `Op de VPS staat MetaTrader 5 van 4XC (anders: download het via de browser op de VPS van 4xc.com). Log in op je account <b>103957</b>, server <b>4xCube-MT5</b>.`)}
@@ -3463,7 +3437,7 @@ function viewEaGids() {
   ${st("4. De EA op de VPS zetten", `Open op de VPS de browser en ga naar:${box(file, "Kopieer link")}<br>Vraagt de browser of je het wilt bewaren: kies <b>Behouden</b> (Keep). Het bestand <b>FLOWW_EA.mq5</b> komt in Downloads. In MT5: <b>Bestand → Gegevensmap openen</b> (File → Open Data Folder) <b>→ MQL5 → Experts</b> en zet het bestand daar neer. Dubbelklik het bestand in MT5 (Navigator → Expert Advisors, eventueel eerst rechtsklik → Vernieuwen): MetaEditor opent. Druk op <b>Compileren</b> (F7). Onderin moet <b>0 errors</b> staan.`)}
   ${st("5. Koppelen", `Open in MT5 een <b>XAUUSD</b>-chart (elk tijdvak). Sleep <b>FLOWW_EA</b> uit de Navigator op de chart. Tabblad <b>Algemeen</b> (Common): Algo Trading toestaan aan. Tabblad <b>Invoer</b> (Inputs): plak bij <b>Koppelcode</b> de code uit de app (Instellingen → account → MetaTrader-koppeling). Klik OK. Zet bovenin de knop <b>Algo Trading</b> aan (groen).`)}
   ${st("6. Controleren", `Linksboven op de chart staat <b>Verbonden met de FLOWW-app</b>, en in de app staat de koppeling op <b>Online</b> met je echte saldo. Klaar. Sluit daarna alleen Windows App; <b>niet afmelden</b> op de VPS, anders stopt MT5.`)}
-  ${st("Zo werkt het daarna", `Bij een nieuw signaal van een scanner die je aanzette, krijg je een melding. Open de trade of home en tik op <b>Uitvoeren</b>. De EA plaatst de trade met jouw vaste lots, de SL en TP van het signaal. Na TP1 verplaatst hij de SL, en hij sluit als het signaal sluit. Je echte resultaat komt vanzelf in je journal.`)}`;
+  ${st("Zo werkt het daarna", `Bij elk nieuw signaal krijg je een melding. Tik erop en daarna op <b>Uitvoeren</b>. De EA plaatst de trade met jouw lots en de SL en TP van het signaal. Na TP1 verplaatst hij de SL, en hij sluit als het signaal sluit. Je echte resultaat komt vanzelf in je journal.`)}`;
 }
 function autoBox(t, compact) {
   const os = ordersFor(t);
@@ -5126,14 +5100,14 @@ const eaScan = (id) => (S.ea || []).map(e => ({ e, a: S.accounts.find(q => q.id 
 const eaPlaces = (e) => ["confirm", "auto"].includes(e.mode);
 function scannerCard(x) {
   const live = S.src === "live", sigs = scanSigs(x.id), info = STRAT_INFO[x.id], s = stats(sigs), ref = btRef(x.id), few = live && s.n < MIN_LIVE;
-  const act = live && sigs.some(t => t.status !== "closed"), lastS = live ? sigs.slice().sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0] : null, on = eaScan(x.id).find(q => q.c.on && eaPlaces(q.e));
+  const act = live && sigs.some(t => t.status !== "closed"), lastS = live ? sigs.slice().sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0] : null, on = eaScan(x.id).find(q => eaPlaces(q.e));
   const cell = (l, v, c) => `<div><span>${l}</span><b${c ? ` style="color:${c}"` : ""}>${v}</b></div>`, sgn = (k) => `${k} ${k === 1 ? "signaal" : "signalen"}`;
   const nums = !live ? (ref ? cell("Resultaat", fmtR(ref.net), rColor(ref.net)) + cell("Win rate", nl(ref.win, 0) + "%") + cell("Profit factor", nl(ref.pf)) : "") : !s.n ? "" : few ? cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Gesloten signalen", s.n) : cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Win rate", winTxt(s)) + cell("Profit factor", pfTxt(s.pf));
   return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>${scanArt(x)}
     <div class="row" style="align-items:flex-start"><div class="grow"><div class="status" style="gap:8px"><span class="live-dot ${x.mode === "off" ? "off" : "on"}"></span><b style="font-size:17px">${esc(x.name)}</b><span class="muted small">${info ? esc(info.tfs) : ""}</span>${x.mode === "off" ? `<span class="badge b-closed">Uit</span>` : act ? `<span class="badge b-open">Trade actief</span>` : ""}</div>
       <div class="small muted" style="margin-top:4px">${esc(info ? info.short : (x.description || ""))}</div></div>${few ? "" : sparkline(s.curve, x.color)}</div>
     ${nums ? `<div class="m3">${nums}</div>` : ""}
-    <div class="scf small muted">${live ? `<span>${lastS ? "<span>Laatste signaal</span> " + ago(signalTime(lastS)) : "Nog geen live signaal"}</span>${eaScan(x.id).length ? `<span class="${on ? "eaon" : ""}">${on ? `MT5 aan · ${nl(n(on.c.lots) || 0.01, 2)} lot` : "MT5 uit"}</span>` : ""}` : `<span>${ref ? `${sgn(ref.n)} · ± ${nl(ref.pm, 1)} per maand` : ""}</span><span>${btDur(info) ? `<span>duurt gemiddeld</span> ${durH(btDur(info).avg)}` : ""}</span>`}</div></a>`;
+    <div class="scf small muted">${live ? `<span>${lastS ? "<span>Laatste signaal</span> " + ago(signalTime(lastS)) : "Nog geen live signaal"}</span>${eaScan(x.id).length ? `<span class="${on ? "eaon" : ""}">${!on ? "MT5 uit" : on.e.mode === "auto" && on.c.on ? `MT5 automatisch · ${nl(n(on.c.lots) || 0.01, 2)} lot` : `MT5 met één tik · ${nl(n(on.c.lots) || 0.01, 2)} lot`}</span>` : ""}` : `<span>${ref ? `${sgn(ref.n)} · ± ${nl(ref.pm, 1)} per maand` : ""}</span><span>${btDur(info) ? `<span>duurt gemiddeld</span> ${durH(btDur(info).avg)}` : ""}</span>`}</div></a>`;
 }
 function viewScanners() {
   return `${phead("Scanners", `${scanStrats().filter(x => x.mode !== "off").length} actief op XAU/USD`, srcSwitchMini())}${subtabs(SCAN_TABS, "scanners")}
@@ -5219,7 +5193,7 @@ function scanControl(x) {
   const info = eaScan(x.id), std = /^floww-mini/.test(x.id) ? (S.settings?.risk_mini_pct ?? 0.5) : (S.settings?.risk_main_pct ?? 1);
   return `<div class="card stack" data-owner><div class="row"><h2>Zo gebruik je deze scanner</h2>${infoBtn("modes")}</div>
     <div class="row"><div class="grow"><b>Signalen en meldingen</b><div class="small muted">${x.mode === "off" ? "Deze scanner wordt genegeerd." : "Je krijgt een melding bij elk nieuw signaal."}</div></div>${modeSeg(x)}</div>
-    ${info.map(({ e, a, c }) => `<label class="takeacc ${c.on ? "on" : ""}"><input type="checkbox" data-eaon="${esc(x.id)}" data-eaid="${e.id}" ${c.on ? "checked" : ""}><span class="grow"><b>Uitvoeren in MT5</b><small>${info.length > 1 ? esc(a.name) + ": " : ""}${!c.on ? "Uit: je zet de trade zelf in MetaTrader." : e.mode === "auto" ? "Elk signaal gaat vanzelf naar MT5." : e.mode === "confirm" ? "Jij tikt op Uitvoeren, daarna plaatst de EA de trade." : "Let op: de koppeling plaatst nu niets. Zet hem op Eén tik."}</small></span>
+    ${info.map(({ e, a, c }) => `<label class="takeacc ${eaPlaces(e) && (e.mode === "confirm" || c.on) ? "on" : ""}">${e.mode === "auto" ? `<input type="checkbox" data-eaon="${esc(x.id)}" data-eaid="${e.id}" ${c.on ? "checked" : ""}>` : ""}<span class="grow"><b>Uitvoeren in MT5</b><small>${info.length > 1 ? esc(a.name) + ": " : ""}${!eaPlaces(e) ? "Let op: de koppeling plaatst nu niets. Zet hem op Eén tik." : e.mode === "auto" && c.on ? "Elk signaal gaat vanzelf naar MT5." : "Tik op de melding en daarna op Uitvoeren: de EA plaatst de trade."}</small></span>
       <input class="in num" inputmode="decimal" data-ealots="${esc(x.id)}" data-eaid="${e.id}" value="${n(c.lots) ? String(n(c.lots)).replace(".", ",") : ""}" placeholder="0,01" aria-label="Lots ${esc(x.name)}" style="width:76px;min-height:40px"><span class="small muted">lot</span></label>`).join("")}
     <form id="stratRisk" class="row" style="align-items:end"><label class="f grow">Risico per trade (%), voor het lotadvies<input class="in num" inputmode="decimal" name="risk_pct" value="${esc(x.risk_pct ?? "")}" placeholder="${std} (standaard)"></label><button class="btn" type="submit">Opslaan</button></form></div>`;
 }
@@ -6197,7 +6171,8 @@ function route() {
       if (!(mr > 0) || !(md >= 1)) { toast("Vul een positief doel en minimaal 1 trade per dag in."); return; } GOALS = { ...GOALS, monthR: mr, unit: "pct", maxDay: Math.min(20, md) }; goalsSave(); prefPush(); toast("Doelen opgeslagen"); haptic(); rerender(); });
     $("#shareMonth")?.addEventListener("click", () => openShare("month"));
   }
-  if (page === "trade" && h.split("/")[3] === "uitvoeren") { const tidX = decodeURIComponent(arg || ""), o = (S.orders || []).find(x => x.ea_id && x.action === "open" && x.trade_id === tidX && x.status === "pending"); setTimeout(() => o ? eaExecSheet(o.id) : toast("Deze order is al verwerkt of verlopen"), 250); history.replaceState(null, "", "#/trade/" + encodeURIComponent(tidX)); }
+  if (page === "trade" && h.split("/")[3] === "uitvoeren") { const tidX = decodeURIComponent(arg || ""); let k = 0; history.replaceState(null, "", "#/trade/" + encodeURIComponent(tidX));
+    const open = () => { if (!location.hash.startsWith("#/trade/" + encodeURIComponent(tidX))) return; const t = S.trades.find(x => x.trade_id === tidX); if ((!t || !(S.ea || []).length) && k++ < 25) { setTimeout(open, 300); return; } if (t && eaFire(t)) eaFireSheet(tidX); else if (t) toast("Dit signaal is al geplaatst of gesloten."); }; setTimeout(open, 250); }
   if (page === "trade") { const sh = $("#shareTrade"); if (sh) sh.addEventListener("click", () => { const t = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (t) openShare("trade", t); }); }
   if (page === "sentiment") { const b = $("#senRefresh"); if (b) b.addEventListener("click", async () => { b.textContent = "Bezig…"; await loadSentiment(true); rerender(); toast("Sentiment bijgewerkt"); }); }
   if (page === "sterkte") {
@@ -6248,12 +6223,10 @@ function restoreDrafts(root) {
 // (1) Trade in een lijst naar links vegen = "Getraded" (of terug naar "Niet getraded"), net als op het rondje tikken.
 // (2) In de app op het beginscherm: vanaf de linkerrand naar rechts vegen = terug naar de vorige pagina.
 document.addEventListener("click", async (e) => {
-  const el = e.target.closest && e.target.closest("[data-eago],[data-easkip],[data-ealink],[data-eaunlink],[data-eamode],[data-copy2]"); if (!el) return;
+  const el = e.target.closest && e.target.closest("[data-ealink],[data-eaunlink],[data-eamode],[data-copy2]"); if (!el) return;
   if (el.dataset.copy2) { e.preventDefault(); copyText(el.dataset.copy2, el); return; }
   if (S.ro) { toast("Alleen lezen"); return; }
-  if (el.dataset.eago) { haptic(); eaExecSheet(+el.dataset.eago); }
-  else if (el.dataset.easkip) { if (await eaOrderSet(+el.dataset.easkip, "cancelled")) toast("Overgeslagen"); rerender(); }
-  else if (el.dataset.ealink) { if (eaFor(el.dataset.ealink) && S.eaRot !== el.dataset.ealink) { S.eaRot = el.dataset.ealink; el.textContent = "Tik nogmaals: de oude code stopt dan"; setTimeout(() => { S.eaRot = null; }, 4000); return; } S.eaRot = null; await eaLink(el.dataset.ealink); }
+  if (el.dataset.ealink) { if (eaFor(el.dataset.ealink) && S.eaRot !== el.dataset.ealink) { S.eaRot = el.dataset.ealink; el.textContent = "Tik nogmaals: de oude code stopt dan"; setTimeout(() => { S.eaRot = null; }, 4000); return; } S.eaRot = null; await eaLink(el.dataset.ealink); }
   else if (el.dataset.eaunlink) { if (S.eaUnlink !== el.dataset.eaunlink) { S.eaUnlink = el.dataset.eaunlink; rerender(); setTimeout(() => { if (S.eaUnlink) { S.eaUnlink = null; rerender(); } }, 4000); return; }
     S.eaUnlink = null; if (!DEMO) { const { error } = await sb.from("floww_ea").delete().eq("id", el.dataset.eaunlink); if (error) { toast("Mislukt: " + error.message); return; } } S.ea = (S.ea || []).filter(x => x.id !== el.dataset.eaunlink); toast("Ontkoppeld"); rerender(); }
   else if (el.dataset.eamode) { if (el.dataset.eamode === "auto" && !confirm("Automatisch: elk signaal van de aangevinkte scanners gaat direct naar MT5, zonder dat jij iets doet. Doorgaan?")) return; if (await eaSave(el.dataset.eaid, { mode: el.dataset.eamode })) { haptic(); rerender(); } }
@@ -6792,7 +6765,7 @@ function liveCard(id) {
   if (!STRAT_INFO[id]) return "";
   const g = liveStage(id), L = g.L, B = g.B, d = L.since.toLocaleDateString(LOC, { timeZone: TZ, day: "numeric", month: "long", year: "numeric" });
   const row = (k, b, l) => `<tr><td class="muted">${k}</td><td class="num">${b}</td><td class="num"><b>${l}</b></td></tr>`;
-  const expl = g.k === "proef" ? `Na ${TRIAL_N} gesloten signalen weet je of de scanner live doet wat de backtest belooft.` : g.k === "ok" ? "Live resultaten zijn in lijn met de backtest: winstgevend en minstens de helft van de verwachte winst per trade." : "Live wijkt af van de backtest. Verlaag het risico of zet Uitvoeren in MT5 uit tot het verschil verklaard is.";
+  const expl = g.k === "proef" ? `Na ${TRIAL_N} gesloten signalen weet je of de scanner live doet wat de backtest belooft.` : g.k === "ok" ? "Live resultaten zijn in lijn met de backtest: winstgevend en minstens de helft van de verwachte winst per trade." : "Live wijkt af van de backtest. Verlaag het risico of sla signalen over tot het verschil verklaard is.";
   return `<div class="card"><div class="row"><h2>Live vs backtest</h2><span class="badge ${g.cls}">${g.txt}</span></div>
     <div class="small muted" style="margin-top:4px;line-height:1.5"><span>${expl}</span> <span>Telt vanaf ${d}.</span></div>
     ${g.k === "proef" ? `<div class="tpb-track" style="margin-top:10px;height:8px"><i class="tpb-fill" style="left:0;width:${Math.min(100, L.n / TRIAL_N * 100)}%;background:var(--acc)"></i></div><div class="small muted" style="margin-top:4px">${L.n} van ${TRIAL_N} gesloten${L.open ? ` · ${L.open} open` : ""}</div>` : ""}
