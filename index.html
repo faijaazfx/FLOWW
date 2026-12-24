@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.26"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "13.27"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -65,6 +65,10 @@ h2{font-size:15px;margin:0}
 .muted{color:var(--mute)} .small{font-size:12px} .num{font-variant-numeric:tabular-nums}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 [hidden]{display:none!important}.stack{display:flex;flex-direction:column;gap:10px}
+.wgstage{position:relative;border-radius:26px;padding:18px 10px;margin-bottom:10px;min-height:218px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 90% at 85% 0%,#5A46C8 0%,transparent 60%),radial-gradient(110% 90% at 0% 100%,#1F7FB4 0%,transparent 58%),linear-gradient(160deg,#1A1F55,#0B0F30)}.wgfit{width:100%;display:flex;justify-content:center;color:#fff}.wgfit>div{border-radius:26px;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)}.wgstage.lock .wgfit>div{box-shadow:none}.wgfam button{flex:1}.wgcap{margin:10px 2px 14px;line-height:1.5;text-align:center}.wgcap span{display:block}
+.wgl{display:flex;flex-direction:column;align-items:center;color:#fff}.wgclock{font:700 74px/1 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 16px;opacity:.96;min-height:74px}.wgl-r{display:flex;gap:18px;align-items:center;min-height:76px}
+.wgset{padding:12px 0;border-top:1px solid var(--line2)}.wgset>b{display:block;font-size:13.5px;margin-bottom:8px}.wgth{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wgth button{border:0;background:none;padding:0;color:var(--ink2);font-size:12.5px;font-weight:600;cursor:pointer}.wgth i{display:block;height:58px;border-radius:14px;background-size:cover;background-position:right top;border:1px solid var(--line);margin-bottom:5px}.wgth button.on{color:var(--acc)}.wgth button.on i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+.wgsteps{padding-left:20px;margin:12px 0 14px;line-height:1.55;font-size:14px}.wgsteps li{margin-bottom:8px}.wgw{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line2);font-size:13.5px}.wgw code{flex:none;min-width:78px;font:700 13px ui-monospace,Menlo,monospace;color:var(--acc)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .badge{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;display:inline-block}
@@ -967,7 +971,7 @@ svg.cz{display:block;overflow:visible}
     <div class="dr-grp">Trades</div><a href="#/journaal"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Journal</a><a href="#/tradecoach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>Tradecoach</a><a href="#/simulatie"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-6 4 3 6-8"/><circle cx="19" cy="5" r="1.5"/></svg></span>Simulatie</a><a href="#/rapport"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Maandrapport</a><a href="#/stats"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>Statistieken</a><a href="#/tools"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="16" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></span>Calculator</a><a href="#/eigen-trade"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>Eigen trade toevoegen</a>
     <div class="dr-grp">Markt</div><a href="#/nieuws"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><line x1="3.5" y1="10" x2="20.5" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg></span>Nieuws</a><a href="#/sterkte"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/></svg></span>Valuta-sterkte</a><a href="#/sessies"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Sessies</a>
     <div class="dr-grp">Groei</div><a href="#/compound"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Compoundplan</a><a href="#/bibliotheek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h5v15H4z"/><path d="M9 5h5v15H9z"/><path d="M14 6l4-1 3 14-4 1z"/></svg></span>Bibliotheek</a>
-    <div class="dr-grp">Account</div><a href="#/account-hub"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Mijn account</a><a href="#/accounts"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>Accounts beheren</a><a href="#/meer"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Instellingen</a>
+    <div class="dr-grp">Account</div><a href="#/widgets"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg></span>Widgets</a><a href="#/account-hub"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Mijn account</a><a href="#/accounts"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>Accounts beheren</a><a href="#/meer"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Instellingen</a>
   </nav>
   <div class="dr-foot" id="drFoot"></div></aside></div>
 <nav class="bottom hide" id="nav">
@@ -983,7 +987,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.26";
+const APP_VERSION = "13.27";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -5329,7 +5333,7 @@ const MEER_GROUPS = [
   ["account", "Account en risico", "accounts, risico per trade, pips", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>`],
   ["coach", "Coach en meldingen", "stier en beer, pop-ups", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>`],
   ["verbindingen", "Verbindingen en beveiliging", "TradingView, koersdata, inloggen", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`],
-  ["app", "App", "taal, weergave, regels, bibliotheek", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>`],
+  ["app", "App", "widgets, taal, weergave, regels", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>`],
   ["backup", "Back-up en privacy", "exporteren, privacy en disclaimer", `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>`]];
 function viewMeer(arg) {
   const st = ST(), th = getTheme(), cur = MEER_GROUPS.some(g => g[0] === arg) ? arg : null;
@@ -5372,6 +5376,7 @@ function viewMeer(arg) {
   ${widgetCard()}
   </div>
   <div class="mgroup" data-mg="app" ${hid("app")}>
+  ${widgetCard()}
   <div class="card"><h2 style="margin-bottom:10px">Taal</h2>${langSwitch()}</div>
   <div class="card"><h2 style="margin-bottom:10px">Weergave</h2>
     <div class="seg">${[["auto", "Automatisch"], ["light", "Licht"], ["dark", "Donker"]].map(([k, l]) => `<button data-theme-set="${k}" class="${th === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
@@ -6144,6 +6149,7 @@ function route() {
   else if (page === "ea") v.innerHTML = viewEa(decodeURIComponent(arg || ""));
   else if (page === "ea-gids") v.innerHTML = viewEaGids();
   else if (page === "privacy") v.innerHTML = viewPrivacy();
+  else if (page === "widgets") { v.innerHTML = viewWidgets(); wgPaint(); }
   else if (page === "analyse") v.innerHTML = viewAnalyse();
   else if (page === "doelen") v.innerHTML = viewGoals();
   else if (page === "tradecoach") v.innerHTML = viewTradeCoach();
@@ -6953,22 +6959,66 @@ async function maybeBalanceFromShot(o) {
   if (confirm(`De screenshot toont een saldo van ${money(o.balance, 2)} (app: ${money(cur, 2)}). Saldo van ${a.name} bijwerken?`)) { if (await saveAccount(a.id, { balance_now: o.balance, balance_at: new Date().toISOString() })) toast("Saldo bijgewerkt"); }
 }
 
-// ---- iPhone-widget (Scriptable): persoonlijke sleutel + script om te kopiëren ----
-function widgetCard() {
-  if (DEMO || S.ro) return "";
-  widgetPrefetch(); const has = !!S.settings?.widget_key;
-  return `<div class="card" id="widgetCard"><div class="row"><div><h2>iPhone-widget</h2><div class="small muted" style="margin-top:2px;line-height:1.45">Equity, open trades, vandaag, maand en je FTMO-dagruimte op je beginscherm en vergrendelscherm. Met privé-modus voor als anderen meekijken.</div></div><span class="badge ${has ? "b-buy" : "b-closed"}">${has ? "Actief" : "Uit"}</span></div>
-    <ol class="small" style="line-height:1.6;padding-left:18px;margin:12px 0">
-      <li>Installeer de app <b>Scriptable</b> uit de App Store.</li>
-      <li>Tik hieronder op <b>Kopieer widget-script</b>.</li>
-      <li>Open Scriptable, tik op <b>+</b>, plak het script en noem het <b>FLOWW</b>.</li>
-      <li>Houd je beginscherm ingedrukt → <b>+</b> → <b>Scriptable</b> → kies klein, middel of groot → tik op de widget → Script: <b>FLOWW</b>.</li>
-      <li>Privé: zet bij <b>Parameter</b> het woord <b>prive</b>. Bedragen worden dan •••, percentages blijven staan. Maak er gerust twee: één normaal en één privé.</li>
-    </ol>
-    <button class="btn primary block" id="widgetCopy">${has ? "Kopieer widget-script" : "Widget aanzetten en script kopiëren"}</button>
-    ${has ? `<button class="linkbtn small" id="widgetNew" type="button" style="margin-top:8px">Nieuwe sleutel maken (oude widgets stoppen)</button>` : ""}
-    <p class="small muted" style="margin:8px 0 0">Het script bevat een persoonlijke sleutel die alleen je cijfers kan lezen, niets wijzigen. Deel het niet.</p></div>`;
+// ============ IPHONE-WIDGETS ============
+// Eén tekencode (widget/core.js) voor de echte widgets in Scriptable en voor het voorbeeld hier; widget/preview.js bootst Scriptable na.
+// Instellingen staan in floww_settings.widget_cfg: de server stuurt ze mee, dus alle widgets nemen ze vanzelf over.
+const WG = { type: "account", fam: "small", data: {}, seq: 0, js: null };
+const WG_DEF = { theme: "nacht", amounts: "aan", account: "auto", range: "24u", chart: "lijn", levels: true, art: true };
+const wgCfg = () => ({ ...WG_DEF, ...(S.settings?.widget_cfg || {}) }), wgMine = () => !DEMO && !S.ro && !!S.settings?.widget_key;
+const WG_TYPES = [["account", "Account", "Account", "Saldo, vandaag, maand en dagruimte"], ["goud", "Goud", "Gold", "Koers met grafiek, je open trade en je alarmen"], ["trade", "Open trade", "Open trade", "Je winst nu en waar de koers staat tussen SL en TP"], ["signalen", "Signalen", "Signals", "De laatste signalen van je scanners"], ["scanners", "Live-test", "Live test", "Hoe ver elke scanner is, tot 20 signalen"], ["regels", "Regels", "Rules", "Dagverlies, max verlies en je doel in ringen"], ["maand", "Maand", "Month", "Kalender met winst en verlies per dag"], ["vandaag", "Vandaag", "Today", "Mag je traden, sessies en groot nieuws"], ["journaal", "Journaal", "Journal", "Trades die je nog moet invullen"]];
+const WG_THEMES = [["nacht", "Nacht"], ["aurora", "Aurora"], ["goud", "Goud"], ["licht", "Licht"]];
+const WG_IC = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg>`;
+function widgetCard() { return S.ro ? "" : `<div class="card mmenu"><a class="mmrow" href="#/widgets"><span class="mic" aria-hidden="true">${WG_IC}</span><span class="grow"><b>iPhone-widgets</b><small>9 widgets voor je beginscherm en vergrendelscherm</small></span><span class="mchev" aria-hidden="true">›</span></a></div>`; }
+function viewWidgets() {
+  widgetPrefetch(); const c = wgCfg(), has = !!S.settings?.widget_key, t = WG_TYPES.find(x => x[0] === WG.type), name = (x) => LANG === "en" ? x[2] : x[1], lock = WG.fam === "lock";
+  const seg = (k, l) => `<div class="seg" role="group">${l.map(([v, x]) => `<button type="button" data-wg="${k}:${esc(v)}" class="${String(c[k]) === String(v) ? "on" : ""}" aria-pressed="${String(c[k]) === String(v)}">${esc(x)}</button>`).join("")}</div>`, set = (l, body) => `<div class="wgset"><b>${l}</b>${body}</div>`;
+  const words = [["prive", "Bedragen verbergen"], ...S.accounts.slice(0, 3).map(a => [String(a.name || "").split(/\s+/)[0].toLowerCase(), a.name, 1]), ["aurora", "Andere kleur: nacht, aurora, goud of licht"], ["1w", "Andere periode: 4u, 24u, 1w of 1m"], ["candles", "Candles in plaats van een lijn"]];
+  return `<a class="back" href="#/meer/app">‹ App</a>${phead("iPhone-widgets", "Kies, stel in en zet ze op je beginscherm")}
+  <div class="chipscroll" id="wgTypes">${WG_TYPES.map(x => `<button type="button" data-wgt="${x[0]}" class="${x[0] === WG.type ? "on" : ""}">${name(x)}</button>`).join("")}</div>
+  <section class="wgstage ${lock ? "lock" : ""}" aria-label="Voorbeeld"><div id="wgStage" class="wgfit">${lock ? `<div class="wgl"><div id="wgInline"></div><div class="wgclock" id="wgClock"></div><div class="wgl-r"><div id="wgRect"></div><div id="wgCirc"></div></div></div>` : ""}</div></section>
+  <div class="seg wgfam" role="group" aria-label="Formaat">${[["small", "Klein"], ["medium", "Middel"], ["large", "Groot"], ["lock", "Vergrendeld"]].map(([k, l]) => `<button type="button" data-wgf="${k}" class="${WG.fam === k ? "on" : ""}">${l}</button>`).join("")}</div>
+  <p class="small muted wgcap"><span id="wgDesc">${t[3]}</span><span id="wgNote"></span></p>
+  <div class="card"><h2>Instellingen</h2><p class="small muted" style="margin:2px 0 6px">Geldt voor al je widgets. Ze nemen het over bij de volgende verversing.</p>
+    ${set("Kleur", `<div class="wgth">${WG_THEMES.map(([k, l]) => `<button type="button" data-wg="theme:${k}" class="${c.theme === k ? "on" : ""}" aria-pressed="${c.theme === k}"><i style="background-image:url(widget/img/bg-${k}-s.jpg)"></i><span>${l}</span></button>`).join("")}</div>`)}
+    ${set("Account", seg("account", [["auto", "Volgt de app"], ...S.accounts.map(a => [a.id, a.name])]))}
+    ${set("Bedragen", seg("amounts", [["aan", "Tonen"], ["prive", "Alleen procenten"]]))}
+    ${set("Periode van de grafiek", seg("range", [["4u", "4 uur"], ["24u", "24 uur"], ["1w", "1 week"], ["1m", "1 maand"]]))}
+    ${set("Grafiek", seg("chart", [["lijn", "Lijn"], ["candles", "Candles"]]))}
+    ${set("SL, TP en alarmen in de grafiek", seg("levels", [[true, "Tonen"], [false, "Verbergen"]]))}
+    ${set("Stier en beer op de achtergrond", seg("art", [[true, "Tonen"], [false, "Verbergen"]]))}</div>
+  ${DEMO || S.ro ? `<div class="card"><h2>Op je iPhone zetten</h2><p class="small muted" style="margin:4px 0 0">Log in met je eigen account om je script te kopiëren.</p></div>` : `<div class="card" id="widgetCard"><div class="row"><h2>Op je iPhone zetten</h2><span class="badge ${has ? "b-buy" : "b-closed"}">${has ? "Sleutel actief" : "Uit"}</span></div>
+    <ol class="wgsteps"><li>Installeer de gratis app <a href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Scriptable</a>.</li><li>Tik hieronder op <b>Kopieer widget-script</b>.</li><li>Open Scriptable en tik op <b>+</b>. Plak het script, noem het <b>FLOWW</b> en tik op <b>▶</b>. Alle 9 widgets worden klaargezet.</li><li>Houd je beginscherm ingedrukt, voeg een widget van Scriptable toe en kies het formaat. Tik op de widget en kies bij <b>Script</b> bijvoorbeeld <b>FLOWW Goud</b>.</li></ol>
+    <button class="btn primary block" id="widgetCopy">${has ? "Kopieer widget-script" : "Widgets aanzetten en script kopiëren"}</button>
+    ${has ? `<div class="warn gold" style="margin:12px 0 0"><b>Heb je al een FLOWW-widget?</b> Open in Scriptable het script FLOWW, wis alles, plak het nieuwe en tik op ▶. Daarna komen updates vanzelf.</div>` : ""}
+    <p class="small muted" style="margin:12px 0 0;line-height:1.5">Je iPhone bepaalt wanneer een widget ververst, meestal elke 15 tot 60 minuten. Een widget is dus geen live koers. Het tijdstip rechtsboven hoort bij de cijfers.</p>
+    <p class="small muted" style="margin:8px 0 0;line-height:1.5">Het script bevat een persoonlijke sleutel die alleen je cijfers kan lezen, niets wijzigen. Deel het niet.</p>
+    ${has ? `<button class="linkbtn small" id="widgetNew" type="button" style="margin-top:8px">Nieuwe sleutel maken (oude widgets stoppen)</button>` : ""}</div>`}
+  <details class="card fold wgwords"><summary>Eén widget anders instellen</summary><p class="small muted" style="margin:8px 0">Houd de widget ingedrukt, tik op <b>Wijzig widget</b> en typ een woord bij <b>Parameter</b>. Meer woorden mag ook, met een spatie ertussen.</p>
+    ${words.map(([w, l, own]) => `<div class="wgw"><code>${esc(w)}</code><span>${own ? `<span>Altijd dit account:</span> ${esc(l)}` : l}</span></div>`).join("")}</details>`;
 }
+const wgLib = () => WG.js || (WG.js = new Promise((ok, no) => { const x = document.createElement("script"); x.src = "widget/preview.js?v=" + APP_VERSION; x.onload = ok; x.onerror = () => { WG.js = null; no(new Error("voorbeeld")); }; document.head.append(x); }));
+async function wgData(range) {
+  const mine = wgMine(), k = (mine ? "m" : "d") + range, h = WG.data[k]; if (h && Date.now() - h.at < 6e4) return h.d; let d = null;
+  if (mine) try { d = await fetch(`${SUPABASE_URL}/functions/v1/floww-widget?r=${range}&key=${encodeURIComponent(S.settings.widget_key)}`, { cache: "no-store" }).then(x => x.json()); if (!d.ok) d = null; } catch { d = null; }
+  if (!d) d = { ...(await fetch("widget/demo.json?v=" + APP_VERSION).then(x => x.json())), demo: true, range }; WG.data[k] = { at: Date.now(), d }; return d;
+}
+async function wgPaint() {
+  const el = $("#wgStage"); if (!el) return; const my = ++WG.seq, c = wgCfg(), type = WG.type, fam = WG.fam;
+  try {
+    const [, d0] = await Promise.all([wgLib(), wgData(c.range)]); if (my !== WG.seq || !el.isConnected) return; const acc = d0.demo && c.account !== "auto" && !d0.accounts.some(a => a.id === c.account) ? "auto" : c.account, data = { ...d0, cfg: { ...c, account: acc }, lang: LANG }, one = (x, f, scale) => FlowwWidget.render(x, { type, family: f, data, scale });
+    if (fam === "lock") { $("#wgClock").textContent = new Date(d0.at).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }); await one($("#wgInline"), "accessoryInline"); await one($("#wgRect"), "accessoryRectangular", 1.05); await one($("#wgCirc"), "accessoryCircular", 1.05); }
+    else await one(el, fam, fam === "small" ? 1.15 : Math.min(1.1, el.clientWidth / 338));
+    const n = $("#wgNote"); if (n) n.innerHTML = d0.demo ? `<b>Voorbeeld met verzonnen cijfers</b>` : "";
+  } catch (e) { if (my === WG.seq && el.isConnected && fam !== "lock") el.innerHTML = `<p class="small muted">Het voorbeeld laadt niet. Controleer je verbinding.</p>`; }
+}
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("[data-wgt],[data-wgf],[data-wg]"); if (!b) return; haptic();
+  if (b.dataset.wgt) { WG.type = b.dataset.wgt; b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); const x = $("#wgDesc"); if (x) x.textContent = WG_TYPES.find(q => q[0] === WG.type)[3]; return wgPaint(); }
+  if (b.dataset.wgf) { WG.fam = b.dataset.wgf; const y = scrollY; rerender(); scrollTo(0, y); return; }
+  const i = b.dataset.wg.indexOf(":"), k = b.dataset.wg.slice(0, i), raw = b.dataset.wg.slice(i + 1), v = raw === "true" ? true : raw === "false" ? false : raw, old = S.settings.widget_cfg, cfg = { ...wgCfg(), [k]: v };
+  b.parentElement.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); S.settings.widget_cfg = cfg; wgPaint();
+  if (S.ro) return; if (!(await saveSettings({ widget_cfg: cfg }))) { S.settings.widget_cfg = old; rerender(); }
+});
 let WIDGET_JS = null;
 function widgetPrefetch() { if (!WIDGET_JS) fetch("widget/floww-widget.js?v=" + APP_VERSION, { cache: "no-store" }).then(r => r.text()).then(t => { WIDGET_JS = t; }).catch(() => {}); }
 document.addEventListener("click", async (ev) => {
@@ -6979,7 +7029,7 @@ document.addEventListener("click", async (ev) => {
   if (!k || c.id === "widgetNew") { const b = crypto.getRandomValues(new Uint8Array(24)); k = "fw_" + [...b].map(x => x.toString(16).padStart(2, "0")).join(""); isNew = true; }
   const save = isNew ? saveSettings({ widget_key: k }) : Promise.resolve(true);
   try { await navigator.clipboard.writeText(WIDGET_JS.replace("__FLOWW_WIDGET_KEY__", k)); } catch (e) { toast("Kopiëren mislukt: " + (e.message || e)); return; }
-  if (await save) { toast("Script gekopieerd. Plak het in Scriptable."); haptic(); rerender(); }
+  if (await save) { WG.data = {}; toast("Script gekopieerd. Plak het in Scriptable en tik op ▶"); haptic(); rerender(); }
 });
 
 

@@ -3,7 +3,7 @@
 import { createRequire } from "module";
 const { chromium, devices } = createRequire(import.meta.url)("playwright");
 const BASE = process.env.BASE || "http://localhost:8767/index.html";
-const ROUTES = ["home", "journaal", "stats", "tools", "doelen", "coach", "scanners", "strategie/floww-main", "strategie/sr-combi", "strategie/sr-retest", "strategie/sky-scalper", "eigen-trade/%2Bdemo_open", "grafiek", "nieuws", "sterkte", "sentiment", "sessies", "accounts", "account-hub", "compound", "analyse", "eigen-trade", "meer", "privacy", "bibliotheek", "week", "rapporten", "dag", "rapport"];
+const ROUTES = ["home", "journaal", "stats", "tools", "doelen", "coach", "scanners", "strategie/floww-main", "strategie/sr-combi", "strategie/sr-retest", "strategie/sky-scalper", "eigen-trade/%2Bdemo_open", "widgets", "grafiek", "nieuws", "sterkte", "sentiment", "sessies", "accounts", "account-hub", "compound", "analyse", "eigen-trade", "meer", "privacy", "bibliotheek", "week", "rapporten", "dag", "rapport"];
 const browser = await chromium.launch();
 let fails = 0;
 for (const lang of ["nl", "en"]) {
@@ -88,6 +88,13 @@ for (const lang of ["nl", "en"]) {
       location.hash = "#/trade/J1/journaal"; await w(500); const jf = document.querySelector("#journalForm"); if (!jf || jf.closest("[hidden]")) o.push("melding opent het journaal niet"); if (/journaal$/.test(location.hash)) o.push("adres niet opgeschoond");
       S.trades.find((x) => x.trade_id === "J1").rating = 4; if (jrTodo().length !== 1) o.push("ingevulde trade blijft staan"); S.trades.find((x) => x.trade_id === "manual_J2").notes = "x"; if (jrBanner() || !/bij|up to date/.test(viewJrTodo())) o.push("lege lijst niet goed");
     } finally { S.trades = T0; location.hash = "#/home"; rerender(); } return o; }); if (jr.length) fail("journaal invullen: " + jr.join("; "));
+  // ---- iPhone-widgets: elke widget in elk formaat, elke kleur en met verborgen bedragen; niets mag overlopen, afkappen of een bedrag laten zien in de privé-stand ----
+  const wg = await page.evaluate(async () => { const o = [], w = (ms) => new Promise((r) => setTimeout(r, ms)); location.hash = "#/widgets"; await w(900); if (!document.querySelector("#wgStage canvas")) o.push("geen voorbeeld op de pagina");
+    const c = await FlowwWidget.load(), d = await fetch("widget/demo.json").then((r) => r.json()), leeg = { ok: true, at: d.at, accounts: [], open: [], candles: [], alarms: [], signals: [], scanners: [], todo: { n: 0, rows: [] }, newsList: [], market: { open: true }, gold: null, gold_pct: null }, box = document.createElement("div"); box.style.cssText = "position:absolute;left:0;top:0;opacity:0"; document.body.append(box);
+    if (c.TYPES.map((t) => t.k).join() !== WG_TYPES.map((t) => t[0]).join()) o.push("lijst in app en widget verschilt");
+    for (const t of c.TYPES) for (const f of ["small", "medium", "large", "accessoryRectangular", "accessoryCircular", "accessoryInline"]) for (const [n, x, cfg] of [["nacht", d, {}], ["licht", d, { theme: "licht", chart: "candles" }], ["prive", d, { theme: "aurora", amounts: "prive" }], ["4xc", d, { theme: "goud", account: "eigen-broker" }], ["leeg", leeg, {}]]) for (const sh of f === "small" || f === "large" ? [568, 667, 844, 932] : [568, 844]) {
+      const r = await FlowwWidget.render(box, { type: t.k, family: f, data: { ...x, cfg, lang: LANG }, screenHeight: sh }), id = `${t.k} ${f} ${n} ${sh}`; if (r.over > 0.5) o.push(`${id} loopt ${r.over.toFixed(1)} over`); if (r.cut.length && sh > 700) o.push(`${id} kapt af: ${r.cut}`); if (/undefined|NaN|null|[+−-]\d[\d.,]*R\b/.test(r.text)) o.push(`${id} rare tekst`); if (n === "prive" && /[$€]\s?\d/.test(r.text)) o.push(`${id} toont een bedrag: ${r.text.match(/[$€]\s?\d[\d.,]*/)[0]}`); if (!r.url || !/^#\/[a-z]/.test(r.url.replace(/^\/?/, "")) && !/#\//.test(r.url)) o.push(`${id} zonder link`); }
+    box.remove(); return o; }); if (wg.length) fail("widgets: " + wg.slice(0, 12).join("; ") + (wg.length > 12 ? ` (+${wg.length - 12})` : ""));
   const lagen = await page.evaluate(() => { S.src = "live"; const d = document.createElement("div"); d.innerHTML = lagenSheet() + chartLegend(); return d.innerText || d.textContent; }); if (OLD.test(lagen)) fail("grafieklagen: " + lagen.match(OLD)[0]);
   console.log(`✓ [${lang}] scannerlijst en namen gecontroleerd (${views.length} schermen)`);
   await ctx.close();
