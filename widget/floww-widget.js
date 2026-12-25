@@ -12,10 +12,10 @@ const fm = FileManager.local(), DIR = fm.joinPath(fm.documentsDirectory(), "flow
 if (!fm.fileExists(DIR)) fm.createDirectory(DIR, true);
 const file = (n) => fm.joinPath(DIR, n), age = (n) => fm.fileExists(file(n)) ? (Date.now() - fm.modificationDate(file(n)).getTime()) / 36e5 : 1e9;
 
-// tekencode: maximaal elke 3 uur vernieuwen; zonder verbinding de bewaarde versie gebruiken
+// tekencode: hooguit elk uur vernieuwen; zonder verbinding de bewaarde versie gebruiken
 async function core(fresh) {
   const n = "core.txt"; let src = null;
-  if (fresh || age(n) > 3) { try { const r = new Request(WEB + "core.js?t=" + Date.now()); r.timeoutInterval = 12; const s = await r.loadString(); if (s.startsWith("// FLOWW-WIDGET-CORE") && s.includes("// FLOWW-WIDGET-END")) { src = s; fm.writeString(file(n), s); } } catch (e) {} }
+  if (fresh || age(n) > 1) { try { const r = new Request(WEB + "core.js?t=" + Date.now()); r.timeoutInterval = 12; const s = await r.loadString(); if (s.startsWith("// FLOWW-WIDGET-CORE") && s.includes("// FLOWW-WIDGET-END")) { src = s; fm.writeString(file(n), s); } } catch (e) {} }
   if (!src) { if (!fm.fileExists(file(n))) throw new Error("Geen verbinding"); src = fm.readString(file(n)); }
   const m = { exports: {} };
   new Function("module", "Color", "Size", "Point", "Rect", "Font", "Path", "DrawContext", "LinearGradient", "ListWidget", src)(m, Color, Size, Point, Rect, Font, Path, DrawContext, LinearGradient, ListWidget);
@@ -28,7 +28,7 @@ async function img(n) {
 }
 async function data(range) {
   const n = `data-${range || "std"}.json`;
-  try { const r = new Request(API + (range ? "&r=" + range : "")); r.timeoutInterval = 14; const d = await r.loadJSON(); if (d && d.ok) { fm.writeString(file(n), JSON.stringify(d)); return { d, stale: false }; } if (d && d.error) return { error: d.error }; } catch (e) {}
+  try { const r = new Request(API + "&l=2&w=" + TYPE + (range ? "&r=" + range : "")); r.timeoutInterval = 14; const d = await r.loadJSON(); if (d && d.ok) { fm.writeString(file(n), JSON.stringify(d)); return { d, stale: false }; } if (d && d.error) return { error: d.error }; } catch (e) {}
   if (fm.fileExists(file(n))) return { d: JSON.parse(fm.readString(file(n))), stale: true };
   return { error: "Geen verbinding" };
 }
