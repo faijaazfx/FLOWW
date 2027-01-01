@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=14.1" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "14.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "14.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -1014,7 +1014,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "14.1";
+const APP_VERSION = "14.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1274,7 +1274,11 @@ function nyParts(d) {
   const g = k => p.find(x => x.type === k)?.value; const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(g("weekday"));
   return { wd, h: Number(g("hour")) % 24, m: Number(g("minute")) };
 }
-function marketOpen(d) { const { wd, h } = nyParts(d); if (wd === 6) return false; if (wd === 0) return h >= 18; if (wd === 5) return h < 17; return h !== 17; }
+// Goud is dicht op eerste kerstdag, nieuwjaarsdag en Goede Vrijdag (handelsdag loopt van 18:00 tot 17:00 New York). Zelfde regel als holiday() in floww-widget.
+const _nyDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" }), _gf = {};
+const goodFri = (y) => { if (_gf[y]) return _gf[y]; const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, e = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - d - (c % 4)) % 7, m = d + e - 7 * Math.floor((a + 11 * d + 22 * e) / 451) + 114; return _gf[y] = new Date(Date.UTC(y, Math.floor(m / 31) - 1, (m % 31) - 1)).toISOString().slice(0, 10); };
+function marketHoliday(d) { const mo = d.getUTCMonth(); if (mo > 3 && mo < 11) return false; const k = _nyDay.format(new Date(d.getTime() + 6 * 36e5)); return /-(12-25|01-01)$/.test(k) || k === goodFri(+k.slice(0, 4)); }
+function marketOpen(d) { if (marketHoliday(d)) return false; const { wd, h } = nyParts(d); if (wd === 6) return false; if (wd === 0) return h >= 18; if (wd === 5) return h < 17; return h !== 17; }
 function nextChange(d) { const cur = marketOpen(d); let t = new Date(Math.ceil(d.getTime() / 9e5) * 9e5); for (let i = 0; i < 800; i++) { if (marketOpen(t) !== cur) return t; t = new Date(t.getTime() + 9e5); } return null; }
 const _amsFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
 function amsParts(d) {
@@ -2522,6 +2526,7 @@ function candleStatus() {
     if (e.ea_version && e.ea_version < "1.4") return ["bad", "Grafiek: reservebron", `Je EA (versie ${esc(e.ea_version)}) stuurt nog geen candles. Installeer EA 1.4 via Instellingen → FLOWW EA. Tot die tijd komen de candles van een reservebron en kunnen ze iets afwijken van MT5.`];
     if (EAC.ok === false && !EAC.last[CH.tf] && eaOnline(e)) return ["wait", "Grafiek: candles worden geladen", "De EA stuurt de geschiedenis. Dat duurt bij de eerste keer ongeveer een minuut."];
     if (!eaOnline(e) && mo) return ["bad", "EA offline: grafiek via reservebron", "De EA stuurt niets meer. De candles en de koers komen nu van een reservebron en kunnen iets afwijken van MT5. Controleer je VPS en of MT5 en de EA nog draaien."];
+    if (EAC.ok === false && mo && e.tick_at && Date.now() - Date.parse(e.tick_at) > 10 * 6e4) return ["wait", "Grafiek: je broker stuurt nu geen koersen", "De EA is online en werkt. Meestal is de goudmarkt dan dicht. Je hoeft niets te doen."];
     if (EAC.ok === false && mo) return ["bad", "Grafiek: candles van de EA lopen achter", "De EA is online, maar er komen geen nieuwe candles binnen. Haal de EA in MT5 van de chart en zet hem er opnieuw op. Tot die tijd komen de candles van een reservebron."];
   }
   if (!src) return ["wait", "Grafiek", "Nog niet geladen."];
@@ -4531,7 +4536,7 @@ function nuState() {
   const open = S.trades.filter(mineOpen), out = { ck, a, fresh, open };
   if (T.stopDay) return { ...out, k: "stop", t: "Stop voor vandaag", s: `<span>${T.losses} verliezers vandaag.</span> <span>Morgen is er een nieuwe kans.</span>` };
   if (dl) return { ...out, k: "stop", t: "Stop voor vandaag", s: `<span>${dl[2]}</span>` };
-  if (!marketOpen(now)) { const c = nextChange(now); return { ...out, k: "rust", t: "Markt dicht", s: c ? `<span>Opent ${c.toLocaleString(LOC, { timeZone: TZ, weekday: "long", hour: "2-digit", minute: "2-digit" })}</span>` : "" }; }
+  if (!marketOpen(now)) { const c = nextChange(now); return { ...out, k: "rust", t: "Markt dicht", s: (marketHoliday(now) ? "<span>Feestdag.</span> " : "") + (c ? `<span>Opent ${c.toLocaleString(LOC, { timeZone: TZ, weekday: "long", hour: "2-digit", minute: "2-digit" })}</span>` : "") }; }
   if (fresh.length) return { ...out, k: "sig", t: "Signaal", sig: fresh[0], s: `<span>${esc(stratById(stratOf(fresh[0])).name)}</span> · <span>${ago(signalTime(fresh[0]))}</span>`, veto: news.active ? `<span>Groot nieuws: stap niet in ${esc(news.label)}.</span>` : T.paused || T.revenge ? "<span>Je zit in je pauze na een verlies.</span>" : "" };
   if (news.active) return { ...out, k: "wacht", cz: "bear_news", t: "Even wachten", s: `<span>Groot nieuws:</span> <b>${esc(news.ev?.title || "VS-cijfers")}</b>. <span>Stap niet in ${esc(news.label)}.</span>` };
   if (T.paused || T.revenge) return { ...out, k: "wacht", t: "Even wachten", s: `<span>Pauze na een verlies, nog</span> <b class="num" data-cd="${T.until}">${cdTxt(T.until - Date.now())}</b>. <span>Haal een verlies nooit meteen terug.</span>` };
