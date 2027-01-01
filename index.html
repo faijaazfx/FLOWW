@@ -16,9 +16,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
-<script src="coach-art.js?v=13.7" defer></script>
+<script src="coach-art.js?v=14.1" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "14.0"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "14.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -342,7 +342,7 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .mt5ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#2C6BEF,#22D3EE);flex:none}
 .mtg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}.mtg div{display:flex;flex-direction:column}.mtg small{font-size:12px;color:var(--mute)}.mtg b{font-size:16px;font-variant-numeric:tabular-nums}
 .legal h2{margin-bottom:8px}.legal ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;line-height:1.55;font-size:14px;color:var(--ink2)}.legal p{margin:10px 0 0;line-height:1.55;font-size:14px;color:var(--ink2)}
-.tilt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;margin-bottom:12px;border:1px solid;font-size:13.5px;line-height:1.45}.tilt b{font-size:15px}.tilt small{display:block;margin-top:4px;opacity:.85}.tilt .ti{font-size:20px;line-height:1.2}
+.tilt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;margin-bottom:12px;border:1px solid;font-size:13.5px;line-height:1.45}.tilt b{font-size:15px}.tilt small{display:block;margin-top:4px;opacity:.85}.tilt .czav{margin-top:1px}
 .tilt.red{background:color-mix(in srgb,var(--alarm) 12%,var(--card));border-color:color-mix(in srgb,var(--alarm) 40%,transparent)}.tilt.red b{color:var(--alarm)}
 .tilt.gold{background:color-mix(in srgb,var(--gold) 12%,var(--card));border-color:color-mix(in srgb,var(--gold) 40%,transparent)}.tilt.gold b{color:var(--gold-ink,var(--gold))}
 .gpill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);border:1px solid color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--g) 12%,transparent);flex:none;white-space:nowrap}.gpill b{color:var(--g);font-size:13px;font-weight:800}
@@ -892,37 +892,49 @@ button.i{position:relative}button.i::after{content:"";position:absolute;inset:-1
 .nafold summary small{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:500}.nafold .fchev{color:var(--mute);transition:transform .2s ease}.nafold[open] .fchev{transform:rotate(90deg)}.nafold[open] summary{margin-bottom:6px}
 /* ---- coaches ---- */
 svg.cz{display:block;overflow:visible}
-.cz .bob{animation:czBob 3.6s ease-in-out infinite;transform-origin:120px 360px;transform-box:view-box}
+.cz .bob{animation:czBob 4.2s ease-in-out infinite;transform-origin:120px 300px;transform-box:view-box}
+.cz .hd{transform-origin:120px 214px;transform-box:view-box}.cz .bob .hd{animation:czNod 8.4s ease-in-out infinite}
 .cz .eye{animation:czBlink 5s infinite;transform-origin:center;transform-box:fill-box}
-.cz.talk .mouth{animation:czTalk .24s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
-.cz .glas{animation:czGlas 7s ease-in-out infinite}
-.cz .tline{stroke-dasharray:1;stroke-dashoffset:0}.cz .tap,.cz .xrow{opacity:0}.cz .ck{opacity:1}
-.cz.go.explain .tline{animation:czTd 9s linear 1 both}.cz.go.explain .tap{transform-origin:center;transform-box:fill-box;animation:czTap 9s ease-out 1 both}
-.cz.go .xrow{animation:czXr 9s ease-in-out 1 both}.cz.go .ck{animation:czCk 9s ease-out 1 both}.cz.go .ck1{animation-name:czCk1}.cz.go .ck2{animation-name:czCk2}
-@keyframes czBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes czBlink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.12)}}
-@keyframes czTalk{0%{transform:scaleY(1)}100%{transform:scaleY(4.5)}}
-@keyframes czGlas{0%,84%,100%{transform:translateY(0)}88%{transform:translateY(-3px)}92%{transform:translateY(-1px)}}
-@keyframes czTd{0%,24%{stroke-dashoffset:1}44%,100%{stroke-dashoffset:0}}
-@keyframes czTap{0%,46%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}58%,100%{opacity:0;transform:scale(1.8)}}
-@keyframes czXr{0%,38%{opacity:0}42%{opacity:.25}46%{opacity:.08}50%{opacity:.25}54%,100%{opacity:.12}}
-@keyframes czCk{0%,36%{opacity:0}40%,100%{opacity:1}}@keyframes czCk1{0%,42%{opacity:0}46%,100%{opacity:1}}@keyframes czCk2{0%,48%{opacity:0}52%,100%{opacity:1}}
+.cz.talk .mouth{animation:czTalk .26s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+.cz .steam{animation:czSteam 3.4s ease-in-out infinite}.cz .steam.s2{animation-delay:1.3s}
+.cz .tline{stroke-dasharray:1;stroke-dashoffset:0}.cz .tap{opacity:0;transform-origin:center;transform-box:fill-box}
+.cz .arm{transform-origin:212px 320px;transform-box:view-box}
+.cz.go .arm.up{animation:czUp .62s cubic-bezier(.2,1.1,.3,1) calc(.1s - var(--czt,0s)) both}.cz.go .arm.pop{animation:czPop .7s cubic-bezier(.2,1.3,.35,1) calc(.1s - var(--czt,0s)) both}.cz.go .arm.push{animation:czPush .9s cubic-bezier(.2,1.2,.35,1) calc(.1s - var(--czt,0s)) both}
+.cz.go .tline{animation:czTd .9s ease-out calc(.7s - var(--czt,0s)) both}.cz.go .tap{animation:czTap .8s ease-out calc(1.55s - var(--czt,0s)) both}
+.cz.go .ck{animation:czCk .3s ease-out calc(.7s - var(--czt,0s)) both}.cz.go .ck1{animation-delay:calc(1s - var(--czt,0s))}.cz.go .ck2{animation-delay:calc(1.3s - var(--czt,0s))}
+.cz.still *{animation:none!important}
+@keyframes czBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes czNod{0%,55%,100%{transform:rotate(0)}65%,82%{transform:rotate(-2.2deg)}}
+@keyframes czBlink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.1)}}
+@keyframes czTalk{0%{transform:scaleY(1)}100%{transform:scaleY(1.55)}}
+@keyframes czSteam{0%{opacity:0;transform:translateY(5px)}45%{opacity:.65}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes czUp{0%{transform:translateY(90px)}100%{transform:none}}
+@keyframes czPop{0%{transform:translateY(110px) rotate(16deg)}100%{transform:none}}
+@keyframes czPush{0%{transform:translateY(110px) rotate(12deg)}55%{transform:scale(1.1)}100%{transform:none}}
+@keyframes czTd{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@keyframes czTap{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2)}}
+@keyframes czCk{0%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.cz *,.czl-tr *{animation:none!important}}
 .czh{width:100%;height:100%}
+.czav{display:block;flex:none;width:36px;height:36px;border-radius:50%;padding:3px;background:color-mix(in srgb,#4FA4FF 20%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,#4FA4FF 38%,transparent)}.czav.bear{background:color-mix(in srgb,#9168F2 22%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,#9168F2 42%,transparent)}
+.czemp{width:180px;margin:-4px auto 14px;border-bottom:1px solid var(--line)}.czemp svg{width:112px;height:130px;margin:0 auto -4px;clip-path:inset(-20px -20px 4px)}
+/* in de Nu-kaart: de coach staat op het blok eronder */
+.nu-top{min-width:0}.nu-cz{display:none}.nu.met .nu-top{display:grid;grid-template-columns:minmax(0,1fr) 108px;column-gap:4px;align-items:end}.nu.met .nu-cz{display:block;width:114px;height:124px;margin:-6px 0 0 -2px;clip-path:inset(-30px -30px 0 -30px)}.nu.met .nu-cz svg{width:114px;height:132px}.nu.met .nu-x{align-self:center;padding-bottom:14px}.nu.met .nu-h{align-items:flex-start}.nu.met .nu-d{margin-top:8px}.nu.met .nu-r{margin-top:0;position:relative}.nu.met .nu-b{margin-top:0}.nu.met .nu-top+.nu-w{width:100%;border-top:1px solid var(--line);margin-top:0}
+@media (max-width:360px){.nu.met .nu-top{grid-template-columns:minmax(0,1fr) 84px}.nu.met .nu-cz{width:88px;height:96px}.nu.met .nu-cz svg{width:88px;height:102px}}
 /* pop-up */
 .czpop{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:60;max-width:520px;margin:0 auto;display:flex;align-items:flex-end;gap:4px;padding:14px 16px 14px 6px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.35);transform:translateY(calc(100% + 120px));opacity:0;transition:transform .42s cubic-bezier(.2,.9,.25,1.05),opacity .3s ease}
 .czpop.on{transform:none;opacity:1}
-.czp-art{flex:0 0 100px;height:138px;margin:-36px 0 -14px}.czp-art svg{width:100px;height:138px}
+.czp-art{flex:0 0 118px;height:132px;margin:-44px 0 -14px -6px;clip-path:inset(-60px -20px 0 0 round 0 0 0 23px)}.czp-art svg{width:118px;height:137px}
 .czp-b{flex:1;min-width:0;padding-right:10px}.czp-n{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:2px}
 .czp-t{display:block;font-size:16px;line-height:1.3}.czp-b p{margin:4px 0 10px;font-size:14px;line-height:1.45;color:var(--ink2)}
 .czp-a{display:flex;gap:8px;flex-wrap:wrap}.czp-a .btn{min-height:38px;padding:0 12px;font-size:14px}
 .czp-x{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
 @media (min-width:900px){.czpop{bottom:24px;right:24px;left:auto;width:460px}}
 /* coachregel */
-.czline{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;margin-bottom:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
-.czl-h{flex:0 0 44px;width:44px;height:50px;border-radius:14px;background:var(--card2);overflow:hidden;display:block}
-.czline small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.czline b{display:block;font-size:14px;line-height:1.4;font-weight:600}
-.czl-c{color:var(--mute);font-size:20px}.czl-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.4;color:var(--ink2);margin-top:1px}
+.czline{display:flex;align-items:flex-end;gap:4px;padding:0 14px 0 4px;min-height:92px;margin:22px 0 12px;border-radius:20px;background:var(--cardfx),var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
+.czl-h{flex:0 0 100px;width:100px;height:108px;margin-top:-18px;display:block;clip-path:inset(-20px -20px 0 0 round 0 0 0 19px)}.czl-h svg{width:100px;height:116px}
+.czline .grow{align-self:center;padding:12px 0}.czline small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.czline b{display:block;font-size:15px;line-height:1.35;font-weight:700}
+.czl-c{color:var(--mute);font-size:20px;align-self:center}.czl-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.4;color:var(--ink2);margin-top:1px}
 /* laadbalk */
 .czload{height:0;overflow:hidden;transition:height .35s ease,margin .35s ease;margin:0}
 .czload.on{height:52px;margin:-4px 0 12px}
@@ -940,13 +952,13 @@ svg.cz{display:block;overflow:visible}
 .czrv summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.czrv summary::-webkit-details-marker{display:none}
 .czrv summary b{display:block;font-size:17px}.czrv summary small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .czrv .fchev{color:var(--mute);transition:transform .2s ease;font-size:20px}.czrv[open] .fchev{transform:rotate(90deg)}
-.czrv-hs{display:flex;flex:0 0 auto}.czrv-hs svg{width:34px;height:40px}.czrv-hs svg+svg{margin-left:-8px}
-.czrv-v{margin:14px 0 4px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.4;background:rgba(52,211,153,.12)}.czrv-v.bear{background:rgba(255,107,120,.12)}
+.czrv-hs{display:flex;flex:0 0 auto}.czrv-hs .czav+.czav{margin-left:-9px}
+.czrv-v{display:flex;align-items:flex-end;gap:4px;margin:26px 0 4px;padding:0 14px 0 4px;min-height:84px;border-radius:16px;font-weight:700;font-size:15px;line-height:1.4;background:color-mix(in srgb,#4FA4FF 13%,transparent)}.czrv-v.bear{background:color-mix(in srgb,#9168F2 15%,transparent)}.czrv-v>span{align-self:center;padding:12px 0}.czrv-v .czl-h{flex-basis:92px;width:92px;height:100px}.czrv-v .czl-h svg{width:92px;height:107px}
 .czrv-g{margin-top:12px}.czrv-g .kicker{margin-bottom:6px}
 .czrv-p{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.czrv-p:first-of-type{border-top:0}
-.czrv-h{flex:0 0 30px;width:30px;height:34px;display:block}.czrv-p p{margin:2px 0 0;font-size:14px;line-height:1.5}
-.czact{display:flex;align-items:flex-end;gap:6px;padding-bottom:0;overflow:visible}.czact .grow{padding-bottom:16px;align-self:center}.czact-art{flex:0 0 96px;height:132px;margin:-20px -6px 0 0}.czact-art svg{width:96px;height:132px}
-.czset-h{display:flex}.czset-h svg{width:34px;height:40px}.czset-h svg+svg{margin-left:-8px}
+.czrv-h{flex:none;display:block}.czrv-h .czav{width:30px;height:30px;padding:2px}.czrv-p p{margin:2px 0 0;font-size:14px;line-height:1.5}
+.czact{display:flex;align-items:flex-end;gap:6px;padding-bottom:0;overflow:visible}.czact .grow{padding-bottom:16px;align-self:center}.czact-art{flex:0 0 118px;height:132px;margin:-14px -10px 0 0;clip-path:inset(-30px -20px 0 -20px)}.czact-art svg{width:118px;height:137px}
+
 
 /* meldingen */
 .nlist .nrow{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.nlist .nrow:first-child{border-top:0}
@@ -1002,7 +1014,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "14.0";
+const APP_VERSION = "14.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1362,7 +1374,7 @@ function viewGroei() {
     <div class="row gpb-t"><span><b style="color:var(--alarm)">${M1(room)}</b> <span>${prop ? "tot je verliesgrens" : "verlies is 25%"}</span></span><span><b style="color:var(--buy)">${M1(Math.max(0, size + goalAmt - x.bal))}</b> <span>tot je doel</span></span></div>
     <a class="nu-m" href="#/account/${encodeURIComponent(a.id)}">Doel aanpassen ›</a></section>`;
   const seg = `<div class="card"><h2>Risico per trade</h2><div class="seg" style="margin-top:10px">${GP_RISK.map(v => `<button type="button" data-gpr="${v}" class="${v === risk ? "on" : ""}" style="flex:1">${nl(v, v % 0.5 ? 2 : v % 1 ? 1 : 0)}%</button>`).join("")}</div><p class="small muted" style="margin:10px 0 0;line-height:1.5">Alleen om te vergelijken. Je instelling verandert niet.</p></div>`;
-  if (x.bal >= size + goalAmt) return `${head}${top}<div class="card"><b style="color:var(--buy)">Je doel is gehaald.</b> <span class="small muted">Zet een nieuw doel bij je account.</span></div>`;
+  if (x.bal >= size + goalAmt) return `${head}${top}<div class="card" style="text-align:center">${czEmpty("bull_good")}<b style="color:var(--buy)">Je doel is gehaald.</b> <span class="small muted">Zet een nieuw doel bij je account.</span></div>`;
   if (need > x.bal) return `${head}${top}${seg}<div class="warn red" style="line-height:1.55"><b>Met ${accMoney(a, x.bal, 2)} kun je niet volgens plan traden.</b><br><span>Het kleinste lot (0,01) kost bij een gewone stop van $${nl(stop, 0)} al ${accMoney(a, stop / toUsd, 0)}.</span> <span>Voor ${pctL(risk)} risico heb je ongeveer ${accMoney(a, Math.ceil(need / 100) * 100)} nodig.</span></div>`;
   const G = gpGroups(src); if (!G) return `${head}${top}<div class="card empty">Er zijn nog te weinig trades om mee te rekenen.</div>`;
   const s0 = (x.bal - size) / size * 100, o = { start: s0, goal: goalAmt / size * 100, floor: s0 - room / size * 100, daily: prop && x.dlAmt ? x.dlAmt / size * 100 : null, risk, grow: !prop }, M = gpSim(G, o), P = (v) => v > 0 && v < .01 ? "<1%" : v < 1 && v > .99 ? ">99%" : Math.round(v * 100) + "%";
@@ -3503,9 +3515,9 @@ const cdTxt = (ms) => { const s2 = Math.max(0, Math.round(ms / 1000)), h = Math.
 function tiltBanner(compact) {
   const st = tiltState(); if (!st.on || !(st.paused || st.revenge || st.stopDay)) return "";
   const cd = `<b class="num" data-cd="${st.until}">${cdTxt(st.until - Date.now())}</b>`;
-  if (st.stopDay) return `<div class="tilt red"><span class="ti">✋</span><div><b>Stop voor vandaag</b><div>${st.losses} verliezers vandaag. Je beste trade is nu geen trade. Morgen is er een nieuwe kans.</div>${compact ? "" : `<small>Nieuwe dag over ${cd}</small>`}</div></div>`;
-  if (st.paused) return `<div class="tilt red"><span class="ti">⏸</span><div><b>Pauze na ${st.losses} verliezers · nog ${cd}</b><div>Loop even weg van de grafiek. Na twee verliezen neemt de kans op impulsieve trades sterk toe.</div></div></div>`;
-  return `<div class="tilt gold"><span class="ti">⚠️</span><div><b>Net een verlies · wacht nog ${cd}</b><div>Neem geen trade om het verlies terug te halen. Alleen een geplande setup die aan al je regels voldoet.</div></div></div>`;
+  if (st.stopDay) return `<div class="tilt red">${czAv("bear")}<div><b>Stop voor vandaag</b><div>${st.losses} verliezers vandaag. Je beste trade is nu geen trade. Morgen is er een nieuwe kans.</div>${compact ? "" : `<small>Nieuwe dag over ${cd}</small>`}</div></div>`;
+  if (st.paused) return `<div class="tilt red">${czAv("bear")}<div><b>Pauze na ${st.losses} verliezers · nog ${cd}</b><div>Loop even weg van de grafiek. Na twee verliezen neemt de kans op impulsieve trades sterk toe.</div></div></div>`;
+  return `<div class="tilt gold">${czAv("bear")}<div><b>Net een verlies · wacht nog ${cd}</b><div>Neem geen trade om het verlies terug te halen. Alleen een geplande setup die aan al je regels voldoet.</div></div></div>`;
 }
 function tiltOk() {
   const st = tiltState(); if (!st.on) return true;
@@ -4521,9 +4533,9 @@ function nuState() {
   if (dl) return { ...out, k: "stop", t: "Stop voor vandaag", s: `<span>${dl[2]}</span>` };
   if (!marketOpen(now)) { const c = nextChange(now); return { ...out, k: "rust", t: "Markt dicht", s: c ? `<span>Opent ${c.toLocaleString(LOC, { timeZone: TZ, weekday: "long", hour: "2-digit", minute: "2-digit" })}</span>` : "" }; }
   if (fresh.length) return { ...out, k: "sig", t: "Signaal", sig: fresh[0], s: `<span>${esc(stratById(stratOf(fresh[0])).name)}</span> · <span>${ago(signalTime(fresh[0]))}</span>`, veto: news.active ? `<span>Groot nieuws: stap niet in ${esc(news.label)}.</span>` : T.paused || T.revenge ? "<span>Je zit in je pauze na een verlies.</span>" : "" };
-  if (news.active) return { ...out, k: "wacht", t: "Even wachten", s: `<span>Groot nieuws:</span> <b>${esc(news.ev?.title || "VS-cijfers")}</b>. <span>Stap niet in ${esc(news.label)}.</span>` };
+  if (news.active) return { ...out, k: "wacht", cz: "bear_news", t: "Even wachten", s: `<span>Groot nieuws:</span> <b>${esc(news.ev?.title || "VS-cijfers")}</b>. <span>Stap niet in ${esc(news.label)}.</span>` };
   if (T.paused || T.revenge) return { ...out, k: "wacht", t: "Even wachten", s: `<span>Pauze na een verlies, nog</span> <b class="num" data-cd="${T.until}">${cdTxt(T.until - Date.now())}</b>. <span>Haal een verlies nooit meteen terug.</span>` };
-  if (open.length) { const tp = open.find(t => t.status === "tp1" && !isManual(t)); return { ...out, k: "loopt", t: open.length === 1 ? "Je trade loopt" : `${open.length} trades lopen`, s: tp ? `<span>TP1 is bevestigd. Zet je stop loss op</span> <b class="num">${px(tp.sl_current)}</b>.` : "<span>Laat hem lopen tot je stop loss of doel.</span>" }; }
+  if (open.length) { const tp = open.find(t => t.status === "tp1" && !isManual(t)); return { ...out, k: "loopt", cz: tp ? "bear_shield" : "bull_plan", t: open.length === 1 ? "Je trade loopt" : `${open.length} trades lopen`, s: tp ? `<span>TP1 is bevestigd. Zet je stop loss op</span> <b class="num">${px(tp.sl_current)}</b>.` : "<span>Laat hem lopen tot je stop loss of doel.</span>" }; }
   const nx = news.ev && news.today && news.ev.d > now ? `<span>Om ${hm(news.ev.d)} komt groot nieuws.</span>` : "";
   return { ...out, k: "wacht", t: "Wachten", s: `<span>Geen signaal. Je scanners kijken voor je mee.</span> ${nx}` };
 }
@@ -4542,7 +4554,8 @@ function nuCard() {
     cta = `<div class="nu-b">${q && !N.veto ? `<button class="btn ${L.tooSmall ? "" : "primary"}" type="button" data-eafire="${esc(q.o.trade_id)}">Plaats in MT5…</button>` : `<a class="btn primary" href="#/snel/${encodeURIComponent(t.trade_id)}">Bekijk signaal</a>`}<button class="btn ${L.tooSmall ? "primary" : ""}" type="button" data-eanosig="${esc(t.trade_id)}">Overslaan</button></div>${N.fresh.length > 1 ? `<a class="nu-m" href="#/scanners">${N.fresh.length - 1 === 1 ? "Nog 1 ander signaal" : `Nog ${N.fresh.length - 1} andere signalen`} ›</a>` : ""}`;
   } else if (k === "loopt") cta = `<div class="nu-b"><a class="btn primary" href="#/trade/${encodeURIComponent((N.open.find(x => x.status === "tp1") || N.open[0]).trade_id)}">Bekijk trade</a></div>`;
   const why = ck.checks.filter(c => c[0] !== "ok").concat(ck.checks.filter(c => c[0] === "ok")), on = !!S.nuOpen;
-  return `<section class="nu nu-${k}" aria-label="Wat moet ik nu doen"><div class="nu-h"><i class="nu-d" aria-hidden="true"></i><b class="nu-t">${N.t}</b>${t ? sideBadge(t) : ""}</div><p class="nu-s">${N.s}</p>${mid}${cta}${riskRuleRow(a)}
+  const cz = k !== "sig" && czOn() ? N.cz || (k === "stop" ? "bear_stop" : "bull_wait") : "";
+  return `<section class="nu nu-${k} ${cz ? "met" : ""}" data-nucz="${cz}" aria-label="Wat moet ik nu doen"><div class="nu-top"><div class="nu-x"><div class="nu-h"><i class="nu-d" aria-hidden="true"></i><b class="nu-t">${N.t}</b>${t ? sideBadge(t) : ""}</div><p class="nu-s">${N.s}</p></div>${cz ? `<div class="nu-cz" aria-hidden="true">${czArt(cz)}</div>` : ""}</div>${mid}${cta}${riskRuleRow(a)}
     <button type="button" class="nu-w" data-nuwhy aria-expanded="${on}"><span>Waarom?</span><i aria-hidden="true">›</i></button>
     ${on ? `<div class="ci-list">${why.map(([c, h, sub]) => `<div class="ci-row"><span class="sti ${c === "ok" ? "ok" : c === "bad" ? "bad" : "warn"}">${c === "ok" ? "✓" : "!"}</span><div><b>${h}</b>${sub ? `<div class="small muted">${sub}</div>` : ""}</div></div>`).join("")}</div><a class="cilink" href="#/dagplan">Dagplan ›</a>` : ""}</section>`;
 }
@@ -4754,7 +4767,7 @@ function jrHome() {
 function viewJrTodo() {
   const l = jrTodo();
   return `<a class="back" href="#/journaal">‹ Trades</a>${phead("Nog invullen", l.length ? jrTrades(l.length) : "")}
-  ${l.length ? `<p class="sub">Tik op een trade: drie vragen, 10 seconden. Van de laatste 7 dagen.</p><div class="card list" style="padding:2px 14px">${l.map(jrTodoRow).join("")}</div>` : `<div class="card empty"><b>Je journaal is bij</b><br>Alle trades van de laatste 7 dagen zijn ingevuld.</div>`}`;
+  ${l.length ? `<p class="sub">Tik op een trade: drie vragen, 10 seconden. Van de laatste 7 dagen.</p><div class="card list" style="padding:2px 14px">${l.map(jrTodoRow).join("")}</div>` : `<div class="card empty">${czEmpty("bull_good")}<b>Je journaal is bij</b><br>Alle trades van de laatste 7 dagen zijn ingevuld.</div>`}`;
 }
 function viewJournal() { _hideAccMark = S.accFilter !== "alle" && S.accounts.length > 1; try { return viewJournal0(); } finally { _hideAccMark = false; } }
 function viewJournal0() {
@@ -6190,6 +6203,7 @@ function route() {
   if ($("[data-ghspark]") && !CH.cache["60"] && hasData()) loadChart("60").then(() => paintLive(false)).catch(() => {});
   if (page === "trade") { const tr = tradesNow().find(x => x.trade_id === decodeURIComponent(arg || "")) || S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (tr) bindReplay(tr); }
   if (page === "dag") { const bx = $("[data-rpday]"); if (bx) { const tr = S.trades.find(x => x.trade_id === bx.dataset.rp); if (tr) bindReplay(tr, bx.dataset.rpday); } }
+  if (page === "home") nuPlay();
   if (page === "simulatie") bindSimulatie();
   if (page === "rapport") { const ym = decodeURIComponent(arg || "") || dayKey(Date.now()).slice(0, 7);
     $("#rpShare")?.addEventListener("click", async (ev) => { const b = ev.currentTarget; b.disabled = true; try { await rpShare(/^\d{4}-\d{2}$/.test(ym) ? ym : dayKey(Date.now()).slice(0, 7)); } finally { b.disabled = false; } });
@@ -7149,12 +7163,22 @@ function czSet(p) { const c = Object.assign(czCfg(), p); try { localStorage.setI
 const czMotion = () => czCfg().motion && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 const CZ_NAME = { bull: "Mentor", bear: "Risk manager" };
 function czDefs() { const A = window.FLOWW_COACH; if (!A || document.getElementById("czDefs")) return !!A; document.body.insertAdjacentHTML("beforeend", `<svg id="czDefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${A.defs}</defs></svg>`); return true; }
-function czArt(key, cls = "", vb = "0 0 240 360") { const A = window.FLOWW_COACH; if (!A || !A.art[key]) return ""; czDefs(); return `<svg class="cz ${cls}" viewBox="${vb}" aria-hidden="true" focusable="false">${A.art[key]}</svg>`; }
-const czHead = (who) => czArt(who + "_idle", "czh", "36 14 168 192");
-function czPlay(root) {
+// houdingen: bull_plan (tablet), bull_wait (koffie), bull_good (duim), bear_stop (hand), bear_news (wijsvinger), bear_shield (stop loss), bear_check (controlelijst)
+function czArt(key, cls = "", vb = "6 14 232 270") { const A = window.FLOWW_COACH; if (!A || !A.art[key]) return ""; czDefs(); return `<svg class="cz ${czMotion() ? "" : "still"} ${cls}" viewBox="${vb}" aria-hidden="true" focusable="false">${A.art[key]}</svg>`; }
+const czHead = (who) => czArt(who + "_head", "czh", who === "bull" ? "20 16 200 200" : "36 54 168 168");
+const czAv = (who) => `<span class="czav ${who}" aria-hidden="true">${czHead(who)}</span>`;   // rond kopje voor lijsten en regels
+const czOn = () => !!window.FLOWW_COACH && czCfg().lvl !== "off";
+const czEmpty = (key) => czOn() ? `<div class="czemp" aria-hidden="true">${czArt(key)}</div>` : "";
+function czPlay(root, talk = true) {
   const sv = root && root.querySelector("svg.cz"); if (!sv || !czMotion()) return;
-  sv.classList.add("go", "talk"); $$("animate,animateTransform", sv).forEach(a => { try { a.beginElement(); } catch {} });
-  setTimeout(() => sv.classList.remove("talk"), 3800);
+  sv.classList.remove("go"); void sv.getBoundingClientRect(); sv.classList.add("go"); if (talk) { sv.classList.add("talk"); setTimeout(() => sv.classList.remove("talk"), 2400); }
+}
+// Nu-kaart: het gebaar speelt één keer per stand. Wordt Home tijdens het gebaar opnieuw getekend, dan gaat het verder waar het was.
+function nuPlay() {
+  const el = $(".nu.met"), sv = el?.querySelector("svg.cz"); if (!sv || !czMotion()) return; const k = el.dataset.nucz, now = performance.now();
+  if (document.documentElement.classList.contains("intro") || ($("#splash") && !$("#splash").classList.contains("hide"))) { clearTimeout(nuPlay._t); nuPlay._t = setTimeout(nuPlay, 250); return; }
+  if (nuPlay.k !== k) { nuPlay.k = k; nuPlay.at = now; } const t = now - nuPlay.at; if (t > 2400) return;
+  sv.style.setProperty("--czt", Math.round(t) + "ms"); sv.classList.add("go");
 }
 // ---- welke boodschap is nu belangrijk? ----
 const czSeen = () => { try { return JSON.parse(localStorage.getItem("floww-czseen") || "{}"); } catch { return {}; } };
@@ -7165,18 +7189,18 @@ function czCandidates() {
   const hm = (ms) => new Date(ms).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
   const sideTxt = (t) => `${dir(t) === 1 ? "BUY" : "SELL"} ${px(entryOf(t))}`;
   const open = all.filter(t => t.status !== "closed" && t.status !== "pending");
-  open.filter(t => slWidened(t)).forEach(t => out.push({ k: "widen:" + t.trade_id, who: "bear", mood: "warn", title: "Je stop loss staat verder weg", text: `Je hebt de SL van je ${sideTxt(t)} verder weg gezet. Zet hem terug of dichterbij: een verder weggezette stop maakt alleen je verlies groter.`, href: "#/trade/" + encodeURIComponent(t.trade_id) }));
+  open.filter(t => slWidened(t)).forEach(t => out.push({ k: "widen:" + t.trade_id, who: "bear", mood: "shield", title: "Je stop loss staat verder weg", text: `Je hebt de SL van je ${sideTxt(t)} verder weg gezet. Zet hem terug of dichterbij: een verder weggezette stop maakt alleen je verlies groter.`, href: "#/trade/" + encodeURIComponent(t.trade_id) }));
   const lossToday = all.filter(t => t.status === "closed" && t.closed_at && dayKey(Date.parse(t.closed_at)) === tk && (n(moneyOf(t)) ?? n(t.result_r) ?? 0) < 0 && !t.copy_of);
-  if (lossToday.length >= 2) out.push({ k: "loss2:" + tk, who: "bear", mood: "warn", title: `${lossToday.length} verliezen vandaag`, text: "Je regel: na twee verliezen stop je voor vandaag. Neem pauze, morgen is er weer een setup.", href: "#/tradecoach" });
+  if (lossToday.length >= 2) out.push({ k: "loss2:" + tk, who: "bear", mood: "stop", title: `${lossToday.length} verliezen vandaag`, text: "Je regel: na twee verliezen stop je voor vandaag. Neem pauze, morgen is er weer een setup.", href: "#/tradecoach" });
   const ck = checkin(), dl = ck.checks.find(c => c[0] === "bad" && /^Dagverlies/.test(c[1]));
-  if (dl) out.push({ k: "dl:" + tk, who: "bear", mood: "warn", title: "Je dagverlies is bijna op", text: dl[2].replace(/<[^>]+>/g, "") + ". Open vandaag geen nieuwe trade meer.", href: "#/account-hub" });
+  if (dl) out.push({ k: "dl:" + tk, who: "bear", mood: "stop", title: "Je dagverlies is bijna op", text: dl[2].replace(/<[^>]+>/g, "") + ". Open vandaag geen nieuwe trade meer.", href: "#/account-hub" });
   open.filter(t => now - Date.parse(t.opened_at) < 30 * 6e4).forEach(t => { const e = coachEval(t, all);
-    if (e.res.revenge === false) out.push({ k: "rev:" + t.trade_id, who: "bear", mood: "warn", title: "Wraaktrade?", text: `Je opende je ${sideTxt(t)} binnen een uur na een verlies. Kijk nog één keer: past hij echt in je plan, met je normale risico?`, href: "#/trade/" + encodeURIComponent(t.trade_id) });
-    if (e.res.news === false) out.push({ k: "newsin:" + t.trade_id, who: "bear", mood: "warn", title: "Geopend rond groot nieuws", text: `Je ${sideTxt(t)} staat open in het nieuwsvenster. Goud kan nu tientallen dollars springen. Houd je stop staan en neem geen extra risico.`, href: "#/nieuws" }); });
+    if (e.res.revenge === false) out.push({ k: "rev:" + t.trade_id, who: "bear", mood: "stop", title: "Wraaktrade?", text: `Je opende je ${sideTxt(t)} binnen een uur na een verlies. Kijk nog één keer: past hij echt in je plan, met je normale risico?`, href: "#/trade/" + encodeURIComponent(t.trade_id) });
+    if (e.res.news === false) out.push({ k: "newsin:" + t.trade_id, who: "bear", mood: "news", title: "Geopend rond groot nieuws", text: `Je ${sideTxt(t)} staat open in het nieuwsvenster. Goud kan nu tientallen dollars springen. Houd je stop staan en neem geen extra risico.`, href: "#/nieuws" }); });
   if (open.length) { const ev = (S.news || []).filter(e => isGoldRule(e) && Date.parse(e.at) > now && Date.parse(e.at) - now <= 30 * 6e4).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
-    if (ev) out.push({ k: "news:" + ev.at, who: "bear", mood: "warn", title: `Om ${hm(Date.parse(ev.at))}: ${ev.title}`, text: `Je hebt ${open.length === 1 ? "een trade" : open.length + " trades"} open. Groot nieuws kan goud alle kanten op laten schieten. Overweeg je SL naar break-even of neem (een deel) winst.`, href: "#/nieuws" }); }
+    if (ev) out.push({ k: "news:" + ev.at, who: "bear", mood: "news", title: `Om ${hm(Date.parse(ev.at))}: ${ev.title}`, text: `Je hebt ${open.length === 1 ? "een trade" : open.length + " trades"} open. Groot nieuws kan goud alle kanten op laten schieten. Overweeg je SL naar break-even of neem (een deel) winst.`, href: "#/nieuws" }); }
   const opened = all.filter(t => t.opened_at && dayKey(Date.parse(t.opened_at)) === tk && !t.copy_of);
-  if (opened.length > 3) out.push({ k: "over:" + tk, who: "bear", mood: "warn", title: `${opened.length} trades vandaag`, text: "Je regel is maximaal 3 trades per dag. Meer trades betekent niet meer winst, wel meer kans op fouten.", href: "#/tradecoach" });
+  if (opened.length > 3) out.push({ k: "over:" + tk, who: "bear", mood: "stop", title: `${opened.length} trades vandaag`, text: "Je regel is maximaal 3 trades per dag. Meer trades betekent niet meer winst, wel meer kans op fouten.", href: "#/tradecoach" });
   if (lvl === "all") {
     all.filter(t => t.status === "closed" && t.closed_at && now - Date.parse(t.closed_at) < 3 * 36e5 && (n(moneyOf(t)) ?? n(t.result_r) ?? 0) > 0).forEach(t => { const e = coachEval(t, all), m = moneyOf(t);
       if (["A", "B"].includes(e.grade)) out.push({ k: "win:" + t.trade_id, who: "bull", mood: "good", title: m !== null ? `Mooie trade: ${fmtMoney(m, 0)}` : "Mooie trade", text: "Je volgde je plan en liet de trade zijn werk doen. In de coach-review zie je wat er goed ging.", href: "#/trade/" + encodeURIComponent(t.trade_id) }); });
@@ -7194,7 +7218,7 @@ function czCheck() {
 }
 function czShow(m) {
   const pop = $("#czPop"); if (!pop) return;
-  pop.innerHTML = `<div class="czp-art">${czArt(m.who + "_" + m.mood, m.who === "bull" ? "explain" : "", "0 0 240 330")}</div>
+  pop.innerHTML = `<div class="czp-art">${czArt(m.who + "_" + m.mood)}</div>
     <div class="czp-b"><div class="czp-n">${CZ_NAME[m.who]}</div><b class="czp-t">${esc(m.title)}</b><p>${esc(m.text)}</p>
     <div class="czp-a"><button type="button" class="btn primary" data-czok>Begrepen</button>${m.href ? `<a class="btn" data-czwhy href="${m.href}">Waarom?</a>` : ""}</div></div>
     <button type="button" class="czp-x" data-czok aria-label="Sluiten">×</button>`;
@@ -7214,18 +7238,17 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 // ---- coachregel op het beginscherm ----
 function czLine() {
   if (czCfg().lvl === "off" || !window.FLOWW_COACH || S.src === "bt") return "";
-  let who = "bull", t1 = "", t2 = "", href = "#/tradecoach";
+  let who = "bull", pose = "plan", t1 = "", t2 = "", href = "#/tradecoach"; const N = nuState(), dub = N.k === "stop";
   const last = S.czLast && Date.now() - (czSeen()[S.czLast.k] || 0) < 6 * 36e5 ? S.czLast : null;
   const warn = (() => { try { return czCandidates().filter(m => m.who === "bear")[0]; } catch { return null; } })();
-  const nw = newsInfo(new Date()), ck = checkin(), strip = (x) => String(x || "").replace(/<[^>]+>/g, "");
-  if (warn || (last && last.who === "bear")) { const m = warn || last; who = "bear"; t1 = m.title; t2 = m.text; href = m.href || href; }
-  else if (nw.active) { who = "bear"; t1 = "Groot nieuws"; t2 = strip(`${nw.ev?.title || "VS-cijfers"}: geen nieuwe trades ${nw.label}`); href = "#/nieuws"; }
-  else if (ck.lvl !== "ok") { const c = ck.checks.find(x => x[0] === ck.lvl); who = "bear"; t1 = strip(c[1]); t2 = strip(c[2]); href = /nieuws/i.test(c[1]) ? "#/nieuws" : /verlies|ruimte|max/i.test(c[1]) ? "#/account-hub" : "#/tradecoach"; }
+  const ck = checkin(), strip = (x) => String(x || "").replace(/<[^>]+>/g, "");
+  const own = warn || (last && last.who === "bear" ? last : null), c0 = ck.lvl !== "ok" ? ck.checks.find(x => x[0] === ck.lvl && !/nieuws|^markt/i.test(x[1])) : null;
+  if (own && !(dub && /^(loss2|dl|over):/.test(own.k))) { const m = own; who = "bear"; pose = m.mood; t1 = m.title; t2 = m.text; href = m.href || href; }
+  else if (c0 && !dub) { const c = c0; who = "bear"; pose = "check"; t1 = strip(c[1]); t2 = strip(c[2]); href = /nieuws/i.test(c[1]) ? "#/nieuws" : /verlies|ruimte|max/i.test(c[1]) ? "#/account-hub" : "#/tradecoach"; }
   else { let R = null; try { R = coachReport(); } catch {}
     if (R && R.topLeak) { t1 = "Je opdracht deze week"; t2 = COACH_CHECKS[R.topLeak.k][3] + "."; }
-    else if (S.trades.some(mineOpen)) { t1 = "Je trade loopt"; t2 = "Laat hem zijn werk doen tot TP of SL, en verplaats je stop pas na TP1."; }
-    else { t1 = "Wachten op je setup"; t2 = "Alleen handelen als alle regels kloppen."; } }
-  return `<a class="czline" href="${href}"><span class="czl-h">${czHead(who)}</span><span class="grow"><small>${CZ_NAME[who]}</small><b>${esc(t1)}</b>${t2 ? `<span class="czl-s">${esc(t2)}</span>` : ""}</span><span class="czl-c" aria-hidden="true">›</span></a>`;
+    else return ""; }   // wachten of een lopende trade staat al in de Nu-kaart
+  return `<a class="czline" href="${href}"><span class="czl-h">${czArt(who + "_" + pose)}</span><span class="grow"><small>${CZ_NAME[who]}</small><b>${esc(t1)}</b>${t2 ? `<span class="czl-s">${esc(t2)}</span>` : ""}</span><span class="czl-c" aria-hidden="true">›</span></a>`;
 }
 // ---- laadbalk: stier en beer rennen vooruit, candles verschijnen achter hen ----
 const CZ_RUN = 2.8;
@@ -7247,7 +7270,7 @@ const CZRV = { open: new Set(), html: {} };
 function reviewCard(t) {
   if (!window.FLOWW_COACH || t.bt || t.status !== "closed" || t.result === "NOT_FILLED" || takenOf(t) !== true) return "";
   const id = t.trade_id, op = CZRV.open.has(id);
-  return `<details class="card czrv" data-czrv="${esc(id)}" ${op ? "open" : ""}><summary><span class="czrv-hs">${czHead("bull")}${czHead("bear")}</span><span class="grow"><b>Coach-review</b><small>Wat ging goed en wat kan beter, met de echte koers</small></span><span class="fchev" aria-hidden="true">›</span></summary>
+  return `<details class="card czrv" data-czrv="${esc(id)}" ${op ? "open" : ""}><summary><span class="czrv-hs">${czAv("bull")}${czAv("bear")}</span><span class="grow"><b>Coach-review</b><small>Wat ging goed en wat kan beter, met de echte koers</small></span><span class="fchev" aria-hidden="true">›</span></summary>
     <div class="czrv-b" data-czrvb>${CZRV.html[id] || `<p class="small muted" style="margin:8px 0 0"><span class="spin1"></span> De coaches bekijken je trade…</p>`}</div></details>`;
 }
 document.addEventListener("toggle", (e) => {
@@ -7328,22 +7351,22 @@ async function czReview(t) {
     }
   }
   const verdict = !bad.length ? ["bull", "Sterke trade. Zo wil je het elke keer doen."] : !good.length ? ["bear", "Deze trade had weinig kans. Kijk vooral naar de punten hieronder."] : good.length >= bad.length ? ["bull", "Goede basis, met een paar punten om scherper te krijgen."] : ["bear", "Meer punten om te verbeteren dan goede punten. Neem ze mee naar je volgende trade."];
-  const row = (who, txt) => `<div class="czrv-p ${who}"><span class="czrv-h">${czHead(who)}</span><p>${esc(txt)}</p></div>`;
-  return `<div class="czrv-v ${verdict[0]}">${esc(verdict[1])}</div>
+  const row = (who, txt) => `<div class="czrv-p ${who}"><span class="czrv-h">${czAv(who)}</span><p>${esc(txt)}</p></div>`;
+  return `<div class="czrv-v ${verdict[0]}"><i class="czl-h" aria-hidden="true">${czArt(verdict[0] === "bull" ? "bull_good" : "bear_check")}</i><span>${esc(verdict[1])}</span></div>
     ${good.length ? `<div class="czrv-g"><div class="kicker">Goed${money !== null && money > 0 ? " · " + esc(fmtMoney(money, 0)) : ""}</div>${good.map(x => row("bull", x)).join("")}</div>` : ""}
     ${bad.length ? `<div class="czrv-g"><div class="kicker">Kan beter</div>${bad.map(x => row("bear", x)).join("")}</div>` : ""}
     <p class="small muted" style="margin:10px 0 0;line-height:1.5">Bron: je trade, je regels${maeOf(t) ? ", MAE/MFE" : ""}${src ? ", " + src : ""}. ${!src && !DEMO && !tdKey() ? (eacEa() ? "De 5-minuten-candles van deze trade staan (nog) niet in de app: de EA bewaart ze vanaf ±3 maanden terug." : "Met de FLOWW EA of een Twelve Data-sleutel zie je ook wat de koers na je trade deed.") : ""}</p>`;
 }
 function czActArt(score) {
   if (!window.FLOWW_COACH) return "";
-  const good = score !== null && score >= 75, key = good ? "bull_good" : "bear_warn";
+  const good = score !== null && score >= 75, key = good ? "bull_good" : "bear_check";
   setTimeout(() => { const el = $(".czact"); if (el && czActArt.h !== location.hash) { czActArt.h = location.hash; czPlay(el); } }, 450);
-  return `<div class="czact-art" aria-hidden="true">${czArt(key, good ? "explain" : "", "0 0 240 330")}</div>`;
+  return `<div class="czact-art" aria-hidden="true">${czArt(key)}</div>`;
 }
 addEventListener("hashchange", () => { czActArt.h = null; });
 function czSettingsCard() {
   const c = czCfg();
-  return `<div class="card"><div class="row" style="align-items:center;gap:12px;margin-bottom:8px"><span class="czset-h">${czHead("bull")}${czHead("bear")}</span><div class="grow"><h2>Coach</h2><div class="small muted" style="margin-top:2px">Wanneer de stier en de beer je iets laten weten</div></div></div>
+  return `<div class="card"><div class="row" style="align-items:center;gap:12px;margin-bottom:8px"><span class="czrv-hs">${czAv("bull")}${czAv("bear")}</span><div class="grow"><h2>Coach</h2><div class="small muted" style="margin-top:2px">Wanneer de stier en de beer je iets laten weten</div></div></div>
     <div class="seg">${[["off", "Uit"], ["imp", "Alleen belangrijk"], ["all", "Alles"]].map(([v, l]) => `<button type="button" data-czlvl="${v}" class="${c.lvl === v ? "on" : ""}">${l}</button>`).join("")}</div>
     <p class="small muted" style="margin:8px 0 10px;line-height:1.5">${c.lvl === "off" ? "Geen pop-ups, geen coachregel en geen laadbalk met de coaches. De coach-review bij je trades blijft." : c.lvl === "imp" ? "Alleen waarschuwingen van de beer: stop loss verder weg, twee verliezen, wraaktrade, groot nieuws met een open trade, te veel trades of dagverlies bijna op. Hoogstens één per uur." : "Ook de stier: een complimentje na een goede trade en bij een reeks trades volgens plan. Hoogstens één pop-up per 20 minuten."}</p>
     <label class="row" style="gap:10px;cursor:pointer"><span class="grow"><b>Coaches bewegen</b><small class="small muted" style="display:block">Uit: ze staan stil, zonder gebaren</small></span><input type="checkbox" switch data-czmo ${c.motion ? "checked" : ""}></label></div>`;
