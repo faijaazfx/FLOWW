@@ -50,5 +50,5 @@ window.FlowwWidget = (() => {
     const box = document.createElement("div"); box.style.cssText = `width:${lock && o.family === "accessoryInline" ? "auto" : W * k + "px"};height:${lock && o.family === "accessoryInline" ? "auto" : H * k + "px"};flex:none`; x.style.transformOrigin = "0 0"; if (k !== 1) x.style.transform = `scale(${k})`; box.append(x); el.replaceChildren(box); fit(x);
     return { w: W, h: H, over: Math.max(0, ...[...x.children].map(e => e.offsetTop + e.offsetHeight + (e.tagName === "CANVAS" ? -99 : 0))) - H + (lock ? 0 : w.pad[2]), cut: [...x.querySelectorAll("[data-cut]")].map(e => e.textContent), url: w.url, links: [...x.querySelectorAll("[data-url]")].map(e => e.dataset.url), text: x.innerText };
   }
-  return { load, render };
+  return { load, render, get core() { return core; } };
 })();

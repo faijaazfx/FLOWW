@@ -35,8 +35,8 @@ async function data(range) {
 const RANGE = (p) => (String(p || "").toLowerCase().match(/(^|\s)(4u|4h|24u|24h|1w|1m)(\s|$)/) || [])[2];
 async function make(type, family, param, fresh) {
   try {
-    const C = await core(fresh), rg = RANGE(param), r = await data(rg ? rg.replace("h", "u") : null); if (r.error) return note(r.error);
-    return await C.build({ type, family, param, data: r.d, stale: r.stale, img, screenHeight: Math.max(Device.screenSize().width, Device.screenSize().height), app: APP });
+    const C = await core(fresh), q = C.parse ? C.parse(param, [], { type, script: TYPE }).set.range : RANGE(param), r = await data(q ? q.replace("h", "u") : null); if (r.error) return note(r.error);
+    return await C.build({ type, script: TYPE, family, param, data: r.d, stale: r.stale, img, screenHeight: Math.max(Device.screenSize().width, Device.screenSize().height), app: APP });
   } catch (e) { return note(String(e.message || e)); }
 }
 function note(s) { const w = new ListWidget(); w.backgroundColor = new Color("#05071A"); const a = w.addText("FLOWW"); a.font = Font.heavyRoundedSystemFont(13); a.textColor = new Color("#A99BFF"); w.addSpacer(6); const b = w.addText(s); b.font = Font.semiboldRoundedSystemFont(12); b.textColor = new Color("#F3F5FF"); b.minimumScaleFactor = .7; w.refreshAfterDate = new Date(Date.now() + 5 * 6e4); w.url = APP + "#/widgets"; return w; }
