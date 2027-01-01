@@ -12,10 +12,12 @@ const TYPES = [
   { k: "vandaag", nl: "Vandaag", en: "Today", dnl: "Mag je traden, sessies en groot nieuws", den: "Can you trade, sessions and big news" },
   { k: "journaal", nl: "Journaal", en: "Journal", dnl: "Trades die je nog moet invullen", den: "Trades you still need to fill in" }];
 const THEMES = {
-  nacht: { ink: "#F3F5FF", sub: "#C3CAEA", mute: "#98A1CF", acc: "#A99BFF", buy: "#34D399", sell: "#FF6B78", gold: "#F2C46B", tile: ["#FFFFFF", .07], line: ["#FFFFFF", .15], bg: ["#0E1340", "#05071A"] },
-  aurora: { ink: "#FFFFFF", sub: "#E6E9FF", mute: "#C9D3FA", acc: "#A8F4FF", buy: "#7DFFCB", sell: "#FFB4BC", gold: "#FFE08A", tile: ["#FFFFFF", .13], line: ["#FFFFFF", .26], bg: ["#135E8A", "#4A1590"] },
-  goud: { ink: "#FFF8E7", sub: "#E6D6B0", mute: "#B7A479", acc: "#F2C46B", buy: "#4ADE9E", sell: "#FF7A80", gold: "#F2C46B", tile: ["#FFE3A0", .08], line: ["#FFE3A0", .18], bg: ["#1D160A", "#0A0806"] },
-  licht: { ink: "#12142E", sub: "#353A5C", mute: "#666B8E", acc: "#5B33D6", buy: "#0F7A4A", sell: "#C92B3C", gold: "#8A6411", tile: ["#5B33D6", .07], line: ["#12142E", .13], bg: ["#FFFFFF", "#ECEDFB"] } };
+  nacht: { ink: "#F3F5FF", sub: "#C3CAEA", mute: "#98A1CF", acc: "#A99BFF", buy: "#74D6B0", sell: "#E3A0B4", gold: "#F2C46B", tile: ["#FFFFFF", .07], line: ["#FFFFFF", .15], bg: ["#0E1340", "#05071A"] },
+  aurora: { ink: "#FFFFFF", sub: "#E6E9FF", mute: "#C9D3FA", acc: "#A8F4FF", buy: "#8DF0CF", sell: "#FFC3D4", gold: "#FFE08A", tile: ["#FFFFFF", .13], line: ["#FFFFFF", .26], bg: ["#135E8A", "#4A1590"] },
+  goud: { ink: "#FFF8E7", sub: "#E6D6B0", mute: "#B7A479", acc: "#F2C46B", buy: "#86DDB4", sell: "#EBA9B4", gold: "#F2C46B", tile: ["#FFE3A0", .08], line: ["#FFE3A0", .18], bg: ["#1D160A", "#0A0806"] },
+  licht: { ink: "#12142E", sub: "#353A5C", mute: "#666B8E", acc: "#5B33D6", buy: "#14806A", sell: "#A3476B", gold: "#8A6411", tile: ["#5B33D6", .07], line: ["#12142E", .13], bg: ["#FFFFFF", "#ECEDFB"] } };
+// "Groen en rood" uit de app-instelling Winst en verlies; standaard zijn de rustige kleuren hierboven
+const CLASSIC = { nacht: ["#34D399", "#FF6B78"], aurora: ["#7DFFCB", "#FFB4BC"], goud: ["#4ADE9E", "#FF7A80"], licht: ["#0F7A4A", "#C92B3C"] };
 const RANGES = { "4u": ["4 uur", "4 hours"], "24u": ["24 uur", "24 hours"], "1w": ["1 week", "1 week"], "1m": ["1 maand", "1 month"] };
 // maten van de widgets per iPhone (schermhoogte in punten): [klein, breedte middel, hoogte groot]
 const SIZES = { 956: [170, 364, 382], 932: [170, 364, 382], 926: [170, 364, 382], 912: [162, 342, 358], 896: [169, 360, 379], 874: [162, 342, 358], 852: [158, 338, 354], 844: [158, 338, 354], 812: [155, 329, 345], 780: [155, 329, 345], 736: [157, 348, 357], 667: [148, 321, 324], 568: [141, 292, 311] };
@@ -25,7 +27,7 @@ function dims(family, sh) {
 }
 // woorden in het veld "Parameter" van één widget gaan vóór de instelling uit de app
 function options(cfg, param, accounts) {
-  const o = { theme: "nacht", amounts: "aan", account: "auto", range: "24u", chart: "lijn", levels: true, art: true, ...(cfg || {}) }, p = " " + String(param || "").toLowerCase().replace(/[,;+]/g, " ") + " ";
+  const o = { theme: "nacht", amounts: "aan", account: "auto", range: "24u", chart: "lijn", levels: true, art: true, pal: "rustig", ...(cfg || {}) }, p = " " + String(param || "").toLowerCase().replace(/[,;+]/g, " ") + " ";
   for (const k in THEMES) if (p.includes(" " + k + " ")) o.theme = k;
   if (p.includes(" light ")) o.theme = "licht"; if (p.includes(" gold ")) o.theme = "goud"; if (p.includes(" night ")) o.theme = "nacht";
   if (/ (priv\w*|verberg\w*|hide|blur) /.test(p)) o.amounts = "prive"; if (/ (bedragen|amounts) /.test(p)) o.amounts = "aan";
@@ -37,7 +39,7 @@ function options(cfg, param, accounts) {
 
 async function build({ type = "account", family = "medium", param = "", data, img = async () => null, screenHeight = 0, stale = false, app = "https://faijaazfx.github.io/FLOWW/" }) {
   const d = data || {}, EN = d.lang === "en", L = (nl, en) => EN ? en : nl, LOC = EN ? "en-GB" : "nl-NL", TZ = "Europe/Amsterdam", now = Date.parse(d.at || "") || Date.now();
-  const O = options(d.cfg, param, d.accounts), LOCK = /^accessory/.test(family), T = THEMES[LOCK ? "nacht" : O.theme], PRIV = O.amounts === "prive", S = family === "small", M = family === "medium", G = family === "large" || family === "extraLarge";
+  const O = options(d.cfg, param, d.accounts), LOCK = /^accessory/.test(family), TK = LOCK ? "nacht" : O.theme, T = O.pal === "klassiek" ? { ...THEMES[TK], buy: CLASSIC[TK][0], sell: CLASSIC[TK][1] } : THEMES[TK], PRIV = O.amounts === "prive", S = family === "small", M = family === "medium", G = family === "large" || family === "extraLarge";
   const [W, H] = dims(family, screenHeight), TIGHT = dims("small", screenHeight)[0] < 150, P = TIGHT ? 11 : S ? 14 : 16, CW = W - 2 * P;   // TIGHT: kleine iPhones (SE)
   // ---- kleuren, lettertypen en getallen ----
   const hex = (c, a = 1) => Array.isArray(c) ? new Color(c[0], c[1] * a) : new Color(c, a), K = (n, a) => hex(T[n] || n, a), sgnCol = (v) => v > 0 ? "buy" : v < 0 ? "sell" : "mute", sideCol = (s) => s === "SELL" ? "sell" : "buy";

@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="FLOWW">
-<link rel="apple-touch-icon" href="icon-180-v5.png">
-<link rel="icon" type="image/png" href="icon-192-v5.png">
+<link rel="apple-touch-icon" href="icon-180-v6.png">
+<link rel="icon" type="image/png" href="icon-192-v6.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -18,24 +18,24 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
 <script src="coach-art.js?v=13.7" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "13.28"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "14.0"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
-  --acc:#5B33D6; --accbg:#EEE9FF; --acc-ink:#4320B0; --buy:#138A55; --buybg:#E2F5EB; --buy-ink:#0C5E3A; --sell:#D23545; --sellbg:#FCE6E8; --sell-ink:#8F1E2A;
+  --acc:#5B33D6; --accbg:#EEE9FF; --acc-ink:#4320B0; --buy:#14806A; --buybg:#E0F4EE; --buy-ink:#0B5546; --sell:#A3476B; --sellbg:#F8E6ED; --sell-ink:#6E2745; --alarm:#BF4E12; --alarmbg:#FDEBDD; --alarm-ink:#7A2F04;
   --gold:#A67C1F; --goldbg:#F7EDD6; --gold-ink:#7A5A12; --neutral:#ECEDF6; --shadow:0 1px 2px rgba(18,20,46,.06); --brand:#5B33D6; --onacc:#FFFFFF;
   --grad:linear-gradient(135deg,#6FD9F2 0%,#6E80D4 45%,#5E1EB0 100%); --glow:rgba(94,30,176,.10); --glow2:rgba(111,217,242,.12);
 }
 html[data-theme="dark"]{
   --bg:#05071A; --card:#10153A; --card2:#171D48; --line:#28306A; --line2:#1D2452; --ink:#F3F5FF; --ink2:#D0D5EE; --mute:#9BA3CC;
-  --acc:#A99BFF; --accbg:#231E55; --acc-ink:#D4CCFF; --buy:#34D399; --buybg:#0E2B22; --buy-ink:#8DF0C4; --sell:#FF6B78; --sellbg:#361620; --sell-ink:#FFB8BF;
+  --acc:#A99BFF; --accbg:#231E55; --acc-ink:#D4CCFF; --buy:#74D6B0; --buybg:#10302E; --buy-ink:#B5F0DA; --sell:#E3A0B4; --sellbg:#33203A; --sell-ink:#F6CFDB; --alarm:#FF9A62; --alarmbg:#3A2418; --alarm-ink:#FFD0B3;
   --gold:#F2C46B; --goldbg:#2D2614; --gold-ink:#F8DC9E; --neutral:#1E2550; --shadow:inset 0 1px 0 rgba(255,255,255,.04); --brand:#7A66F2; --onacc:#FFFFFF;
   --grad:linear-gradient(135deg,#7FEFFD 0%,#6E80D4 46%,#5E1EB0 100%); --glow:rgba(110,91,234,.22); --glow2:rgba(127,239,253,.10);
 }
 @media (prefers-color-scheme: dark){
   html[data-theme="auto"]{
   --bg:#05071A; --card:#10153A; --card2:#171D48; --line:#28306A; --line2:#1D2452; --ink:#F3F5FF; --ink2:#D0D5EE; --mute:#9BA3CC;
-  --acc:#A99BFF; --accbg:#231E55; --acc-ink:#D4CCFF; --buy:#34D399; --buybg:#0E2B22; --buy-ink:#8DF0C4; --sell:#FF6B78; --sellbg:#361620; --sell-ink:#FFB8BF;
+  --acc:#A99BFF; --accbg:#231E55; --acc-ink:#D4CCFF; --buy:#74D6B0; --buybg:#10302E; --buy-ink:#B5F0DA; --sell:#E3A0B4; --sellbg:#33203A; --sell-ink:#F6CFDB; --alarm:#FF9A62; --alarmbg:#3A2418; --alarm-ink:#FFD0B3;
   --gold:#F2C46B; --goldbg:#2D2614; --gold-ink:#F8DC9E; --neutral:#1E2550; --shadow:inset 0 1px 0 rgba(255,255,255,.04); --brand:#7A66F2; --onacc:#FFFFFF;
   --grad:linear-gradient(135deg,#7FEFFD 0%,#6E80D4 46%,#5E1EB0 100%); --glow:rgba(110,91,234,.22); --glow2:rgba(127,239,253,.10);
   }
@@ -48,7 +48,7 @@ a{color:var(--acc)}
 .wrap{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 24px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1em;font-size:18px}
-.logo{width:34px;height:34px;border-radius:50%;display:block;box-shadow:0 0 14px -3px rgba(124,104,255,.65),0 0 0 .5px rgba(169,155,255,.25)}
+.logo{width:36px;height:36px;display:block;filter:drop-shadow(0 0 7px rgba(124,104,255,.38))}
 .brand .bt{display:flex;flex-direction:column;line-height:1}.brand .bt b{font-weight:800;letter-spacing:.14em;font-size:17px}.brand .bt small{font-size:11px;letter-spacing:.16em;color:var(--mute);font-weight:700;margin-top:3px}
 body{background:radial-gradient(900px 420px at 50% -240px,var(--glow),transparent 70%),var(--bg);background-repeat:no-repeat}
 .hright{display:flex;align-items:center;gap:8px}
@@ -145,7 +145,7 @@ input,select,textarea{font-size:16px}
 .in{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--card);min-height:46px;width:100%;font-size:16px;color:var(--ink)}
 textarea.in{min-height:84px;resize:vertical}
 .warn{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
-.warn.red{background:var(--sellbg);color:var(--sell-ink)} .warn.gold{background:var(--goldbg);color:var(--gold-ink)} .warn.green{background:var(--buybg);color:var(--buy-ink)} .warn.blue{background:var(--accbg);color:var(--acc-ink)}
+.warn.red{background:var(--alarmbg);color:var(--alarm-ink)} .warn.gold{background:var(--goldbg);color:var(--gold-ink)} .warn.green{background:var(--buybg);color:var(--buy-ink)} .warn.blue{background:var(--accbg);color:var(--acc-ink)}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .kpi .v{font-size:21px;font-weight:700;margin-top:2px} .kpi .k{font-size:12px;color:var(--mute)}
 .step{display:flex;gap:12px;align-items:flex-start}
@@ -319,10 +319,10 @@ body.onhome .pxtop{display:none}
 .srctag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;color:var(--tc);background:color-mix(in srgb,var(--tc) 16%,transparent);border:1px solid color-mix(in srgb,var(--tc) 30%,transparent);white-space:nowrap}
 .dzw{position:relative;padding-right:44px!important}.dz{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:.75}.dz:active{transform:scale(.9)}
 .avatar{border-radius:50%;object-fit:cover;flex:none;display:inline-grid;place-items:center;border:2px solid color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 10%,transparent)}.avatar.ini{background:linear-gradient(135deg,#5B5BF0,#22D3EE);color:#fff;font-weight:800;letter-spacing:.02em}
-@media (max-width:420px){body:not(.onhome) header.top .brand .bt{display:none}}
+@media (max-width:520px){body:not(.onhome) header.top .brand .bt{display:none}}
 #gear.avbtn{padding:0;width:40px;height:40px;display:grid;place-items:center;background:none;border:0}body.onhome #gear.avbtn{display:none!important}
 .hello{display:flex;align-items:center;gap:12px}.hello a{display:flex}.gname{color:var(--acc)}
-.dr-prof{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:2px 0 10px;border-radius:14px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px solid var(--line);text-decoration:none;color:inherit}.dr-prof span{display:flex;flex-direction:column;flex:1;min-width:0}.dr-prof b{font-size:15px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dr-prof small{font-size:12px;color:var(--mute)}.dr-prof i{font-style:normal;color:var(--mute);font-size:20px}
+.dr-prof{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:2px 0 10px;border-radius:14px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px solid var(--line);text-decoration:none;color:inherit}.dr-prof>span:not(.avatar){display:flex;flex-direction:column;flex:1;min-width:0}.dr-prof b{font-size:15px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dr-prof small{font-size:12px;color:var(--mute)}.dr-prof i{font-style:normal;color:var(--mute);font-size:20px}
 .profcard{display:flex;gap:16px;align-items:center}.pc-av{position:relative;cursor:pointer;flex:none}.pc-cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:13px}.pc-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}.pc-b{display:flex;gap:8px;flex-wrap:wrap}.pc-b .btn{min-height:38px}
 .sk{display:block;position:relative;overflow:hidden;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 0%,color-mix(in srgb,var(--ink) 13%,transparent) 50%,color-mix(in srgb,var(--ink) 7%,transparent) 100%);background-size:220% 100%;animation:skm 1.3s ease-in-out infinite}
 .skc .skr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line2)}.skc .skr:first-child{border-top:0}.skc .skr .sk:nth-child(2){flex:1}
@@ -343,11 +343,11 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .mtg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}.mtg div{display:flex;flex-direction:column}.mtg small{font-size:12px;color:var(--mute)}.mtg b{font-size:16px;font-variant-numeric:tabular-nums}
 .legal h2{margin-bottom:8px}.legal ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;line-height:1.55;font-size:14px;color:var(--ink2)}.legal p{margin:10px 0 0;line-height:1.55;font-size:14px;color:var(--ink2)}
 .tilt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;margin-bottom:12px;border:1px solid;font-size:13.5px;line-height:1.45}.tilt b{font-size:15px}.tilt small{display:block;margin-top:4px;opacity:.85}.tilt .ti{font-size:20px;line-height:1.2}
-.tilt.red{background:color-mix(in srgb,var(--sell) 12%,var(--card));border-color:color-mix(in srgb,var(--sell) 40%,transparent)}.tilt.red b{color:var(--sell)}
+.tilt.red{background:color-mix(in srgb,var(--alarm) 12%,var(--card));border-color:color-mix(in srgb,var(--alarm) 40%,transparent)}.tilt.red b{color:var(--alarm)}
 .tilt.gold{background:color-mix(in srgb,var(--gold) 12%,var(--card));border-color:color-mix(in srgb,var(--gold) 40%,transparent)}.tilt.gold b{color:var(--gold-ink,var(--gold))}
 .gpill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);border:1px solid color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--g) 12%,transparent);flex:none;white-space:nowrap}.gpill b{color:var(--g);font-size:13px;font-weight:800}
 .qbadge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:12px;font-weight:800;color:#fff;flex:none}.qbadge.big{width:40px;height:40px;border-radius:12px;font-size:20px}
-.qA{background:linear-gradient(135deg,#16A34A,#22C55E)}.qB{background:linear-gradient(135deg,#B7791F,#E0A82E)}.qC{background:linear-gradient(135deg,#B42318,#E5484D)}
+.qA{background:linear-gradient(135deg,#12806A,#2BAF8E)}.qB{background:linear-gradient(135deg,#B7791F,#E0A82E)}.qC{background:linear-gradient(135deg,#8E3E5E,#BF6A88)}
 .qcard summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.qcard summary::-webkit-details-marker{display:none}.qcard summary span:last-child{display:flex;flex-direction:column}.qcard small{color:var(--mute);font-size:12.5px}
 .qlist{margin-top:12px;display:flex;flex-direction:column;gap:7px;font-size:13.5px}.qlist div{display:flex;gap:10px}.qlist span{width:34px;flex:none;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .maecard h2{margin-bottom:10px}.mrow{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;padding:7px 0}.mrow>span{font-weight:700;font-size:13.5px;display:flex;flex-direction:column}.mrow>span small{font-weight:400;color:var(--mute);font-size:12px}
@@ -366,21 +366,15 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .spin1{display:inline-block;width:14px;height:14px;border:2px solid color-mix(in srgb,var(--acc) 30%,transparent);border-top-color:var(--acc);border-radius:50%;animation:sp1 .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp1{to{transform:rotate(360deg)}}
 .sart{position:relative;margin:-16px -16px 12px;overflow:hidden;background:radial-gradient(120% 140% at 80% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--card2)),var(--card));border-bottom:1px solid var(--line2)}
 .sart svg{position:absolute;inset:8px 0 0;width:100%;height:calc(100% - 8px)}
-.sa-line{stroke-dasharray:100;stroke-dashoffset:100;animation:saDraw 3.6s cubic-bezier(.55,0,.25,1) infinite}
-.sa-fill{opacity:0;animation:saFill 3.6s ease infinite}.sa-dot{opacity:0;animation:saDot 3.6s ease infinite}.sa-ping{opacity:0;transform-box:fill-box;transform-origin:center;animation:saPing 3.6s ease-out infinite}
-.sa-zone{animation:saZone 3.6s ease-in-out infinite}
-@keyframes saDraw{0%{stroke-dashoffset:100}55%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes saFill{0%,30%{opacity:0}60%,88%{opacity:1}100%{opacity:0}}
-@keyframes saDot{0%,40%{opacity:0}48%,88%{opacity:1}100%{opacity:0}}
-@keyframes saPing{0%,46%{opacity:0;transform:scale(1)}50%{opacity:.9}80%{opacity:0;transform:scale(3.4)}100%{opacity:0}}
-@keyframes saZone{0%,100%{opacity:.10}50%{opacity:.26}}
+.sa-ping{display:none}
+.schart{position:relative;height:112px;margin:-16px -16px 12px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--card2)),var(--card));border-bottom:1px solid var(--line2)}.schart svg{position:absolute;inset:0;width:100%;height:100%}
+.scdot{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1.5px currentColor;color:var(--ink)}
 .sa-lab{position:absolute;left:12px;bottom:8px;font-size:12px;font-weight:700;letter-spacing:.02em;color:color-mix(in srgb,var(--c) 70%,var(--ink));background:color-mix(in srgb,var(--card) 70%,transparent);padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
 .scard{overflow:hidden}.scard .bar{z-index:2}
 .shero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin:4px 0 10px;background:var(--card)}.shero .sart{margin:0;border:0}
 .shero-t{position:absolute;left:16px;right:16px;bottom:14px}.shero-t h1{margin:0;font-size:30px;text-shadow:0 2px 16px rgba(0,0,0,.45)}.shero-t .kicker{margin-top:2px;color:var(--ink2);text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .shero .sa-lab{left:auto;right:12px;top:10px;bottom:auto}.tfchip{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 75%,transparent);border:1px solid var(--line);backdrop-filter:blur(4px)}
 .shero .sart.big{height:200px!important}
-@media (prefers-reduced-motion: reduce){.sa-line,.sa-fill,.sa-dot,.sa-ping,.sa-zone{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}.sa-ping{opacity:0!important}}
 .tabs{scroll-snap-type:x mandatory}.tabs button{scroll-snap-align:start;flex:1 1 auto;padding-left:6px!important;padding-right:6px!important;font-size:14px!important;white-space:nowrap}
 .shero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--card) 88%,transparent) 55%,var(--card));pointer-events:none}.shero-t{z-index:1}.shero .sart.big{height:230px!important}
 .swapline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:12px;font-size:14px}.swapline b{margin-left:auto;font-variant-numeric:tabular-nums}.swapline small{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.45}.swapline a{color:var(--acc)}
@@ -405,7 +399,7 @@ details[open]>:not(summary){animation:dopen .2s ease}
   body:has(#nav:not(.hide)) .drawer{display:block!important;inset:0 auto 0 0;width:272px;z-index:15}
   body:has(#nav:not(.hide)) .drawer .dr-bg{display:none}
   body:has(#nav:not(.hide)) .drawer .dr-panel{transform:none!important;width:272px;box-shadow:none;transition:none}
-  body:has(#nav:not(.hide)) .drawer [data-drclose]{display:none}
+  body:has(#nav:not(.hide)) .drawer [data-drclose]{display:none}.dr-main{display:flex;margin-bottom:12px}
   body:has(#nav:not(.hide)) nav.bottom{display:none!important}
   body:has(#nav:not(.hide)) .wrap{margin-left:272px;max-width:1120px}
   body:has(#nav:not(.hide)) .hamb,body:has(#nav:not(.hide)) header.top .brand img,body:has(#nav:not(.hide)) header.top .brand .bt{display:none}
@@ -418,7 +412,10 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .dr-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.dr-head b{letter-spacing:.16em}
 .dr-nav{display:flex;flex-direction:column}.dr-nav a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .dri{width:30px;height:30px;border-radius:9px;background:var(--accbg);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}.dri svg{width:17px;height:17px}.dr-nav a.on .dri{background:var(--acc);color:#fff}
-.dr-brand{display:flex;align-items:center;gap:10px}.dr-brand img{border-radius:50%}.dr-brand span{display:flex;flex-direction:column;line-height:1.05}.dr-brand b{letter-spacing:.16em;font-size:15px}.dr-brand small{font-size:11px;letter-spacing:.16em;color:var(--mute);font-weight:700;margin-top:3px}
+.dr-main{display:none;flex-direction:column}.dr-add{margin:2px 0 14px;min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.dr-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dr-nav .dr-tiles a{flex-direction:column;align-items:flex-start;gap:10px;padding:13px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card2);font-size:14px;min-width:0}.dr-nav .dr-tiles a.on{border-color:var(--acc)}
+.dr-list{display:flex;flex-direction:column;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}.dr-c{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--acc);color:var(--onacc,#fff);font-size:12px;display:inline-flex;align-items:center;justify-content:center}.dr-c.hide{display:none}
+.dr-brand{display:flex;align-items:center;gap:10px}.dr-brand span{display:flex;flex-direction:column;line-height:1.05}.dr-brand b{letter-spacing:.16em;font-size:15px}.dr-brand small{font-size:11px;letter-spacing:.16em;color:var(--mute);font-weight:700;margin-top:3px}
 .dr-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}.langsw button{min-height:40px}.dr-nav a.on{background:var(--accbg);color:var(--acc)}
 .dr-grp{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin:14px 10px 4px}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.quick a{display:flex;flex-direction:column;gap:2px;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
@@ -462,10 +459,10 @@ details[open]>:not(summary){animation:dopen .2s ease}
 .gh-p{font-size:40px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:2px}.gh-c{font-size:14px;margin-top:2px;min-height:18px}
 .gh-go{font-size:13px;font-weight:700;color:var(--acc);white-space:nowrap}
 .tnews{display:block;text-decoration:none;color:inherit;border-radius:18px;padding:13px 16px;margin-bottom:12px;border:1px solid var(--line);background:var(--card)}
-.tnews.bad{border-color:var(--sell);background:color-mix(in srgb,var(--sell) 12%,var(--card))}.tnews.warn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--card))}
+.tnews.bad{border-color:var(--alarm);background:color-mix(in srgb,var(--alarm) 12%,var(--card))}.tnews.warn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--card))}
 .tn-row{display:flex;align-items:baseline;gap:10px;margin-top:8px;font-size:14px}.tn-row b{font-variant-numeric:tabular-nums;width:44px;flex:none}.tn-row span{flex:1;font-weight:600}.tn-row small{color:var(--mute);font-size:12px;white-space:nowrap}.tn-row.past{opacity:.55}
 .nbanner{display:flex;flex-direction:column;gap:3px;border-radius:16px;padding:13px 15px;margin-bottom:10px;border:1px solid var(--line);background:var(--card)}.nbanner span{font-size:13px;color:var(--ink2)}
-.nbanner.bad{border-color:var(--sell);background:color-mix(in srgb,var(--sell) 12%,var(--card))}.nbanner.warn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}.nbanner.ok{border-color:color-mix(in srgb,var(--buy) 50%,var(--line))}
+.nbanner.bad{border-color:var(--alarm);background:color-mix(in srgb,var(--alarm) 12%,var(--card))}.nbanner.warn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}.nbanner.ok{border-color:color-mix(in srgb,var(--buy) 50%,var(--line))}
 .ncard{padding:2px 14px}.nexp small{display:block;color:var(--mute);font-size:12px;font-weight:600;margin:10px 0 2px}.nexp p{margin:0;line-height:1.5}.hlist{padding:4px 14px}.hl{display:block;padding:11px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.hl:last-child{border-bottom:0}.hl b{display:block;font-weight:600;line-height:1.35}.hl small{color:var(--mute)}
 .nrow{border-top:1px solid var(--line2)}.nrow:first-child{border-top:0}
 .nrow summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 0;cursor:pointer}.nrow summary::-webkit-details-marker{display:none}
@@ -509,8 +506,6 @@ body:not(.admin) [data-admin],body.ro [data-owner],body.ro #manForm button[type=
 .gstreak.big .flame{width:64px;height:64px;font-size:28px;border-radius:18px}.gstreak.big b{font-size:17px}
 .gbar{height:10px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:12px}.gbar.big{height:14px}.gbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#7A66F2,#A99BFF 60%,#F2C46B)}
 .gdots{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin:14px 0 6px}.gdots i{aspect-ratio:1;border-radius:5px;background:var(--buy)}.gdots i.bad{background:var(--sell)}
-.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.badge2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--card2);border:1px solid var(--line2);position:relative}
-.badge2 b{font-size:12.5px;line-height:1.2}.badge2 small{font-size:11.5px;color:var(--mute);line-height:1.25}.badge2 em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc)}.badge2:not(.got){opacity:.78}.badge2.got{border-color:rgba(169,155,255,.45)}
 .shprev{min-height:200px;display:grid;place-items:center;border-radius:14px;overflow:hidden;background:var(--card2)}.shprev img{width:100%;display:block}
 .shtog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;min-height:40px}.shtog input{width:20px;height:20px;accent-color:var(--brand)}
 .shbtn{display:flex;align-items:center;justify-content:center;gap:8px}
@@ -592,12 +587,34 @@ body:not(.admin) [data-admin],body.ro [data-owner],body.ro #manForm button[type=
 .pxtop.dup b{color:var(--buy)}.pxtop.flash-up{box-shadow:0 0 0 2px color-mix(in srgb,var(--buy) 30%,transparent)}.pxtop.ddn b{color:var(--sell)}.pxtop.flash-dn{box-shadow:0 0 0 2px color-mix(in srgb,var(--sell) 30%,transparent)}.pxtop{transition:box-shadow .5s}.pxtop b{transition:color .6s}
 #refresh{display:none!important}
 .strow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2)}.strow:first-of-type{border-top:0}
-.sti{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--neutral);color:var(--mute)}.sti.ok{background:var(--buybg);color:var(--buy)}.sti.bad{background:var(--sellbg);color:var(--sell)}
+.sti{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--neutral);color:var(--mute)}.sti.ok{background:var(--buybg);color:var(--buy)}.sti.bad{background:var(--alarmbg);color:var(--alarm)}
 .showing{font-size:13px;color:var(--mute);margin:0 2px 8px}
 .legend2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .lgrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--ink2)}.lgrow > b{width:52px;font-size:12px;color:var(--mute);font-weight:800}
 .lg{display:inline-flex;align-items:center;gap:6px}.lg i{display:inline-block;width:16px;height:12px;border-radius:2px}
-.checkin{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--buy)}.checkin.warn{border-left-color:var(--gold)}.checkin.bad{border-left-color:var(--sell)}
+.nu{position:relative;overflow:hidden;border-radius:24px;padding:16px 18px 12px;margin-bottom:12px;border:1px solid var(--line);background:var(--cardfx),var(--card);box-shadow:var(--elev);--nc:var(--acc)}
+.nu-stop{--nc:var(--alarm)}.nu-rust{--nc:var(--mute)}.nu-loopt{--nc:var(--buy)}.nu-wacht{--nc:var(--acc)}
+.nu-sig,.nu-stop{border-color:color-mix(in srgb,var(--nc) 55%,var(--line));background:radial-gradient(130% 120% at 0 0,color-mix(in srgb,var(--nc) 17%,transparent),transparent 62%),var(--card)}
+.nu-h{display:flex;align-items:center;gap:12px}.nu-t{font-family:var(--disp);font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;flex:1;min-width:0}
+.nu-d{width:12px;height:12px;border-radius:50%;background:var(--nc);box-shadow:0 0 0 5px color-mix(in srgb,var(--nc) 20%,transparent);margin-left:5px;flex:none}
+.nu-s{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--ink2)}.nu-s b{color:var(--ink)}
+.nu-l{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;margin-top:14px}.nu-l small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}.nu-l b{font-size:15px;white-space:nowrap}
+.nu-n{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}.nu-a{color:var(--alarm)!important}
+.nu-b{display:flex;gap:10px;margin-top:14px}.nu-b .btn{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center}.nu-b .btn.primary{flex:1.6}
+.nu-m{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}
+.nu-r{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--alarmbg);color:var(--alarm-ink);font-size:13px;line-height:1.45}.nu-r .btn{min-height:40px;flex:none;white-space:nowrap}@media (max-width:350px){.nu-r{flex-wrap:wrap}.nu-r .btn{width:100%}}
+.nu-w{display:flex;align-items:center;gap:6px;background:none;border:0;padding:10px 0 4px;margin-top:4px;min-height:36px;color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.nu-w i{font-style:normal;transition:transform .2s ease}.nu-w[aria-expanded="true"] i{transform:rotate(90deg)}
+.nu .ci-list{margin:6px 0 8px}
+.qj h2{font-size:22px;margin:6px 0 14px}.qj-p{display:flex;gap:6px;margin:2px 0 14px}.qj-p i{flex:1;height:4px;border-radius:2px;background:var(--line)}.qj-p i.on{background:var(--acc)}.qj-t{margin:0;font-size:14px;color:var(--mute)}
+.qj-o{display:grid;gap:9px}.qj-o button{min-height:52px;border-radius:15px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;padding:0 16px;cursor:pointer}.qj-o button:active{border-color:var(--acc);background:var(--accbg)}.qj .nu-m{padding:12px 0 4px}
+.jqb{width:100%;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.gph small{display:block;font-size:12px;color:var(--mute)}.gph-v{font-family:var(--disp);font-size:26px;letter-spacing:-.03em}.gpb{position:relative;height:10px;border-radius:5px;margin:16px 0 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--alarm) 75%,transparent),color-mix(in srgb,var(--alarm) 14%,var(--line)) 28%,color-mix(in srgb,var(--buy) 14%,var(--line)) 60%,color-mix(in srgb,var(--buy) 75%,transparent))}.gpb i{position:absolute;top:-5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 2px var(--acc)}.gpb-t{font-size:13px;color:var(--mute)}.gpb-t>span:last-child{text-align:right}
+.gpr{display:grid;gap:8px;margin-top:12px}.gpr button{display:grid;grid-template-columns:54px 1fr 40px 40px;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:13px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:left}.gpr button.on{border-color:var(--acc);background:var(--accbg)}.gpr span{height:8px;border-radius:4px;background:var(--line2);overflow:hidden;display:flex;justify-content:space-between}.gpr span i,.gpr span em{display:block;height:100%;background:var(--buy)}.gpr span em{background:var(--alarm)}.gpr small{font-size:13px;text-align:right;font-weight:700;color:var(--buy)}.gpr small.f{color:var(--alarm)}
+.gp2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.gp2 b{display:block;font-family:var(--disp);font-size:34px;letter-spacing:-.04em;line-height:1.1}.gp2 span{font-size:13px;color:var(--mute);line-height:1.4;display:block;margin-top:4px}
+.gpc{position:relative;height:160px}.gpc svg{width:100%;height:100%;display:block}.gpl{position:absolute;right:0;transform:translateY(-120%);font-size:12px;font-weight:700}.gpx{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.gp3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.gp3 small{display:block;font-size:12px;color:var(--mute);line-height:1.35;min-height:33px}.gp3 b{font-size:18px}
+.wnd p{margin:8px 0 0;line-height:1.5}.wnd-h p{margin:12px 0 0;line-height:1.5}.wnd-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wnd-2 small{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}.wnd .nu-m,.gph .nu-m{margin-top:8px;padding:6px 0}
+.checkin{display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--buy)}.checkin.warn{border-left-color:var(--gold)}.checkin.bad{border-left-color:var(--alarm)}
 .ci-dot{width:14px;height:14px;border-radius:50%;background:var(--buy);box-shadow:0 0 0 5px color-mix(in srgb,var(--buy) 20%,transparent);margin-right:12px;flex:none}.checkin.warn .ci-dot{background:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 22%,transparent)}.checkin.bad .ci-dot{background:var(--sell);box-shadow:0 0 0 5px color-mix(in srgb,var(--sell) 22%,transparent)}
 .ci-list{display:flex;flex-direction:column;gap:8px}.ci-row{display:flex;gap:10px;align-items:flex-start;font-size:14px}.ci-row .sti{width:20px;height:20px;font-size:12px}.sti.warn{background:var(--goldbg);color:var(--gold)}
 .wr-tips{margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5;color:var(--ink2)}
@@ -629,9 +646,15 @@ nav.bottom a.on:after{content:"";position:absolute;bottom:2px;width:18px;height:
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* ================= FLOWW 10 — nieuwe vormgeving ================= */
+/* winst en verlies: standaard rustig (mint en oudroze); klassiek groen/rood via Instellingen > App. --alarm is alleen voor "nu stoppen" */
+html[data-pal="klassiek"]{--buy:#138A55; --buybg:#E2F5EB; --buy-ink:#0C5E3A; --sell:#D23545; --sellbg:#FCE6E8; --sell-ink:#8F1E2A; --alarm:var(--sell); --alarmbg:var(--sellbg); --alarm-ink:var(--sell-ink);}
+html[data-pal="klassiek"][data-theme="dark"]{--buy:#34D399; --buybg:#0E2B22; --buy-ink:#8DF0C4; --sell:#FF6B78; --sellbg:#361620; --sell-ink:#FFB8BF; --alarm:var(--sell); --alarmbg:var(--sellbg); --alarm-ink:var(--sell-ink);}
+@media (prefers-color-scheme: dark){html[data-pal="klassiek"][data-theme="auto"]{--buy:#34D399; --buybg:#0E2B22; --buy-ink:#8DF0C4; --sell:#FF6B78; --sellbg:#361620; --sell-ink:#FFB8BF; --alarm:var(--sell); --alarmbg:var(--sellbg); --alarm-ink:var(--sell-ink);}}
 :root{--disp:Sora,Manrope,system-ui,sans-serif;--cardfx:none;--elev:0 1px 2px rgba(18,20,46,.05),0 10px 28px -18px rgba(18,20,46,.22);--navbg:rgba(255,255,255,.78);--r:20px;--hl:rgba(255,255,255,.7)}
-html[data-theme="light"] img.logo{content:url(brand/logo-l-r102.png)}html[data-theme="light"] .dr-brand img{content:url(brand/logo-l-r90.png)}
-@media (prefers-color-scheme: light){html[data-theme="auto"] img.logo{content:url(brand/logo-l-r102.png)}html[data-theme="auto"] .dr-brand img{content:url(brand/logo-l-r90.png)}}
+html[data-theme="light"] .amark,html[data-theme="light"] .accbtn,html[data-theme="light"] .accbtn *{color:color-mix(in srgb,var(--ac) 52%,#14163a)}
+@media (prefers-color-scheme: light){html[data-theme="auto"] .amark,html[data-theme="auto"] .accbtn,html[data-theme="auto"] .accbtn *{color:color-mix(in srgb,var(--ac) 52%,#14163a)}}
+html[data-theme="light"] img.logo{content:url(brand/mark-l-102.png)}html[data-theme="light"] .dr-brand img{content:url(brand/mark-l-102.png)}
+@media (prefers-color-scheme: light){html[data-theme="auto"] img.logo{content:url(brand/mark-l-102.png)}html[data-theme="auto"] .dr-brand img{content:url(brand/mark-l-102.png)}}
 html[data-theme="dark"]{--bg:#050615;--card:#0C1030;--card2:#12163F;--line:#1F2658;--line2:#171D47;--neutral:#191F4A;--accbg:#1E1A4E;
   --cardfx:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 42%);--elev:inset 0 1px 0 rgba(255,255,255,.06),0 16px 36px -22px rgba(0,0,0,.95);--navbg:rgba(14,18,52,.72);--hl:rgba(255,255,255,.06)}
 @media (prefers-color-scheme: dark){html[data-theme="auto"]{--bg:#050615;--card:#0C1030;--card2:#12163F;--line:#1F2658;--line2:#171D47;--neutral:#191F4A;--accbg:#1E1A4E;
@@ -711,19 +734,13 @@ nav.bottom a.on::after,nav.bottom a.on::before{display:none!important}
 #splash .lvst{position:relative;flex:none;width:1290px;height:1500px}
 .lvst .L{position:absolute;left:215px;top:135px;width:860px;height:860px;transform-origin:50% 50%}
 .lvst .L>img,.lvst .L>svg,.lvst .L>div{position:absolute;inset:0;width:100%;height:100%}
-.lvst .rays{inset:-60%!important;width:220%!important;height:220%!important;background:repeating-conic-gradient(from 0deg,rgba(140,170,255,0) 0deg,rgba(150,180,255,.085) 3.5deg,rgba(140,170,255,0) 7deg);-webkit-mask:radial-gradient(circle closest-side,#000 30%,transparent 100%);mask:radial-gradient(circle closest-side,#000 30%,transparent 100%);opacity:0}
 .lvst .halo{inset:-23%!important;width:146%!important;height:146%!important;border-radius:50%;background:radial-gradient(circle closest-side,rgba(110,150,255,.5) 0%,rgba(120,80,240,.2) 45%,rgba(60,40,180,0) 100%);opacity:0}
-.lvst .gring{inset:-9%!important;width:118%!important;height:118%!important;border-radius:50%;background:radial-gradient(circle closest-side,rgba(134,220,255,0) 60%,rgba(150,225,255,.55) 81%,rgba(130,100,250,.32) 88%,rgba(110,70,240,0) 100%);opacity:0}
-.lvst .shine{-webkit-mask:url(brand/ring.png) center/100% 100% no-repeat;mask:url(brand/ring.png) center/100% 100% no-repeat;overflow:hidden;opacity:0}
-.lvst .shine i{position:absolute;top:-30%;width:26%;height:160%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(235,250,255,.55),rgba(255,255,255,0));transform:rotate(24deg)}
 .lvst .wm2{position:absolute;left:0;right:0;top:1140px;text-align:center;font-family:Montserrat,Manrope,sans-serif}
 .lvst .w2{font-weight:800;font-size:212px;letter-spacing:.14em;line-height:1;padding-left:.14em;display:inline-flex}
 .lvst .w2 span{display:inline-block;opacity:0;background:linear-gradient(90deg,#8CEBFF 0%,#8AA2F2 45%,#9A5BE6 100%);background-size:1050px 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .lvst .by2{margin-top:44px;font-weight:600;font-size:44px;letter-spacing:.62em;padding-left:.62em;color:#9AA6D8;opacity:0}
 .lvst img{will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.lvst .trace{will-change:opacity}
 html.intro #splash.hide{display:block!important;background:radial-gradient(120% 90% at 50% 40%,#18226a 0%,#0b0f3a 42%,#04061a 78%)}
-#splash .lvline{position:absolute;left:0;top:0;pointer-events:none;will-change:opacity}
 #rsm{position:fixed;inset:0;z-index:55;overflow:hidden;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none}#rsm.hide{display:none}
 #rsm .rbg{position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 42%,#18226a 0%,#0b0f3a 44%,#04061a 80%)}
 #rsm .rst{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:-6vh}
@@ -763,7 +780,7 @@ html.intro #splash.hide{display:block!important;background:radial-gradient(120% 
 #menuBtn.vpsoff .hamb{position:relative}#menuBtn.vpsoff .hamb::after{content:"";position:absolute;right:-5px;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--sell);box-shadow:0 0 0 2px var(--bg)}
 html{overflow-x:hidden}.hright{min-width:0}
 .riskrow{flex-basis:100%;order:9}.takeacc{flex-wrap:wrap}.riskln{display:block;font-size:12.5px;line-height:1.4;color:var(--mute)}.riskln b{color:inherit}.riskln.mid{color:var(--gold,#c9a14a)}.riskln.over{color:var(--sell);font-weight:700}
-.warn.red{background:color-mix(in srgb,var(--sell) 12%,var(--card));border:1px solid color-mix(in srgb,var(--sell) 45%,transparent);color:var(--ink);border-radius:14px;padding:12px 14px}
+.warn.red{background:color-mix(in srgb,var(--alarm) 12%,var(--card));border:1px solid color-mix(in srgb,var(--alarm) 45%,transparent);color:var(--ink);border-radius:14px;padding:12px 14px}
 .btn.bad{background:var(--sell);color:#fff;border-color:var(--sell)}
 .eaexec{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;padding:14px;border-radius:16px;background:var(--bg2,rgba(127,127,160,.1))}.eaexec>div{display:flex;flex-direction:column;grid-column:span 2}.eaexec small{font-size:12px;color:var(--mute)}.eaexec b{font-size:17px}
 @media (min-width:360px){.eaexec>div{grid-column:auto}.eaexec{grid-template-columns:auto auto 1fr 1fr 1fr}}
@@ -946,7 +963,7 @@ svg.cz{display:block;overflow:visible}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand" id="menuBtn" role="button" tabindex="0" aria-label="Menu openen"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><img class="logo" src="brand/logo-r102.png" srcset="brand/logo-r34.png 1x, brand/logo-r68.png 2x, brand/logo-r102.png 3x" alt="FLOWW" width="34" height="34" decoding="async"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
+    <div class="brand" id="menuBtn" role="button" tabindex="0" aria-label="Menu openen"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><img class="logo" src="brand/mark-d-102.png" srcset="brand/mark-d-34.png 1x, brand/mark-d-68.png 2x, brand/mark-d-102.png 3x" alt="FLOWW" width="36" height="36" decoding="async"><span class="bt"><b>FLOWW</b><small>BY SKYRUNNERS</small></span></div>
     <div class="hright">
       <a class="pxtop" id="pxTop" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><span id="conn" class="pill"></span><span class="pxt"><small data-pxtopc>Goud</small><b data-pxtop>—</b></span></a>
       <button class="iconbtn hide" id="privBtn" type="button" aria-label="Bedragen verbergen"></button>
@@ -962,16 +979,14 @@ svg.cz{display:block;overflow:visible}
 <label id="hapL" aria-hidden="true" style="position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></svg></div>
 <div id="drawer" class="drawer hide" aria-hidden="true"><div class="dr-bg" data-drclose></div><aside class="dr-panel" role="dialog" aria-label="Menu">
-  <div class="dr-head"><span class="dr-brand"><img src="brand/logo-r90.png" srcset="brand/logo-r30.png 1x, brand/logo-r60.png 2x, brand/logo-r90.png 3x" alt="" width="30" height="30" decoding="async"><span><b>FLOWW</b><small>BY SKYRUNNERS</small></span></span><button type="button" class="iconbtn" data-drclose aria-label="Menu sluiten">✕</button></div>
+  <div class="dr-head"><span class="dr-brand"><img src="brand/mark-d-102.png" srcset="brand/mark-d-34.png 1x, brand/mark-d-68.png 2x, brand/mark-d-102.png 3x" alt="" width="32" height="32" decoding="async"><span><b>FLOWW</b><small>BY SKYRUNNERS</small></span></span><button type="button" class="iconbtn" data-drclose aria-label="Menu sluiten">✕</button></div>
   <a class="dr-prof" id="drProf" href="#/meer"></a>
   <div class="dr-quick"><button class="accbtn hide" id="accBtn" type="button" aria-label="Account wisselen"></button><button class="vpsbtn hide" id="vpsBtn" type="button" aria-label="VPS-status"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><i></i><span class="vpst">VPS</span></button></div>
+  <a class="btn primary block dr-add" href="#/eigen-trade">Eigen trade toevoegen</a>
   <nav class="dr-nav">
-    <a href="#/home"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Home</a>
-    <div class="dr-grp">Trading</div><a href="#/grafiek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="20"/><rect x="4" y="8" width="4" height="7" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><rect x="10" y="6" width="4" height="9" rx="1"/><line x1="18" y1="5" x2="18" y2="19"/><rect x="16" y="10" width="4" height="6" rx="1"/></svg></span>Grafiek</a><a href="#/dagplan"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Dagplan</a><a href="#/meldingen"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>Meldingen</a><a href="#/scanners"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>Scanners</a><a href="#/coach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>Risico</a>
-    <div class="dr-grp">Trades</div><a href="#/journaal"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Journal</a><a href="#/tradecoach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>Tradecoach</a><a href="#/simulatie"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-6 4 3 6-8"/><circle cx="19" cy="5" r="1.5"/></svg></span>Simulatie</a><a href="#/rapport"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Maandrapport</a><a href="#/stats"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>Statistieken</a><a href="#/tools"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="16" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></span>Calculator</a><a href="#/eigen-trade"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>Eigen trade toevoegen</a>
-    <div class="dr-grp">Markt</div><a href="#/nieuws"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><line x1="3.5" y1="10" x2="20.5" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg></span>Nieuws</a><a href="#/sterkte"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/></svg></span>Valuta-sterkte</a><a href="#/sessies"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Sessies</a>
-    <div class="dr-grp">Groei</div><a href="#/compound"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Compoundplan</a><a href="#/bibliotheek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h5v15H4z"/><path d="M9 5h5v15H9z"/><path d="M14 6l4-1 3 14-4 1z"/></svg></span>Bibliotheek</a>
-    <div class="dr-grp">Account</div><a href="#/widgets"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg></span>Widgets</a><a href="#/account-hub"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Mijn account</a><a href="#/accounts"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>Accounts beheren</a><a href="#/meer"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Instellingen</a>
+    <div class="dr-main"><a href="#/home"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="grow">Home</span></a><a href="#/scanners"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span><span class="grow">Scanners</span></a><a href="#/journaal"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><line x1="9" y1="8" x2="15" y2="8"/></svg></span><span class="grow">Trades</span></a><a href="#/grafiek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="20"/><rect x="4" y="8" width="4" height="7" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><rect x="10" y="6" width="4" height="9" rx="1"/><line x1="18" y1="5" x2="18" y2="19"/><rect x="16" y="10" width="4" height="6" rx="1"/></svg></span><span class="grow">Grafiek</span></a><a href="#/nieuws"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><line x1="3.5" y1="10" x2="20.5" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg></span><span class="grow">Markt</span></a></div>
+    <div class="dr-tiles"><a href="#/dagplan"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Dagplan</a><a href="#/stats"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="11" width="3.5" height="6" rx="1"/><rect x="10.3" y="5" width="3.5" height="12" rx="1"/><rect x="15.6" y="8" width="3.5" height="9" rx="1"/></svg></span>Statistieken</a><a href="#/tradecoach"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>Coach</a><a href="#/tools"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><line x1="8.5" y1="7.5" x2="15.5" y2="7.5"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>Calculator</a><a href="#/groeiplan"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Groeiplan</a><a href="#/bibliotheek"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h5v15H4z"/><path d="M9 5h5v15H9z"/><path d="M14 6l4-1 3 14-4 1z"/></svg></span>Bibliotheek</a></div>
+    <div class="dr-list"><a href="#/meldingen"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="grow">Meldingen</span><b class="dr-c hide" id="drCnt"></b></a><a href="#/account-hub"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="grow">Mijn account</span></a><a href="#/widgets"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg></span><span class="grow">iPhone-widgets</span></a><a href="#/meer"><span class="dri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.6" fill="var(--card)"/><circle cx="15" cy="17" r="2.6" fill="var(--card)"/></svg></span><span class="grow">Instellingen</span></a></div>
   </nav>
   <div class="dr-foot" id="drFoot"></div></aside></div>
 <nav class="bottom hide" id="nav">
@@ -987,7 +1002,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "13.28";
+const APP_VERSION = "14.0";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1132,6 +1147,11 @@ const DEFAULT_SETTINGS = { id: 1, account_equity: 10000, account_ccy: "USD", eur
 function getTheme() { try { return localStorage.getItem("floww-theme") || "auto"; } catch { return "auto"; } }
 function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem("floww-theme", t); } catch {} }
 setTheme(getTheme());
+// kleuren voor winst en verlies: rustig (standaard) of klassiek groen/rood
+function getPal() { try { return localStorage.getItem("floww-pal") === "klassiek" ? "klassiek" : "rustig"; } catch { return "rustig"; } }
+function setPal(v) { document.documentElement.dataset.pal = v; try { localStorage.setItem("floww-pal", v); } catch {} }
+setPal(getPal());
+const palC = () => getPal() === "klassiek" ? ["#34D399", "#FF6B78"] : ["#74D6B0", "#E3A0B4"];   // voor afbeeldingen op een donkere achtergrond
 try { const v = localStorage.getItem("floww-src"); if (v === "bt" || v === "live") S.src = v; } catch {}
 
 // ============ HELPERS ============
@@ -1274,14 +1294,16 @@ function newsInfo(now = new Date()) {
 // echte nieuwsberichten: geen grafiekposts van TradingView-gebruikers, geen technische feed-regels
 const NEWS_JUNK = [/chart image by/i, /^news by .+ on tradingview/i, /\b[a-z]+:[0-9a-f]{8,}/i, /^[A-Z_]+:XAU/i, /\bideas? by\b/i];
 const heads = () => (S.headlines || []).filter(h => h && h.title && !NEWS_JUNK.some(r => r.test(h.title)) && !/tradingview/i.test(h.source || "") || (h && /reuters|bloomberg|fxstreet|kitco|cnbc|fxempire|investing/i.test(h.source || "") && !NEWS_JUNK.some(r => r.test(h.title))));
-async function loadNews(force) {
+let _newsBusy = null;
+function loadNews(force) { return _newsBusy || (_newsBusy = loadNews0(force).finally(() => { _newsBusy = null; })); }   // opstarten vraagt het nieuws op twee plekken: dan één aanvraag delen
+async function loadNews0(force) {
   if (DEMO) { const base = new Date(); const mk = (dd, h, m, title) => { const d = new Date(base.getTime() + dd * 864e5); const k = dayKey(d.getTime()); const g = Date.parse(k + "T" + String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":00Z"); return { title, impact: "High", country: "USD", at: new Date(g - tzOffset(g)).toISOString() }; };
     S.news = [mk(0, 14, 30, "CPI m/m"), mk(1, 20, 0, "Federal Funds Rate"), mk(3, 14, 30, "Non-Farm Employment Change"), { ...mk(2, 13, 15, "Main Refinancing Rate"), country: "EUR" }]; S.headlines = [["Gold steadies as traders await Fed decision", "Reuters", 2], ["Central banks keep buying gold at record pace", "Bloomberg", 7], ["XAU/USD: bulls defend key support near the 50-day average", "FXStreet", 11]].map(([title, source, h]) => ({ title, source, url: "https://news.google.com/search?q=" + encodeURIComponent(title), at: new Date(Date.now() - h * 36e5).toISOString() })); return; }
   try { const c = JSON.parse(localStorage.getItem("floww-news") || "null"); if (!force && c && Date.now() - c.at < 30 * 6e4) { S.news = c.items; S.headlines = c.heads || []; S.newsAt = c.at; return; } } catch {}
   try { const { data } = await sb.functions.invoke("floww-news", { body: {} }); if (data?.items) { S.news = data.items; S.headlines = data.headlines || []; S.newsAt = Date.now(); try { localStorage.setItem("floww-news", JSON.stringify({ at: Date.now(), items: data.items, heads: S.headlines })); } catch {} } } catch {}
 }
-// ============ COMPOUNDPLAN ============
-// Compoundplan per account: elk account heeft een eigen plan (startbedrag, doel, risico, gekoppelde trades).
+// ============ OPSLAG GROEIPLAN ============
+// Per account een eigen plan: gekozen risico (gpRisk) en bron (gpSrc). De opslag heet nog "compound", zoals in de database.
 // Opslag: settings.compound = { byAcc: { <accountId>: plan } }. Een oud plan (van vóór de splitsing) hoort bij het eerste account.
 let CPS = null, CP = null;
 function cpAll() {
@@ -1295,61 +1317,68 @@ function cpFor(a) { const all = cpAll(), k = a?.id || "_"; if (!all[k]) all[k] =
 function cpSave() { const all = cpAll(), a = activeAcc(); if (CP) all[a?.id || "_"] = CP; const val = { byAcc: all }; if (S.settings) S.settings.compound = val; try { localStorage.setItem("floww-cp", JSON.stringify(val)); } catch {} if (!DEMO && S.user && !S.ro) { try { sb.from("floww_settings").update({ compound: val }).eq("user_id", S.user.id).then(() => {}); } catch {} } }
 function cpDefaults() { const a = activeAcc(), st = ST(), eq = n(a?.size) || n(st.account_equity) || 10000; return { v: 2, start: eq, goal: Math.round(eq * 2), risk: n(st.risk_main_pct) || 1, tp: 200, sl: 100, res: [], sync: true, since: new Date(a ? accStart(a) : Date.now()).toISOString() }; }
 function cpMigrate(c) { if (c && c.v !== 2) { const a = activeAcc(); c.v = 2; c.sync = true; c.since = new Date(a ? accStart(a) : Date.now()).toISOString(); c.res = []; } return c; }
-// echte gesloten trades van het actieve account (vanaf de startdatum van het plan) vullen het plan automatisch, met het echte bedrag
-function cpAuto(c) {
-  if (!c.sync || S.src === "bt") return [];
-  const a = activeAcc(), since = Date.parse(c.since || 0) || 0;
-  return S.trades.filter(t => !t.bt && takenOf(t) === true && t.status === "closed" && t.result !== "NOT_FILLED" && inAcc(t, a) && Date.parse(t.closed_at || 0) >= since)
-    .sort((x, y) => Date.parse(x.closed_at) - Date.parse(y.closed_at)).map(t => ({ t, m: moneyOf(t) })).filter(x => x.m !== null && Math.abs(x.m) >= 0.01);
+// ============ GROEIPLAN (vervangt het compoundplan, 1 januari 2027) ============
+// Eén vraag: hoe groot is de kans dat je je doel haalt vóórdat je je verliesgrens raakt, en bij welk risico per trade?
+// Rekent met de backtest van je actieve scanners, met de helft van de winst per trade eraf (live valt meestal tegen), of met je eigen trades.
+const GP_RISK = [0.25, 0.5, 0.75, 1];
+function gpOwn() { return coachTrades().filter(t => t.status === "closed" && t.closed_at && t.result !== "NOT_FILLED" && n(t.result_r) !== null).sort((x, y) => Date.parse(x.opened_at) - Date.parse(y.opened_at)); }
+function gpGroups(src) {
+  if (src === "eigen") { const l = gpOwn(); if (l.length < 15) return null; const span = Math.max(7, (Date.parse(l[l.length - 1].opened_at) - Date.parse(l[0].opened_at)) / 864e5); return [{ rs: l.map(t => n(t.result_r)), day: l.length / span * 7 / 5, w: 1 }]; }
+  const bt = btData(), G = scanOn().map(x => { const rs = bt.filter(t => stratOf(t) === x.id && n(t.result_r) !== null).map(t => n(t.result_r)), ref = btRef(x.id); if (rs.length < 5 || !ref) return null;
+    const m = rs.reduce((a, b) => a + b, 0) / rs.length, h = m > 0 ? m / 2 : 0; return { rs: rs.map(v => v - h), day: ref.pm / 21, w: /^floww-mini/.test(x.id) ? 0.5 : 1 }; }).filter(Boolean);
+  return G.length ? G : null;
 }
-const cpMoney = (v) => { const x = String(v ?? "").trim().replace(/[€$\s]/g, ""); return /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(x) ? n(x.replace(/\./g, "").replace(",", ".")) : num(x); };
-function cpRows(c) {
-  const st = ST(), toUsd = st.account_ccy === "EUR" ? (n(st.eurusd) || 1.08) : 1, cs = n(st.contract_size) || 100, step = n(st.lot_step) || 0.01, pip = pipSize();
-  const perLotPerPip = cs * pip / toUsd, auto = cpAuto(c);
-  const rows = []; let bal = c.start, i = 0;
-  const plan = (b) => { const risk = b * c.risk / 100, lots = Math.max(step, Math.floor(risk / (c.sl * perLotPerPip) / step + 1e-9) * step); return { risk, lots, win: lots * c.tp * perLotPerPip, loss: lots * c.sl * perLotPerPip }; };
-  for (const x of auto) { const p0 = plan(bal); rows.push({ i, bal, ...p0, lots: n(x.t.lots) || p0.lots, r: x.m > 0 ? "W" : "L", after: bal + x.m, auto: true, m: x.m, tid: x.t.trade_id }); bal += x.m; i++; }
-  const A = auto.length;
-  while (i < 500 && bal > 0 && (bal < c.goal || i - A < c.res.length)) {
-    const p0 = plan(bal), r = c.res[i - A] ?? null;
-    const after = r === "L" ? bal - p0.loss : bal + p0.win;
-    rows.push({ i, bal, ...p0, r, after }); bal = after; i++;
+function gpSim(G, o) {
+  const R = rng(4711), N = o.n || 1200, D = 252, W = 52, rate = G.reduce((a, g) => a + g.day, 0), L = Math.exp(-Math.min(6, rate)), rec = Array.from({ length: W + 1 }, () => []); let pass = 0, fail = 0; const at = [];
+  for (let k = 0; k < N; k++) {
+    let eq = o.start, done = 0, w = 0; rec[0].push(eq);
+    for (let d = 1; d <= D; d++) {
+      if (done !== 2) { let c = 0, q = R(); while (q > L) { c++; q *= R(); } const d0 = eq;
+        for (let j = 0; j < c; j++) { let u = R() * rate, g = G[0]; for (const z of G) { g = z; if ((u -= z.day) <= 0) break; } eq += g.rs[Math.floor(R() * g.rs.length)] * o.risk * g.w * (o.grow ? 1 + Math.max(-99, eq) / 100 : 1);
+          if (eq <= o.floor || (o.daily && eq - d0 <= -o.daily)) { if (!done) fail++; done = 2; eq = Math.max(eq, o.floor); break; }
+          if (!done && eq >= o.goal) { done = 1; pass++; at.push(d); } } }
+      const wk = Math.round(d / D * W); if (wk > w) { w = wk; rec[w].push(eq); }
+    }
   }
-  return { rows, perLotPerPip, A };
+  at.sort((a, b) => a - b); const pc = (a, f) => { const b = a.slice().sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(f * b.length))]; };
+  return { pass: pass / N, fail: fail / N, med: at.length ? at[Math.floor(at.length / 2)] : null, lo: rec.map(a => pc(a, .1)), mid: rec.map(a => pc(a, .5)), hi: rec.map(a => pc(a, .9)) };
 }
-function viewCompound() {
-  CP = cpFor(activeAcc()); const c = CP, { rows, A } = cpRows(c), done = rows.filter(r => r.r), cur = rows.find(r => !r.r);
-  const rr = c.tp / c.sl, wins = done.filter(r => r.r === "W").length, losses = done.length - wins;
-  const balNow = cur ? cur.bal : rows.length ? rows[rows.length - 1].after : c.start, left = rows.filter(r => !r.r).length;
-  const prog = Math.max(0, Math.min(1, (balNow - c.start) / Math.max(1, c.goal - c.start)));
-  const wr = done.length >= 5 ? wins / done.length : 0.5, g = wr * Math.log(1 + c.risk / 100 * rr) + (1 - wr) * Math.log(Math.max(0.0001, 1 - c.risk / 100));
-  const expN = g > 0 && balNow < c.goal ? Math.ceil(Math.log(c.goal / balNow) / g) : null;
-  const shown = Math.max(done.length + 12, 15);
-  const fld = (k, l, v, suf) => `<label class="f">${l}<div class="insuf"><input class="in num" inputmode="decimal" data-cp="${k}" value="${esc(String(v).replace(".", ","))}"><span>${suf}</span></div></label>`;
-  return `${phead("Compoundplan", "Groei je account trade voor trade")}
-  <div class="card"><div class="grid2">${fld("start", "Startbedrag", c.start, ccySym())}${fld("goal", "Doel", c.goal, ccySym())}</div>
-    <div class="grid3" style="margin-top:10px">${fld("risk", "Risico", c.risk, "%")}${fld("tp", "Winst", c.tp, "pips")}${fld("sl", "Verlies", c.sl, "pips")}</div>
-    <p class="small muted" style="margin:10px 0 0">RR 1:${nl(rr, 2)} · 1 pip = $${nl(pipSize())} · ${nl(n(ST().contract_size) || 100, 0)} oz per lot</p>
-    <div class="row" style="margin-top:12px;gap:10px;align-items:center"><div class="grow"><b class="small">Koppelen aan mijn trades</b><div class="small muted" style="line-height:1.45">Gesloten trades van <b>${esc(activeAcc()?.name || "je account")}</b> vanaf <b>${new Date(c.since || Date.now()).toLocaleDateString(LOC, { timeZone: TZ, day: "numeric", month: "short", year: "numeric" })}</b> komen automatisch in het plan, met het echte bedrag.</div></div>
-      <div class="seg" style="flex:none"><button type="button" data-cpsync="1" class="${c.sync ? "on" : ""}">Aan</button><button type="button" data-cpsync="0" class="${c.sync ? "" : "on"}">Uit</button></div></div></div>
-  <section class="hb cp-hero"><div class="kicker">${balNow >= c.goal ? "Doel bereikt 🎯" : "Nu"}</div><div class="hb-amt">${money(balNow)}</div>
-    <div class="cp-bar"><i style="width:${prog * 100}%"></i></div>
-    <div class="cp-stats"><div><small>Doel</small><b>${money(c.goal)}</b></div><div><small>Nog nodig</small><b>${balNow >= c.goal ? "0" : left} winst${left === 1 ? "" : "en"}</b></div><div><small>Verwacht</small><b>${expN === null ? "—" : "±" + expN + " trades"}</b></div><div><small>Gespeeld</small><b><span style="color:var(--buy)">${wins}W</span> / <span style="color:var(--sell)">${losses}L</span></b></div></div>
-    <p class="small muted" style="margin:8px 0 0">"Nog nodig" = als alle volgende trades winnen. "Verwacht" rekent met ${done.length >= 5 ? "jouw winrate in dit plan (" + nl(wr * 100, 0) + "%)" : "50% winrate"}.${g <= 0 ? " <b style='color:var(--sell)'>Met deze RR en winrate groeit het account niet.</b>" : ""}</p></section>
-  <div class="sec"><h2>Trades</h2><button type="button" class="btn" id="cpReset" style="min-height:34px;padding:0 12px">Opnieuw beginnen</button></div>
-  <div class="card cp-list">${rows.slice(0, shown).map(r => r.auto ? `<a class="cp-r done ${r.r}" href="#/trade/${encodeURIComponent(r.tid)}" style="color:inherit;text-decoration:none">
-      <span class="cp-n">${r.i + 1}</span>
-      <div class="cp-m"><b>${money(r.bal)}</b><small>${r.lots.toFixed(2)} lot · uit je journaal · <b style="color:${rColor(r.m)}">${fmtMoney(r.m, 2)}</b></small></div>
-      <div class="cp-btns"><span class="badge ${r.r === "W" ? "b-buy" : "b-sell"}">${r.r}</span></div></a>` : `<div class="cp-r ${r.r ? "done " + r.r : ""} ${cur && r.i === cur.i ? "cur" : ""}">
-      <span class="cp-n">${r.i + 1}</span>
-      <div class="cp-m"><b>${money(r.bal)}</b><small>${r.lots.toFixed(2)} lot · risico ${money(r.loss)} · winst ${money(r.win)}</small></div>
-      <div class="cp-btns"><button type="button" data-cpw="${r.i - A}" class="${r.r === "W" ? "on w" : ""}" aria-label="Winst">W</button><button type="button" data-cpl="${r.i - A}" class="${r.r === "L" ? "on l" : ""}" aria-label="Verlies">L</button></div></div>`).join("")}
-    ${rows.length > shown ? `<p class="small muted" style="margin:8px 0">+ ${rows.length - shown} trades verder tot je doel</p>` : ""}</div>
-  <p class="muted small" style="margin:10px 2px;line-height:1.5">${c.sync ? "Je gesloten trades staan er automatisch in (met het echte bedrag). Voor de volgende trades kun je" : "Tik per trade op"} <b>W</b> (winst) of <b>L</b> (verlies) ${c.sync ? "tikken om vooruit te rekenen." : "."} Het plan rekent de volgende trades direct opnieuw uit met je nieuwe saldo: na winst worden de lots groter, na verlies kleiner. Nogmaals tikken haalt de uitkomst weg.</p>`;
+function gpStop() { const l = btData().slice(0, 80).map(t => Math.abs(n(t.entry) - n(t.sl_initial))).filter(v => v > 0).sort((a, b) => a - b); return l.length ? l[Math.floor(l.length / 2)] : 20; }   // gewone stop-afstand van de laatste 80 backtesttrades
+function gpChart(M, o) {
+  const W = 340, H = 150, all = [...M.lo, ...M.hi, o.goal, o.floor > -90 ? o.floor : 0], lo = Math.min(...all), hi = Math.max(...all, o.goal), Y = (v) => 8 + (H - 16) * (1 - (v - lo) / ((hi - lo) || 1)), X = (i) => i / (M.mid.length - 1) * W, L = (a) => a.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("");
+  const line = (v, c) => `<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>`;
+  return `<div class="gpc"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Verloop over twaalf maanden: tegenvaller, normaal en meevaller"><path d="${L(M.hi)} ${M.lo.map((v, i) => [X(i), Y(v)]).reverse().map(q => `L${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join("")} Z" fill="var(--acc)" opacity=".13"/>${line(o.goal, "var(--buy)")}${line(o.floor, "var(--alarm)")}<path d="${L(M.hi)}" fill="none" stroke="var(--acc)" stroke-opacity=".4" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="${L(M.lo)}" fill="none" stroke="var(--acc)" stroke-opacity=".4" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="${L(M.mid)}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+    <span class="gpl" style="top:${Y(o.goal) / H * 100}%;color:var(--buy)">doel</span><span class="gpl" style="top:${Y(o.floor) / H * 100}%;color:var(--alarm)">grens</span></div><div class="gpx"><span>nu</span><span>6 maanden</span><span>12 maanden</span></div>`;
+}
+function viewGroei() {
+  const a = activeAcc(), head = phead("Groeiplan", "Haal je je doel voordat je je grens raakt?"); CP = cpFor(a); const c = CP;
+  if (!a) return `${head}<div class="card empty"><b>Voeg eerst een account toe</b><br><a href="#/accounts">Naar Accounts ›</a></div>`;
+  if (!BT_READY && !DEMO) { loadBtData(); return `${head}${skCard(4)}`; }
+  const st = stFor(a), x = accState(a), prop = a.kind === "prop", size = x.size || x.bal || 1, g = accGoal(a), M1 = (v) => accMoney(a, v), toUsd = st.account_ccy === "EUR" ? n(st.eurusd) || 1.08 : 1, stop = gpStop();
+  const goalAmt = g ? g.amt : size * 0.1, room = x.maxRoom !== null ? Math.max(0, x.maxRoom) : x.bal * 0.25, risk = GP_RISK.includes(c.gpRisk) ? c.gpRisk : 0.5, src = c.gpSrc === "eigen" && gpOwn().length >= 15 ? "eigen" : "scan", base = prop ? size : x.bal;
+  const need = stop * 1 / toUsd / (risk / 100), pctL = (v) => nl(v, v % 0.5 ? 2 : v % 1 ? 1 : 0) + "%";
+  const top = `<section class="card gph"><div class="row" style="align-items:flex-end"><div><small>Nu</small><b class="gph-v">${M1(x.bal)}</b></div><div style="text-align:right"><small>Doel</small><b class="gph-v">${M1(size + goalAmt)}</b></div></div>
+    <div class="gpb" role="img" aria-label="Je plek tussen verliesgrens en doel"><i style="left:${Math.max(0, Math.min(100, 100 * room / (room + Math.max(0, size + goalAmt - x.bal) || 1)))}%"></i></div>
+    <div class="row gpb-t"><span><b style="color:var(--alarm)">${M1(room)}</b> <span>${prop ? "tot je verliesgrens" : "verlies is 25%"}</span></span><span><b style="color:var(--buy)">${M1(Math.max(0, size + goalAmt - x.bal))}</b> <span>tot je doel</span></span></div>
+    <a class="nu-m" href="#/account/${encodeURIComponent(a.id)}">Doel aanpassen ›</a></section>`;
+  const seg = `<div class="card"><h2>Risico per trade</h2><div class="seg" style="margin-top:10px">${GP_RISK.map(v => `<button type="button" data-gpr="${v}" class="${v === risk ? "on" : ""}" style="flex:1">${nl(v, v % 0.5 ? 2 : v % 1 ? 1 : 0)}%</button>`).join("")}</div><p class="small muted" style="margin:10px 0 0;line-height:1.5">Alleen om te vergelijken. Je instelling verandert niet.</p></div>`;
+  if (x.bal >= size + goalAmt) return `${head}${top}<div class="card"><b style="color:var(--buy)">Je doel is gehaald.</b> <span class="small muted">Zet een nieuw doel bij je account.</span></div>`;
+  if (need > x.bal) return `${head}${top}${seg}<div class="warn red" style="line-height:1.55"><b>Met ${accMoney(a, x.bal, 2)} kun je niet volgens plan traden.</b><br><span>Het kleinste lot (0,01) kost bij een gewone stop van $${nl(stop, 0)} al ${accMoney(a, stop / toUsd, 0)}.</span> <span>Voor ${pctL(risk)} risico heb je ongeveer ${accMoney(a, Math.ceil(need / 100) * 100)} nodig.</span></div>`;
+  const G = gpGroups(src); if (!G) return `${head}${top}<div class="card empty">Er zijn nog te weinig trades om mee te rekenen.</div>`;
+  const s0 = (x.bal - size) / size * 100, o = { start: s0, goal: goalAmt / size * 100, floor: s0 - room / size * 100, daily: prop && x.dlAmt ? x.dlAmt / size * 100 : null, risk, grow: !prop }, M = gpSim(G, o), P = (v) => v > 0 && v < .01 ? "<1%" : v < 1 && v > .99 ? ">99%" : Math.round(v * 100) + "%";
+  const all = GP_RISK.map(v => [v, v === risk ? M : gpSim(G, { ...o, risk: v, n: 600 })]), rA = base * risk / 100, lot = Math.floor(rA * toUsd / (stop * 100) / 0.01 + 1e-9) * 0.01, eta = M.med ? addTradingDays(M.med) : null, lose = Math.max(0, Math.floor(room / rA + 1e-9));
+  return `${head}${top}
+  <div class="card"><div class="row"><h2>Risico per trade</h2><span class="small muted">om te vergelijken</span></div>
+    <div class="gpr">${all.map(([v, m]) => `<button type="button" data-gpr="${v}" class="${v === risk ? "on" : ""}"><b>${nl(v, v % 0.5 ? 2 : v % 1 ? 1 : 0)}%</b><span><i style="width:${m.pass * 100}%"></i><em style="width:${m.fail * 100}%"></em></span><small>${P(m.pass)}</small><small class="f">${P(m.fail)}</small></button>`).join("")}</div><p class="small muted" style="margin:10px 0 0;line-height:1.5"><b style="color:var(--buy)">Groen</b>: <span>je haalt je doel binnen een jaar.</span> <b style="color:var(--alarm)">Oranje</b>: <span>je raakt eerst je grens.</span> <span>Meer risico gaat sneller, maar loopt ook vaker mis. Je instelling verandert hier niet.</span></p></div>
+  <section class="card"><div class="gp2"><div><b style="color:var(--buy)">${P(M.pass)}</b><span>kans dat je je doel haalt binnen een jaar</span></div><div><b style="color:var(--alarm)">${P(M.fail)}</b><span>${prop ? "kans dat je eerst je verliesgrens raakt" : "kans dat je eerst 25% verliest"}</span></div></div>
+    ${gpChart(M, o)}<p class="small muted" style="margin:10px 0 0;line-height:1.5"><span>Dikke lijn: normaal verloop. Vlak: van tegenvaller tot meevaller.</span>${eta && M.pass >= .5 ? ` <span>Als het lukt, is dat meestal rond <b style="color:var(--ink)">${eta.toLocaleDateString(LOC, { month: "long", year: "numeric" })}</b>.</span>` : ""}</p></section>
+  <section class="card"><h2>Je volgende trade</h2><div class="gp3"><div><small>Risico</small><b>${accMoney(a, rA, rA < 20 ? 2 : 0)}</b></div><div><small>Lots bij een stop van $${nl(stop, 0)}</small><b>${lot >= .01 ? nl(lot, 2) : "te klein"}</b></div><div><small>Verliezers op rij tot ${prop ? "je grens" : "−25%"}</small><b>${lose}</b></div></div><a class="nu-m" href="#/tools">Precies uitrekenen ›</a></section>
+  <div class="card"><div class="small muted" style="margin:0 0 6px;font-weight:700">Rekenen met</div><div class="seg"><button type="button" data-gps="scan" class="${src === "scan" ? "on" : ""}" style="flex:1">Mijn scanners</button><button type="button" data-gps="eigen" class="${src === "eigen" ? "on" : ""}" style="flex:1" ${gpOwn().length >= 15 ? "" : "disabled"}>Mijn eigen trades</button></div>
+    <p class="small muted" style="margin:10px 0 0;line-height:1.55">${src === "eigen" ? `<span>Op basis van je ${gpOwn().length} eigen afgesloten trades.</span>` : "<span>Op basis van de backtest van je actieve scanners, met de helft van de winst per trade eraf, omdat live meestal tegenvalt.</span>"} <span>1.200 keer nagespeeld over een jaar. Een schatting, geen belofte.</span></p></div>`;
 }
 // ============ TAAL (NL/EN) ============
 const I18N_EN = Object.assign({}, window.FLOWW_EN || {});   // vertalingen staan in data-en.js
-const I18N_W = [["Omkering", "Reversal"], ["Vlag", "Flag"], ["Combinatie", "Combination"], ["Uitleg", "Explanation:"], ["wijzigen", "change"], ["Procenten", "Percentages"], ["signaal", "signal"], ["geleden", "ago"], ["dagen", "days"], ["uur", "hours"], ["minuten", "minutes"], ["Eigen trade", "Own trade"], ["gesloten", "closed"], ["vandaag", "today"], ["gisteren", "yesterday"], ["bijgekocht", "added"], ["advies", "advice"], ["Gesloten op", "Closed at"], ["winst", "profit"], ["verlies", "loss"], ["Nog", "Still"], ["tot", "to"], ["boven", "above"], ["onder", "below"], ["geen", "no"], ["Volgende", "Next"], ["en", "and"], ["verliezers", "losers"], ["per dag", "per day"], ["saldo", "balance"], ["bevestigd", "confirmed"], ["naar", "to"]].map(([a, b]) => [new RegExp("(^|[^A-Za-zÀ-ÿ])" + a.replace(/ /g, "\\s") + "(?=$|[^A-Za-zÀ-ÿ])", "g"), "$1" + b]);
+const I18N_W = [["geen nieuwe trades", "no new trades"], ["stop loss geraakt", "stop loss hit"], ["Opent", "Opens"], ["Vandaag", "Today"], ["Morgen", "Tomorrow"], ["Over(?=\\s\\d)", "In"], ["Niet instappen", "Do not enter"], ["Omkering", "Reversal"], ["Vlag", "Flag"], ["Combinatie", "Combination"], ["Uitleg", "Explanation:"], ["wijzigen", "change"], ["Procenten", "Percentages"], ["signaal", "signal"], ["geleden", "ago"], ["dagen", "days"], ["uur", "hours"], ["minuten", "minutes"], ["Eigen trade", "Own trade"], ["gesloten", "closed"], ["vandaag", "today"], ["gisteren", "yesterday"], ["bijgekocht", "added"], ["advies", "advice"], ["Gesloten op", "Closed at"], ["winst", "profit"], ["verlies", "loss"], ["Nog", "Still"], ["tot", "to"], ["boven", "above"], ["onder", "below"], ["geen", "no"], ["Volgende", "Next"], ["en", "and"], ["verliezers", "losers"], ["per dag", "per day"], ["saldo", "balance"], ["bevestigd", "confirmed"], ["naar", "to"]].map(([a, b]) => [new RegExp("(^|[^A-Za-zÀ-ÿ])" + a.replace(/ /g, "\\s") + "(?=$|[^A-Za-zÀ-ÿ])", "g"), "$1" + b]);
 const I18N_NUM = /[+−\-]?[€$]?\d[\d.,:]*%?/g;
 const I18N_MON = /(^|[^A-Za-zÀ-ÿ])(jan|feb|mrt|mar|apr|mei|may|jun|jul|aug|sep|okt|oct|nov|dec)[a-z]*\.?(?=$|[^A-Za-zÀ-ÿ])/gi;
 const I18N_EN2 = {}; Object.entries(I18N_EN).forEach(([k, v]) => { const k2 = k.replace(I18N_MON, "$1@"); if (k2 !== k && /[A-Za-zÀ-ÿ]{3}/.test(k2.replace(/@/g, ""))) I18N_EN2[k2] = v.replace(I18N_MON, "$1@"); });
@@ -1409,13 +1438,13 @@ function viewStrength() {
   const usd = v ? v.USD : null, g = d?.gold, gp = g ? (tf === "day" ? g.pct : g.pct1h) : null;
   const strong = list[0], weak = list[list.length - 1];
   const verdict = usd === null ? "" : usd > 0.15 ? ["sell", "Dollar sterk", "Een sterke dollar drukt meestal op goud. Wees voorzichtig met BUY-setups."] : usd < -0.15 ? ["buy", "Dollar zwak", "Een zwakke dollar geeft goud meestal wind mee. BUY-setups hebben rugwind."] : ["mute", "Dollar neutraal", "Geen duidelijke wind voor goud vanuit de dollar."];
-  return `${phead("Markt", "Welke valuta is nu sterk of zwak")}${subtabs(MARKT_TABS, "sterkte")}
+  return `${phead("Markt", "Welke valuta is nu sterk of zwak")}${marktSub()}
   <div class="seg" style="margin-bottom:10px">${[["day", "Vandaag"], ["h1", "Laatste uur"]].map(([k, l]) => `<button type="button" data-strtf="${k}" class="${tf === k ? "on" : ""}" style="flex:1">${l}</button>`).join("")}</div>
   ${verdict ? `<div class="nbanner ${verdict[0] === "sell" ? "bad" : verdict[0] === "buy" ? "ok" : ""}"><b>${verdict[1]}${gp !== null ? ` · goud ${gp >= 0 ? "▲" : "▼"} ${nl(Math.abs(gp))}%` : ""}</b><span>${verdict[2]}</span></div>` : ""}
-  <div class="card">${list.length ? list.map(([c, x]) => `<div class="strrow"><span class="strc">${FLAGS[c] || ""} <b>${c}</b></span>
+  <div class="card">${list.length ? (S.strAll ? list : list.filter(([k], i) => k === "USD" || i === 0 || i === list.length - 1)).map(([c, x]) => `<div class="strrow"><span class="strc">${FLAGS[c] || ""} <b>${c}</b></span>
       <div class="strbar"><i style="${x >= 0 ? "left:50%" : "right:50%"};width:${Math.abs(x) / mx * 50}%;background:${x >= 0 ? "var(--buy)" : "var(--sell)"}"></i><em></em></div>
       <span class="strv" style="color:${x >= 0 ? "var(--buy)" : "var(--sell)"}">${x >= 0 ? "+" : "−"}${nl(Math.abs(x), 2)}</span></div>`).join("") : `<div class="skc">${[0, 1, 2, 3, 4, 5].map(i => `<div class="skr">${skLine(14, 14)}${skLine(60 - i * 7, 10)}${skLine(12, 14)}</div>`).join("")}</div>`}
-    ${strong && weak ? `<div class="small muted" style="margin-top:10px">Sterkste: <b style="color:var(--buy)">${strong[0]}</b> · zwakste: <b style="color:var(--sell)">${weak[0]}</b> · meeste beweging in <b>${strong[0]}/${weak[0]}</b></div>` : ""}
+    ${list.length ? `<button type="button" class="linkbtn" data-strall style="margin-top:8px">${S.strAll ? "Minder tonen" : "Alle 8 valuta's tonen"}</button>` : ""}
   </div>
   <p class="muted small" style="margin:12px 2px;line-height:1.5">Sterkte = hoeveel procent elke valuta ${tf === "day" ? "sinds het begin van de dag" : "in het laatste uur"} won of verloor ten opzichte van het gemiddelde van de 8 grote valuta's. Gebaseerd op 7 dollarparen, vertraagd tot ±1 minuut. Ververst elke minuut zolang je hier bent.${d ? " Bijgewerkt " + new Date(d.at).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) + "." : ""}</p>`;
 }
@@ -1446,7 +1475,7 @@ function viewSentiment() {
     <div class="sglab"><span style="color:var(--buy)"><b>${Math.round(L * 100)}%</b> long</span><span style="color:var(--sell)">short <b>${Math.round((1 - L) * 100)}%</b></span></div></div>`;
   const hist = (cr?.hist || []).map(x => n(x[1])).filter(x => x !== null), first = hist[0], chg = hist.length > 1 ? (hist[hist.length - 1] - first) * 100 : null;
   const ch = (ct?.hist || []).map(x => n(x[1])).filter(x => x !== null), cmx = Math.max(...ch.map(Math.abs), 1);
-  return `${phead("Markt", "Hoe andere traders in goud zitten")}${subtabs(MARKT_TABS, "sentiment")}
+  return `${phead("Markt", "Hoe andere traders in goud zitten")}${marktSub()}
   ${v ? `<div class="nbanner ${v[0]}"><b>${v[1]}</b><span>${v[2]}</span></div>` : ""}
   <section class="card"><div class="row"><h2>Kleine traders</h2><span class="small muted">${cr?.at ? "bijgewerkt " + new Date(cr.at).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" }) : ""}</span></div>
     ${d ? (cr ? `${gauge}
@@ -2012,7 +2041,7 @@ function accState(a) {
     tradeDays: new Set(list.filter(t => t.opened_at).map(t => dayKey(t.opened_at))).size, bestShare: profit > 0 && bestDay > 0 ? 100 * bestDay / profit : null, n: list.length, hasBase };
 }
 const accLabel = (a) => a ? `${(PROGRAMS[a.program] || PROGRAMS.custom).label}${a.kind === "prop" && a.phase ? " · " + (((PROGRAMS[a.program] || PROGRAMS.custom_prop).phases.find(p => p[0] === a.phase) || [, a.phase])[1]) : ""}` : "";
-const accMoney = (a, v, d = 0) => (a?.ccy === "USD" ? "$" : "€") + (PRIV ? "•••" : "") + (PRIV ? "" : Math.round(Math.abs(v) * (d ? 100 : 1) / (d ? 100 : 1)).toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }));
+const accMoney = (a, v, d = 0) => (a?.ccy === "USD" ? "$" : "€") + (PRIV ? "•••" : "") + (PRIV ? "" : (Math.round(Math.abs(v) * (d ? 100 : 1)) / (d ? 100 : 1)).toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }));
 function meter(frac, col) { const v = Math.max(0, Math.min(1, frac || 0)); return `<div class="meter"><span style="width:${(v * 100).toFixed(1)}%;background:${col}"></span></div>`; }
 function saldoCard() {
   const st = ST(), all = tradesNow(), mine = all.filter(counts), hp = HOME_P.find(p => p[0] === S.homeP) || HOME_P[2];
@@ -2727,106 +2756,77 @@ async function addWait(id, src, title = "Bijkopen") {
 // ---------- vaste paginakop en sub-tabbladen ----------
 const phead = (title, sub, right = "") => `<div class="phead"><div><h1>${title}</h1>${sub ? `<div class="kicker">${sub}</div>` : ""}</div>${right}</div>`;
 const subtabs = (items, cur) => `<nav class="subtabs" aria-label="Onderdelen">${items.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
-const TRADE_TABS = [["journaal", "Journal"], ["tradecoach", "Coach"], ["stats", "Stats"], ["analyse", "Analyse"], ["simulatie", "Simulatie"], ["doelen", "Doelen"], ["tools", "Lots"]];
-const TRADE_NAV = [["journaal", "Journal", [["journaal", "Journal"]]], ["stats", "Inzicht", [["stats", "Overzicht"], ["analyse", "Analyse"], ["rapport", "Maandrapport"]]], ["tradecoach", "Coach", [["tradecoach", "Coach"], ["doelen", "Doelen"], ["simulatie", "Simulatie"]], true]];
+const TRADE_NAV = [["journaal", "Journal", [["journaal", "Journal"]]], ["stats", "Inzicht", [["stats", "Overzicht"], ["analyse", "Analyse"], ["rapport", "Maandrapport"]]], ["tradecoach", "Coach", [["tradecoach", "Coach"], ["doelen", "Doelen"], ["simulatie", "Wat als"]], true]];
 function tradeNav(cur) {
   const g = TRADE_NAV.find(x => x[2].some(y => y[0] === cur)) || TRADE_NAV[0];
   return `<nav class="subtabs tn" aria-label="Trades">${TRADE_NAV.map(([k, l, sub]) => `<a href="#/${k}" class="${g[0] === k ? "on" : ""}" ${g[0] === k ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
     ${g[3] ? (cur !== g[0] ? `<a class="back" href="#/${g[0]}" style="margin:-4px 0 12px">‹ ${g[1]}</a>` : "") : g[2].length > 1 ? `<nav class="tn2" aria-label="${g[1]}">${g[2].map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>` : ""}`;
 }
 const SCAN_TABS = [["scanners", "Scanners"], ["coach", "Risico"]];
-const MARKT_TABS = [["nieuws", "Goudnieuws"], ["sterkte", "Sterkte"], ["sentiment", "Sentiment"], ["sessies", "Sessies"]];
+const MARKT_TABS = [["nieuws", "Goudnieuws"], ["wind", "Wind mee of tegen"]];
+const marktSub = () => `${subtabs(MARKT_TABS, "wind")}<a class="back" href="#/wind" style="margin:-4px 0 12px">‹ Wind mee of tegen</a>`;
+// Alles wat goud een zetje geeft op één pagina: dollar en rente, andere traders, en het uur van de dag. Details staan één tik verder.
+function viewWind() {
+  const now = Date.now(), wB = windAt(1, now, true), wS = windAt(-1, now, true), d = S.str, sen = S.sen; if (!d) loadStrength().then(() => { if (/^#\/wind/.test(location.hash) && S.str) rerender(); }); if (!sen) loadSentiment().then(() => { if (/^#\/wind/.test(location.hash) && S.sen) rerender(); });
+  const usd = d?.day ? d.day.USD : null, cr = n(sen?.crowd?.long), row = (h, t, sub, href, lbl, extra = "") => `<section class="card wnd"><div class="row"><h2>${h}</h2><b>${t}</b></div>${extra}<p class="small muted">${sub}</p><a class="nu-m" href="${href}">${lbl} ›</a></section>`;
+  return `${phead("Markt", "Wat duwt goud nu omhoog of omlaag?")}${subtabs(MARKT_TABS, "wind")}
+  <section class="card wnd-h">${wB ? `<div class="wnd-2"><div><small>BUY</small>${windChip(wB)}</div><div><small>SELL</small>${windChip(wS)}</div></div><p class="small muted">${windWhyHtml(wB, 1, true)}</p>` : DRV === null && window._drvTried ? `<p class="small muted" style="margin:0">De dollar en rente zijn nu niet te laden.</p>` : skLine(70, 20)}</section>
+  ${row("Dollar vandaag", usd === null ? "—" : usd > .15 ? "Sterk" : usd < -.15 ? "Zwak" : "Neutraal", usd === null ? "Wordt geladen." : usd > .15 ? "Een sterke dollar drukt meestal op goud." : usd < -.15 ? "Een zwakke dollar helpt goud meestal." : "Geen duidelijke duw vanuit de dollar.", "#/sterkte", "Alle valuta's")}
+  ${row("Andere traders", cr === null ? "—" : cr >= .65 ? "Vooral long" : cr <= .35 ? "Vooral short" : "Verdeeld", cr === null ? "Wordt geladen." : cr >= .65 ? "De meesten zitten al in een BUY. Dat werkt vaak als tegenwind voor een nieuwe BUY." : cr <= .35 ? "De meesten zitten in een SELL. Dat geeft een BUY vaak meewind." : "Geen duidelijk tegensignaal: volg gewoon je setup.", "#/sentiment", "Meer over sentiment", cr === null ? "" : `<div class="sgbar" style="margin:10px 0 0"><i class="l" style="width:${cr * 100}%"></i><i class="s" style="width:${(1 - cr) * 100}%"></i></div>`)}
+  <div class="sec"><h2>Uur van de dag</h2></div>${sessionsCard(new Date())}
+  <p class="small muted" style="margin:10px 4px 16px;line-height:1.5">Wind is een hulpje, geen signaal. Je scanners en je risico gaan altijd voor.</p>`;
+}
 const srLogo = (size) => `<div class="srl2" style="--s:${size}px" role="img" aria-label="FLOWW-logo"><img src="brand/logo-r512.png" srcset="brand/logo-r512.png 1x, brand/logo-r1024.png 2x, brand/logo-r2048.png 3x" alt="" decoding="async"></div>`;
 function playSplash() {
   const sp = $("#splash"); if (!sp) return;
   let seen = false; try { seen = sessionStorage.getItem("floww-splash") === "1"; sessionStorage.setItem("floww-splash", "1"); } catch {}
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.remove("intro"); return; }
-  // Intro B (koude start): start meteen met de koerslijn (die heeft geen plaatjes nodig), de lagen laden ondertussen al (preload in <head>).
-  // De gouden lijn loopt over in de maanrand, daarna vallen maan, ring, stier en beer op hun plek. Alleen transform/opacity -> soepel op de GPU.
-  const W = innerWidth, H = innerHeight, z = Math.min(W / 1290, H / 1500), dpr = Math.min(3, devicePixelRatio || 1);
-  const dir = introDir();
-  sp.className = "lv"; sp.innerHTML = `<div class="lvbg"></div><canvas class="lvsky"></canvas><svg class="lvline" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"></svg>
-    <div class="lvst" style="zoom:${z}"><div class="L" id="lvLogo"><div class="halo"></div><div class="gring"></div>
+  // Korte intro, altijd ±1 seconde: de gouden maanrand tekent zich, stier en beer vallen op hun plek, en het logo vliegt naar linksboven. Alleen transform en opacity, dus soepel.
+  const W = innerWidth, H = innerHeight, z = Math.min(W / 1290, H / 1500), dpr = Math.min(3, devicePixelRatio || 1), dir = introDir();
+  sp.className = "lv"; sp.innerHTML = `<div class="lvbg"></div>
+    <div class="lvst" style="zoom:${z}"><div class="L" id="lvLogo"><div class="halo"></div>
       <img class="ring" src="${dir}ring.webp" alt=""><img class="inner" src="${dir}inner.webp" alt=""><img class="gold" src="${dir}gold.webp" alt=""><img class="bull" src="${dir}bull.webp" alt=""><img class="bear" src="${dir}bear.webp" alt=""></div>
       <div class="wm2"><div class="w2">${"FLOWW".split("").map((c, i) => `<span style="background-position:${-i * 190}px 0">${c}</span>`).join("")}</div><div class="by2">BY SKYRUNNERS</div></div></div>`;
   sp.classList.remove("hide", "out"); document.documentElement.classList.remove("intro");
   const q = (c) => sp.querySelector(c), qa = (c) => [...sp.querySelectorAll(c)];
-  const logo = q("#lvLogo"), halo = q(".halo"), gring = q(".gring"), ring = q(".ring"), inner = q(".inner"), gold = q(".gold"), bull = q(".bull"), bear = q(".bear"), sps = qa(".w2 span"), by2 = q(".by2"), bg = q(".lvbg"), svg = q(".lvline");
-  [ring, inner, gold, bull, bear, ...sps, by2, halo, gring].forEach(el => { el.style.opacity = 0; el.style.willChange = "transform,opacity"; });
-  const lr = logo.getBoundingClientRect();
-  { const cx = lr.left + lr.width / 2, cy = lr.top + lr.height / 2, R = Math.max(W, H);
-    bg.style.background = `radial-gradient(${R * 0.75}px ${R * 0.62}px at ${cx}px ${cy}px,#18226a 0%,#0b0f3a 42%,#04061a 78%)`; }
-  // sterren: één keer tekenen, daarna alleen schuiven en vervagen
-  const cv = q(".lvsky"), c2 = cv.getContext("2d"); cv.width = Math.round(W * dpr); cv.height = Math.round((H + 40) * dpr); cv.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H + 40}px;opacity:0;will-change:transform,opacity`;
-  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; c2.scale(dpr, dpr);
-  for (let i = 0, nS = Math.round(120 * W * H / (390 * 844)); i < nS; i++) { const r = rnd() < .9 ? 0.35 + rnd() * 0.5 : 0.8 + rnd() * 0.6; c2.globalAlpha = .25 + rnd() * .55; c2.fillStyle = r > .8 ? "#cfe0ff" : "#a9b8ff"; c2.beginPath(); c2.arc(rnd() * W, rnd() * (H + 40), r, 0, 6.283); c2.fill(); }
-  // koerslijn: van links onder, zigzaggend omhoog, eindigt precies op het begin van de gouden maanrand
-  const ex = lr.left + lr.width * 418 / 512, ey = lr.top + lr.height * 330 / 512, y0 = Math.min(H - 20, ey + H * 0.17), n = 8, pts = [];
-  for (let i = 0; i <= n; i++) { const t = i / n; pts.push([-12 + (ex + 12) * t, y0 + (ey - y0) * Math.pow(t, 1.15) + (i % 2 && i < n ? H * 0.032 : 0)]); }
-  const d = "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
-  const sw = Math.max(2, Math.min(W, H) / 150);
-  svg.innerHTML = `<defs><linearGradient id="lvlg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${ex}" y2="0"><stop offset="0" stop-color="#6fd3ff" stop-opacity=".15"/><stop offset=".55" stop-color="#f2b84b"/><stop offset="1" stop-color="#ffe2a0"/></linearGradient></defs>
-    <path class="lp" d="${d}" fill="none" stroke="url(#lvlg)" stroke-width="${sw * 6}" stroke-linejoin="round" stroke-linecap="round" opacity=".14"/>
-    <path class="lp" d="${d}" fill="none" stroke="url(#lvlg)" stroke-width="${sw * 2.6}" stroke-linejoin="round" stroke-linecap="round" opacity=".32"/>
-    <path class="lp" d="${d}" fill="none" stroke="url(#lvlg)" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle class="ld" r="${sw * 5}" fill="#ffe7b0" opacity=".35"/><circle class="ld" r="${sw * 1.9}" fill="#fff"/>`;
-  const lps = [...svg.querySelectorAll(".lp")], lds = [...svg.querySelectorAll(".ld")], LL = lps[2].getTotalLength();
-  lps.forEach(p => { p.style.strokeDasharray = LL + " " + LL; p.style.strokeDashoffset = LL; });
-  lds.forEach(c => { c.setAttribute("cx", pts[0][0]); c.setAttribute("cy", pts[0][1]); });
-  const E = { out: "cubic-bezier(.22,1,.36,1)", soft: "cubic-bezier(.33,1,.68,1)", io: "cubic-bezier(.65,0,.35,1)", lin: "linear" };
-  const A = (el, kf, d, delay, ease = E.out) => el.animate(kf, { duration: d * 1000, delay: delay * 1000, easing: ease, fill: "both" });
-  let rafs = [], T0 = 0;
-  // lijn en lichtpunt in één frame-lus: altijd precies gelijk, geen schokken
-  const LD = 0.9, ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, ease2 = (t) => 0.15 * t + 0.85 * ease(t);
-  const lineStep = (now) => { const p = Math.max(0, Math.min(1, (now - T0) / (LD * 1000))), e = ease2(p), off = LL * (1 - e), pt = lps[2].getPointAtLength(LL * e);
-    lps.forEach(x => { x.style.strokeDashoffset = off; }); lds.forEach(c => { c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y); });
-    if (p < 1) rafs.push(requestAnimationFrame(lineStep)); };
-  // gouden maanrand tekent zich vanaf het eind van de lijn (conic-masker rond het middelpunt van de maan)
-  const GS = 0.78, GD = 0.62;
-  const goldStep = (now) => { const p = Math.max(0, Math.min(1, (now - T0 - GS * 1000) / (GD * 1000))), e = 1 - Math.pow(1 - p, 3), x = (205 * e).toFixed(2);
-    const m = `conic-gradient(from 140deg at 64.5% 41%,#000 ${x}deg,transparent ${(+x + .6).toFixed(2)}deg)`; gold.style.webkitMaskImage = m; gold.style.maskImage = m; gold.style.opacity = p > 0 ? 1 : 0;
-    if (p < 1) rafs.push(requestAnimationFrame(goldStep)); else { gold.style.webkitMaskImage = ""; gold.style.maskImage = ""; } };
+  const logo = q("#lvLogo"), halo = q(".halo"), ring = q(".ring"), inner = q(".inner"), gold = q(".gold"), bull = q(".bull"), bear = q(".bear"), sps = qa(".w2 span"), by2 = q(".by2");
+  [ring, inner, gold, bull, bear, ...sps, by2, halo].forEach(el => { el.style.opacity = 0; el.style.willChange = "transform,opacity"; });
+  { const lr = logo.getBoundingClientRect(), R = Math.max(W, H);
+    q(".lvbg").style.background = `radial-gradient(${R * 0.75}px ${R * 0.62}px at ${lr.left + lr.width / 2}px ${lr.top + lr.height / 2}px,#18226a 0%,#0b0f3a 42%,#04061a 78%)`; }
+  const soft = "cubic-bezier(.33,1,.68,1)", A = (el, kf, d, delay) => el.animate(kf, { duration: d * 1000, delay: delay * 1000, easing: soft, fill: "both" });
+  let raf = 0, T0 = 0, done = false; const GD = 0.42, END = 0.95;
+  const goldStep = (now) => { const p = Math.max(0, Math.min(1, (now - T0) / (GD * 1000))), x = (205 * (1 - Math.pow(1 - p, 3))).toFixed(2);
+    const m = `conic-gradient(from 140deg at 64.5% 41%,#000 ${x}deg,transparent ${(+x + .6).toFixed(2)}deg)`; gold.style.webkitMaskImage = m; gold.style.maskImage = m; gold.style.opacity = 1;
+    if (p < 1) raf = requestAnimationFrame(goldStep); else { gold.style.webkitMaskImage = ""; gold.style.maskImage = ""; } };
   const run = () => {
-    T0 = performance.now();
-    A(cv, [{ opacity: 0, transform: "translate3d(0,0,0)" }, { opacity: 1, transform: "translate3d(0,-5px,0)", offset: .15 }, { opacity: 1, transform: "translate3d(0,-22px,0)" }], 3.0, 0, E.lin);
-    A(bg, [{ opacity: .7 }, { opacity: 1 }], 0.9, 0, E.soft);
-    rafs.push(requestAnimationFrame(lineStep)); rafs.push(requestAnimationFrame(goldStep));
-    lds.forEach(c => A(c, [{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .82 }, { opacity: 0 }], 1.15, 0, E.lin));
-    A(svg, [{ opacity: 1 }, { opacity: 0 }], 0.45, 1.0, E.soft);
-    A(inner, [{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "scale(1)" }], 0.8, 0.95, E.soft);
-    A(ring, [{ opacity: 0, transform: "scale(1.08)" }, { opacity: 1, transform: "scale(1)" }], 0.8, 1.0, E.soft);
-    A(gring, [{ opacity: 0 }, { opacity: .9, offset: .45 }, { opacity: .5 }], 1.3, 1.05, E.soft);
-    A(halo, [{ opacity: 0, transform: "scale(.88)" }, { opacity: .75, transform: "scale(1.03)", offset: .45 }, { opacity: .35, transform: "scale(1)" }], 1.3, 1.05, E.soft);
-    const pop = (dx, dy) => [{ opacity: 0, transform: `translate3d(${dx}px,${dy}px,0) scale(.82)` }, { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }];
-    A(bull, pop(-26, -34), 0.7, 1.15, E.soft);
-    A(bear, pop(26, 34), 0.7, 1.27, E.soft);
-    sps.forEach((el, i) => A(el, [{ opacity: 0, transform: "translate3d(0,34px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }], 0.6, 1.4 + i * 0.06, E.soft));
-    A(by2, [{ opacity: 0, transform: "translate3d(0,12px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }], 0.6, 1.8, E.soft);
+    T0 = performance.now(); raf = requestAnimationFrame(goldStep);
+    A(inner, [{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "scale(1)" }], .36, .06);
+    A(ring, [{ opacity: 0, transform: "scale(1.06)" }, { opacity: 1, transform: "scale(1)" }], .4, .08);
+    A(halo, [{ opacity: 0 }, { opacity: .6 }], .5, .1);
+    const pop = (dx, dy) => [{ opacity: 0, transform: `translate3d(${dx}px,${dy}px,0) scale(.86)` }, { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }];
+    A(bull, pop(-22, -28), .36, .18); A(bear, pop(22, 28), .36, .24);
+    sps.forEach((el, i) => A(el, [{ opacity: 0, transform: "translate3d(0,26px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }], .32, .3 + i * .03));
+    A(by2, [{ opacity: 0 }, { opacity: 1 }], .3, .5);
   };
-  let done = false; const END = 2.55;
-  const finish = () => { if (done) return; done = true; rafs.forEach(cancelAnimationFrame); gold.style.webkitMaskImage = ""; gold.style.maskImage = ""; flyHome(); setTimeout(() => { sp.getAnimations ? sp.getAnimations({ subtree: true }).forEach(a => a.cancel()) : 0; sp.className = "hide"; sp.innerHTML = ""; }, 620); };
-  // het logo vliegt naar het (ronde) logo linksboven, terwijl de intro wegvaagt
+  const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); gold.style.webkitMaskImage = ""; gold.style.maskImage = ""; flyHome(); setTimeout(() => { sp.getAnimations ? sp.getAnimations({ subtree: true }).forEach(a => a.cancel()) : 0; sp.classList.add("hide"); sp.innerHTML = ""; }, 380); };
+  // het logo vliegt naar het kleine logo linksboven en gaat daarin over, terwijl de intro wegvaagt
   const flyHome = () => {
     const from = logo.getBoundingClientRect(), tgtEl = [...document.querySelectorAll("#menuBtn .logo, .dr-brand img")].find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.top < H; });
-    sp.style.transition = "opacity .45s ease .05s"; requestAnimationFrame(() => sp.classList.add("out"));
+    sp.style.transition = "opacity .26s ease"; requestAnimationFrame(() => sp.classList.add("out"));
     if (!tgtEl) return; const tgt = tgtEl.getBoundingClientRect();
     const f = document.createElement("img"); f.className = "flip2"; f.src = from.width * dpr > 520 ? "brand/logo-r1024.png" : "brand/logo-r512.png"; f.alt = ""; f.decoding = "sync";
     f.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;border-radius:50%`; document.body.appendChild(f);
-    tgtEl.style.visibility = "hidden";
-    const k = tgt.width / from.width, a = f.animate([{ transform: "translate3d(0,0,0) scale(1)" }, { transform: `translate3d(${tgt.left - from.left}px,${tgt.top - from.top}px,0) scale(${k})` }], { duration: 700, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
-    const land = () => { tgtEl.style.visibility = ""; f.remove(); }; a.onfinish = land; setTimeout(land, 1400);
+    const k = tgt.width / from.width, a = f.animate([{ transform: "translate3d(0,0,0) scale(1)", opacity: 1 }, { opacity: 1, offset: .7 }, { transform: `translate3d(${tgt.left - from.left}px,${tgt.top - from.top}px,0) scale(${k})`, opacity: 0 }], { duration: 360, easing: "cubic-bezier(.5,0,.2,1)", fill: "both" });
+    const land = () => f.remove(); a.onfinish = land; setTimeout(land, 800);
   };
   const pre = new Image(); pre.src = "brand/logo-r1024.png";
-  // de lagen decoderen terwijl de lijn al tekent; ze zijn pas na ±0,8 s nodig
-  qa("img").forEach(im => { if (im.decode) im.decode().catch(() => {}); });
   requestAnimationFrame(() => { run(); setTimeout(finish, END * 1000); });
-  sp.onclick = () => finish();
-  setTimeout(finish, 7000);
+  sp.onclick = () => finish(); setTimeout(finish, 3000);
 }
 // Lagen in 1024 px waar het scherm het logo kleiner dan 1024 echte pixels toont (iPhone): even scherp, sneller te decoderen. Anders 2048 px (2K).
 function introDir() { const z = Math.min(innerWidth / 1290, innerHeight / 1500), need = 860 * z * Math.min(3, devicePixelRatio || 1); return need <= 1000 ? "brand/intro/1k/" : "brand/intro/"; }
 // Terugkeren naar de app (niet volledig afgesloten): het logo draait één keer 360° als een munt, met dikte, randglans en schaduw,
-// daarna een glans van de onderkant van de maan naar de bovenste lijn, plus FLOWW / BY SKYRUNNERS. Klaar binnen ±1,3 s.
+// daarna een glans van de onderkant van de maan naar de bovenste lijn, plus FLOWW / BY SKYRUNNERS. Klaar binnen ±0,5 s.
 const RSM = { hid: 0, el: null, t: [] };
 function rsmBuild() {
   if (RSM.el) return RSM.el;
@@ -2858,21 +2858,21 @@ function rsmPlay() {
   el.classList.remove("prep");
   const q = (c) => el.querySelector(c), lift = q(".clift"), coin = q(".coin"), sh = q(".csh"), spec = q(".cspec"), shadow = q(".cshadow"), sps = [...el.querySelectorAll(".wm3 span")], by = q(".wm3 small");
   const A = (x, kf, d, dl, ease = "cubic-bezier(.33,1,.68,1)") => x.animate(kf, { duration: d, delay: dl, easing: ease, fill: "both" });
-  const spin = "cubic-bezier(.42,0,.2,1)", SP = 820;
-  A(lift, [{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "scale(1)" }], 380, 0);
+  const spin = "cubic-bezier(.42,0,.2,1)", SP = 460;
+  A(lift, [{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "scale(1)" }], 200, 0);
   A(coin, [{ transform: "rotateX(6deg) rotateY(0deg)" }, { transform: "rotateX(0deg) rotateY(360deg)" }], SP, 0, spin);
   A(shadow, [{ opacity: .5, transform: "scaleX(1)" }, { opacity: .8, transform: "scaleX(.2)", offset: .25 }, { opacity: .6, transform: "scaleX(1)", offset: .5 }, { opacity: .8, transform: "scaleX(.2)", offset: .75 }, { opacity: .7, transform: "scaleX(1)" }], SP, 0, spin);
   A(spec, [{ backgroundPosition: "130% 0", opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .75 }, { backgroundPosition: "-40% 0", opacity: 0 }], SP, 0, spin);
-  A(sh, [{ backgroundPosition: "0 12%", opacity: 1 }, { backgroundPosition: "0 88%", opacity: 1 }], 420, SP - 120, "cubic-bezier(.45,0,.25,1)");
-  sps.forEach((s, i) => A(s, [{ opacity: 0, transform: "translate3d(0,14px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }], 380, 180 + i * 40));
-  A(by, [{ opacity: 0 }, { opacity: 1 }], 380, 420);
-  RSM.t.push(setTimeout(() => rsmEnd(false), SP + 280));
+  A(sh, [{ backgroundPosition: "0 12%", opacity: 1 }, { backgroundPosition: "0 88%", opacity: 1 }], 240, SP - 120, "cubic-bezier(.45,0,.25,1)");
+  sps.forEach((s, i) => A(s, [{ opacity: 0, transform: "translate3d(0,14px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }], 220, 90 + i * 25));
+  A(by, [{ opacity: 0 }, { opacity: 1 }], 200, 260);
+  RSM.t.push(setTimeout(() => rsmEnd(false), SP + 120));
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { RSM.hid = Date.now(); try { rsmPrep(); } catch {} return; }
   const away = Date.now() - RSM.hid, el = RSM.el;
   if (!el || !el.classList.contains("prep")) return;
-  if (away < 900) { el.className = "hide"; return; }   // heel kort weg (bijv. meldingencentrum): geen intro
+  if (away < 15 * 6e4) { el.className = "hide"; return; }   // korter dan een kwartier weg (bijv. even naar MT5): meteen verder, zonder animatie
   rsmPlay();
 });
 const stratCode = (id) => ({ "floww-main": "MAIN", "floww-mini": "MINI", "sr-omkering": "OMK", "sr-vlag": "SPRINT", "sr-retest": "RET", "sr-combi": "REBND", "floww-mini-v2": "PULSE", "sr-londen": "LON", "sr-ny": "NYB", "sky-scalper": "SCALP", eigen: "EIGEN" }[id] || String(stratById(id).name || id).slice(0, 5).toUpperCase());
@@ -2881,7 +2881,7 @@ function chartLegend() {
   const strats = CH.strat === "alle" ? scanOn() : [stratById(CH.strat)];
   return `<div class="legend2">
     <div class="lgrow"><b>Signalen</b>${strats.map(x => sw(`background:${esc(x.color)};clip-path:polygon(50% 0,100% 100%,0 100%)`, `${esc(x.name)} <span class="muted">(${stratCode(x.id)})</span>`)).join("")}</div>
-    <div class="lgrow"><b>Lijnen</b>${CH.ema ? sw("background:#22D3EE;height:3px", "EMA 5") + sw("background:#9CA3AF;height:3px", "EMA 10") : ""}${CH.fib ? sw("background:rgba(226,182,91,.35);height:10px", "Golden Zone 55,9–70,2%") + sw("background:repeating-linear-gradient(90deg,#E2B65B 0 5px,transparent 5px 9px);height:2px", "61,8%") + sw("background:repeating-linear-gradient(90deg,#FF5D6C 0 2px,transparent 2px 5px);height:2px", "78,6% ongeldig") : ""}</div>
+    <div class="lgrow"><b>Lijnen</b>${CH.ema ? sw("background:#22D3EE;height:3px", "EMA 5") + sw("background:#9CA3AF;height:3px", "EMA 10") : ""}${CH.fib ? sw("background:rgba(226,182,91,.35);height:10px", "Golden Zone 55,9–70,2%") + sw("background:repeating-linear-gradient(90deg,#E2B65B 0 5px,transparent 5px 9px);height:2px", "61,8%") + sw("background:repeating-linear-gradient(90deg,var(--sell) 0 2px,transparent 2px 5px);height:2px", "78,6% ongeldig") : ""}</div>
     <div class="lgrow"><b>Trade</b>${sw("background:#C7CBE3;height:2px", "Entry") + sw("background:var(--buy);height:2px", "TP2 (doel)") + sw("background:repeating-linear-gradient(90deg,#22D3EE 0 4px,transparent 4px 8px);height:2px", "TP1") + sw("background:repeating-linear-gradient(90deg,var(--sell) 0 3px,transparent 3px 6px);height:2px", "Stop loss")}${(S.alerts || []).some(a => !a.triggered_at) ? sw("background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 10px);height:2px", "Prijsalarm") : ""}</div>
   </div>`;
 }
@@ -3363,6 +3363,7 @@ function eaFireSheet(tid) {
     haptic(); if (keep) await eaSave(e.id, { strats: { ...(e.strats || {}), [sid]: { on: true, lots: c.lots } } });
     await addWait(data.id, o, "Uitvoeren in MT5"); rerender(); });
 }
+document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-pal-set]"); if (!b) return; setPal(b.dataset.palSet); haptic(); try { prefPush(); } catch {} if (!S.ro && wgMine()) { const cfg = { ...wgCfg(), pal: b.dataset.palSet }; S.settings.widget_cfg = cfg; saveSettings({ widget_cfg: cfg }); } rerender(); });
 document.addEventListener("click", async (ev) => {
   const el = ev.target.closest && ev.target.closest("[data-eafire],[data-eanosig]"); if (!el) return; ev.preventDefault(); ev.stopPropagation();
   if (S.ro) { toast("Alleen lezen"); return; } haptic();
@@ -3473,7 +3474,7 @@ function tradeRow0(t) {
   const pp = pipsOf(t);
   return `<div class="trow"><a class="item" href="#/trade/${encodeURIComponent(t.trade_id)}">
     <span class="side ${t.side === "SELL" ? "b-sell" : "b-buy"}">${esc(t.side || "?")}</span>
-    <span class="grow"><span class="row"><b class="num">${px(entryOf(t))}</b>${tradeAccMark(t)}${statusBadge(t)}</span>
+    <span class="grow"><span class="row"><b class="num">${px(entryOf(t))}</b>${tradeAccMark(t)}${t.status === "open" && tradeAccMark(t) ? "" : statusBadge(t)}</span>
       <span class="small muted tmeta">${_rowScan ? `${t.path ? esc(pathShort(t)) + " · " : ""}${dt(signalTime(t), { year: signalTime(t).getFullYear() !== new Date().getFullYear() ? "2-digit" : undefined })}` : `<i class="sdot" style="background:${esc(isManual(t) ? "#94A3B8" : stratById(stratOf(t)).color)}"></i>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)}${t.path ? " · " + esc(pathShort(t)) : ""} · ${_rowTimeOnly ? dt(signalTime(t), { day: undefined, month: undefined }) : dt(signalTime(t))}`}</span></span>
     ${t.status === "closed" ? rowResult(t, pp) : t.bt ? "" : `<span class="rescol small" data-floatmini="${esc(t.trade_id)}"${t._sv ? ' data-floatsv="1"' : ""}></span>`}
   </a>${isManual(t) ? `<span class="tk own" title="Eigen trade: telt altijd mee" aria-label="Eigen trade"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 4-5.2 7-5.2s5.8 1.6 7 5.2"/></svg></span>` : t.bt ? "" : takeMini(t)}</div>`;
@@ -3890,54 +3891,8 @@ function simBase() {
   return { a, size, riskNow, rs, perDay, src };
 }
 function rng(seed) { let s = seed >>> 0 || 7; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function mcRun(B, risk, o) {
-  const R = rng(1234 + B.rs.length), N = o.sims || 3000, H = o.days || 120, rs = B.rs, L = rs.length, lam = Math.min(4, B.perDay);
-  let pass = 0, fail = 0; const dpass = [];
-  const pois = () => { const l = Math.exp(-lam); let k = 0, p = 1; do { k++; p *= R(); } while (p > l); return k - 1; };
-  for (let s = 0; s < N; s++) {
-    let eq = o.start, done = false;
-    for (let d = 0; d < H && !done; d++) {
-      const k = pois(), d0 = eq, dl = d === 0 && o.room0 != null ? Math.min(o.daily ?? Infinity, o.room0) : o.daily;
-      for (let j = 0; j < k; j++) {
-        eq += rs[Math.floor(R() * L)] * risk;
-        if (eq <= -o.maxLoss || (dl != null && eq - d0 <= -dl)) { fail++; done = true; break; }
-        if (eq >= o.target) { pass++; dpass.push(d + 1); done = true; break; }
-      }
-    }
-  }
-  dpass.sort((x, y) => x - y);
-  return { pass: pass / N, fail: fail / N, open: 1 - (pass + fail) / N, med: dpass.length ? dpass[Math.floor(dpass.length / 2)] : null };
-}
 const rLbl = (r) => nl(r, Math.round(r * 100) % 10 ? 2 : r % 1 ? 1 : 0) + "%";
-function pctRing(v, size) {
-  const r = (size - 12) / 2, c = 2 * Math.PI * r, col = v >= 0.6 ? "var(--buy)" : v >= 0.4 ? "var(--gold)" : "var(--sell)";
-  return `<svg class="cring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Kans ${Math.round(v * 100)}%"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" class="cring-n" fill="var(--ink)">${Math.round(v * 100)}%</text></svg>`;
-}
 function addTradingDays(k) { const d = new Date(); let i = 0; while (i < k) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) i++; } return d; }
-let MCO = { target: 10, maxLoss: 10 };
-function mcCard() {
-  const B = simBase(); if (B.rs.length < 15) return `<section class="card"><h2 style="margin-bottom:6px">Kans op je doel</h2><p class="small muted" style="margin:0;line-height:1.55">Er zijn minstens 15 afgesloten trades nodig (van jou of uit de backtest van je scanners). Daarna rekent de app hier je kansen uit.</p></section>`;
-  const a = B.a, prop = a && a.kind === "prop", x = a ? accState(a) : null;
-  const tg = prop && n(a.target_pct) ? n(a.target_pct) : MCO.target, ml = prop ? (n(a.max_loss_pct) ?? 10) : MCO.maxLoss, dl = prop && n(a.daily_loss_pct) ? n(a.daily_loss_pct) : null;
-  const start = prop && x ? (x.bal - B.size) / B.size * 100 : 0, room0 = prop && x && x.dlAmt ? Math.max(0, x.dayRoom) / B.size * 100 : null;
-  const o = { target: tg, maxLoss: ml, daily: dl, start, room0 };
-  if (start >= tg) return `<section class="card"><h2>Kans op je doel</h2><p class="small" style="margin:6px 0 0"><b style="color:var(--buy)">Doel al gehaald.</b> <span class="muted">Zet een nieuw doel bij je account om verder te rekenen.</span></p></section>`;
-  const cur = mcRun(B, B.riskNow, o), risks = [0.25, 0.5, 0.75, 1, 1.5, 2].map(r => ({ r, m: mcRun(B, r, { ...o, sims: 1500 }) }));
-  const best = risks.reduce((p, c) => c.m.pass > p.m.pass + 0.01 ? c : p, risks[0]);
-  const pct = (v) => Math.round(v * 100) + "%", eta = cur.med ? addTradingDays(cur.med) : null;
-  return `<section class="card mccard">
-    <div class="mchead">${pctRing(cur.pass, 104)}<div class="grow"><div class="kicker">Kans op je doel</div>
-      <div class="mcv">${pct(cur.pass)} kans op <b style="color:var(--buy)">+${nl(tg, 0)}%</b> vóór <b style="color:var(--sell)">−${nl(ml, 0)}%</b></div>
-      <div class="small muted">${eta ? `Meestal gehaald rond <b style="color:var(--ink)">${eta.toLocaleDateString(LOC, { day: "numeric", month: "long" })}</b> (${cur.med} handelsdagen)` : "In de meeste simulaties nog niet binnen 120 handelsdagen"}</div></div></div>
-    <div class="mcbar" role="img" aria-label="Gehaald ${pct(cur.pass)}, afgevallen ${pct(cur.fail)}, nog bezig ${pct(cur.open)}"><i class="p" style="width:${cur.pass * 100}%"></i><i class="o" style="width:${cur.open * 100}%"></i><i class="f" style="width:${cur.fail * 100}%"></i></div>
-    <div class="mclg"><span><i class="p"></i>Gehaald ${pct(cur.pass)}</span><span><i class="o"></i>Nog bezig ${pct(cur.open)}</span><span><i class="f"></i>Afgevallen ${pct(cur.fail)}</span></div>
-    <div class="sec" style="margin:16px 0 8px"><h2 style="font-size:15px">Kans per risico</h2><span class="small muted">per trade</span></div>
-    <div class="mcrisk">${risks.map(k => `<div class="${k.r === B.riskNow ? "mcnow" : ""} ${k === best ? "mcbest" : ""}"><span>${rLbl(k.r)}${k.r === B.riskNow ? " <small>nu</small>" : ""}</span><i><em style="width:${Math.max(2, k.m.pass * 100)}%"></em></i><b class="num">${pct(k.m.pass)}</b></div>`).join("")}</div>
-    <p class="small" style="margin:10px 0 0;line-height:1.55">${best.r === B.riskNow ? "Je huidige risico is ook het beste risico voor je doel." : `<span>Met</span> <b>${rLbl(best.r)}</b> <span>per trade is je kans het grootst</span> (${pct(best.m.pass)}; <span>afvallen</span> ${pct(best.m.fail)}). <span>Nu:</span> ${rLbl(B.riskNow)}.`}</p>
-    <p class="small muted" style="margin:8px 0 0;line-height:1.5"><span>${B.src === "bt" ? "Op basis van de backtest van je actieve scanners (minder dan 15 eigen trades)." : `Op basis van je ${B.rs.length} eigen afgesloten trades.`}</span> <span>3.000 simulaties, ±${nl(B.perDay * 5, 1)} trades per week.</span>${dl ? ` <span>Met je daglimiet van ${nl(dl, 0)}%.</span>` : ""}${start ? ` <span>Vanaf je huidige stand (${start >= 0 ? "+" : "−"}${nl(Math.abs(start), 1)}%).</span>` : ""} <span>Een schatting, geen belofte.</span></p>
-    ${prop ? "" : `<div class="qchips" style="margin-top:10px">${[[5, 5], [10, 10], [20, 10]].map(([t2, m2]) => `<button type="button" data-mco="${t2},${m2}" class="${MCO.target === t2 && MCO.maxLoss === m2 ? "on" : ""}">+${t2}% / −${m2}%</button>`).join("")}</div>`}
-  </section>`;
-}
 let WI = { be: false, days: [], sess: [], max: 0, news: false, revenge: false, signals: false, wind: false, risk: null };
 const WI_SESS = [["as", "Azië"], ["ld", "Londen"], ["ov", "Londen + NY"], ["ny", "New York"]];
 function wiSess(t) { const h = amsParts(new Date(t.opened_at)).min / 60; return h < 8 || h >= 22 ? "as" : h < 14 ? "ld" : h < 17 ? "ov" : "ny"; }
@@ -3987,10 +3942,9 @@ function wiCard() {
   </section>`;
 }
 function viewSimulatie() {
-  return `${phead("Trades", "Simulatie: je kansen en wat-als")}${tradeNav("simulatie")}${mcCard()}${wiCard()}`;
+  return `${phead("Trades", "Je trades opnieuw, met andere regels")}${tradeNav("simulatie")}${wiCard()}<a class="btn block" href="#/groeiplan" style="margin-bottom:16px">Kans op je doel: naar het Groeiplan ›</a>`;
 }
 function bindSimulatie() {
-  $$("[data-mco]").forEach(b => b.addEventListener("click", () => { const [t2, m2] = b.dataset.mco.split(",").map(Number); MCO = { target: t2, maxLoss: m2 }; haptic(); rerender(); }));
   $$("[data-wi]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.wi;
     if (["be", "news", "revenge", "signals", "wind"].includes(k)) WI[k] = !WI[k];
@@ -4141,10 +4095,10 @@ async function rpImage(ym) {
   g.fillStyle = "#000"; g.fillRect(90, 250, 900, 850); g.strokeStyle = "#262940"; g.lineWidth = 2; g.strokeRect(90, 250, 900, 850);
   g.textAlign = "center"; g.fillStyle = "#9AA6D8"; g.font = `30px ${mono}`; g.fillText("SKYRUNNERS · " + cap, 540, 330);
   const big = RPHIDE ? (I.pct > 0 ? "+" : I.pct < 0 ? "−" : "") + nl(Math.abs(I.pct), 1) + "%" : fmtMoney(I.net, 0);
-  g.fillStyle = I.net >= 0 ? "#34D399" : "#FF6B78"; g.font = `700 150px ${disp}`; g.fillText(big, 540, 500);
+  g.fillStyle = palC()[I.net >= 0 ? 0 : 1]; g.font = `700 150px ${disp}`; g.fillText(big, 540, 500);
   g.fillStyle = "#C9CCDA"; g.font = `34px ${mono}`; g.fillText(RPHIDE ? `${I.n} TRADES` : `${(I.pct > 0 ? "+" : I.pct < 0 ? "−" : "") + nl(Math.abs(I.pct), 1)}% · ${I.n} TRADES`, 540, 570);
   // equity
-  const c = I.curve, lo = Math.min(0, ...c), hi = Math.max(0, ...c), rg = hi - lo || 1; g.strokeStyle = I.net >= 0 ? "#34D399" : "#FF6B78"; g.lineWidth = 5; g.lineJoin = "round"; g.beginPath();
+  const c = I.curve, lo = Math.min(0, ...c), hi = Math.max(0, ...c), rg = hi - lo || 1; g.strokeStyle = palC()[I.net >= 0 ? 0 : 1]; g.lineWidth = 5; g.lineJoin = "round"; g.beginPath();
   c.forEach((v, i) => { const x = 170 + (i / Math.max(1, c.length - 1)) * 740, y = 800 - (v - lo) / rg * 160; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
   const cell = (x, k, v, col) => { g.fillStyle = "#7A7F9E"; g.font = `26px ${mono}`; g.fillText(k, x, 900); g.fillStyle = col || "#F3F5FF"; g.font = `700 56px ${disp}`; g.fillText(v, x, 970); };
   cell(270, "WIN RATE", I.win === null ? "—" : Math.round(I.win * 100) + "%"); cell(540, "PROFIT FACTOR", I.pf === null ? "—" : I.pf === Infinity ? "∞" : nl(I.pf, 2)); cell(810, "COACH", I.grade, "#A99BFF");
@@ -4336,7 +4290,7 @@ function viewTradeCoach() {
   ${coachLinks()}
   <p class="small muted" style="text-align:center;margin:6px 8px 16px;line-height:1.5">De coach rekent met vaste regels op je eigen trades (${R.nq} afgesloten in 90 dagen). Er gaat niets naar buiten. Hoe meer trades je bijhoudt, hoe scherper het advies.</p>`;
 }
-const coachLinks = () => `<div class="card mmenu" style="margin-top:12px"><a class="mmrow" href="#/rapporten"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="grow"><b>Rapporten</b><small>dag-, week- en maandrapporten terugkijken</small></span><span class="mchev" aria-hidden="true">›</span></a><a class="mmrow" href="#/doelen"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="grow"><b>Doelen en streaks</b><small>maanddoel, dagen volgens je regels, badges</small></span><span class="mchev" aria-hidden="true">›</span></a><a class="mmrow" href="#/simulatie"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="grow"><b>Simulatie</b><small>je kans op je doel en wat-als met risico</small></span><span class="mchev" aria-hidden="true">›</span></a></div>`;
+const coachLinks = () => `<div class="card mmenu" style="margin-top:12px"><a class="mmrow" href="#/rapporten"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="grow"><b>Rapporten</b><small>dag-, week- en maandrapporten terugkijken</small></span><span class="mchev" aria-hidden="true">›</span></a><a class="mmrow" href="#/doelen"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="grow"><b>Doelen en streaks</b><small>maanddoel en dagen volgens je regels</small></span><span class="mchev" aria-hidden="true">›</span></a><a class="mmrow" href="#/simulatie"><span class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="grow"><b>Wat als</b><small>je trades opnieuw met andere regels</small></span><span class="mchev" aria-hidden="true">›</span></a></div>`;
 function coachCard(t) {
   if (t.bt || takenOf(t) !== true) return "";
   const e = coachEval(t, coachTrades()); if (e.score === null) return "";
@@ -4359,10 +4313,10 @@ function viewAnalyse() {
     ["Houdtijd", bucketize(list, hold, ["< 1 uur", "1–4 uur", "4–24 uur", "> 1 dag"])],
     ["Emotie en tags", bucketize(list, t => [t.emotion, ...(Array.isArray(t.tags) ? t.tags : [])].filter(Boolean))],
   ];
-  const exp = s2.nMoney ? s2.netMoney / s2.nMoney : null;
+  const exp = s2.nMoney ? s2.netMoney / s2.nMoney : null, mm = S.src === "live" ? list.map(moneyOf).filter(v => v !== null) : [], gw = mm.reduce((a, v) => a + Math.max(0, v), 0), gl = mm.reduce((a, v) => a + Math.max(0, -v), 0), pf = mm.length ? (gl > 0 ? gw / gl : gw > 0 ? Infinity : null) : s2.pf;   // eigen trades: in geld, net als in het maandrapport
   return `${phead("Trades", `Analyse van ${list.length} afgesloten trades`, srcSwitchMini())}${tradeNav("analyse")}
   <div class="tiles" style="margin-bottom:12px"><div class="tile"><small>Trades</small><b>${list.length}</b></div><div class="tile"><small>Win rate</small><b>${s2.win === null ? "—" : Math.round(s2.win) + "%"}</b></div>
-    <div class="tile"><small>Profit factor</small><b>${s2.pf === null ? "—" : s2.pf === Infinity ? "∞" : nl(s2.pf, 2)}</b></div><div class="tile"><small>Gem. per trade</small><b style="color:${rColor(exp ?? s2.avg)}">${exp !== null ? fmtMoney(exp) : fmtR(s2.avg)}</b></div></div>
+    <div class="tile"><small>Profit factor</small><b>${pfTxt(pf)}</b></div><div class="tile"><small>Gem. per trade</small><b style="color:${rColor(exp ?? s2.avg)}">${exp !== null ? fmtMoney(exp) : fmtR(s2.avg)}</b></div></div>
   ${anaInsights(G.map(([a, b]) => [a, b]), list.length)}
   ${maeSummary(list)}
   ${G.map(([t, rows, sub]) => bucketTable(t, rows, sub)).join("")}
@@ -4375,7 +4329,7 @@ function viewPrivacy() {
   return `${DEMO || S.user ? `<a class="back" href="#/meer/backup">‹ Back-up en privacy</a>` : ""}${phead("Privacy en disclaimer", "Wat de app opslaat en wat je moet weten over risico")}
   <div class="warn gold" style="margin-bottom:12px"><b>Geen financieel advies.</b> FLOWW is een hulpmiddel om je eigen trading te plannen en bij te houden. Jij beslist en draagt zelf het risico.</div>
   ${sec("Disclaimer", `<ul>
-    <li><b>Geen advies.</b> Signalen, scanners, risico-adviezen, het compoundplan en alle andere informatie in FLOWW zijn geen beleggings-, financieel of juridisch advies en geen aanbeveling om te kopen of te verkopen.</li>
+    <li><b>Geen advies.</b> Signalen, scanners, risico-adviezen, het groeiplan en alle andere informatie in FLOWW zijn geen beleggings-, financieel of juridisch advies en geen aanbeveling om te kopen of te verkopen.</li>
     <li><b>Hoog risico.</b> Handelen in goud (XAU/USD), CFD's en forex met hefboom is risicovol. Je kunt je hele inleg verliezen, en de meeste particuliere traders verliezen geld met CFD's. Handel alleen met geld dat je kunt missen.</li>
     <li><b>Resultaten uit het verleden</b> en backtests zijn geen garantie voor de toekomst. Backtests bevatten aannames (spread, slippage, uitvoering) die live anders kunnen uitvallen.</li>
     <li><b>Prijzen en signalen kunnen afwijken of vertraagd zijn.</b> De koers in de app komt uit openbare bronnen en kan afwijken van die van je broker. Controleer elke order in MetaTrader. Meldingen kunnen te laat of niet aankomen.</li>
@@ -4385,7 +4339,7 @@ function viewPrivacy() {
     <li>FLOWW is niet verbonden aan FTMO, TradingView, MetaQuotes (MetaTrader) of een broker. Merknamen zijn van hun eigenaren.</li></ul>`)}
   ${sec("Privacy: wat wordt opgeslagen", `<ul>
     <li><b>Je account:</b> e-mailadres en wachtwoord (versleuteld), voor het inloggen.</li>
-    <li><b>Je tradingdata:</b> trades, journal-notities, scanner-instellingen, accounts en hun regels, het compoundplan, prijs- en nieuwsalarmen.</li>
+    <li><b>Je tradingdata:</b> trades, journal-notities, scanner-instellingen, accounts en hun regels, het groeiplan, prijs- en nieuwsalarmen.</li>
     <li><b>Je profiel:</b> naam en profielfoto, als je die invult.</li>
     <li><b>Meldingen:</b> een technisch adres van je toestel om pushmeldingen te kunnen sturen. Geen telefoonnummer.</li>
     <li><b>Geïmporteerde MT5-gegevens:</b> ticketnummer, lots, prijzen, winst, swap en commissie. Geen inloggegevens van je broker.</li></ul>
@@ -4556,6 +4510,49 @@ function hsec(key, title, summary, body) {
   const open = hsOpen(key);
   return `<section class="hsec ${open ? "open" : ""}" data-hs="${key}"><button type="button" class="hs-head" data-hstog="${key}" aria-expanded="${open}"><span class="hs-t">${title}</span><span class="hs-s">${open ? "" : summary}</span><span class="hs-c" aria-hidden="true">›</span></button><div class="hs-b">${open ? body : ""}</div></section>`;
 }
+// ============ NU-KAART: één antwoord op "wat moet ik nu doen?" ============
+// Volgorde: stoppen gaat voor alles, dan een nieuw signaal, dan wachten (nieuws of pauze), dan een lopende trade, anders wachten op een signaal.
+function nuState() {
+  const now = new Date(), ck = checkin(), T = tiltState(), a = activeAcc(), news = newsInfo(now), hm = (d) => d.toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  const dl = ck.checks.find(c => c[0] === "bad" && /^Dagverlies|verliezers? vandaag$/.test(c[1]));
+  const fresh = S.trades.filter(t => !t.bt && t.status !== "closed" && t.status !== "pending" && !isManual(t) && t.opened_at && takenOf(t) === null && eaFresh2(t)).sort((x, y) => Date.parse(y.opened_at) - Date.parse(x.opened_at));
+  const open = S.trades.filter(mineOpen), out = { ck, a, fresh, open };
+  if (T.stopDay) return { ...out, k: "stop", t: "Stop voor vandaag", s: `<span>${T.losses} verliezers vandaag.</span> <span>Morgen is er een nieuwe kans.</span>` };
+  if (dl) return { ...out, k: "stop", t: "Stop voor vandaag", s: `<span>${dl[2]}</span>` };
+  if (!marketOpen(now)) { const c = nextChange(now); return { ...out, k: "rust", t: "Markt dicht", s: c ? `<span>Opent ${c.toLocaleString(LOC, { timeZone: TZ, weekday: "long", hour: "2-digit", minute: "2-digit" })}</span>` : "" }; }
+  if (fresh.length) return { ...out, k: "sig", t: "Signaal", sig: fresh[0], s: `<span>${esc(stratById(stratOf(fresh[0])).name)}</span> · <span>${ago(signalTime(fresh[0]))}</span>`, veto: news.active ? `<span>Groot nieuws: stap niet in ${esc(news.label)}.</span>` : T.paused || T.revenge ? "<span>Je zit in je pauze na een verlies.</span>" : "" };
+  if (news.active) return { ...out, k: "wacht", t: "Even wachten", s: `<span>Groot nieuws:</span> <b>${esc(news.ev?.title || "VS-cijfers")}</b>. <span>Stap niet in ${esc(news.label)}.</span>` };
+  if (T.paused || T.revenge) return { ...out, k: "wacht", t: "Even wachten", s: `<span>Pauze na een verlies, nog</span> <b class="num" data-cd="${T.until}">${cdTxt(T.until - Date.now())}</b>. <span>Haal een verlies nooit meteen terug.</span>` };
+  if (open.length) { const tp = open.find(t => t.status === "tp1" && !isManual(t)); return { ...out, k: "loopt", t: open.length === 1 ? "Je trade loopt" : `${open.length} trades lopen`, s: tp ? `<span>TP1 is bevestigd. Zet je stop loss op</span> <b class="num">${px(tp.sl_current)}</b>.` : "<span>Laat hem lopen tot je stop loss of doel.</span>" }; }
+  const nx = news.ev && news.today && news.ev.d > now ? `<span>Om ${hm(news.ev.d)} komt groot nieuws.</span>` : "";
+  return { ...out, k: "wacht", t: "Wachten", s: `<span>Geen signaal. Je scanners kijken voor je mee.</span> ${nx}` };
+}
+// afgesproken risico op een challenge: 0,5% per trade, FLOWW Pulse 0,25% (Werkafspraken, punt 4)
+const RISK_RULE = { main: 0.5, mini: 0.25 };
+function riskRuleRow(a) {
+  if (!a || a.kind !== "prop" || S.ro) return ""; const st = S.settings || DEFAULT_SETTINGS, now = n(a.risk_pct) ?? n(st.risk_main_pct) ?? 1; if (now <= RISK_RULE.main + 1e-9) return "";
+  return `<div class="nu-r"><span class="grow"><span>Je risico staat op ${rLbl(now)} per trade.</span> <span>Je afspraak is ${rLbl(RISK_RULE.main)}.</span></span><button type="button" class="btn" data-riskrule>Zet op ${rLbl(RISK_RULE.main)}</button></div>`;
+}
+function nuCard() {
+  if (S.src === "bt") return ""; const N = nuState(), { k, sig: t, ck, a } = N; let mid = "", cta = "";
+  if (k === "sig") {
+    const L = lotsFor(t), d = dir(t), q = eaFire(t), risk = L.lots === null ? null : L.tooSmall ? L.minRisk : L.realRiskAcc, pct = L.lots === null ? null : L.tooSmall ? L.minPct : n(ST().account_equity) ? 100 * L.realRiskAcc / n(ST().account_equity) : null;
+    mid = `<div class="nu-l"><div><small>Entry</small><b class="num">${px(t.entry)}</b></div><div><small>Stop loss</small><b class="num">${px(slShow(t))}</b></div><div><small>Doel</small><b class="num">${px(t.tp2)}</b></div><div><small>Risico</small><b class="num ${L.tooSmall ? "nu-a" : ""}">${risk === null ? "—" : money(risk, risk < 10 ? 2 : 0)}</b></div></div>
+      ${risk === null ? "" : `<p class="nu-n ${L.tooSmall ? "nu-a" : ""}">${L.tooSmall ? `<span>Te groot voor je plan: het kleinste lot is al ${pctBig(pct)} van je saldo. Sla deze over.</span>` : `<span>${lotTxt(L)} lot op ${esc(a?.name || "je account")}</span> · ${nl(pct, 2)}%`}</p>`}${N.veto ? `<p class="nu-n nu-a">${N.veto}</p>` : ""}`;
+    cta = `<div class="nu-b">${q && !N.veto ? `<button class="btn ${L.tooSmall ? "" : "primary"}" type="button" data-eafire="${esc(q.o.trade_id)}">Plaats in MT5…</button>` : `<a class="btn primary" href="#/snel/${encodeURIComponent(t.trade_id)}">Bekijk signaal</a>`}<button class="btn ${L.tooSmall ? "primary" : ""}" type="button" data-eanosig="${esc(t.trade_id)}">Overslaan</button></div>${N.fresh.length > 1 ? `<a class="nu-m" href="#/scanners">${N.fresh.length - 1 === 1 ? "Nog 1 ander signaal" : `Nog ${N.fresh.length - 1} andere signalen`} ›</a>` : ""}`;
+  } else if (k === "loopt") cta = `<div class="nu-b"><a class="btn primary" href="#/trade/${encodeURIComponent((N.open.find(x => x.status === "tp1") || N.open[0]).trade_id)}">Bekijk trade</a></div>`;
+  const why = ck.checks.filter(c => c[0] !== "ok").concat(ck.checks.filter(c => c[0] === "ok")), on = !!S.nuOpen;
+  return `<section class="nu nu-${k}" aria-label="Wat moet ik nu doen"><div class="nu-h"><i class="nu-d" aria-hidden="true"></i><b class="nu-t">${N.t}</b>${t ? sideBadge(t) : ""}</div><p class="nu-s">${N.s}</p>${mid}${cta}${riskRuleRow(a)}
+    <button type="button" class="nu-w" data-nuwhy aria-expanded="${on}"><span>Waarom?</span><i aria-hidden="true">›</i></button>
+    ${on ? `<div class="ci-list">${why.map(([c, h, sub]) => `<div class="ci-row"><span class="sti ${c === "ok" ? "ok" : c === "bad" ? "bad" : "warn"}">${c === "ok" ? "✓" : "!"}</span><div><b>${h}</b>${sub ? `<div class="small muted">${sub}</div>` : ""}</div></div>`).join("")}</div><a class="cilink" href="#/dagplan">Dagplan ›</a>` : ""}</section>`;
+}
+document.addEventListener("click", async (e) => {
+  const w = e.target.closest && e.target.closest("[data-nuwhy]"); if (w) { S.nuOpen = !S.nuOpen; haptic(); rerender(); return; }
+  const b = e.target.closest && e.target.closest("[data-riskrule]"); if (!b) return; const a = activeAcc(); b.disabled = true;
+  if (!await saveSettings({ risk_main_pct: RISK_RULE.main, risk_mini_pct: RISK_RULE.mini })) { b.disabled = false; return; }
+  if (a && n(a.risk_pct) !== null && n(a.risk_pct) > RISK_RULE.main) { if (!DEMO) { const { error } = await sb.from("floww_accounts").update({ risk_pct: RISK_RULE.main }).eq("id", a.id); if (error) { toast("Opslaan mislukt: " + error.message); rerender(); return; } } a.risk_pct = RISK_RULE.main; }
+  haptic(); toast(`Risico staat nu op ${rLbl(RISK_RULE.main)} per trade, Pulse ${rLbl(RISK_RULE.mini)}`); rerender();
+});
 function viewHome() {
   const now = new Date(), open = marketOpen(now), chg = nextChange(now), news = newsInfo(now), st = ST();
   const all = tradesNow(), mine = all.filter(counts), hp = HOME_P.find(p => p[0] === S.homeP) || HOME_P[2];
@@ -4568,8 +4565,8 @@ function viewHome() {
   const scanners = scanOn();
   return `
   <div class="row" style="align-items:flex-end;margin-bottom:12px"><div class="hello">${profName() || S.settings?.avatar ? `<a href="#/meer" aria-label="Profiel">${avatarHTML(46)}</a>` : ""}<div><h1>${greet}${profName() ? `<span class="gname">, ${esc(profName().split(/\s+/)[0])}</span>` : ""}</h1><div class="kicker">${now.toLocaleDateString(LOC, { timeZone: TZ, weekday: "long", day: "numeric", month: "long" })}</div></div></div><button type="button" class="cmpbtn" id="cmpToggle" aria-pressed="${HS.compact}">${HS.compact ? "Uitgebreid" : "Compact"}</button></div>
-  ${tiltBanner()}
-  ${eaHomeCard()}
+  ${nuCard()}
+  ${jrHome()}
   <a class="goldhero ${HS.compact ? "small" : ""}" href="#/grafiek" aria-label="Goudprijs, tik voor de grafiek"><svg class="gh-spark" data-ghspark viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">${heroSpark()}</svg>
     <div><div class="gh-k"><span class="live-dot ${open ? "on" : "off"}"></span>XAU/USD · ${open ? "live" : "markt dicht"}</div>
       <div class="gh-p" data-livesplit>${pxSplit(PX.p)}</div><div class="gh-c" data-livechg></div><button type="button" class="gh-cal" id="calBtn">${MCAL ? "✓ gelijk met MT5" : "Klopt niet met MT5? Gelijkzetten"}</button></div>
@@ -4586,8 +4583,6 @@ function viewHome() {
   ${!HOME_ON("scansig") || !sigOpen.length ? "" : hsec("scansig", "Scanner-signalen", `<b>${sigOpen.length} open</b> · volgens de strategie`, `<div class="card list" style="padding:4px 14px">${sigOpen.map(tradeRow).join("")}</div><p class="small muted" style="margin:-4px 2px 12px;line-height:1.5">Alle signalen die volgens de strategie nog lopen, met de oorspronkelijke SL en TP. Een vinkje betekent dat je hem genomen hebt; je eigen trade staat ook bij Actieve trades. Alleen getradede trades tellen in je saldo.</p>`)}
   ${HOME_ON("notif") ? notifBlock() : ""}
   </div><div class="hcol">
-  ${HOME_ON("dagplan") && S.src !== "bt" ? hsec("dagplan", "Dagplan", "<span>opdracht en drijfveren</span>", dagplanMini()) : ""}
-  ${HOME_ON("check") ? hsec("check", "Vandaag traden?", (() => { const c = S.src === "bt" ? null : checkin(); return c ? `<b style="color:${c.lvl === "ok" ? "var(--buy)" : c.lvl === "warn" ? "var(--gold-ink,var(--gold))" : "var(--sell)"}">${{ ok: "Ja, je mag traden", warn: "Ja, maar let op", bad: "Nu niet traden" }[c.lvl]}</b>` : ""; })(), checkinCard()) : ""}
   ${webhookWarning()}
   ${HOME_ON("week") && [6, 0, 1].includes(amsParts(now).wd) ? hsec("week", "Weekrapport", "<span>afgelopen 7 dagen</span>", weekReport(true)) : ""}
   </div></div>
@@ -4595,21 +4590,17 @@ function viewHome() {
   ${pushCard(true)}
   ${HOME_ON("quick") ? `<div class="sec"><h2>Snel naar</h2></div>
   <div class="quick">
-    <a href="#/stats"><span>${IC.up || "📈"}</span><b>Statistieken</b><small>${sP.n ? `${sP.wins}W · ${sP.losses}L · ${pfTxt(sP.pf)} PF` : "win rate, PF, kalender"}</small></a>
-    <a href="#/sterkte"><span>⚖︎</span><b>Valuta-sterkte</b><small>live, sterk vs zwak</small></a>
-    <a href="#/sessies"><span>◷</span><b>Sessies</b><small>${open ? "markt open" : "markt dicht"}</small></a>
-    <a href="#/tools"><span>∑</span><b>Calculator</b><small>lots en risico</small></a>
-    <a href="#/scanners"><span>◎</span><b>Scanners</b><small>${scanners.length} actief</small></a>
-    <a href="#/journaal"><span>✎</span><b>Journal</b><small>Traders POV</small></a>
-    <a href="#/account-hub"><span>◈</span><b>Account</b><small>saldo en FTMO</small></a>
-    <a href="#/compound"><span>↗</span><b>Compoundplan</b><small>naar je doel</small></a>
+    <a href="#/dagplan"><span>${MI.plan}</span><b>Dagplan</b><small>nieuws en ruimte</small></a>
+    <a href="#/stats"><span>${MI.stats}</span><b>Statistieken</b><small>${sP.n ? `${sP.wins}W · ${sP.losses}L` : "win rate en kalender"}</small></a>
+    <a href="#/tools"><span>${MI.calc}</span><b>Calculator</b><small>lots en risico</small></a>
+    <a href="#/groeiplan"><span>${MI.groei}</span><b>Groeiplan</b><small>kans op je doel</small></a>
   </div>` : ""}
   <button type="button" class="btn block homeedit" data-homeedit>⚙︎ Beginscherm indelen</button>`;
 }
 // ---- beginscherm indelen: alleen begrijpelijke blokken aan/uit ----
-const HOME_BLOCKS = [["coach", "Coach", "één zin van de stier of de beer: waar je nu op let"], ["notif", "Meldingen", "je laatste meldingen; tik om ze terug te zien"], ["scansig", "Scanner-signalen", "open signalen die je niet hebt genomen"], ["news", "Goudnieuws", "nieuws van vandaag en de stopregel"], ["trades", "Actieve trades", "je open trades, kort; tik voor details"], ["dagplan", "Dagplan", "opdracht van de coach, drijfveren, dagruimte"], ["check", "Vandaag traden?", "markt, nieuws en dagruimte in één oordeel"], ["week", "Weekrapport", "op zaterdag, zondag en maandag"], ["quick", "Snel naar", "knoppen naar de belangrijkste pagina's"]];
-// Compact = alleen het belangrijkste: koers, saldo, actieve trades en "Vandaag traden?"
-const COMPACT_KEEP = ["trades", "check"];
+const HOME_BLOCKS = [["coach", "Coach", "één zin van de stier of de beer: waar je nu op let"], ["notif", "Meldingen", "je laatste meldingen; tik om ze terug te zien"], ["scansig", "Scanner-signalen", "open signalen die je niet hebt genomen"], ["news", "Goudnieuws", "nieuws van vandaag en de stopregel"], ["trades", "Actieve trades", "je open trades, kort; tik voor details"], ["week", "Weekrapport", "op zaterdag, zondag en maandag"], ["quick", "Snel naar", "knoppen naar de belangrijkste pagina's"]];
+// Compact = alleen het belangrijkste: de Nu-kaart, koers, saldo en actieve trades
+const COMPACT_KEEP = ["trades"];
 const compactKeep = () => Array.isArray(HS.ckeep) ? HS.ckeep : COMPACT_KEEP;   // wat de compacte versie toont: zelf te kiezen
 const HOME_ON = (k) => HS.compact ? compactKeep().includes(k) : !(HS.hide || {})[k];
 const homeOrder = () => { const def = HOME_BLOCKS.map(b => b[0]), o = (HS.order || []).filter(k => def.includes(k)); return [...o, ...def.filter(k => !o.includes(k))]; };
@@ -4625,7 +4616,7 @@ function homeArrange() {
 }
 function openHomeEdit() {
   const B = Object.fromEntries(HOME_BLOCKS.map(b => [b[0], b])), ord = homeOrder(), ck = compactKeep();
-  openSheet_(`<h2 style="margin:0 0 4px">Beginscherm indelen</h2><p class="small muted" style="margin:0 0 12px;line-height:1.5">Zet blokken aan of uit, schuif ze met de pijltjes omhoog of omlaag, en kies wat in de compacte versie staat. De koers, je saldo en je waarschuwingen blijven altijd staan.</p>
+  openSheet_(`<h2 style="margin:0 0 4px">Beginscherm indelen</h2><p class="small muted" style="margin:0 0 12px;line-height:1.5">Zet blokken aan of uit, schuif ze met de pijltjes omhoog of omlaag, en kies wat in de compacte versie staat. De Nu-kaart, de koers en je saldo blijven altijd staan.</p>
     <div class="hbl">${ord.map((k, i) => { const [, l, d] = B[k], on = !(HS.hide || {})[k], c = ck.includes(k);
       return `<div class="hbrow ${on ? "on" : ""}"><button type="button" class="hbchk" data-hbt="${k}" aria-pressed="${on}" aria-label="${esc(l)} tonen"><i aria-hidden="true">${on ? "✓" : ""}</i></button>
         <span class="grow"><b>${l}</b><small>${d}</small><button type="button" class="hbc ${c ? "on" : ""}" data-hbc="${k}">${c ? "✓ " : ""}In compact</button></span>
@@ -4730,16 +4721,40 @@ const jrTrades = (k) => `${k} trade${k === 1 ? "" : "s"}`;
 const jrTodoRow = (t) => inTradeCcy(t, () => jrTodoRow0(t));
 function jrTodoRow0(t) {
   const m = moneyOf(t), d = new Date(t.closed_at), today = dayKey(+d) === dayKey(Date.now());
-  return `<a class="jtodo" href="#/trade/${encodeURIComponent(t.trade_id)}/journaal"><span class="grow"><b><span>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)}</span> <span class="sd ${t.side === "SELL" ? "s" : "b"}">${esc(t.side)}</span></b><small><span>${today ? "Vandaag" : d.toLocaleDateString(LOC, { timeZone: TZ, weekday: "short", day: "numeric", month: "short" })}</span> · ${esc(accOf(t)?.name || "")}</small></span><span class="jm" style="color:${rColor(m ?? n(t.result_pts) ?? 0)}">${m !== null ? fmtMoney(m) : fmtPips((n(t.result_pts) || 0) * 10)}</span><span class="chev" aria-hidden="true">›</span></a>`;
+  return `<a class="jtodo" href="#/trade/${encodeURIComponent(t.trade_id)}/journaal" data-qj="${esc(t.trade_id)}"><span class="grow"><b><span>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)}</span> <span class="sd ${t.side === "SELL" ? "s" : "b"}">${esc(t.side)}</span></b><small><span>${today ? "Vandaag" : d.toLocaleDateString(LOC, { timeZone: TZ, weekday: "short", day: "numeric", month: "short" })}</span> · ${esc(accOf(t)?.name || "")}</small></span><span class="jm" style="color:${rColor(m ?? n(t.result_pts) ?? 0)}">${m !== null ? fmtMoney(m) : fmtPips((n(t.result_pts) || 0) * 10)}</span><span class="chev" aria-hidden="true">›</span></a>`;
 }
 function jrBanner() {
   if (S.src !== "live" || S.ro) return ""; const k = jrTodo().length; if (!k) return "";
   return `<a class="jbanner" href="#/journaal/invullen"><span class="grow"><b>${k === 1 ? "1 trade nog niet in je journaal" : `${k} trades nog niet in je journaal`}</b><small>Vul ze in nu je het nog weet</small></span><span class="chev" aria-hidden="true">›</span></a>`;
 }
+// Snel journaal: drie vragen, drie tikken. Vult dezelfde velden als het uitgebreide journaal (uitvoering, mindset, sterren).
+const QJ_Q = [
+  ["ex", "Hoe ging de uitvoering?", [["Volgens plan", "Volgens plan"], ["Te vroeg in", "Te vroeg ingestapt"], ["Te laat in", "Te laat ingestapt"], ["Te vroeg dicht", "Te vroeg gesloten"], ["SL of TP verschoven", "SL/TP tussentijds aangepast"], ["Te groot", "Positie te groot"], ["Buiten mijn plan", "Buiten mijn plan"]]],
+  ["mi", "Hoe voelde je je?", [["Geduldig", "Geduldig"], ["Zelfverzekerd", "Zelfverzekerd"], ["Twijfel", "Twijfel"], ["Gehaast (FOMO)", "FOMO"], ["Verlies terughalen", "Revenge"], ["Gestrest", "Gestrest"]]],
+  ["ra", "Zou je deze trade weer nemen?", [["Ja, meteen", 5], ["Misschien", 3], ["Nee", 1]]]];
+function openQuickJr(id, step = 0, ans = {}) {
+  const t = S.trades.find(x => x.trade_id === id); if (!t) return; const [k, q, opts] = QJ_Q[step], m = inTradeCcy(t, () => { const v = moneyOf(t); return v !== null ? fmtMoney(v) : fmtPips((n(t.result_pts) || 0) * 10); });
+  openSheet(`<div class="qj"><div class="qj-p" aria-label="Vraag ${step + 1} van 3">${QJ_Q.map((_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>
+    <p class="qj-t"><span>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)}</span> · ${esc(t.side || "")} · <b style="color:${rColor(moneyOf(t) ?? n(t.result_pts) ?? 0)}">${m}</b></p><h2>${q}</h2>
+    <div class="qj-o">${opts.map(([l], i) => `<button type="button" data-qjo="${i}">${l}</button>`).join("")}</div>
+    <a class="nu-m" href="#/trade/${encodeURIComponent(id)}/journaal" data-qjfull>Liever uitgebreid invullen ›</a></div>`);
+  $$("#sheetBody [data-qjo]").forEach(b => b.addEventListener("click", async () => {
+    haptic(); ans[k] = opts[+b.dataset.qjo][1]; if (step < 2) { openQuickJr(id, step + 1, ans); return; }
+    $$("#sheetBody [data-qjo]").forEach(z => { z.disabled = true; });
+    const keep = (t.tags || []).filter(g => !POV_MIND.includes(g)); if (!await saveTrade(id, { emotion: ans.ex, tags: [...keep, ans.mi], rating: ans.ra })) { $$("#sheetBody [data-qjo]").forEach(z => { z.disabled = false; }); return; }
+    const nx = jrTodo()[0]; rerender(); if (nx) { toast("Opgeslagen"); openQuickJr(nx.trade_id); } else { closeSheet(); toast("Opgeslagen · je journaal is bij"); } }));
+  $("#sheetBody [data-qjfull]")?.addEventListener("click", () => closeSheet());
+}
+document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-qj]"); if (!b) return; e.preventDefault(); if (S.ro) { toast("Alleen lezen"); return; } haptic(); openQuickJr(b.dataset.qj); });
+// kaartje op Home zodra er een gesloten trade zonder journaal is
+function jrHome() {
+  if (S.src !== "live" || S.ro) return ""; const l = jrTodo(); if (!l.length) return "";
+  return `<button type="button" class="jbanner jqb" data-qj="${esc(l[0].trade_id)}"><span class="grow"><b>${l.length === 1 ? "1 trade nog niet in je journaal" : `${l.length} trades nog niet in je journaal`}</b><small>Drie tikken, 10 seconden</small></span><span class="chev" aria-hidden="true">›</span></button>`;
+}
 function viewJrTodo() {
   const l = jrTodo();
   return `<a class="back" href="#/journaal">‹ Trades</a>${phead("Nog invullen", l.length ? jrTrades(l.length) : "")}
-  ${l.length ? `<p class="sub">Trades die je zelf hebt genomen en die nog niet in je journaal staan. Van de laatste 7 dagen.</p><div class="card list" style="padding:2px 14px">${l.map(jrTodoRow).join("")}</div>` : `<div class="card empty"><b>Je journaal is bij</b><br>Alle trades van de laatste 7 dagen zijn ingevuld.</div>`}`;
+  ${l.length ? `<p class="sub">Tik op een trade: drie vragen, 10 seconden. Van de laatste 7 dagen.</p><div class="card list" style="padding:2px 14px">${l.map(jrTodoRow).join("")}</div>` : `<div class="card empty"><b>Je journaal is bij</b><br>Alle trades van de laatste 7 dagen zijn ingevuld.</div>`}`;
 }
 function viewJournal() { _hideAccMark = S.accFilter !== "alle" && S.accounts.length > 1; try { return viewJournal0(); } finally { _hideAccMark = false; } }
 function viewJournal0() {
@@ -5099,6 +5114,7 @@ const pfTxt = (v) => v === null ? "—" : v === Infinity ? "∞" : nl(v);
 const lastSignal = (id) => tradesNow().filter(t => stratOf(t) === id && t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0];
 const btShort = (info) => info?.bt ? info.bt.map(b => `${b.tf}: PF ${nl(b.pf)} · ${nl(b.pm, 1)}/mnd`).join("  |  ") : "";
 
+const MI = {"plan": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg>", "stats": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"4\" y1=\"20\" x2=\"20\" y2=\"20\"/><rect x=\"5\" y=\"11\" width=\"3.5\" height=\"6\" rx=\"1\"/><rect x=\"10.3\" y=\"5\" width=\"3.5\" height=\"12\" rx=\"1\"/><rect x=\"15.6\" y=\"8\" width=\"3.5\" height=\"9\" rx=\"1\"/></svg>", "calc": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"3\"/><line x1=\"8.5\" y1=\"7.5\" x2=\"15.5\" y2=\"7.5\"/><path d=\"M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01\"/></svg>", "groei": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M15 7h6v6\"/></svg>"};
 const IC = {"coin": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5\"/></svg>", "stop": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M8 3h8l5 5v8l-5 5H8l-5-5V8z\"/><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"/></svg>", "down": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 7 9 13 13 9 21 17\"/><polyline points=\"15 17 21 17 21 11\"/></svg>", "scale": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"/><path d=\"M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0zM8 21h8\"/></svg>", "up": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 17 9 11 13 15 21 7\"/><polyline points=\"15 7 21 7 21 13\"/></svg>", "half": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 1 0 16z\" fill=\"currentColor\"/></svg>"};
 // ============ SCANNER-ILLUSTRATIES ============
 // Per scanner een kleine geanimeerde tekening van het patroon waar de scanner op let (vector, dus altijd scherp).
@@ -5124,6 +5140,33 @@ function scanArt(x, big) {
       <circle cx="${P.dot[0]}" cy="${P.dot[1]}" r="6" fill="#fff" class="sa-dot"/><circle cx="${P.dot[0]}" cy="${P.dot[1]}" r="6" fill="none" stroke="#fff" class="sa-ping"/></svg>
     ${P.lab ? `<span class="sa-lab">${P.lab}</span>` : ""}</div>`;
 }
+// Scannerkaart: echte koers in het tijdvak van de scanner, met het laatste signaal erin. In de stand Backtest: het verloop van het resultaat.
+const SC_TF = { "floww-main": ["240", "4H", 84], "floww-mini-v2": ["30", "30m", 96], "sr-combi": ["60", "1H", 96], "sr-vlag": ["60", "1H", 96], "sky-scalper": ["15", "15m", 96] };
+const SCC = { d: {}, at: {}, busy: {} };
+function scData(tf) {
+  if (SCC.d[tf] && Date.now() - SCC.at[tf] < 5 * 6e4) return SCC.d[tf];
+  const put = (rows) => { if (rows && rows.length > 10) { SCC.d[tf] = rows; } SCC.at[tf] = Date.now(); };
+  if (DEMO) { const C = DEMO_CANDLES, src = tf === "240" ? C["60"] : C[tf] || C["30"]; if (!src || !src.length) return null;
+    let rows = src.map(b => ({ t: b[0] * 1000, o: b[1], h: b[2], l: b[3], c: b[4] })); if (tf === "240") rows = rows.reduce((a, b, i) => { if (i % 4 === 0) a.push({ ...b }); else { const q = a[a.length - 1]; q.h = Math.max(q.h, b.h); q.l = Math.min(q.l, b.l); q.c = b.c; } return a; }, []);
+    put(rows); return SCC.d[tf]; }
+  const cc = CH.cache[tf]; if (cc && cc.data && cc.data.length > 60 && Date.now() - (cc.at || 0) < 5 * 6e4) { put(cc.data); return SCC.d[tf]; }
+  if (!SCC.busy[tf]) { SCC.busy[tf] = true; eacFetch(tf, 100).then(put).catch(() => { SCC.at[tf] = Date.now(); }).finally(() => { SCC.busy[tf] = false; if (/^#\/(scanners|strategieen)/.test(location.hash)) { clearTimeout(SCC.rt); SCC.rt = setTimeout(rerender, 120); } }); }
+  return SCC.d[tf] || null;
+}
+function scanChart(x) {
+  const W = 400, H = 112, c = esc(x.color || "#8B7BFF"), id = "sc" + String(x.id).replace(/\W/g, ""), box = (svg, lab, extra = "") => `<div class="schart" style="--c:${c}" aria-hidden="true">${svg}${extra}<span class="sa-lab">${lab}</span></div>`;
+  const area = (P) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".32"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${P} L${W} ${H} L0 ${H} Z" fill="url(#${id})"/><path d="${P}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  const svg = (b) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${b}</svg>`, path = (v, lo, hi) => "M" + v.map((q, i) => `${(i / (v.length - 1) * W).toFixed(1)} ${(8 + (H - 34) * (1 - (q - lo) / ((hi - lo) || 1))).toFixed(1)}`).join(" L");
+  if (S.src !== "live") { const cv = stratStats(x.id).curve || []; if (cv.length < 3) return ""; const lo = Math.min(...cv), hi = Math.max(...cv); return box(svg(area(path(cv, lo, hi))), "Resultaat per trade opgeteld"); }
+  const [tf, lbl, N] = SC_TF[x.id] || ["60", "1H", 96], all = scData(tf); if (!all) return box(`<i class="sk" style="position:absolute;left:16px;right:16px;top:44px;height:14px"></i>`, lbl);
+  const d = all.slice(-N), sg = scanSigs(x.id).filter(t => t.opened_at).sort((a, b) => Date.parse(b.opened_at) - Date.parse(a.opened_at))[0], t0 = sg ? +signalTime(sg) : 0, dt0 = d[1].t - d[0].t;
+  let lo = Math.min(...d.map(b => b.c)), hi = Math.max(...d.map(b => b.c)); const rg = hi - lo || 1, see = sg && t0 >= d[0].t, i0 = see ? (() => { const k = d.findIndex(b => b.t + dt0 >= t0); return k < 0 ? d.length - 1 : k; })() : -1, i1 = see ? (sg.closed_at ? (() => { const k = d.findIndex(b => b.t + dt0 >= Date.parse(sg.closed_at)); return k < 0 ? d.length - 1 : k; })() : d.length - 1) : -1;
+  const lv = see ? [[n(sg.sl_initial), "var(--sell)"], [n(sg.tp2), "var(--buy)"]].filter(q => q[0] !== null && q[0] > lo - rg * .7 && q[0] < hi + rg * .7) : []; lv.forEach(q => { lo = Math.min(lo, q[0]); hi = Math.max(hi, q[0]); }); if (see && n(sg.entry) !== null) { lo = Math.min(lo, n(sg.entry)); hi = Math.max(hi, n(sg.entry)); }
+  const Y = (v) => 8 + (H - 34) * (1 - (v - lo) / ((hi - lo) || 1)), X = (i) => i / (d.length - 1) * W, xa = Math.min(X(i0), W - 30), xb = Math.min(W, Math.max(X(i1), xa + 26));
+  const marks = see ? lv.map(([v, k]) => `<line x1="${xa}" x2="${xb}" y1="${Y(v)}" y2="${Y(v)}" stroke="${k}" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`).join("") + `<rect x="${xa}" y="0" width="${xb - xa}" height="${H}" fill="var(--ink)" opacity=".05"/>` : "";
+  const dot = see && n(sg.entry) !== null ? `<i class="scdot" style="left:${xa / W * 100}%;top:${Y(n(sg.entry)) / H * 100}%;background:${dir(sg) === 1 ? "var(--buy)" : "var(--sell)"}"></i>` : "";
+  return box(svg(marks + area(path(d.map(b => b.c), lo, hi))), see ? `${lbl} · ${dir(sg) === 1 ? "BUY" : "SELL"} ${px(sg.entry)}` : lbl, dot);
+}
 // mag de EA trades van deze scanner plaatsen? (per MT5-account)
 const eaScan = (id) => (S.ea || []).map(e => ({ e, a: S.accounts.find(q => q.id === e.account_id), c: (e.strats || {})[id] || {} })).filter(q => q.a);
 const eaPlaces = (e) => ["confirm", "auto"].includes(e.mode);
@@ -5132,9 +5175,9 @@ function scannerCard(x) {
   const act = live && sigs.some(t => t.status !== "closed"), lastS = live ? sigs.slice().sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at))[0] : null, on = eaScan(x.id).find(q => eaPlaces(q.e));
   const cell = (l, v, c) => `<div><span>${l}</span><b${c ? ` style="color:${c}"` : ""}>${v}</b></div>`, sgn = (k) => `${k} ${k === 1 ? "signaal" : "signalen"}`;
   const nums = !live ? (ref ? cell("Resultaat", fmtR(ref.net), rColor(ref.net)) + cell("Win rate", nl(ref.win, 0) + "%") + cell("Profit factor", nl(ref.pf)) : "") : !s.n ? "" : few ? cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Gewonnen", s.wins) + cell("Verloren", s.losses) : cell("Resultaat", fmtR(s.net), rColor(s.net)) + cell("Win rate", winTxt(s)) + cell("Profit factor", pfTxt(s.pf));
-  return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>${scanArt(x)}
+  return `<a class="scard" href="#/strategie/${encodeURIComponent(x.id)}"><span class="bar" style="background:${esc(x.color)}"></span>${scanChart(x)}
     <div class="row" style="align-items:flex-start"><div class="grow"><div class="status" style="gap:8px"><span class="live-dot ${x.mode === "off" ? "off" : "on"}"></span><b style="font-size:17px">${esc(x.name)}</b><span class="muted small">${info ? esc(info.tfs) : ""}</span>${x.mode === "off" ? `<span class="badge b-closed">Uit</span>` : act ? `<span class="badge b-open">Trade actief</span>` : ""}</div>
-      <div class="small muted" style="margin-top:4px">${esc(info ? info.short : (x.description || ""))}</div></div>${few ? "" : sparkline(s.curve, x.color)}</div>
+      <div class="small muted" style="margin-top:4px">${esc(info ? info.short : (x.description || ""))}</div></div></div>
     ${live && x.mode !== "off" ? testRow(x.id, true) : ""}
     ${nums ? `<div class="m3">${nums}</div>` : ""}
     <div class="scf small muted">${live ? `<span>${lastS ? "<span>Laatste signaal</span> " + ago(signalTime(lastS)) : "Nog geen live signaal"}</span>${eaScan(x.id).length ? `<span class="${on ? "eaon" : ""}">${!on ? "MT5 uit" : on.e.mode === "auto" && on.c.on ? `MT5 automatisch · ${nl(n(on.c.lots) || 0.01, 2)} lot` : `MT5 met één tik · ${nl(n(on.c.lots) || 0.01, 2)} lot`}</span>` : ""}` : `<span>${ref ? `${sgn(ref.n)} · ± ${nl(ref.pm, 1)} per maand` : ""}</span><span>${btDur(info) ? `<span>duurt gemiddeld</span> ${durH(btDur(info).avg)}` : ""}</span>`}</div></a>`;
@@ -5311,7 +5354,7 @@ function viewCoach() {
   ${riskAdvice(eq, pct, rows)}
   <details class="card rulesmini"><summary><span class="rm-s"><b>Vuistregels bij ${nl(pct, 2)}%</b><span class="muted small">${(() => { const a = activeAcc(); if (a && a.kind === "prop" && n(a.daily_loss_pct)) { const k = Math.floor(accState(a).dlAmt / Math.max(1, riskAmt) + 1e-9); return `max ${k > 1 ? k - 1 : 0} verliezers per dag · `; } return ""; })()}±${nl(tpm, 0)} signalen/mnd</span></span></summary>
     ${(() => { const a = activeAcc(); if (!a || a.kind !== "prop" || !n(a.daily_loss_pct)) return mini("Dagstop", `Stop bij −${money(riskAmt * 3)} (3 verliezers). Weekgrens −${money(riskAmt * 6)}.`); const dl = accState(a).dlAmt, k = Math.floor(dl / Math.max(1, riskAmt) + 1e-9);
-      return mini("Per dag", `${esc(a.name)}: daglimiet ${money(dl)} = ${k} stops. Houd één marge: na ${k > 1 ? k - 1 : 0} verlies${k - 1 === 1 ? "" : "zen"} stoppen.${k < 3 ? " <b>Overweeg minder risico.</b>" : ""}`); })()}
+      return mini("Per dag", `${esc(a.name)}: daglimiet ${money(dl)} = ${k} stops. Houd één marge: na ${k > 1 ? k - 1 : 0} ${k - 1 === 1 ? "verlies" : "verliezen"} stoppen.${k < 3 ? " <b>Overweeg minder risico.</b>" : ""}`); })()}
     ${mini("Verliesreeks", `Reken op ${maxStreak || "enkele"} verliezers op rij (backtest): −${money(riskAmt * maxStreak)} (${nl(pct * maxStreak, 1)}%). Niet het risico verhogen om terug te halen.`)}
     ${mini("FLOWW Pulse", `Halve inzet (${nl(n(st.risk_mini_pct) ?? pct / 2, 2)}%): kleinere stops, spread telt zwaarder.`)}
     ${mini("Verwachting", `±${nl(tpm, 0)} signalen per maand, gemiddeld ${fmtR(eq ? 100 * mMoney / eq : mR)} (≈ ${fmtMoney(mMoney)}) in de backtest. Live valt het vaak lager uit, met ook verliesmaanden.`)}
@@ -5379,7 +5422,10 @@ function viewMeer(arg) {
   ${widgetCard()}
   <div class="card"><h2 style="margin-bottom:10px">Taal</h2>${langSwitch()}</div>
   <div class="card"><h2 style="margin-bottom:10px">Weergave</h2>
-    <div class="seg">${[["auto", "Automatisch"], ["light", "Licht"], ["dark", "Donker"]].map(([k, l]) => `<button data-theme-set="${k}" class="${th === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
+    <div class="seg">${[["auto", "Automatisch"], ["light", "Licht"], ["dark", "Donker"]].map(([k, l]) => `<button data-theme-set="${k}" class="${th === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div class="small muted" style="margin:14px 0 6px;font-weight:700">Winst en verlies</div>
+    <div class="seg">${[["rustig", "Rustig"], ["klassiek", "Groen en rood"]].map(([k, l]) => `<button type="button" data-pal-set="${k}" class="${getPal() === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    <p class="small muted" style="margin:8px 0 0;line-height:1.5"><b style="color:var(--buy)">+€25</b> en <b style="color:var(--sell)">−€25</b>. <span>Oranje zie je alleen als je echt iets moet doen of laten.</span></p></div>
   <div class="card"><h2>FLOWW-regels</h2><p class="small muted" style="margin:4px 0 0">De regels van de andere scanners staan bij <a href="#/strategieen">Strategieën</a>.</p>
     <details class="fold"><summary>Wanneer kopen (BUY)</summary><ul class="rules small"><li>Opwaartse structuur met BOS en 3-punts bevestiging (hogere highs én hogere lows).</li><li>Prijs trekt terug in de Golden Zone 55,9–70,2% (kern 61,8%).</li><li>EMA 5 boven EMA 10 en candle sluit erboven (2 candles bevestigd).</li><li>RR minimaal 1:2 tot TP2. Pas instappen op een <b>gesloten</b> candle.</li></ul></details>
     <details class="fold"><summary>Wanneer verkopen (SELL)</summary><ul class="rules small"><li>Neerwaartse structuur met BOS en 3-punts bevestiging (lagere highs én lagere lows).</li><li>Prijs trekt terug in de Golden Zone 55,9–70,2%.</li><li>EMA 5 onder EMA 10 en candle sluit eronder.</li><li>RR minimaal 1:2 tot TP2.</li></ul></details>
@@ -5920,7 +5966,7 @@ function viewCockpit(act) {
     <div class="chartbox">${hasData() ? `<canvas id="chartCanvas" role="img" aria-label="Koersgrafiek XAU/USD met je trades"></canvas>${alarmPill()}<div id="chartMsg" class="chartmsg ${CH.cache[CH.tf] ? "hide" : ""}">Koersen laden…</div>` : `<div class="chartmsg">Koppel eerst live koersen op de grafiekpagina.</div>`}</div>
     <div class="ck-strip">${act.map(t => `<button class="ck-t ${t === focus ? "on" : ""}" data-ckf="${esc(t.trade_id)}"><span class="badge ${dir(t) === 1 ? "b-buy" : "b-sell"}">${dir(t) === 1 ? "BUY" : "SELL"}</span><span class="ck-tm"><span class="num">${px(n(t.fill_price) ?? t.entry)}</span><small>${esc(accOf(t)?.name?.split(/\s+/)[0] || stratById(stratOf(t)).name)}</small></span><span class="ck-tf" data-ckfl="${esc(t.trade_id)}">${ckFloat(t)}</span></button>`).join("") || `<div class="ck-empty">Geen open trades. Tik op de grafiek om een alarm te zetten.</div>`}
       <button class="ck-al" data-ckal>🔔 Alarm</button></div>
-    ${focus && lvlEditable(focus) ? `<div class="ck-hint">Sleep de rode of groene lijn om je stop loss of take profit te verplaatsen.</div>` : ""}
+    ${focus && lvlEditable(focus) ? `<div class="ck-hint">Sleep de lijn van je SL of TP om je stop loss of take profit te verplaatsen.</div>` : ""}
   </div>`;
 }
 function viewChart() {
@@ -5930,10 +5976,10 @@ function viewChart() {
   return `${phead("Grafiek", "XAU/USD met de signalen van je scanners")}
   ${hasData() ? `<div class="livebar"><div><div class="lp" data-livebig>${PX.p === null ? "—" : nl(PX.p)}</div><div class="small" data-livechg></div></div><div class="small muted" id="chartInfo" style="text-align:right"></div></div><div class="warn small hide" id="chartWarn" style="margin:0 0 10px;line-height:1.45"></div>` : ""}
   <div class="tfbar">${TF_OPTS.map(([k, l]) => `<button data-tf="${k}" class="${CH.tf === k ? "on" : ""}">${l}</button>`).join("")}${moved ? `<button data-now class="now">Naar nu ›</button>` : ""}</div>
-  ${hasData() ? `<div class="chartbar"><button type="button" data-lagen><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>Lagen <small>${["ema", "fib", "sig", "hist", "drv"].filter(k => CH[k]).length} aan</small></button><button type="button" data-ckal>${bellSvg(16)}Alarm <small data-alcnt>${(S.alerts || []).filter(a => !a.triggered_at).length || ""}</small></button><button type="button" data-ck aria-label="Grafiek op volledig scherm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Vergroot</button></div>` : ""}
+  ${hasData() ? `<div class="chartbar"><button type="button" data-lagen><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>Lagen <small>${["ema", "fib", "sig", "hist", "drv"].filter(k => CH[k]).length}</small></button><button type="button" data-ckal>${bellSvg(16)}Alarm <small data-alcnt>${(S.alerts || []).filter(a => !a.triggered_at).length || ""}</small></button><button type="button" data-ck aria-label="Grafiek op volledig scherm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Vergroot</button></div>` : ""}
   <div class="showing">Je ziet: <b style="color:${CH.strat === "alle" ? "var(--ink)" : esc(stratById(CH.strat).color)}">${CH.strat === "alle" ? "alle scanners" : esc(stratById(CH.strat).name)}</b> op ${(TF_OPTS.find(x => x[0] === CH.tf) || [])[1]}${(() => { if (!CH.fib) return ""; const L = act.filter(t => t.opened_at).sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)), f0 = L.find(t => t.trade_id === CH.focus) || L[0], c = CH.cache[CH.tf]; if (CH.sig && f0 && fibOfTrade(f0)) return " · Golden Zone van de actieve trade"; if (!c || !c.data.length) return ""; if (c.fib === undefined) c.fib = fibSetup(c.data); return c.fib && !c.fib.invalid ? " · Fibonacci van de laatste swing" : " · nu geen geldige Golden Zone"; })()}</div>
   ${hasData() ? `<div class="chartbox"><canvas id="chartCanvas" role="img" aria-label="Koersgrafiek XAU/USD met signalen"></canvas>${alarmPill()}<div id="chartMsg" class="chartmsg ${CH.cache[CH.tf] ? "hide" : ""}">Koersen laden…</div></div>
-  ${CH.drv ? drvPanel() : ""}${chartLegend()}<div class="small muted" style="margin:6px 2px 12px"><span>Tik op de grafiek en dan op Zet alarm voor een melding op die prijs. Sleep een belletje om het alarm te verplaatsen, tik erop om het te wijzigen.</span> <span>Knijp om te zoomen, kantel je telefoon voor een grote grafiek.</span>${act.some(lvlEditable) ? " Sleep de rode of groene lijn van je trade om je stop loss of take profit te verplaatsen." : ""}</div>` : keyCard()}
+  ${CH.drv ? drvPanel() : ""}${chartLegend()}<div class="small muted" style="margin:6px 2px 12px"><span>Tik op de grafiek en dan op Zet alarm voor een melding op die prijs. Sleep een belletje om het alarm te verplaatsen, tik erop om het te wijzigen.</span> <span>Knijp om te zoomen, kantel je telefoon voor een grote grafiek.</span>${act.some(lvlEditable) ? " Sleep de SL- of TP-lijn van je trade om je stop loss of take profit te verplaatsen." : ""}</div>` : keyCard()}
   ${act.length ? `<div class="card"><h2 style="margin-bottom:4px">Actieve trades</h2>${act.length > 1 ? `<p class="small muted" style="margin:0 0 10px">De grafiek toont de levels van één trade tegelijk. Tik op "Toon in grafiek" om te wisselen.</p>` : `<div style="height:6px"></div>`}${act.sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at)).map((t, i) => `${act.length > 1 ? `<button class="btn block" data-focus="${esc(t.trade_id)}" style="min-height:38px;margin-bottom:8px;${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "border-color:var(--acc);color:var(--acc)" : ""}">${(CH.focus ? CH.focus === t.trade_id : i === 0) ? "✓ In de grafiek" : "Toon in grafiek"}</button>` : ""}<a href="#/trade/${encodeURIComponent(t.trade_id)}" style="text-decoration:none;color:inherit;display:block;margin-bottom:14px">
       <div class="row" style="margin-bottom:8px"><div class="status">${sideBadge(t)}${stratChip(stratOf(t))}</div>${statusBadge(t)}</div>
       <div class="grid3 small"><div><span class="muted">Entry</span><br><b class="num">${px(entryOf(t))}</b></div><div><span class="muted">SL</span><br><b class="num" style="color:var(--sell)">${px(n(t.sl_current) ?? t.sl_initial)}</b></div><div><span class="muted">TP2</span><br><b class="num" style="color:var(--buy)">${px(t.tp2)}</b></div></div></a>`).join("")}</div>` : ""}
@@ -5942,7 +5988,7 @@ function viewChart() {
 
 // ============ INSTELLINGEN SYNCHRONISEREN TUSSEN TOESTELLEN ============
 // Weergave-voorkeuren staan per toestel in localStorage. Wijzigingen gaan (gebundeld) naar floww_settings.prefs, zodat iPhone, iPad en computer gelijk lopen.
-const PREF_KEYS = ["floww-btlots", "floww-dismiss", "floww-hs", "floww-theme", "floww-mcal", "floww-pip", "floww-src", "floww-priv", "floww-goals", "floww-coachtask", "floww-coach", "floww-czseen", "floww-chstyle"];
+const PREF_KEYS = ["floww-btlots", "floww-dismiss", "floww-hs", "floww-theme", "floww-pal", "floww-mcal", "floww-pip", "floww-src", "floww-priv", "floww-goals", "floww-coachtask", "floww-coach", "floww-czseen", "floww-chstyle"];
 let PREF_LAST = null;
 function prefSnap() { const o = {}; for (const k of PREF_KEYS) { try { const v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch {} } return o; }
 function prefPull() {
@@ -5955,7 +6001,7 @@ function prefPull() {
     try { PRIV = localStorage.getItem("floww-priv") === "1"; paintPriv(); } catch {}
     try { MCAL = JSON.parse(localStorage.getItem("floww-mcal") || "null"); } catch {}
     try { GOALS = { ...GOAL_DEF, ...JSON.parse(localStorage.getItem("floww-goals") || "{}") }; } catch {}
-    try { setTheme(getTheme()); } catch {}
+    try { setTheme(getTheme()); setPal(getPal()); } catch {}
     try { const v = localStorage.getItem("floww-src"); if (v === "bt" || v === "live") S.src = v; } catch {}
   }
   PREF_LAST = JSON.stringify(prefSnap());
@@ -5972,7 +6018,7 @@ document.addEventListener("visibilitychange", () => {
   sb.from("floww_settings").select("prefs").eq("user_id", S.user.id).maybeSingle().then(({ data }) => { if (!data?.prefs) return; S.settings.prefs = data.prefs; const before = PREF_LAST; prefPull(); if (PREF_LAST !== before) rerender(); });
 });
 
-// ============ DOELEN, STREAKS EN BADGES ============
+// ============ DOELEN EN DISCIPLINE ============
 const GOAL_DEF = { monthR: 5, maxDay: 3, unit: "pct" };   // maanddoel in % van het account
 let GOALS = { ...GOAL_DEF }; try { GOALS = { ...GOAL_DEF, ...JSON.parse(localStorage.getItem("floww-goals") || "{}") }; } catch {}
 if (GOALS.unit !== "pct") GOALS = { ...GOALS, monthR: GOAL_DEF.monthR, unit: "pct" };
@@ -6005,37 +6051,15 @@ function streakInfo() {
   const accSz = n(activeAcc()?.size) || n(ST().account_equity) || 10000, monthPct = 100 * monthM / accSz;
   return { days, cur, best, wCur, wBest, closed, month, monthR, monthM, monthPct, accSz, months };
 }
-const BADGES = [
-  ["first", "Eerste vlucht", "Je eerste afgesloten trade", "✈", (x) => [x.closed.length, 1]],
-  ["ten", "Take-off", "10 afgesloten trades", "▲", (x) => [x.closed.length, 10]],
-  ["fifty", "Kruishoogte", "50 afgesloten trades", "☁", (x) => [x.closed.length, 50]],
-  ["disc5", "Op koers", "5 handelsdagen op rij volgens je regels", "◎", (x) => [x.best, 5]],
-  ["disc20", "Autopiloot", "20 handelsdagen op rij volgens je regels", "⌖", (x) => [x.best, 20]],
-  ["hat", "Hattrick", "3 winnaars op rij", "★", (x) => [x.wBest, 3]],
-  ["aq", "A-piloot", "10 genomen trades met kwaliteit A", "A", (x) => [x.closed.filter(t => t.quality === "A").length, 10]],
-  ["prot", "Veilig geland", "5 trades voorbij TP1 met beschermde winst", "⛨", (x) => [x.closed.filter(t => t.tp1_at || /PROTECTED|TP2/.test(String(t.result))).length, 5]],
-  ["pov", "Logboek", "20 trades met een ingevulde Traders POV", "✎", (x) => [x.closed.filter(t => t.emotion || t.notes || t.review).length, 20]],
-  ["calm", "Stilte voor de storm", "20 trades buiten het nieuwsvenster", "≋", (x) => [x.closed.filter(t => !inNewsWin(t)).length, 20]],
-  ["green", "Groene maand", "Een maand met winst (minimaal 5 trades)", "◆", (x) => [Object.values(x.months).some(m => m.n >= 5 && (m.m || m.r) > 0) ? 1 : 0, 1]],
-  ["goal", "Doel bereikt", "Je maanddoel gehaald", "⚑", (x) => [x.monthPct >= GOALS.monthR ? 1 : 0, 1]],
-];
-function badgeSVG(glyph, got, pct, size = 64) {
-  const id = "bg" + Math.random().toString(36).slice(2, 7), r = 29, c = 2 * Math.PI * r;
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${got ? "#B9A8FF" : "var(--card2)"}"/><stop offset=".55" stop-color="${got ? "#7A66F2" : "var(--card2)"}"/><stop offset="1" stop-color="${got ? "#F2C46B" : "var(--line2)"}"/></linearGradient></defs>
-    <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="3"/>${got ? "" : `<circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(c * pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/>`}
-    <path d="M32 9 L51 20 V44 L32 55 L13 44 V20 Z" fill="url(#${id})" ${got ? "" : 'opacity=".9"'} stroke="${got ? "rgba(255,255,255,.35)" : "var(--line)"}" stroke-width="1.2"/>
-    <text x="32" y="38.5" text-anchor="middle" font-size="${glyph.length > 1 ? 13 : 18}" font-weight="800" fill="${got ? "#fff" : "var(--mute)"}" font-family="system-ui,sans-serif">${glyph}</text></svg>`;
-}
-function badgeList(x) { return BADGES.map(([id, name, desc, gl, fn]) => { const [v, goal] = fn(x); return { id, name, desc, gl, v: Math.min(v, goal), goal, got: v >= goal }; }); }
 function goalsHomeBody() {
-  const x = streakInfo(), pct = Math.max(0, Math.min(100, 100 * x.monthPct / (GOALS.monthR || 1))), got = badgeList(x).filter(b => b.got).length;
-  return `<a class="card goalcard" href="#/doelen"><div class="gstreak"><span class="flame ${x.cur ? "on" : ""}">${x.cur}</span><div><b>${x.cur ? `${x.cur} ${x.cur === 1 ? "dag" : "dagen"} op rij volgens je regels` : x.days.length ? "Nieuwe streak begint bij je volgende trade" : "Nog geen handelsdagen"}</b><small>Beste: ${x.best} · ${got}/${BADGES.length} badges</small></div></div>
+  const x = streakInfo(), pct = Math.max(0, Math.min(100, 100 * x.monthPct / (GOALS.monthR || 1)));
+  return `<a class="card goalcard" href="#/doelen"><div class="gstreak"><span class="flame ${x.cur ? "on" : ""}">${x.cur}</span><div><b>${x.cur ? `${x.cur} ${x.cur === 1 ? "dag" : "dagen"} op rij volgens je regels` : x.days.length ? "Nieuwe streak begint bij je volgende trade" : "Nog geen handelsdagen"}</b><small>Beste: ${x.best}</small></div></div>
     <div class="gbar"><i style="width:${pct}%"></i></div><div class="small muted" style="display:flex;justify-content:space-between;margin-top:6px"><span>Maanddoel ${fmtMoney(x.monthM)} van ${money(x.accSz * GOALS.monthR / 100)} (${nl(GOALS.monthR, 1)}%)</span><span>${Math.round(pct)}%</span></div></a>`;
 }
 function viewGoals() {
-  const x = streakInfo(), bl = badgeList(x), pct = Math.max(0, Math.min(100, 100 * x.monthPct / (GOALS.monthR || 1))), last = x.days.slice(-28);
+  const x = streakInfo(), pct = Math.max(0, Math.min(100, 100 * x.monthPct / (GOALS.monthR || 1))), last = x.days.slice(-28);
   const broken = x.days.filter(d => !d.ok).slice(-4).reverse(), mName = new Date().toLocaleDateString(LOC, { timeZone: TZ, month: "long" });
-  return `${phead("Trades", "Doelen, streaks en badges")}${tradeNav("doelen")}
+  return `${phead("Trades", "Je maanddoel en je discipline")}${tradeNav("doelen")}
   <section class="card ghero"><div class="gstreak big"><span class="flame ${x.cur ? "on" : ""}">${x.cur}</span><div><b>${x.cur === 1 ? "dag" : "dagen"} op rij volgens je regels</b><small>Beste streak: ${x.best} · winnaars op rij: ${x.wCur} (beste ${x.wBest})</small></div></div>
     ${last.length ? `<div class="gdots" aria-label="Laatste handelsdagen">${last.map(d => `<i class="${d.ok ? "ok" : "bad"}" title="${esc(d.day)}${d.ok ? "" : ": " + esc(d.br.join(", "))}"></i>`).join("")}</div><div class="small muted" style="display:flex;justify-content:space-between"><span>${last.length} handelsdagen</span><span>vandaag</span></div>` : `<p class="small muted" style="margin:8px 0 0">Zodra je trades als getraded markeert, telt de app elke handelsdag mee.</p>`}
     <p class="small muted" style="margin:10px 0 0;line-height:1.5">Een dag telt als <b style="color:var(--ink)">volgens je regels</b> als je niet meer dan ${GOALS.maxDay} trades nam, niet in het nieuwsvenster instapte, niet boven je tilt-grens verloor en je dagverlies-limiet niet raakte. Dagen zonder trades breken de streak niet.</p></section>
@@ -6045,8 +6069,6 @@ function viewGoals() {
     <form id="goalForm" class="grid2" style="margin-top:8px"><label class="f">Maanddoel<input class="in num" inputmode="decimal" name="monthR" value="${nl(GOALS.monthR, 1)}"><small class="muted">in % van je account</small></label>
       <label class="f">Max trades per dag<input class="in num" inputmode="numeric" name="maxDay" value="${GOALS.maxDay}"><small class="muted">voor je streak</small></label></form>
     <button class="btn primary block" id="goalSave" type="button" style="margin-top:10px">Opslaan</button></section>
-  <section class="card"><div class="row"><h2>Badges</h2><span class="small muted">${bl.filter(b => b.got).length} van ${bl.length}</span></div>
-    <div class="badges">${bl.map(b => `<div class="badge2 ${b.got ? "got" : ""}">${badgeSVG(b.gl, b.got, b.v / b.goal)}<b>${esc(b.name)}</b><small>${esc(b.desc)}</small>${b.got ? "" : `<em>${b.v}/${b.goal}</em>`}</div>`).join("")}</div></section>
   ${broken.length ? `<section class="card"><h2>Waar het misging</h2>${broken.map(d => `<div class="srow"><span>${new Date(d.day + "T12:00:00Z").toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short" })}</span><b style="color:var(--sell);font-weight:600;text-align:right">${esc(d.br.join(" · "))}</b></div>`).join("")}</section>` : ""}
   <p class="small muted" style="text-align:center;margin:4px 0 16px">Alleen echte, genomen trades van ${esc(activeAcc()?.name || "dit account")}. Backtest telt niet mee.</p>`;
 }
@@ -6058,8 +6080,8 @@ async function shareCanvas(kind, ref, hide) {
   const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
   const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#0B0F2E"); bg.addColorStop(.55, "#05071A"); bg.addColorStop(1, "#140F38"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
   const glow = g.createRadialGradient(W * .85, 120, 10, W * .85, 120, 620); glow.addColorStop(0, "rgba(122,102,242,.45)"); glow.addColorStop(1, "rgba(122,102,242,0)"); g.fillStyle = glow; g.fillRect(0, 0, W, H);
-  const F = (w, s) => `${w} ${s}px Inter, system-ui, -apple-system, sans-serif`, BUY = "#34D399", SELL = "#FF6B78", GOLD = "#F2C46B", INK = "#F3F5FF", MUTE = "#9BA3CC", ACC = "#A99BFF";
-  try { const lg = await loadImg("icon-192-v5.png"); g.save(); g.beginPath(); g.roundRect(72, 72, 96, 96, 24); g.clip(); g.drawImage(lg, 72, 72, 96, 96); g.restore(); } catch {}
+  const F = (w, s) => `${w} ${s}px Inter, system-ui, -apple-system, sans-serif`, [BUY, SELL] = palC(), GOLD = "#F2C46B", INK = "#F3F5FF", MUTE = "#9BA3CC", ACC = "#A99BFF";
+  try { const lg = await loadImg("icon-192-v6.png"); g.save(); g.beginPath(); g.roundRect(72, 72, 96, 96, 24); g.clip(); g.drawImage(lg, 72, 72, 96, 96); g.restore(); } catch {}
   g.fillStyle = INK; g.font = F(800, 44); g.fillText("FLOWW", 192, 118); g.fillStyle = MUTE; g.font = F(500, 28); g.fillText("by SkyRunners", 192, 156);
   const pill = (x, y, txt, col) => { g.font = F(800, 30); const w = g.measureText(txt).width + 44; g.fillStyle = col + "33"; g.beginPath(); g.roundRect(x, y, w, 56, 28); g.fill(); g.fillStyle = col; g.fillText(txt, x + 22, y + 38); return w; };
   const stat = (x, y, lab, val, col = INK) => { g.fillStyle = MUTE; g.font = F(500, 26); g.fillText(lab, x, y); g.fillStyle = col; g.font = F(800, 44); g.fillText(val, x, y + 54); };
@@ -6086,7 +6108,7 @@ async function shareCanvas(kind, ref, hide) {
     g.fillStyle = rS >= 0 ? BUY : SELL; g.font = F(900, 170); g.fillText(R(rS), 66, 560); if (!hide && hasM) { g.fillStyle = INK; g.font = F(700, 52); g.fillText(fmtMoney(mS), 76, 640); }
     let cum = 0; const pts = [0, ...list.map(t => (cum += n(t.result_r) ?? 0))]; line(pts, 72, 690, W - 144, 250, rS >= 0 ? BUY : SELL);
     stat(72, 1010, "Trades", String(list.length)); stat(400, 1010, "Win rate", s2.win === null ? "—" : Math.round(s2.win) + "%"); stat(728, 1010, "Profit factor", s2.pf === null ? "—" : s2.pf === Infinity ? "∞" : nl(s2.pf, 2));
-    stat(72, 1140, "Discipline-streak", x.cur + " d", GOLD); stat(400, 1140, "Badges", badgeList(x).filter(b => b.got).length + "/" + BADGES.length, ACC); stat(728, 1140, "Doel", nl(GOALS.monthR, 1) + "%");
+    stat(72, 1140, "Discipline-streak", x.cur + " d", GOLD); stat(400, 1140, "Beste streak", x.best + " d", ACC); stat(728, 1140, "Doel", nl(GOALS.monthR, 1) + "%");
   }
   g.fillStyle = "rgba(255,255,255,.08)"; g.fillRect(72, H - 92, W - 144, 2); g.fillStyle = MUTE; g.font = F(500, 26); g.fillText("XAU/USD · FLOWW strategie", 72, H - 46); g.textAlign = "right"; g.fillText(hide ? "bedragen verborgen" : "geen financieel advies", W - 72, H - 46); g.textAlign = "left";
   return new Promise(ok => cv.toBlob(b => ok(b), "image/png"));
@@ -6106,7 +6128,7 @@ async function openShare(kind, ref) {
 }
 
 // ============ ROUTER ============
-const ALIAS = { "": "home", vandaag: "home", trades: "journaal", dashboard: "stats", strategieen: "scanners" };
+const ALIAS = { "": "home", vandaag: "home", trades: "journaal", dashboard: "stats", strategieen: "scanners", compound: "groeiplan" };
 function route() {
   const h = location.hash || "#/home";
   let [, page, arg] = h.split("/"); page = ALIAS[page ?? ""] ?? page;
@@ -6116,11 +6138,11 @@ function route() {
   if (page !== "grafiek") { clearInterval(CH.timer); clearInterval(CH.cd); }
   if (window._lastPage !== (ALIAS[page ?? ""] ?? page) + "/" + (arg || "") || !loggedIn) closeSheet();   // zelfde pagina opnieuw tekenen: open venster laten staan
   if (!loggedIn) { if (page === "privacy") { $("#view").innerHTML = `<a class="back" href="#/home">‹ Terug</a>` + viewPrivacy(); return; } $("#view").innerHTML = viewLogin(); bindLogin(); return; }
-  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", doelen: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sentiment: "nieuws", sessies: "nieuws", "account-hub": "home", compound: "home", meldingen: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal", tradecoach: "journaal", simulatie: "journaal", dag: "journaal", rapport: "journaal", snel: "journaal", dagplan: "home" }[page] || page;
+  const tab = { trade: "journaal", strategie: "scanners", stats: "journaal", tools: "journaal", doelen: "journaal", coach: "scanners", bibliotheek: "meer", nieuws: "nieuws", sterkte: "nieuws", sentiment: "nieuws", sessies: "nieuws", wind: "nieuws", groeiplan: "home", "account-hub": "home", compound: "home", meldingen: "home", accounts: "meer", account: "meer", privacy: "meer", analyse: "journaal", "eigen-trade": "journaal", tradecoach: "journaal", simulatie: "journaal", dag: "journaal", rapport: "journaal", snel: "journaal", dagplan: "home" }[page] || page;
   $("#gear").style.color = page === "meer" ? "var(--acc)" : "";
   $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
   const act = S.src === "bt" ? 0 : nUnread().length, c = $("#cntActive"); c.textContent = act > 9 ? "9+" : act; c.classList.toggle("hide", !act);   // ongelezen meldingen
-  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sentiment","sessies","accounts","eigen-trade","account","account-hub","compound","privacy","analyse","doelen","tradecoach","simulatie","dag","week","rapporten","rapport","snel","dagplan","meldingen"].includes(page));
+  document.body.classList.toggle("onhome", !["trade","journaal","stats","tools","coach","scanners","strategie","meer","grafiek","bibliotheek","nieuws","sterkte","sentiment","sessies","accounts","eigen-trade","account","account-hub","groeiplan","wind","privacy","analyse","doelen","tradecoach","simulatie","dag","week","rapporten","rapport","snel","dagplan","meldingen"].includes(page));
   { const ni = newsInfo(new Date()), cn = $("#cntNews"); if (cn) { cn.textContent = "!"; cn.classList.toggle("hide", !ni.active); } }
   const v = $("#view");
   if (window._lastPage !== undefined && window._lastPage !== page + "/" + (arg || "")) { v.classList.remove("vt", "fwd", "bck"); void v.offsetWidth; v.classList.add("vt"); if (NAVDIR) v.classList.add(NAVDIR); }
@@ -6141,8 +6163,9 @@ function route() {
   else if (page === "sentiment") v.innerHTML = viewSentiment();
   else if (page === "meldingen") { v.innerHTML = viewNotifs(); notifSeen(); }
   else if (page === "account-hub") v.innerHTML = viewAccountHub();
-  else if (page === "compound") v.innerHTML = viewCompound();
-  else if (page === "sessies") v.innerHTML = `${phead("Markt", "Wanneer goud het meest beweegt")}${subtabs(MARKT_TABS, "sessies")}${sessionsCard(new Date())}<div class="card small muted" style="line-height:1.55"><b style="color:var(--ink)">Zo lees je dit</b><br>Goud beweegt het meest als Londen en New York tegelijk open zijn (gestreept). In de Aziatische sessie is de markt meestal rustiger en zijn uitbraken minder betrouwbaar. Tijden staan in Nederlandse tijd; zomer- en wintertijd gaan automatisch.</div>`;
+  else if (page === "groeiplan") v.innerHTML = viewGroei();
+  else if (page === "wind") v.innerHTML = viewWind();
+  else if (page === "sessies") v.innerHTML = `${phead("Markt", "Wanneer goud het meest beweegt")}${marktSub()}${sessionsCard(new Date())}<div class="card small muted" style="line-height:1.55"><b style="color:var(--ink)">Zo lees je dit</b><br>Goud beweegt het meest als Londen en New York tegelijk open zijn (gestreept). In de Aziatische sessie is de markt meestal rustiger en zijn uitbraken minder betrouwbaar. Tijden staan in Nederlandse tijd; zomer- en wintertijd gaan automatisch.</div>`;
   else if (page === "accounts") v.innerHTML = viewAccounts();
   else if (page === "eigen-trade") v.innerHTML = viewManual(arg ? decodeURIComponent(arg) : null);
   else if (page === "account") v.innerHTML = viewAccount(decodeURIComponent(arg || ""));
@@ -6175,7 +6198,7 @@ function route() {
   if (page === "snel") { const tr = S.trades.find(x => x.trade_id === decodeURIComponent(arg || "")); if (tr) {
     $$("[data-sn]").forEach(b => b.addEventListener("click", () => snDo(tr, b.dataset.sn)));
     const act = h.split("/")[3]; if ((act === "take" || act === "skip") && takenOf(tr) === null && !window._snDone) { window._snDone = tr.trade_id + act; history.replaceState(null, "", "#/snel/" + encodeURIComponent(tr.trade_id)); snDo(tr, act); } } }
-  if (!DRV && !window._drvTried && ["trade", "dagplan", "grafiek", "simulatie", "tradecoach", "dag", "snel"].includes(page)) { window._drvTried = true; loadDrivers().then(d => { if (d) rerender(); }); }
+  if (!DRV && !window._drvTried && ["trade", "dagplan", "grafiek", "simulatie", "tradecoach", "dag", "snel", "wind"].includes(page)) { window._drvTried = true; loadDrivers().then(d => { if (d) rerender(); }); }
   if (page === "coach") {
     $$("[data-tilton]").forEach(b => b.addEventListener("click", () => { $$("[data-tilton]").forEach(x => x.classList.toggle("on", x === b)); }));
     $("#tiltSave")?.addEventListener("click", async () => { const f = $("#tiltForm"), g = (k, lo, hi) => Math.min(hi, Math.max(lo, Math.round(num(f.elements[k].value) ?? TILT_DEF[k])));
@@ -6188,17 +6211,11 @@ function route() {
   const ct = $("#cmpToggle"); if (ct) ct.addEventListener("click", () => { HS.compact = !HS.compact; HS.open = {}; hsSave(); haptic(); rerender(); });
   const ab = $("#alarmBtn"); if (ab) ab.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openAlarmSheet(); });
   clearInterval(window._newsT); clearInterval(window._strT);
-  if (page === "compound") {
-    CP = cpFor(activeAcc());
-    $$("[data-cpsync]").forEach(b => b.addEventListener("click", () => { CP.sync = b.dataset.cpsync === "1"; CP.res = []; cpSave(); haptic(); rerender(); }));
-    $$("[data-cp]").forEach(el => el.addEventListener("change", () => { const v = cpMoney(el.value); if (v === null || v <= 0) { toast("Vul een positief getal in."); return; } CP[el.dataset.cp] = v; cpSave(); rerender(); }));
-    $$("[data-cpw],[data-cpl]").forEach(b => b.addEventListener("click", () => { const i = Number(b.dataset.cpw ?? b.dataset.cpl), r = b.dataset.cpw !== undefined ? "W" : "L", was = CP.res[i];
-      for (let k = 0; k < i; k++) if (!CP.res[k]) CP.res[k] = "W";
-      if (was === r) CP.res.length = i; else { CP.res[i] = r; }
-      cpSave(); haptic(); rerender(); }));
-    const rs = $("#cpReset"); if (rs) rs.addEventListener("click", () => { const a = activeAcc(); if (!confirm(CP.sync ? "Opnieuw beginnen vanaf nu? Je huidige saldo wordt het startbedrag en alleen nieuwe trades tellen mee." : "Alle W/L in dit plan wissen?")) return;
-      CP.res = []; if (CP.sync) { CP.since = new Date().toISOString(); if (a) CP.start = Math.round(accState(a).bal * 100) / 100; } cpSave(); rerender(); });
+  if (page === "groeiplan") {
+    $$("[data-gpr]").forEach(b => b.addEventListener("click", () => { CP.gpRisk = Number(b.dataset.gpr); cpSave(); haptic(); const y = scrollY; rerender(); scrollTo(0, y); }));
+    $$("[data-gps]").forEach(b => b.addEventListener("click", () => { CP.gpSrc = b.dataset.gps; cpSave(); haptic(); const y = scrollY; rerender(); scrollTo(0, y); }));
   }
+  if (page === "sterkte") $("[data-strall]")?.addEventListener("click", () => { S.strAll = !S.strAll; haptic(); rerender(); });
   if (page === "doelen") {
     $("#goalSave")?.addEventListener("click", () => { const f = $("#goalForm"), mr = num(f.elements.monthR.value), md = Math.round(num(f.elements.maxDay.value) ?? 0);
       if (!(mr > 0) || !(md >= 1)) { toast("Vul een positief doel en minimaal 1 trade per dag in."); return; } GOALS = { ...GOALS, monthR: mr, unit: "pct", maxDay: Math.min(20, md) }; goalsSave(); prefPush(); toast("Doelen opgeslagen"); haptic(); rerender(); });
@@ -6796,7 +6813,7 @@ function testRing(g) {
 }
 function testEta(g) {
   const m = g.B && g.B.pm > 0 ? (TRIAL_N - g.L.n) / g.B.pm : null; if (m === null) return "";
-  return m < 1.5 ? "Nog ongeveer een maand" : m <= 24 ? `Nog ongeveer ${Math.round(m)} maanden` : `Nog ongeveer ${Math.round(m / 12)} jaar: deze scanner geeft weinig signalen`;
+  return m < 1.5 ? "Nog ongeveer een maand" : m <= 24 ? `Nog ongeveer ${Math.round(m)} maanden` : "Geeft weinig signalen: dit duurt jaren";
 }
 function testRow(id, card) {
   if (!STRAT_INFO[id]) return ""; const g = liveStage(id), L = g.L;
@@ -7394,7 +7411,7 @@ function rtStart() {
 }
 $("#refresh").addEventListener("click", () => refresh(true));
 // ---- zijmenu ----
-function drawer(open) { const d = $("#drawer"); d.classList.toggle("hide", !open); requestAnimationFrame(() => d.classList.toggle("open", open)); d.setAttribute("aria-hidden", open ? "false" : "true"); if (open) { const h = (location.hash || "#/home").split("/")[1]; $$(".dr-nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + h)); } }
+function drawer(open) { const d = $("#drawer"); d.classList.toggle("hide", !open); requestAnimationFrame(() => d.classList.toggle("open", open)); d.setAttribute("aria-hidden", open ? "false" : "true"); { const k = nUnread().length, c = $("#drCnt"); if (c) { c.textContent = k > 9 ? "9+" : k; c.classList.toggle("hide", !k); } } if (open) { const h = (location.hash || "#/home").split("/")[1]; $$(".dr-nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + h)); } }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (b && b.dataset.lang !== LANG) { haptic(); setLang(b.dataset.lang); } });
 setInterval(() => { const els = $$("[data-cd]"); if (!els.length) return; let ended = false; els.forEach(el => { const left = Number(el.dataset.cd) - Date.now(); if (left <= 0) ended = true; el.textContent = cdTxt(left); }); if (ended && !$("#sheet:not(.hide)")) rerender(); }, 1000);
 // ---- automatisch bijwerken: nieuwe versie online? dan herladen (iOS houdt een beginscherm-app anders lang op de oude versie) ----
