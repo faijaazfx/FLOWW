@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -12,6 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Niets persoonlijks of geheims in de openbare code
+        run: node tests/geheim.mjs
       - run: npm i --no-save playwright@1.47.2 && npx playwright install --with-deps chromium
       - name: Syntaxcontrole
         run: node -e 'const h=require("fs").readFileSync("index.html","utf8");let i=0;for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)){new Function(m[1]);i++}console.log("scripts ok:",i);for(const f of ["data-en.js","data-bt.js","sw.js"])new Function(require("fs").readFileSync(f,"utf8"));'

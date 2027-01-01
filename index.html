@@ -15,10 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Montserrat:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://jeckhbbhylzbxslcnwnp.supabase.co" crossorigin>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
+<script src="lib/supabase-2.110.1.js"></script>
 <script src="coach-art.js?v=14.1" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "15.0"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "15.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -1019,7 +1019,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "15.0";
+const APP_VERSION = "15.1";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1678,7 +1678,7 @@ function viewNews() {
     <div class="small muted">Geldt voor elk groot bericht (rood). Per bericht kun je het ook los aanzetten: tik op het bericht.${pushOn() || DEMO ? "" : " <b>Zet eerst meldingen aan bij Instellingen.</b>"}</div>
     <a class="btn block" style="margin-top:10px" href="${ICS_URL("feed=1").replace(/^https:/, "webcal:")}">📅 Al het grote nieuws in je agenda (automatisch bijgewerkt)</a></details>
   <div class="qchips" style="margin:4px 0 6px"><button type="button" data-nall="0" class="${S.newsAll ? "" : "on"}">Alleen groot nieuws</button><button type="button" data-nall="1" class="${S.newsAll ? "on" : ""}">Ook middelgroot</button><button type="button" id="newsRefresh">Vernieuwen</button></div>
-  ${heads().length ? `<div class="sec"><h2>Goud in het nieuws</h2><span class="muted small">laatste 2 dagen</span></div><div class="card ncard hlist">${heads().slice(0, 10).map(h => `<a class="hl" href="${esc(h.url || "#")}" target="_blank" rel="noopener"><b>${esc(h.title)}</b><small>${esc(h.source || "")}${h.source ? " · " : ""}${durTxt(Date.now() - Date.parse(h.at))} geleden</small></a>`).join("")}</div>` : ""}
+  ${heads().length ? `<div class="sec"><h2>Goud in het nieuws</h2><span class="muted small">laatste 2 dagen</span></div><div class="card ncard hlist">${heads().slice(0, 10).map(h => `<a class="hl" href="${/^https?:\/\//i.test(h.url || "") ? esc(h.url) : "#/nieuws"}" target="_blank" rel="noopener"><b>${esc(h.title)}</b><small>${esc(h.source || "")}${h.source ? " · " : ""}${durTxt(Date.now() - Date.parse(h.at))} geleden</small></a>`).join("")}</div>` : ""}
   <div class="sec"><h2>Agenda</h2><span class="muted small">🇺🇸 VS en ander nieuws dat goud raakt</span></div>
   ${dayBlocks || (S.news ? `<div class="card muted">Geen berichten in deze selectie.</div>` : skRows(5))}
   <p class="muted small" style="margin:14px 2px"><span>Bron: ForexFactory-kalender (verwacht en vorige waarde).</span> <span>Tik op "bekijk" voor het officiële cijfer.</span> <span>De goudreactie berekent de app zelf uit de koersdata.</span>${S.newsAt ? ` <span>Bijgewerkt</span> ${new Date(S.newsAt).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" })}.` : ""}</p>`;
@@ -1981,6 +1981,15 @@ async function refreshPushState() {
   if (Notification.permission === "denied") { S.push = "denied"; return; }
   const reg = await swReady(); const sub = reg ? await reg.pushManager.getSubscription() : null;
   S.push = sub ? "on" : "off";
+  if (sub && Notification.permission === "granted" && S.user) await pushKeep(sub);
+}
+const pushRow = (sub) => { const j = sub.toJSON(); return sb.from("floww_push_subs").upsert({ user_id: S.user.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_agent: navigator.userAgent.slice(0, 200) }); };
+// Staat dit toestel nog bij de server? Na uitloggen (of als de pushdienst het adres opruimde) meldt de app het vanzelf weer aan. Anders staat er "aan" terwijl er niets komt.
+async function pushKeep(sub) {
+  try {
+    const { data, error } = await sb.from("floww_push_subs").select("endpoint").eq("endpoint", sub.endpoint).maybeSingle(); if (error || data) return;
+    const r = await pushRow(sub); if (r.error) S.push = "off";
+  } catch {}
 }
 async function enablePush() {
   if (!pushSupported()) { toast(isIOS ? "Open FLOWW via het icoon op je beginscherm om meldingen aan te zetten." : "Deze browser ondersteunt geen pushmeldingen."); return; }
@@ -1989,8 +1998,7 @@ async function enablePush() {
   const reg = await swReady(); if (!reg) { toast("Meldingen konden niet worden gestart."); return; }
   try {
     const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToU8(VAPID_PUBLIC) });
-    const j = sub.toJSON();
-    const { error } = await sb.from("floww_push_subs").upsert({ user_id: S.user.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_agent: navigator.userAgent.slice(0, 200) });
+    const { error } = await pushRow(sub);
     if (error) throw error;
     S.push = "on"; toast("Meldingen staan aan"); rerender();
   } catch (e) { toast("Aanzetten mislukt: " + (e.message || e)); }
@@ -3308,7 +3316,7 @@ async function loadAll() {
   sb.from("floww_price_alerts").select("*").order("created_at", { ascending: false }).limit(50).then(({ data }) => { if (data) { S.alerts = data; alarmsChanged(); } });
   const [tr, st, sg, od, ac, fx, po] = await Promise.all([
     sb.from("floww_trades").select("*").order("opened_at", { ascending: false, nullsFirst: false }).limit(1000),
-    sb.from("floww_settings").select("*").eq("user_id", S.dataUid || S.user.id).maybeSingle(),
+    S.ro ? sb.rpc("floww_settings_kijk").maybeSingle() : sb.from("floww_settings").select("*").eq("user_id", S.user.id).maybeSingle(),   // een meekijker krijgt ze zonder de widget- en datasleutel
     sb.from("floww_strategies").select("*").order("sort").order("created_at"),
     sb.from("floww_orders").select("*").order("created_at", { ascending: false }).limit(300),
     sb.from("floww_accounts").select("*").order("sort").order("created_at"),
@@ -3702,7 +3710,7 @@ function viewEa(accId) {
   const a = S.accounts.find(x => x.id === accId) || activeAcc();
   if (!a) return `<a class="back" href="#/accounts">‹ Accounts</a><div class="empty">Account niet gevonden.</div>`;
   { const o = otherAccNote(a.id); if (o) return o; }
-  const e = eaFor(a), head = `<a class="back" href="#/account-hub">‹ Mijn account</a>${phead("MetaTrader-koppeling", "FLOWW EA · " + a.name)}`;
+  const e = eaFor(a), head = `<a class="back" href="#/account-hub">‹ Mijn account</a>${phead("MetaTrader-koppeling", "FLOWW EA · " + esc(a.name))}`;
   if (!e) return `${head}<div class="card stack"><h2>Trades plaatsen vanuit de app</h2>
     <p class="small muted" style="margin:0;line-height:1.55">De FLOWW EA draait in MetaTrader 5 op je VPS. Hij plaatst de signalen die jij in de app bevestigt, verplaatst je SL na TP1, sluit als het signaal sluit, en stuurt je echte saldo terug naar de app.</p>
     <button class="btn primary block" type="button" data-ealink="${esc(a.id)}">Koppelcode maken</button>
@@ -3730,11 +3738,13 @@ function viewEa(accId) {
 }
 function viewEaGids() {
   const st = (t, b) => `<div class="card"><h2 style="margin-bottom:6px">${t}</h2><div class="small" style="line-height:1.6">${b}</div></div>`;
+  // je rekeningnummer staat nooit in deze (openbare) code: het komt na het inloggen uit je eigen database, waar de EA het neerzet
+  const own = DEMO ? null : eaFor(activeAcc()), srv = `<b>${esc(own?.server || "4xCube-MT5")}</b>`, wie = LANG === "en" ? (own?.login ? `Log in to account <b>${esc(own.login)}</b>, server ${srv}.` : `Log in to your own account, server ${srv}.`) : (own?.login ? `Log in op account <b>${esc(own.login)}</b>, server ${srv}.` : `Log in op je eigen account, server ${srv}.`);
   const ft = isProp(), url = "https://jeckhbbhylzbxslcnwnp.supabase.co", file = location.origin + location.pathname.replace(/[^/]*$/, "") + "ea/FLOWW_EA.mq5";
   const box = (v, lbl) => `<div class="eakey num" style="margin:8px 0;font-size:13px">${esc(v)}</div><button class="btn block" type="button" data-copy2="${esc(v)}">${lbl}</button>`;
   if (LANG === "en") return `<a class="back" href="javascript:history.back()">‹ Back</a>${phead("Install the FLOWW EA", "On your VPS, from your iPhone")}
   ${st("1. Windows App on your iPhone", `Install <b>Windows App</b> by Microsoft from the App Store. In your VPS portal go to <b>My VPSs</b> and tap the <b>key</b>: it shows the IP address, user name and password. In Windows App: <b>+ → Add PC</b> → PC name = the IP address → add the user account → save → tap the PC to connect. Tip: hold your iPhone in landscape. Copy and paste between your iPhone and the VPS works.`)}
-  ${st("2. Open MetaTrader 5", ft ? `Install a second MetaTrader 5 on the VPS with the download from your FTMO dashboard, next to the one that is already there. Log in with the details of your FTMO account.` : `MetaTrader 5 by 4XC is on the VPS (otherwise download it in the VPS browser from 4xc.com). Log in to your own account, server <b>4xCube-MT5</b>.`)}
+  ${st("2. Open MetaTrader 5", ft ? `Install a second MetaTrader 5 on the VPS with the download from your FTMO dashboard, next to the one that is already there. Log in with the details of your FTMO account.` : `MetaTrader 5 by 4XC is on the VPS (otherwise download it in the VPS browser from 4xc.com). ${wie}`)}
   ${st("3. Allow the web address", `In MT5: <b>Tools → Options → Expert Advisors</b>. Tick <b>Allow algorithmic trading</b> and <b>Allow WebRequest for listed URL</b>. Add:${box(url, "Copy address")}`)}
   ${st("4. Put the EA on the VPS", `Open the browser on the VPS and go to:${box(file, "Copy link")}<br>If the browser asks, choose <b>Keep</b>. <b>FLOWW_EA.mq5</b> lands in Downloads. In MT5: <b>File → Open Data Folder → MQL5 → Experts</b> and put the file there. Double-click it in MT5 (Navigator → Expert Advisors, right-click → Refresh first if needed): MetaEditor opens. Press <b>Compile</b> (F7). The bottom must say <b>0 errors</b>.`)}
   ${st("5. Link", `Open an <b>XAUUSD</b> chart in MT5 (any timeframe). Drag <b>FLOWW_EA</b> from the Navigator onto the chart. Tab <b>Common</b>: allow Algo Trading. Tab <b>Inputs</b>: paste the code from the app at <b>Koppelcode</b> (Settings → account → MetaTrader link). Click OK. Switch the <b>Algo Trading</b> button on at the top (green).`)}
@@ -3742,7 +3752,7 @@ function viewEaGids() {
   ${st("How it works afterwards", `You get a notification for every new signal. Tap it and then tap <b>Execute</b>. The EA places the trade with your lots and the signal's SL and TP. After TP1 it moves the SL, and it closes when the signal closes. Your real result lands in your journal automatically.`)}`;
   return `<a class="back" href="javascript:history.back()">‹ Terug</a>${phead("FLOWW EA installeren", "Op je VPS, vanaf je iPhone")}
   ${st("1. Windows App op je iPhone", `Installeer <b>Windows App</b> van Microsoft uit de App Store. Ga in je VPS-portaal naar <b>My VPSs</b> en tik op het <b>sleuteltje</b>: daar staan het IP-adres, de gebruikersnaam en het wachtwoord. In Windows App: <b>+ → PC toevoegen</b> → bij PC-naam het IP-adres → gebruikersaccount toevoegen → opslaan → tik op de PC om te verbinden. Tip: draai je iPhone liggend. Kopiëren en plakken tussen je iPhone en de VPS werkt gewoon.`)}
-  ${st("2. MetaTrader 5 openen", ft ? `Installeer op de VPS een tweede MetaTrader 5 met de download uit je FTMO-dashboard, naast de MetaTrader die er al staat. Log in met de gegevens van je FTMO-account.` : `Op de VPS staat MetaTrader 5 van 4XC (anders: download het via de browser op de VPS van 4xc.com). Log in op je eigen account, server <b>4xCube-MT5</b>.`)}
+  ${st("2. MetaTrader 5 openen", ft ? `Installeer op de VPS een tweede MetaTrader 5 met de download uit je FTMO-dashboard, naast de MetaTrader die er al staat. Log in met de gegevens van je FTMO-account.` : `Op de VPS staat MetaTrader 5 van 4XC (anders: download het via de browser op de VPS van 4xc.com). ${wie}`)}
   ${st("3. Internetadres toestaan", `In MT5: <b>Extra → Opties → Expert Advisors</b> (Engels: <b>Tools → Options → Expert Advisors</b>). Vink aan: <b>Algoritmisch handelen toestaan</b> (Allow algorithmic trading) en <b>WebRequest toestaan voor de volgende URL's</b> (Allow WebRequest for listed URL). Voeg toe:${box(url, "Kopieer adres")}`)}
   ${st("4. De EA op de VPS zetten", `Open op de VPS de browser en ga naar:${box(file, "Kopieer link")}<br>Vraagt de browser of je het wilt bewaren: kies <b>Behouden</b> (Keep). Het bestand <b>FLOWW_EA.mq5</b> komt in Downloads. In MT5: <b>Bestand → Gegevensmap openen</b> (File → Open Data Folder) <b>→ MQL5 → Experts</b> en zet het bestand daar neer. Dubbelklik het bestand in MT5 (Navigator → Expert Advisors, eventueel eerst rechtsklik → Vernieuwen): MetaEditor opent. Druk op <b>Compileren</b> (F7). Onderin moet <b>0 errors</b> staan.`)}
   ${st("5. Koppelen", `Open in MT5 een <b>XAUUSD</b>-chart (elk tijdvak). Sleep <b>FLOWW_EA</b> uit de Navigator op de chart. Tabblad <b>Algemeen</b> (Common): Algo Trading toestaan aan. Tabblad <b>Invoer</b> (Inputs): plak bij <b>Koppelcode</b> de code uit de app (Instellingen → account → MetaTrader-koppeling). Klik OK. Zet bovenin de knop <b>Algo Trading</b> aan (groen).`)}
@@ -4646,17 +4656,22 @@ function viewPrivacy() {
     <li><b>Je tradingdata:</b> trades, journal-notities, scanner-instellingen, accounts en hun regels, het groeiplan, prijs- en nieuwsalarmen.</li>
     <li><b>Je profiel:</b> naam en profielfoto, als je die invult.</li>
     <li><b>Meldingen:</b> een technisch adres van je toestel om pushmeldingen te kunnen sturen. Geen telefoonnummer.</li>
-    <li><b>Geïmporteerde MT5-gegevens:</b> ticketnummer, lots, prijzen, winst, swap en commissie. Geen inloggegevens van je broker.</li></ul>
-    <p>Dit staat in een beveiligde database van <b>Supabase</b> in de EU (Ierland). Alleen ingelogde gebruikers van deze app kunnen erbij. Op je toestel zelf bewaart de app alleen weergave-instellingen (taal, compacte weergave, weggeklikte meldingen).</p>`)}
+    <li><b>Geïmporteerde MT5-gegevens:</b> ticketnummer, lots, prijzen, winst, swap en commissie. Geen inloggegevens van je broker.</li>
+    <li><b>MetaTrader-koppeling (EA):</b> rekeningnummer, server, saldo en open posities, als je de EA gebruikt. Nooit je wachtwoord.</li></ul>
+    <p>Dit staat in een beveiligde database van <b>Supabase</b> in de EU (Ierland). Zonder inloggen is er niets te zien, en elke gebruiker ziet alleen zijn eigen gegevens. Een meekijker ziet die van de beheerder, zonder de geheime sleutels.</p>
+    <p>Op je toestel bewaart de app je inlog, je weergave-instellingen en notities die je nog niet hebt opgeslagen. Uitloggen wist dat.</p>
+    <p>De programmacode van de app staat openbaar op GitHub. Daar staan geen persoonlijke gegevens, wachtwoorden of geheime sleutels in.</p>`)}
   ${sec("Diensten die de app gebruikt", `<ul>
     <li><b>GitHub Pages</b>: host de app.</li><li><b>Supabase</b>: database, inloggen, opslag van je bibliotheek en het versturen van meldingen.</li>
     <li><b>TradingView</b>: stuurt signalen naar de app via een webhook.</li>
     <li><b>Binance, Twelve Data, Yahoo Finance</b>: openbare koersen. Daarbij worden geen persoonsgegevens gedeeld, alleen een gewoon internetverzoek.</li>
     <li><b>ForexFactory (faireconomy.media)</b>: de economische kalender.</li>
+    <li><b>Europese Centrale Bank (via Frankfurter)</b>: de wisselkoers EUR/USD.</li>
+    <li><b>Google Fonts en jsDelivr</b>: lettertypen, en hulpprogramma's voor de Excel-export en het lezen van schermfoto's.</li>
     <li><b>Apple / de pushdienst van je browser</b>: bezorgt meldingen op je toestel.</li></ul>
     <p>Er zit geen reclame, geen tracking en geen analytics in de app. Je gegevens worden niet verkocht of gedeeld voor marketing.</p>`)}
   ${sec("Jouw rechten", `<p>Je kunt je gegevens altijd inzien, laten aanpassen of laten verwijderen. Neem daarvoor contact op met de beheerder van deze FLOWW-app (SkyRunners). Trades en journal-notities kun je ook zelf in de app wijzigen of verwijderen.</p>`)}
-  <p class="small muted" style="text-align:center;margin:6px 0 18px">FLOWW v${APP_VERSION} · laatst bijgewerkt 1 januari 2027</p>`;
+  <p class="small muted" style="text-align:center;margin:6px 0 18px">FLOWW v${APP_VERSION} · laatst bijgewerkt 2 januari 2027</p>`;
 }
 function viewLogin() {
   return `<div class="login-hero" id="loginLogo">${srLogo(150)}<h1 class="gradtext">FLOWW</h1><div class="by">BY SKYRUNNERS</div></div>
@@ -5686,7 +5701,7 @@ function viewMeer(arg) {
   ${S.ro ? roCard() : ""}
   <div class="card mmenu">${MEER_GROUPS.map(([k, l, d, ic]) => `<a class="mmrow" href="#/meer/${k}"><span class="mic" aria-hidden="true">${ic}</span><span class="grow"><b>${l}</b><small>${d}</small></span>${k === "verbindingen" && warn ? `<span class="badge b-tp1" style="font-size:12px">Actie nodig</span>` : ""}<span class="mchev" aria-hidden="true">›</span></a>`).join("")}</div>
   <div class="card"><div class="row"><div><b>${DEMO ? "Demo-modus" : esc(S.user?.email || "")}</b><div class="small muted">${DEMO ? "Voorbeelddata uit de backtest, niets wordt opgeslagen" : "Verbonden met Supabase"} · v${APP_VERSION}</div></div>
-    ${DEMO ? `<a class="btn" href="./">Inloggen</a>` : `<button class="btn" id="logout">Uitloggen</button>`}</div></div>
+    ${DEMO ? `<a class="btn" href="./">Inloggen</a>` : `<button class="btn" id="logout">Uitloggen</button>`}</div>${DEMO ? "" : `<p class="small muted" style="margin:10px 0 0;line-height:1.5">Uitloggen geldt voor al je toestellen. Je gegevens gaan van dit toestel af en meldingen stoppen tot je weer inlogt.</p>`}</div>
   </div>
   <div class="mgroup" data-mg="account" ${hid("account")}>
   <div class="card mmenu">${activeAcc() ? `<a class="mmrow" href="#/account/${encodeURIComponent(activeAcc().id)}"><span class="mic" aria-hidden="true">${standIc(activeAcc(), 20)}</span><span class="grow"><b>${esc(activeAcc().name)}</b><small>${esc(accLabel(activeAcc()))}</small></span><span class="mchev" aria-hidden="true">›</span></a>` : ""}<a class="mmrow" href="#/accounts"><span class="grow"><b>Accounts beheren</b><small>wisselen, toevoegen of afronden</small></span><span class="mchev" aria-hidden="true">›</span></a></div>
@@ -6308,7 +6323,7 @@ function prefPull() {
 function prefPush() {
   if (DEMO || !S.user || S.ro || PREF_LAST === null) return; const cur = JSON.stringify(prefSnap()); if (cur === PREF_LAST) return;
   PREF_LAST = cur; const at = Date.now(); try { localStorage.setItem("floww-prefs-at", String(at)); } catch {}
-  const prefs = { at, v: JSON.parse(cur) }; if (S.settings) S.settings.prefs = prefs; sb.from("floww_settings").update({ prefs }).eq("user_id", S.user.id).then(() => {});
+  const prefs = { at, v: JSON.parse(cur) }; if (S.settings) S.settings.prefs = prefs; return sb.from("floww_settings").update({ prefs }).eq("user_id", S.user.id).then(() => {});
 }
 setInterval(prefPush, 4000);
 document.addEventListener("visibilitychange", () => {
@@ -6915,7 +6930,7 @@ function bind(page, arg) {
       const ok = v === S.whUrl, keyIn = (v.split("key=")[1] || ""), keyOk = (S.whUrl.split("key=")[1] || "");
       o.innerHTML = ok ? `<b style="color:var(--buy)">✓ Klopt precies.</b> Deze URL werkt.` : !v.includes("/FLOWW-webhook-") ? `<b style="color:var(--sell)">Klopt niet:</b> het adres moet eindigen op <b>/FLOWW-webhook-?key=…</b> (let op het streepje na webhook).` : keyIn !== keyOk ? `<b style="color:var(--sell)">De code na key= klopt niet</b> (${keyIn.length} tekens, moet ${keyOk.length} zijn). Gebruik de knop Kopieer webhook-URL.` : `<b style="color:var(--gold)">Bijna:</b> de code klopt, maar er staat iets extra's in de URL (spatie of teken). Kopieer hem opnieuw.`; });
     if (!DEMO && S.admin && !S.whUrl && !S.whLoading) { S.whLoading = true; sb.functions.invoke("floww-webhook-info", { body: {} }).then(({ data, error }) => { S.whLoading = false; const el = $("#whUrl"), b = $("#whCopy");
-      if (error || !data?.url) { if (el) el.textContent = "Kon de URL niet ophalen: " + (data?.info || error?.message || "onbekend"); return; }
+      if (error || !data?.url) { if (el) el.textContent = trStr("Kon de URL niet ophalen:") + " " + (data?.info || error?.message || "onbekend"); return; }
       S.whUrl = data.url; if (el) el.textContent = data.url.replace(/key=.+$/, "key=••••••••"); if (b) b.disabled = false; const pb = $("#whPing"); if (pb) pb.disabled = false; }); }
     $("#setForm").addEventListener("submit", async (e) => {
       e.preventDefault(); const fd = new FormData(e.target), patch = {};
@@ -6927,12 +6942,21 @@ function bind(page, arg) {
     $$("[data-theme-set]").forEach(b => b.addEventListener("click", () => { setTheme(b.dataset.themeSet); rerender(); }));
     const td = $("#tdSet"); if (td) td.addEventListener("submit", (e) => { e.preventDefault(); setTdKey(String(new FormData(td).get("key") || "").trim()); CH.cache = {}; startPrice(); toast("Datasleutel opgeslagen"); });
     bindSecurity();
-    const lo = $("#logout"); if (lo) lo.addEventListener("click", async () => { await sb.auth.signOut(); S.user = null; S.trades = []; location.hash = "#/vandaag"; route(); });
+    const lo = $("#logout"); if (lo) lo.addEventListener("click", () => { if (!confirm("Uitloggen op al je toestellen? Je krijgt geen meldingen meer tot je weer inlogt.")) return; lo.disabled = true; lo.textContent = "Bezig…"; trNode(lo); logout(); });
   }
 }
 
 // ============ ROLLEN, 2FA, LIVE VS BACKTEST, FOUTMELDINGEN, BACK-UP ============
 const APP_URL = "https://faijaazfx.github.io/FLOWW/";
+// ---- uitloggen: geldt voor al je toestellen. Meldingen stoppen en je gegevens gaan van dit toestel af; alles staat nog in de database en komt terug als je inlogt. ----
+const KEEP_LS = ["floww-lang", "floww-theme", "floww-pal", "floww-chstyle", "floww-splash"];   // alleen taal en uiterlijk blijven staan
+function wipeDevice() { for (const w of ["localStorage", "sessionStorage"]) try { const st = window[w]; Object.keys(st).filter(k => /^(floww-|sb-)/.test(k) && !KEEP_LS.includes(k)).forEach(k => st.removeItem(k)); } catch {} }
+async function logout() {
+  const max = (p) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(ok => setTimeout(ok, 4000))]);   // zonder internet niet blijven hangen
+  try { await max(prefPush()); await max(sb.from("floww_push_subs").delete().eq("user_id", S.user.id)); await max(sb.auth.signOut()); } catch {}
+  PREF_LAST = null;   // anders stuurt de app de leeggemaakte voorkeuren nog naar de database
+  wipeDevice(); history.replaceState(null, "", location.pathname); location.reload();
+}
 // ---- rollen: 'beheerder' mag alles, 'gebruiker' ziet alles maar wijzigt niets ----
 let RO_TOAST = 0;
 function roBlocked() {
@@ -7149,7 +7173,7 @@ function liveCard(id) {
 }
 // ---- back-up en export: Excel (ook voor Apple Numbers), CSV, volledige back-up ----
 let XLSX_P = null;
-function loadXlsx() { if (window.XLSX) return Promise.resolve(window.XLSX); if (!XLSX_P) XLSX_P = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"; s.onload = () => res(window.XLSX); s.onerror = () => { XLSX_P = null; rej(new Error("Excel-module laden mislukt")); }; document.head.appendChild(s); }); return XLSX_P; }
+function loadXlsx() { if (window.XLSX) return Promise.resolve(window.XLSX); if (!XLSX_P) XLSX_P = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"; s.integrity = "sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"; s.crossOrigin = "anonymous"; s.onload = () => res(window.XLSX); s.onerror = () => { XLSX_P = null; rej(new Error("Excel-module laden mislukt")); }; document.head.appendChild(s); }); return XLSX_P; }
 function exportCard() {
   if (!DEMO) setTimeout(() => loadXlsx().catch(() => {}), 600);
   return `<div class="card"><h2 style="margin-bottom:4px">Back-up en export</h2><p class="small muted" style="margin:0 0 10px;line-height:1.5">Excel-bestanden openen ook in Apple Numbers. Kies bij delen <b>Numbers</b> of <b>Bewaar in Bestanden</b>.</p>
@@ -7175,7 +7199,7 @@ async function doExport(kind) {
     const out = { app: "FLOWW", version: APP_VERSION, exported_at: new Date().toISOString(), demo: DEMO };
     if (DEMO) Object.assign(out, { trades: S.trades, accounts: S.accounts, strategies: S.strategies });
     else for (const t of ["floww_trades", "floww_accounts", "floww_strategies", "floww_settings", "floww_orders", "floww_price_alerts", "floww_news_alerts", "floww_risk_alerts"]) { const { data } = await sb.from(t).select("*"); out[t.replace("floww_", "")] = data || []; }
-    for (const r of out.settings || []) { delete r.td_key; }
+    for (const r of out.settings || []) { delete r.td_key; delete r.widget_key; }
     return shareOrSave(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }), `FLOWW_backup_${day}.json`, false);
   }
   const X = await loadXlsx(), wb = X.utils.book_new();
@@ -7214,7 +7238,7 @@ document.addEventListener("click", async (ev) => {
 
 // ---- trade invullen vanaf een MT5-screenshot (tekstherkenning op je eigen toestel met Tesseract; de foto verlaat je telefoon niet) ----
 let TESS_P = null;
-function loadTess() { if (window.Tesseract) return Promise.resolve(window.Tesseract); if (!TESS_P) TESS_P = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; s.onload = () => res(window.Tesseract); s.onerror = () => { TESS_P = null; rej(new Error("tekstherkenning laden mislukt (geen internet?)")); }; document.head.appendChild(s); }); return TESS_P; }
+function loadTess() { if (window.Tesseract) return Promise.resolve(window.Tesseract); if (!TESS_P) TESS_P = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; s.integrity = "sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F"; s.crossOrigin = "anonymous"; s.onload = () => res(window.Tesseract); s.onerror = () => { TESS_P = null; rej(new Error("tekstherkenning laden mislukt (geen internet?)")); }; document.head.appendChild(s); }); return TESS_P; }
 // maakt de screenshot leesbaar: groter, grijs, donkere modus omgekeerd (zwarte tekst op wit), en desgewenst zwart-wit
 async function shotToCanvas(file, mode) {
   const img = await createImageBitmap(file), k = Math.max(1, Math.min(2.2, 1900 / img.width)), c = document.createElement("canvas");
