@@ -88,7 +88,7 @@ h2{font-size:15px;margin:0}
 .trow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line2)}
 /* journal rustiger: richting als tekstlabel, status en strategie neutraal; alleen het resultaat heeft kleur */
 .trow .side{background:transparent!important;border:1px solid currentColor;opacity:.85;font-size:12px;min-width:44px;height:26px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
-.trow .badge,.trow .stbadge{background:transparent!important;border:1px solid var(--line2)!important;color:var(--mute)!important;font-weight:600}
+.trow .badge,.trow .stbadge{background:transparent!important;border:0!important;padding:0!important;min-height:0;font-size:12px;line-height:1.3;color:var(--mute)!important;font-weight:600}
 .trow .sdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .trow .take{background:transparent;border:1px solid var(--line2);color:var(--mute)}.trow .take.yes{color:var(--buy);border-color:color-mix(in srgb,var(--buy) 40%,transparent);background:transparent}.trow .take.no{color:var(--mute)}.trow .take.own{color:var(--mute);border-style:dashed}
 .trow a.item{flex:1;min-width:0;border-top:0!important}
@@ -126,7 +126,7 @@ html[data-theme="light"] .srl2 img{content:url(brand/logo-l-r512.png)}@media (pr
 .monthhead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 2px;font-size:15px;font-weight:700;text-transform:capitalize}.monthhead b{font-size:14px}
 .jmore{margin:14px 0 6px}
 .trow{position:relative}.nrow{position:relative}.swhint.del{color:var(--sell)}.trow>a.item,.trow>.tk,.trow>.take{will-change:transform}.swhint{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0}.swhint.yes{color:var(--buy)}.swhint.no{color:var(--mute)}
-.trow .grow{min-width:0}.trow .grow>.row{justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-width:0;overflow:hidden}.trow .grow>.row>*{flex:none}.trow .grow>.row>.badge,.trow .grow>.row>.stbadge{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trow .amark{margin-left:0}.trow .tmeta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.trow .grow{min-width:0}.trow .grow>.row{justify-content:flex-start;align-items:baseline;flex-wrap:wrap;gap:0 7px;min-width:0}.trow .grow>.row>*{flex:none}.trow .grow>.row>.badge,.trow .grow>.row>.stbadge{white-space:nowrap}.trow .amark{margin-left:0}.trow .tmeta{display:flex;flex-wrap:wrap;height:1.4em;line-height:1.4;overflow:hidden;margin:3px 0 0 -13px;clip-path:inset(0 0 0 13px)}.trow .tmeta.vol{height:auto;max-height:2.8em}.trow .tmeta>span{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trow .tmeta>span::before{content:"·";display:inline-block;width:13px;text-align:center}
 .tk{flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);background:transparent;color:var(--mute);font:inherit;font-size:14px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease}
 .tk:active{transform:scale(.92)}.tk.yes{color:var(--buy);background:color-mix(in srgb,var(--buy) 14%,transparent);border-color:color-mix(in srgb,var(--buy) 40%,transparent)}
 .tk.ask{color:var(--acc);border-style:dashed;border-color:color-mix(in srgb,var(--acc) 55%,transparent)}.tk.own{cursor:default;border-style:dashed}
@@ -584,7 +584,7 @@ body:not(.admin) [data-admin],body.ro [data-owner],body.ro #manForm button[type=
 @media (prefers-reduced-motion: reduce){.srl *{animation:none!important;opacity:1!important;transform:none!important}.srl .sweep{opacity:0!important}#splash{display:none!important}}
 .pxtop{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 10px;border:1px solid var(--line);background:var(--card);border-radius:12px;text-decoration:none;color:var(--ink);min-height:40px}
 .pxtop .pxt{display:flex;flex-direction:column;line-height:1.1}.pxtop small{font-size:11.5px;font-weight:700;color:var(--mute)}.pxtop b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.pxtop #conn{font-size:0;width:8px;height:8px;min-width:8px;padding:0;border:0;border-radius:50%;background:var(--mute)}.pxtop #conn.live{background:var(--buy);animation:ldp 1.6s ease-out infinite}.pxtop #conn.demo{background:var(--gold)}
+.pxtop #conn{font-size:0;width:8px;height:8px;min-width:8px;padding:0;border:0;border-radius:50%;background:var(--mute)}.pxtop #conn.live{background:var(--buy);animation:ldp 1.6s ease-out infinite}.pxtop #conn.demo{background:var(--gold)}.pxtop.dicht #conn.live{background:var(--mute);animation:none}
 .pxtop.dup b{color:var(--buy)}.pxtop.flash-up{box-shadow:0 0 0 2px color-mix(in srgb,var(--buy) 30%,transparent)}.pxtop.ddn b{color:var(--sell)}.pxtop.flash-dn{box-shadow:0 0 0 2px color-mix(in srgb,var(--sell) 30%,transparent)}.pxtop{transition:box-shadow .5s}.pxtop b{transition:color .6s}
 #refresh{display:none!important}
 .strow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2)}.strow:first-of-type{border-top:0}
@@ -2922,7 +2922,11 @@ const floatTxt = (f, now = true) => !f ? "" : `${now ? `<span class="muted">Nu $
 const pxChip = () => `<span class="pl pxchip" data-livepx>${pxChipInner()}</span>`;
 function pxChipInner() { if (PX.p === null) return `XAU/USD <span class="muted">laden…</span>`; const up = (PX.chg ?? 0) >= 0; return `XAU/USD <b>${nl(PX.p)}</b>${PX.chg !== null ? ` <span class="ch" style="color:${up ? "var(--buy)" : "var(--sell)"}">${up ? "▲" : "▼"} ${nl(Math.abs(PX.chg))}%</span>` : ""}`; }
 function openPnl() { const a = activeAcc(); return S.trades.filter(t => t.status !== "closed" && takenOf(t) === true && inAcc(t, a) && !noMt5(t)).map(t => floatOf(t)).filter(f => f && f.m !== null).reduce((x, f) => x + f.m, 0); }
+// bolletje naast de goudprijs: groen = verbonden en de markt is open. Is de markt dicht, dan staat de koers stil en is het grijs.
+function paintDicht() { const a = $("#pxTop"); if (!a) return; const d = !DEMO && !marketOpen(new Date()); if (a._d === d && a._dl === LANG) return; a._d = d; a._dl = LANG; a.classList.toggle("dicht", d); a.setAttribute("aria-label", trStr(d ? "Goudprijs, markt dicht. Tik voor de grafiek" : "Goudprijs, tik voor de grafiek")); }
+setInterval(paintDicht, 20000);
 function paintLive(flash) {
+  paintDicht();
   $$("[data-livepx]").forEach(el => { el.innerHTML = pxChipInner(); if (flash && PX.prev !== null && PX.p !== PX.prev) { el.classList.remove("flash-up", "flash-dn"); void el.offsetWidth; el.classList.add(PX.p > PX.prev ? "flash-up" : "flash-dn"); } });
   $$("[data-float]").forEach(el => { const t0 = S.trades.find(x => x.trade_id === el.dataset.float), t = t0 && el.dataset.floatsv ? stratView(t0) : t0, f = t && floatOf(t); el.innerHTML = f ? inTradeCcy(t0, () => floatTxt(f, !el.hasAttribute("data-nonow"))) : ""; });
   $$("[data-openpl]").forEach(el => { const has = S.trades.some(t => t.status !== "closed" && takenOf(t) === true && n(t.lots) && inAcc(t, activeAcc())); if (!has || PX.p === null || S.src === "bt") { el.innerHTML = ""; return; } const v = openPnl(); el.innerHTML = `Open trades nu: <b style="color:${rColor(v)}">${fmtMoney(v)}</b>`; });
@@ -3793,7 +3797,7 @@ function tradeRow0(t) {
   return `<div class="trow"><a class="item" href="#/trade/${encodeURIComponent(t.trade_id)}">
     <span class="side ${t.side === "SELL" ? "b-sell" : "b-buy"}">${esc(t.side || "?")}</span>
     <span class="grow"><span class="row"><b class="num">${px(entryOf(t))}</b>${statusBadge(t)}</span>
-      <span class="small muted tmeta">${_rowScan ? `${t.path ? esc(pathShort(t)) + " · " : ""}${dt(signalTime(t), { year: signalTime(t).getFullYear() !== new Date().getFullYear() ? "2-digit" : undefined })}` : `<i class="sdot" style="background:${esc(isManual(t) ? "#94A3B8" : stratById(stratOf(t)).color)}"></i>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)}${t.path ? " · " + esc(pathShort(t)) : ""} · ${_rowTimeOnly ? dt(signalTime(t), { day: undefined, month: undefined }) : dt(signalTime(t))}`}</span></span>
+      <span class="small muted tmeta${_rowScan || _rowTimeOnly ? "" : " vol"}">${_rowScan ? `<span>${dt(signalTime(t), { year: signalTime(t).getFullYear() !== new Date().getFullYear() ? "2-digit" : undefined })}</span>${t.path ? `<span>${esc(pathShort(t))}</span>` : ""}` : `<span><i class="sdot" style="background:${esc(isManual(t) ? "#94A3B8" : stratById(stratOf(t)).color)}"></i>${esc(isManual(t) ? "Eigen trade" : stratById(stratOf(t)).name)}</span>${_rowTimeOnly ? "" : `<span>${dt(signalTime(t))}</span>`}${t.path ? `<span>${esc(pathShort(t))}</span>` : ""}${_rowTimeOnly ? `<span>${dt(signalTime(t), { day: undefined, month: undefined })}</span>` : ""}`}</span></span>
     ${t.status === "closed" ? rowResult(t, pp) : t.bt ? "" : `<span class="rescol small" data-floatmini="${esc(t.trade_id)}"${t._sv ? ' data-floatsv="1"' : ""}></span>`}
   </a>${isManual(t) ? `<span class="tk own" title="Eigen trade: telt altijd mee" aria-label="Eigen trade"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 4-5.2 7-5.2s5.8 1.6 7 5.2"/></svg></span>` : t.bt ? "" : takeMini(t)}</div>`;
 }
@@ -4664,6 +4668,7 @@ function viewPrivacy() {
     <li><b>Geïmporteerde MT5-gegevens:</b> ticketnummer, lots, prijzen, winst, swap en commissie. Geen inloggegevens van je broker.</li>
     <li><b>MetaTrader-koppeling (EA):</b> rekeningnummer, server, saldo en open posities, als je de EA gebruikt. Nooit je wachtwoord.</li></ul>
     <p>Dit staat in een beveiligde database van <b>Supabase</b> in de EU (Ierland). Zonder inloggen is er niets te zien, en elke gebruiker ziet alleen zijn eigen gegevens. Een meekijker ziet die van de beheerder, zonder de geheime sleutels.</p>
+    <p>De server maakt elke dag een back-up in dezelfde beveiligde omgeving, zonder sleutels of wachtwoorden. Wat je verwijdert, kan daar nog hooguit een jaar in staan.</p>
     <p>Op je toestel bewaart de app je inlog, je weergave-instellingen en notities die je nog niet hebt opgeslagen. Uitloggen wist dat.</p>
     <p>De programmacode van de app staat openbaar op GitHub. Daar staan geen persoonlijke gegevens, wachtwoorden of geheime sleutels in.</p>`)}
   ${sec("Diensten die de app gebruikt", `<ul>
@@ -7179,8 +7184,47 @@ function liveCard(id) {
 // ---- back-up en export: Excel (ook voor Apple Numbers), CSV, volledige back-up ----
 let XLSX_P = null;
 function loadXlsx() { if (window.XLSX) return Promise.resolve(window.XLSX); if (!XLSX_P) XLSX_P = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"; s.integrity = "sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"; s.crossOrigin = "anonymous"; s.onload = () => res(window.XLSX); s.onerror = () => { XLSX_P = null; rej(new Error("Excel-module laden mislukt")); }; document.head.appendChild(s); }); return XLSX_P; }
+// ---- automatische back-up: elke ochtend en bij de dagcontrole zet de server er een in de privémap (floww-backup). Alleen de beheerder kan erbij. ----
+async function loadBackups() { try { const { data, error } = await sb.from("floww_backups").select("id,at,bron,path,kb,counts,ok,info").order("at", { ascending: false }).limit(40); S.backups = error ? "fout" : data || []; } catch { S.backups = "fout"; } S._bkAt = Date.now(); backupKlaar(); }
+// het laatste bestand alvast klaarzetten: de iPhone opent het deelmenu alleen direct na je tik
+async function backupKlaar() {
+  const b = Array.isArray(S.backups) && S.backups.find(x => x.ok && x.path); if (!b || S.bkFile?.path === b.path || !/^#\/meer\/backup/.test(location.hash || "")) return; S.bkFile = { path: b.path };
+  try { S.bkFile.klaar = backupHaal(b.path); await S.bkFile.klaar; } catch { S.bkFile = null; }
+}
+async function backupHaal(path) {
+  const { data, error } = await sb.storage.from("backup").download(path); if (error || !data) throw new Error(error?.message || "leeg");
+  const naam = path.split("/").pop(); if (!window.DecompressionStream) return { blob: data, naam };
+  return { blob: new Blob([await new Response(data.stream().pipeThrough(new DecompressionStream("gzip"))).text()], { type: "application/json" }), naam: naam.replace(/\.gz$/, "") };
+}
+function backupCard() {
+  if (DEMO || S.role !== "beheerder") return "";
+  if ((!S.backups || Date.now() - S._bkAt > 6e5) && !S._bkL) { S._bkL = true; loadBackups().then(() => { S._bkL = false; rerender(); }); }
+  if (!S.backups) return skCard(2);
+  setTimeout(backupKlaar, 60);
+  const L = Array.isArray(S.backups) ? S.backups : [], b = L.find(x => x.ok), mis = !!L[0] && !L[0].ok, oud = !b || Date.now() - Date.parse(b.at) > 30 * 36e5, goed = !mis && !oud, nT = b?.counts?.floww_trades ?? 0;
+  return `<div class="card" id="bkCard"><div class="row"><h2>Automatische back-up</h2><span class="badge ${goed ? "b-buy" : "b-tp1"}">${goed ? "Goed" : "Let op"}</span></div>
+    ${b ? `<p style="margin:8px 0 0"><span>Laatste</span> <b class="num">${dt(b.at, { weekday: "short" })}</b></p><p class="small muted" style="margin:2px 0 0"><span>${nT} ${nT === 1 ? "trade" : "trades"} bewaard en nagekeken</span></p>` : `<p style="margin:8px 0 0">${S.backups === "fout" ? "De lijst is nu niet op te halen. Probeer het zo opnieuw." : "Er is nog geen back-up."}</p>`}
+    ${b && !goed ? `<div class="warn small" style="margin-top:10px">${mis ? "De laatste poging is mislukt. Tik op Nu een back-up maken." : "Deze is ouder dan een dag. Tik op Nu een back-up maken."}</div>` : ""}
+    <p class="small muted" style="margin:10px 0 12px;line-height:1.5">Elke ochtend vanzelf, en nog een keer bij je dagelijkse controle. De laatste 30 dagen blijven bewaard, daarna één per maand. In het bestand staan je trades en saldo, geen wachtwoorden.</p>
+    ${b ? `<button class="btn primary block" type="button" data-bk="haal">Bewaar op dit toestel</button>` : ""}
+    <button class="btn block" type="button" data-bk="maak" style="margin-top:8px">Nu een back-up maken</button></div>`;
+}
+document.addEventListener("click", async (ev) => {
+  const k = ev.target.closest("[data-bk]"); if (!k || k.disabled) return; const oud = k.textContent; k.disabled = true; k.textContent = "Bezig…"; trNode(k);
+  try {
+    if (k.dataset.bk === "haal") { const b = S.backups.find(x => x.ok && x.path), f = S.bkFile?.path === b.path && S.bkFile.klaar ? await S.bkFile.klaar : await backupHaal(b.path); await shareOrSave(f.blob, f.naam, true); }
+    else {
+      const { data, error } = await sb.functions.invoke("floww-backup", { method: "POST", body: {} }); let d = data; if (error) { try { d = await error.context.json(); } catch { /* geen antwoord */ } }
+      if (!d?.ok) throw new Error(d?.info || "geen verbinding"); S.bkFile = null; await loadBackups(); haptic(); toast(d.zojuist ? "Er is net al een back-up gemaakt" : "Back-up gemaakt en nagekeken"); rerender(); return;
+    }
+  } catch (e) { toast(trStr(k.dataset.bk === "haal" ? "Ophalen mislukt" : "Back-up mislukt") + ": " + String(e.message || e).slice(0, 90)); }
+  k.disabled = false; k.textContent = oud;
+});
 function exportCard() {
   if (!DEMO) setTimeout(() => loadXlsx().catch(() => {}), 600);
+  if (!DEMO && S.role === "beheerder") return `${backupCard()}<div class="card"><h2 style="margin-bottom:4px">Exporteren</h2><p class="small muted" style="margin:0 0 10px;line-height:1.5">Excel-bestanden openen ook in Apple Numbers. Kies bij delen <b>Numbers</b> of <b>Bewaar in Bestanden</b>.</p>
+    <div class="grid2"><button class="btn" data-exp="numbers">Apple Numbers</button><button class="btn" data-exp="xlsx">Excel (.xlsx)</button></div>
+    <button class="btn block" data-exp="csv" style="margin-top:8px">CSV</button></div>`;
   return `<div class="card"><h2 style="margin-bottom:4px">Back-up en export</h2><p class="small muted" style="margin:0 0 10px;line-height:1.5">Excel-bestanden openen ook in Apple Numbers. Kies bij delen <b>Numbers</b> of <b>Bewaar in Bestanden</b>.</p>
     <div class="grid2"><button class="btn" data-exp="numbers">Apple Numbers</button><button class="btn" data-exp="xlsx">Excel (.xlsx)</button></div>
     <div class="grid2" style="margin-top:8px"><button class="btn" data-exp="csv">CSV</button><button class="btn" data-exp="json">Volledige back-up</button></div>
@@ -7773,7 +7817,7 @@ async function start() {
   refreshPushState().then(rerender);
   loadNotifs().then(rerender).catch(() => {});
   setTimeout(czCheck, 5000);
-  conn.textContent = "Live"; conn.className = "pill live";
+  conn.textContent = "Live"; conn.className = "pill live"; paintDicht();
   rtStart();
 }
 // ---- live verbinding (realtime): opnieuw opbouwen na wegvallen, bv. als de iPhone de app in de achtergrond zet ----
