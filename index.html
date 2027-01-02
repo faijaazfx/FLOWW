@@ -18,7 +18,7 @@
 <script src="lib/supabase-2.110.1.js"></script>
 <script src="coach-art.js?v=14.1" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "15.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "15.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -1019,7 +1019,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "15.2";
+const APP_VERSION = "15.3";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2013,8 +2013,19 @@ async function testPush() {
   if (error) { toast("Test mislukt: " + error.message); return; }
   toast(data?.sent ? "Testmelding verstuurd" : "Geen melding verstuurd: " + (data?.info || (data?.statuses || []).join(", ")));
 }
+// De server zoekt zelf mee naar signalen (floww-scan). Eén regel in de statuskaart, alleen voor de beheerder.
+function scanRij() {
+  const s = S.scan; if (!s || !s.aan) return null;
+  const alleen = s.modus === "server", van = Date.parse(s.sinds), nu = Date.now(), tijd = (v) => { const d = new Date(v), kort = nu - d < 72e6 && nu >= d; return `<span class="num">${d.toLocaleString(LOC, { timeZone: TZ, ...(kort ? {} : { weekday: "long" }), hour: "2-digit", minute: "2-digit" })}</span>`; };
+  if (s.stil_at) return ["bad", "Je server zoekt niet naar signalen", `<span>${alleen ? "Je krijgt geen nieuwe signalen tot dit is opgelost." : "TradingView stuurt je signalen nog gewoon."}</span> <span>Vraag Claude om te kijken.</span>`];
+  if (s.koers_weg) return ["wait", "Je server krijgt geen koers van 4XC", `<span>Laatste koers:</span> ${tijd(s.koers_weg)}. <span>${alleen ? "Zolang dat duurt krijg je alleen heel duidelijke signalen." : "TradingView stuurt je signalen nog gewoon."}</span>`];
+  if (nu < van) return ["ok", "Je server gaat meezoeken naar signalen", `<span>Vanaf</span> ${tijd(van)}. <span>Mist TradingView een signaal, dan krijg je het van je server.</span>`];
+  const klaar = Date.parse(s.klaar) > van ? `<span>Laatst gezocht:</span> ${tijd(s.klaar)}. ` : "", R = s.rows.filter(x => Date.parse(x.candle) >= van), n = R.length, g = R.filter(x => x.stand === "gelijk").length, m = R.filter(x => x.stand === "gemist").length;
+  if (alleen) return ["ok", "Signalen komen van je eigen server", klaar || "<span>Nog geen signalen.</span>"];
+  return ["ok", "Je server zoekt mee naar signalen", `${klaar}${!n ? "<span>Nog geen signalen.</span>" : `<span>${n === 1 ? "1 signaal gezien" : `${n} signalen gezien`}</span>, <span>${g < n ? `${g} ook via TradingView` : n === 1 ? "ook via TradingView" : "allemaal ook via TradingView"}</span>${m ? `, <span>${m} alleen via je server</span>` : ""}.`}`];
+}
 function statusCard() {
-  const last = S.wlog[0], adm = DEMO || S.admin;
+  const last = S.wlog[0], adm = DEMO || S.admin, sc = DEMO || !adm ? null : scanRij(), eigen = !!sc && S.scan.modus === "server";   // eigen: overgestapt, dan is TradingView niet meer nodig
   const tvOk = last && (last.status === 200 || /^geen geldige JSON/.test(last.info || ""));
   const tv = !last ? ["wait", "Nog geen bericht van TradingView", "Komt er een signaal of test je de verbinding, dan zie je hier het resultaat."] : tvOk ? ["ok", "TradingView werkt", "Laatste bericht " + ago(new Date(last.received_at)) + ": " + esc(last.info || "")] : ["bad", "TradingView-alert geweigerd", ago(new Date(last.received_at)) + ": " + esc(last.info || "") + ". Test de verbinding of controleer je URL hieronder."];
   if (!adm) tv.splice(0, 3, "ok", "Signalen van de FLOWW-scanners", "De beheerder koppelt TradingView. Je krijgt elk signaal als je scanner op Kopiëren of Automatisch staat (Scanners).");
@@ -2025,12 +2036,13 @@ function statusCard() {
   const row = ([k, t, sub], extra = "") => `<div class="strow">${ic(k)}<div class="grow"><b>${t}</b><div class="small muted" style="line-height:1.45;margin-top:1px">${sub}</div>${extra}</div></div>`;
   const kc = candleStatus();
   if (!DEMO && eacEa() && CSRC["60"] !== "ea" && Date.now() - (EAC.probeAt || 0) > 60000) eacProbe();   // nog niet zeker waar de candles vandaan komen: nu even controleren
-  const rows4 = [pm, tv, kd, kc], bad = rows4.filter(r => r[0] === "bad"), warn = rows4.filter(r => r[0] === "wait");
+  const rows4 = [pm, ...(eigen ? [] : [tv]), ...(sc ? [sc] : []), kd, kc], bad = rows4.filter(r => r[0] === "bad"), warn = rows4.filter(r => r[0] === "wait");
   const allOk = !bad.length && !warn.length;
   return `<div class="card"><div class="row" style="margin-bottom:6px"><h2>Status</h2><span class="badge ${allOk ? "b-buy" : bad.length ? "b-sell" : "b-tp1"}">${allOk ? "Alles werkt" : bad.length ? "Actie nodig" : "Let op"}</span></div>
     ${allOk ? "" : `<div class="warn ${bad.length ? "red" : "gold"} small" style="margin:2px 0 8px;line-height:1.5"><b>${bad.length ? "Dit moet je oplossen:" : "Dit werkt, maar niet optimaal:"}</b> ${[...bad, ...warn].map(r => `<span>${esc(String(r[1]).replace(/<[^>]+>/g, ""))}</span>`).join(" · ")}. <span>De uitleg staat hieronder bij het punt zelf.</span></div>`}
     ${row(pm, S.push === "off" ? `<button class="btn primary" data-push="on" style="min-height:38px;margin-top:8px">Aanzetten</button>` : S.push === "on" ? `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-push="test" style="min-height:36px;font-size:13px">Testmelding</button><button class="btn" data-push="off" style="min-height:36px;font-size:13px">Uitzetten</button></div>` : "")}
-    ${row(tv, !adm ? "" : `<button class="btn" id="whPing" style="min-height:36px;font-size:13px;margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>`)}
+    ${eigen ? "" : row(tv, !adm ? "" : `<button class="btn" id="whPing" style="min-height:36px;font-size:13px;margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>`)}
+    ${sc ? row(sc) : ""}
     ${row(kd)}
     ${row(kc)}
     <details class="fold" data-admin style="margin-top:6px"><summary>Webhook-URL voor TradingView</summary>
@@ -3349,6 +3361,10 @@ async function loadAll() {
     const on = S.ea.filter(x => x.tick_at).sort((a, b) => eaSeen(b) - eaSeen(a))[0]; if (on) setTimeout(() => brkFeed(on, true), 0); }
   const wl = await sb.from("floww_webhook_log").select("*").order("received_at", { ascending: false }).limit(12);
   S.wlog = wl.error ? [] : (wl.data || []);
+  if (S.admin && !S.ro) {   // de server zoekt zelf mee naar signalen: stand en uitkomsten, alleen voor de beheerder
+    const [a, b] = await Promise.all([sb.from("floww_scan_staat").select("aan,modus,sinds,klaar,koers_weg,stil_at").eq("id", 1).maybeSingle(), sb.from("floww_scan").select("stand,candle").eq("stil", false).like("event", "%ENTRY").neq("stand", "wacht").order("candle", { ascending: false }).limit(500)]);
+    S.scan = a.error || !a.data ? null : { ...a.data, rows: b.error ? [] : (b.data || []) };
+  } else S.scan = null;
   S.updated = new Date(); return true;
 }
 async function saveStrategy(id, patch) {
