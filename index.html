@@ -23,7 +23,7 @@
 <script src="lib/supabase-2.110.1.js"></script>
 <script src="coach-art.js?v=14.1" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "15.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "15.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -1024,7 +1024,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "15.2";
+const APP_VERSION = "15.3";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -1102,6 +1102,7 @@ const DEFAULT_STRATS = [
   { id: "sr-combi", name: "Sky Rebound", description: "Uitbraak en retest met trend en impuls · 4H en 1H", color: "#E8B04B", mode: "manual", risk_pct: null, sort: 3 },
   { id: "sr-vlag", name: "Sky Sprint", description: "Vlag na een sterke beweging · 1H, alleen 08:00–22:00", color: "#F97316", mode: "manual", risk_pct: null, sort: 4 },
   { id: "sky-scalper", name: "Sky Scalper", description: "Moment + momentum + uitbraak op 15m · om 22:00 alles dicht", color: "#38BDF8", mode: "manual", risk_pct: 0.5, sort: 5 },
+  { id: "sky-breakout", name: "Sky Breakout", description: "Uitbraak door de hoogste of laagste koers van 55 uur, met alle trends mee · 1H", color: "#22C55E", mode: "manual", risk_pct: 0.5, sort: 6 },
 ];
 // verwijderd na de backtest van 22 dec 2026: niet meer tonen of aanbieden, oude trades blijven in het journaal
 const RETIRED = ["floww-mini", "sr-retest", "sr-omkering", "sr-londen", "sr-ny", "floww-dag"];
@@ -1115,10 +1116,11 @@ const scanStrats = () => S.strategies.filter(x => scanShown(x.id));
 const scanOn = () => scanStrats().filter(x => x.mode !== "off");
 const BUILTIN = [...DEFAULT_STRATS.map(s => s.id), ...RETIRED];
 const SCAN_INSTALL = [
-  "Open TradingView → <b>Pine Editor</b> → nieuw script → plak de code uit <b>FLOWW_Scanners_v1_6.pine</b> → <b>Save</b> → <b>Add to chart</b>.",
-  "Zet het script op je <b>4H-</b> en <b>1H-chart</b> van XAUUSD (naast FLOWW). Laat <b>Welke scanners</b> op <i>Automatisch per timeframe</i>: 4H = Combinatie, 1H = Combinatie + Vlag. In TradingView staan nog de oude namen: <b>Combinatie</b> is Sky Rebound, <b>Vlag</b> is Sky Sprint.",
-  "Maak per chart één alert: Condition <b>FLOWW SCAN 1.6</b> → <b>alert() function calls only</b>. Bij Notifications: <b>Webhook URL</b> = hetzelfde FLOWW-webhookadres als bij FLOWW. Eén alert dekt alle scanners op die chart.",
-  "Klaar. Het eerste signaal verschijnt vanzelf in de app onder deze strategie.",
+  "Open TradingView → <b>Pine Editor</b> → nieuw script → plak de code uit <b>FLOWW_Scanners_v1_7.pine</b> → <b>Save</b> → <b>Add to chart</b>.",
+  "Zet het script op je <b>1H-chart</b> (Sky Rebound, Sky Sprint en Sky Breakout) én op je <b>4H-chart</b> (Sky Rebound) van XAUUSD. Haal het oude script daar weg.",
+  "Maak op allebei de charts één alert: Condition <b>FLOWW Scanners</b> → <b>Any alert() function call</b>. Bij Notifications: <b>Webhook URL</b> = hetzelfde FLOWW-webhookadres als bij je andere alerts. Verwijder daarna de alerts van het oude script.",
+  "Klaar. Elke chart stuurt één keer per handelsdag een teken van leven. Bij <b>Meer → Verbindingen</b> zie je of je alarmen nog werken.",
+  "Verving je een ouder script? Start dan de live-test opnieuw: tab <b>Overzicht</b> → Live vs backtest. De nieuwe regels tellen dan vanaf nul.",
 ];
 const STRAT_INFO = {
   "floww-main": { short: "Fibonacci Golden Zone met trend en EMA-bevestiging", tfs: "D1 → 4H",
@@ -1163,18 +1165,19 @@ const STRAT_INFO = {
     note: "Verwijderd op 22 dec 2026: op de candles van TradingView, waar je alerts op draaien, verloor hij vóór 2024 geld (−3,2% bij 1% inzet).",
     install: ["Verwijderd: deze scanner geeft geen signalen meer in de app."] },
   "sr-vlag": { short: "Bull/bear flag en pennant: meegaan met een sterke beweging, met de trend mee", tfs: "1H (08:00–22:00)",
-    buy: ["Eerst een sterke stijging: de <b>mast</b> (minstens 3,5 × ATR in hooguit 8 candles).", "Daarna 3–10 candles rustig zijwaarts of iets omlaag: de <b>vlag</b>, niet dieper dan de helft van de mast.", "Instappen zodra een candle sluit <b>boven de top van de mast</b>.", "SL onder de vlag. TP2 = lengte van de mast vanaf de uitbraak. Minimaal 1:2.", "Alleen als de trend op de hogere timeframe omhoog wijst."],
-    sell: ["Eerst een sterke daling (de mast).", "Daarna 3–10 candles zijwaarts of iets omhoog (de vlag), niet hoger dan de helft van de mast.", "Instappen zodra een candle sluit <b>onder de bodem van de mast</b>.", "SL boven de vlag. TP2 = lengte van de mast vanaf de uitbraak.", "Alleen als de trend op de hogere timeframe omlaag wijst."],
-    wait: ["De vlag zakt dieper dan de helft van de mast.", "Alleen een lont door het niveau, zonder slotkoers erdoorheen.", "RR kleiner dan 1:2: geen trade."],
-    bt: [{ tf: "1H", period: "25 mei 2020 – 22 dec 2026", n: 24, pm: 0.3, win: 58.3, pf: 1.97, net: 9.92, dd: 4.14, streak: 4, dur: 19.0, durMed: 11.0 }],
-    note: "Alleen op 1H en alleen tussen 08:00 en 22:00 (Amsterdam). Winstgevend vóór én na 2024 en in alle 13 varianten die we probeerden, maar het blijven 24 trades in 6,5 jaar. Ook op oudere koersen (2012–2020) won hij: 37 trades, profit factor 1,68. Getest op MT5-candles tot 22 dec 2026, met spread, slippage en swap.",
+    buy: ["Eerst een sterke stijging: de <b>mast</b> (minstens 3,5 × ATR in hooguit 8 candles).", "Daarna 3–10 candles rustig zijwaarts of iets omlaag: de <b>vlag</b>, niet dieper dan de helft van de mast.", "Instappen zodra een candle sluit <b>boven de top van de mast</b>.", "SL onder de vlag. TP2 = lengte van de mast vanaf de uitbraak. Minimaal 1:1,5.", "Alleen als de trend op de 4H omhoog wijst (EMA 50 boven EMA 200)."],
+    sell: ["Eerst een sterke daling (de mast).", "Daarna 3–10 candles zijwaarts of iets omhoog (de vlag), niet hoger dan de helft van de mast.", "Instappen zodra een candle sluit <b>onder de bodem van de mast</b>.", "SL boven de vlag. TP2 = lengte van de mast vanaf de uitbraak. Minimaal 1:1,5.", "Alleen als de trend op de 4H omlaag wijst (EMA 50 onder EMA 200)."],
+    wait: ["De vlag zakt dieper dan de helft van de mast.", "Alleen een lont door het niveau, zonder slotkoers erdoorheen.", "RR kleiner dan 1:1,5: geen trade.", "Buiten 08:00–22:00 (Amsterdam): geen nieuwe trades."],
+    bt: [{ tf: "1H", period: "25 mei 2020 – 31 dec 2026", n: 64, pm: 0.81, win: 62.5, pf: 1.93, net: 22.7, dd: 4.08, streak: 4, dur: 23.3, durMed: 10.5 }],
+    note: "Sinds januari 2027 mag de verhouding 1:1,5 zijn in plaats van 1:2. Dat geeft ruim 2,5 keer zoveel trades (64 in plaats van 24), met bijna dezelfde profit factor en in elk jaar winst. Alleen op 1H en tussen 08:00 en 22:00 (Amsterdam). Bij dubbele kosten is de profit factor 1,65. Op oudere koersen (2012–2020) is alleen de oude regel getest: 37 trades, profit factor 1,68. Getest op MT5-candles tot 31 dec 2026, met spread, slippage en swap.",
     install: SCAN_INSTALL },
   "sr-combi": { short: "Breakout + retest, alleen met trend en een krachtige uitbraak", tfs: "4H en 1H",
-    buy: ["Een candle sluit boven een weerstand (een eerdere swing-top). De uitbraakcandle is krachtig: body minstens 60% van de candle en minstens 1,2 × ATR (vraag-impuls).", "De prijs zakt binnen 20 candles terug naar het niveau (de retest) en sluit er niet ver onder.", "Instappen op een <b>engulfing of pin bar</b> die weer boven het niveau sluit.", "Trend mee: EMA 50 boven EMA 200 op deze chart én op de hogere timeframe (D1 voor 4H, 4H voor 1H).", "SL onder de pullback, TP2 = 2,5 × risico, TP1 halverwege."],
-    sell: ["Spiegelbeeld: een krachtige candle sluit onder een steun, de prijs test het niveau van onderen, een bearish engulfing of pin bar sluit eronder, EMA 50 onder EMA 200 op beide timeframes."],
-    wait: ["Er is nog geen retest, of de bevestigingscandle ontbreekt.", "De prijs sluit 0,5 × ATR terug door het niveau: valse uitbraak, setup vervalt.", "De trend op de hogere timeframe gaat de andere kant op.", "Na 20 candles zonder entry vervalt de setup."],
-    bt: [{ tf: "4H", period: "25 mei 2020 – 22 dec 2026", n: 60, pm: 0.76, win: 51.7, pf: 1.8, net: 23.92, dd: 6.87, streak: 4, dur: 189.3, durMed: 82.0 }, { tf: "1H", period: "25 mei 2020 – 22 dec 2026", n: 211, pm: 2.68, win: 51.2, pf: 1.37, net: 38.87, dd: 9.62, streak: 5, dur: 73.6, durMed: 28.0 }],
-    note: "De best bewezen scanner: 271 trades, de 1H was in alle 7 jaren winstgevend en hij bleef winnen in alle 24 varianten die we probeerden. Het meeste kwam uit BUY-trades: goud steeg in deze periode hard. Op oudere koersen (2012–2020) won hij minder: profit factor 1,25 op 4H en 1,10 op 1H. Getest op MT5-candles tot 22 dec 2026, met spread, slippage en swap.",
+    buy: ["Een candle sluit boven een weerstand (een eerdere swing-top). De uitbraakcandle is krachtig: body minstens 60% van de candle en minstens 1,2 × ATR (vraag-impuls).", "De prijs zakt binnen 20 candles terug naar het niveau (de retest) en sluit er niet ver onder.", "Instappen op een <b>engulfing of pin bar</b> die weer boven het niveau sluit.", "Trend mee: EMA 50 boven EMA 200 op deze chart én op de hogere timeframes (D1 voor de 4H, 4H én D1 voor de 1H).", "Instappen kan alleen tussen 08:00 en 22:00 (Amsterdam).", "SL onder de pullback, TP2 = 2,5 × risico, TP1 halverwege."],
+    sell: ["Spiegelbeeld: een krachtige candle sluit onder een steun, de prijs test het niveau van onderen, een bearish engulfing of pin bar sluit eronder, EMA 50 onder EMA 200 op al die timeframes."],
+    wait: ["Er is nog geen retest, of de bevestigingscandle ontbreekt.", "De prijs sluit 0,5 × ATR terug door het niveau: valse uitbraak, setup vervalt.", "Eén van de hogere trends gaat de andere kant op (voor de 1H tellen de 4H én de dag).", "Buiten 08:00–22:00 (Amsterdam): geen nieuwe trades. Een trade die al loopt, loopt gewoon door.", "Na 20 candles zonder entry vervalt de setup."],
+    manage: ["Sluit een candle voorbij TP1? Dan gaat de SL naar je entry plus een kwart van de weg naar TP1. Verliezen kan dan bijna niet meer.", "Laat de trade verder lopen tot TP2 of de stop.", "Markeer de trade als genomen en vul het journaal in."],
+    bt: [{ tf: "4H", period: "25 mei 2020 – 31 dec 2026", n: 58, pm: 0.73, win: 55.2, pf: 1.94, net: 25.1, dd: 4.57, streak: 4, dur: 199.5, durMed: 110.0 }, { tf: "1H", period: "25 mei 2020 – 31 dec 2026", n: 128, pm: 1.62, win: 56.2, pf: 1.95, net: 54.11, dd: 4.3, streak: 4, dur: 63.2, durMed: 26.5 }],
+    note: "De best bewezen scanner. Sinds januari 2027 telt op de 1H ook de dagtrend mee en stapt hij alleen in tussen 08:00 en 22:00. Op de 1H geeft dat minder trades (128 in plaats van 211), maar meer winst en een ruim twee keer zo kleine terugval. De 1H won in alle 7 jaren en in alle 45 varianten die we ernaast legden. Het meeste kwam uit BUY-trades: goud steeg in deze periode hard. Op oudere koersen (2012–2020) zijn alleen de oude regels getest: profit factor 1,25 op 4H en 1,10 op 1H. Getest op MT5-candles tot 31 dec 2026, met spread, slippage en swap.",
     install: SCAN_INSTALL },
   "sr-retest": { short: "Breakout + retest van support en weerstand (Academie III)", tfs: "4H, 1H en 30m",
     buy: ["Een candle sluit boven een weerstand (een eerdere swing-top).", "De prijs zakt binnen 20 candles terug naar het niveau (de retest).", "Instappen op een <b>engulfing of pin bar</b> die weer boven het niveau sluit, met EMA 50 boven EMA 200.", "SL onder de pullback, TP2 = 2,5 × risico, TP1 halverwege."],
@@ -1185,14 +1188,24 @@ const STRAT_INFO = {
     install: SCAN_INSTALL },
 };
 STRAT_INFO["sky-scalper"] = { short: "Korte trades op goud. Alleen als moment, momentum en uitbraak alle drie kloppen", tfs: "15m",
-    buy: ["<b>1. Moment</b>: het is Londen (07:00–10:00) of New York (13:00–21:00). Dan is er genoeg volume.", "<b>2. Momentum</b>: goud staat minstens 4 × ATR boven de openingskoers van 00:00 en de 1H-trend wijst omhoog (EMA 50 boven EMA 200).", "<b>3. Uitbraak</b>: een 15m-candle sluit boven de nachtrange (01:00–07:00) én boven de hoogste koers van de laatste 128 candles (32 uur).", "Kloppen ze alle drie? Dan instappen. SL = 3 × ATR, doel = 3 × je risico.", "Er is één doel, geen TP1. Om 22:00 sluit alles wat nog open staat."],
-    sell: ["<b>1. Moment</b>: dezelfde tijden als bij BUY.", "<b>2. Momentum</b>: goud staat minstens 4 × ATR onder de openingskoers van 00:00 en de 1H-trend wijst omlaag.", "<b>3. Uitbraak</b>: een 15m-candle sluit onder de nachtrange én onder de laagste koers van de laatste 128 candles."],
+    buy: ["<b>1. Moment</b>: het is Londen (07:00–10:00) of New York (13:00–21:00). Dan is er genoeg volume.", "<b>2. Momentum</b>: goud staat minstens 4 × ATR boven de openingskoers van 00:00 en de 1H-trend wijst omhoog (EMA 50 boven EMA 200).", "<b>3. Uitbraak</b>: een 15m-candle sluit boven de nachtrange (01:00–07:00) én boven de hoogste koers van de laatste 64 candles (16 uur).", "Kloppen ze alle drie? Dan instappen. SL = 3 × ATR, doel = 3 × je risico.", "Er is één doel, geen TP1. Om 22:00 sluit alles wat nog open staat."],
+    sell: ["<b>1. Moment</b>: dezelfde tijden als bij BUY.", "<b>2. Momentum</b>: goud staat minstens 4 × ATR onder de openingskoers van 00:00 en de 1H-trend wijst omlaag.", "<b>3. Uitbraak</b>: een 15m-candle sluit onder de nachtrange én onder de laagste koers van de laatste 64 candles."],
     wait: ["Eén van de drie kenmerken ontbreekt. Twee van de drie is niet genoeg: in de test was hij dan zwakker.", "Tussen 10:00 en 13:00 en na 21:00: geen nieuwe trades.", "Er staat al een trade open van deze scanner.", "Rond groot Amerikaans nieuws (zie Vandaag)."],
     manage: ["Zet SL en TP meteen en laat ze staan. Deze scanner verplaatst de SL niet.", "Staat de trade om 22:00 nog open? Dan sluit je hem. Je krijgt daar een melding van.", "Er staat hooguit één trade tegelijk open.", "Markeer de trade als genomen en vul het journaal in."],
-    bt: [{ tf: "15m", period: "13 feb 2024 – 22 dec 2026", n: 283, pm: 8.27, win: 49.8, pf: 1.45, net: 51.61, dd: 7.89, streak: 5, dur: 6.5, durMed: 5.8 }],
-    note: "Op oudere koersen bleef hij winnen: profit factor 1,38 in 2012–2018 (585 trades) en 1,15 in 2019–2022 (289 trades). De grootste terugval was toen 16% bij 1% inzet. Reken live op minder: de regels zijn gekozen uit heel veel varianten. De kosten zijn meegeteld ($0,30 spread en $0,10 slippage per kant); bij dubbele kosten is de profit factor 1,36. Tempo Snel geeft meer en kortere trades (367, meestal 2 uur), maar is zwakker: profit factor 1,24.",
-    install: ["Open TradingView → <b>Pine Editor</b> → nieuw script → plak de code uit <b>Sky_Scalper_v1_0.pine</b> → <b>Save</b> → <b>Add to chart</b>.", "Zet het script op je <b>15m-chart</b> van XAUUSD. Rechtsonder zie je welke van de drie kenmerken al kloppen.", "Maak één alert: Condition <b>SKY SCALPER 1.0</b> → <b>alert() function calls only</b>. Bij Notifications: <b>Webhook URL</b> = hetzelfde FLOWW-webhookadres als bij je andere alerts.", "Volg hem eerst op demo. De EA plaatst deze trades pas als je de scanner aanzet bij je MetaTrader-koppeling."] };
+    bt: [{ tf: "15m", period: "13 feb 2024 – 31 dec 2026", n: 339, pm: 9.81, win: 48.4, pf: 1.43, net: 61.16, dd: 9.18, streak: 7, dur: 6.6, durMed: 6.0 }],
+    note: "Sinds januari 2027 kijkt hij 16 uur terug in plaats van 32. Dat geeft ongeveer 18% meer trades met bijna hetzelfde resultaat per trade. In 2024 was de winst klein (+2,5% bij 1% inzet per trade), in 2025 en 2026 groot. Op oudere koersen is alleen de oude regel getest: profit factor 1,38 in 2012–2018 en 1,15 in 2019–2022, met een terugval van 16%. Reken live op minder. De kosten zijn meegeteld ($0,30 spread en $0,10 slippage per kant); bij dubbele kosten is de profit factor 1,32.",
+    install: ["Open TradingView → <b>Pine Editor</b> → nieuw script → plak de code uit <b>Sky_Scalper_v1_1.pine</b> → <b>Save</b> → <b>Add to chart</b>.", "Zet het script op je <b>15m-chart</b> van XAUUSD en haal het oude script daar weg. Rechtsboven zie je of het venster open is en hoe ver goud al bewogen heeft.", "Maak één alert: Condition <b>Sky Scalper</b> → <b>Any alert() function call</b>. Bij Notifications: <b>Webhook URL</b> = hetzelfde FLOWW-webhookadres als bij je andere alerts. Verwijder daarna de alert van het oude script.", "Verving je een ouder script? Start dan de live-test opnieuw: tab <b>Overzicht</b> → Live vs backtest. De nieuwe regels tellen dan vanaf nul.", "Volg hem eerst op demo. De EA plaatst deze trades pas als je de scanner aanzet bij je MetaTrader-koppeling."] };
+STRAT_INFO["sky-breakout"] = { short: "Meegaan als goud uit zijn range van de laatste 55 uur breekt, met alle trends mee", tfs: "1H (08:00–22:00)",
+    buy: ["Een 1H-candle sluit <b>boven de hoogste koers van de vorige 55 candles</b> (ruim twee handelsdagen).", "De candle is stevig: de body is minstens 60% van de hele candle.", "De trend wijst op alle drie de tijdvakken omhoog: EMA 50 boven EMA 200 op 1H, 4H én D1.", "De candle sluit tussen 08:00 en 22:00 (Amsterdam).", "SL = 2 × ATR, TP2 = 2,5 × risico, TP1 halverwege."],
+    sell: ["Spiegelbeeld: een stevige 1H-candle sluit onder de laagste koers van de vorige 55 candles en EMA 50 ligt op 1H, 4H én D1 onder EMA 200."],
+    wait: ["Alleen een lont door de hoogste of laagste koers: wacht op een slotkoers.", "Eén van de drie trends wijst de andere kant op.", "De candle is zwak (kleine body, lange lont): vaak een valse uitbraak.", "Er staat al een trade open van deze scanner.", "Rond groot Amerikaans nieuws (zie Vandaag)."],
+    manage: ["Sluit een candle voorbij TP1? Dan gaat de SL naar je entry plus een kwart van de weg naar TP1. Verliezen kan dan bijna niet meer.", "Laat de trade verder lopen tot TP2 of de stop.", "Markeer de trade als genomen en vul het journaal in."],
+    bt: [{ tf: "1H", period: "25 mei 2020 – 31 dec 2026", n: 216, pm: 2.73, win: 50.9, pf: 1.64, net: 69.44, dd: 10.72, streak: 4, dur: 29.1, durMed: 17.5 }],
+    note: "Nieuw sinds januari 2027. Won in 6 van de 7 jaren; alleen 2023 was licht negatief (−1,5%). Hij bleef winnen bij elke lengte van 10 tot 300 candles en deed het duidelijk beter dan willekeurig instappen met dezelfde trend. Let op: de terugval is groter (10,7% bij 1% inzet per trade) en het meeste kwam uit BUY-trades, omdat goud hard steeg. Handel hem met een half procent en eerst op demo. Bij dubbele kosten is de profit factor 1,51. Niet getest op koersen van vóór 2020. Getest op MT5-candles tot 31 dec 2026, met spread, slippage en swap.",
+    install: SCAN_INSTALL };
 const stratOf = (t) => t.strategy || (t.is_mini ? "floww-mini" : "floww-main");
+// kleinste risico/rendement waarmee een scanner instapt (zelfde lijst als in de webhook); je eigen regel blijft 1:2
+const MIN_RR = { "sr-vlag": 1.5 }, minRr = (t) => MIN_RR[stratOf(t)] || 2, rrTxt = (v) => "1:" + nl(v, v % 1 ? 1 : 0);
 const stratById = (id) => S.strategies.find(s => s.id === id) || (id === "eigen" ? { id, name: "Eigen trade", color: "#94A3B8", mode: "manual" } : { id, name: id, color: "#6B7280", mode: "manual" });
 const stratChip = (id) => { const s = stratById(id); return `<span class="badge" style="background:color-mix(in srgb, ${esc(s.color)} 18%, transparent);color:${esc(s.color)}">${esc(s.name)}</span>`; };
 const isFloww = (id) => id === "floww-main" || id === "floww-mini" || id === "floww-mini-v2";
@@ -1239,7 +1252,7 @@ let _ccyOv = null;
 const ccySym = () => _ccyOv || (ST().account_ccy === "EUR" ? "€" : "$");
 function inTradeCcy(t, fn) { const prev = _ccyOv; _ccyOv = t && !t.bt ? (stFor(accFor(t)).account_ccy === "EUR" ? "€" : "$") : null; try { return fn(); } finally { _ccyOv = prev; } }
 const dt = (v, opt = {}) => v ? new Date(v).toLocaleString(LOC, { timeZone: TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", ...opt }) : "—";
-const PATHS = { D1_H4: "Main D1 → 4H", H4_H1: "Main 4H → 1H", H1_M30_MINI: "H1 → M30 Mini", H4_OMK: "Omkering 4H", M30_OMK: "Omkering 30m", H1_OMK: "Omkering 1H", H1_VLAG: "Sprint 1H", M30_VLAG: "Sprint 30m", H4_VLAG: "Sprint 4H", H4_RET: "Retest 4H", H1_RET: "Retest 1H", M30_RET: "Retest 30m", H4_CMB: "Rebound 4H", H1_CMB: "Rebound 1H", M30_CMB: "Rebound 30m", H4_M30_MINI: "Pulse 4H → 30m", M30_LON: "Londen-uitbraak 30m", M30_NYB: "NY-uitbraak 30m", M15_SKY: "Scalper 15m" };
+const PATHS = { D1_H4: "Main D1 → 4H", H4_H1: "Main 4H → 1H", H1_M30_MINI: "H1 → M30 Mini", H4_OMK: "Omkering 4H", M30_OMK: "Omkering 30m", H1_OMK: "Omkering 1H", H1_VLAG: "Sprint 1H", M30_VLAG: "Sprint 30m", H4_VLAG: "Sprint 4H", H4_RET: "Retest 4H", H1_RET: "Retest 1H", M30_RET: "Retest 30m", H4_CMB: "Rebound 4H", H1_CMB: "Rebound 1H", M30_CMB: "Rebound 30m", H4_M30_MINI: "Pulse 4H → 30m", M30_LON: "Londen-uitbraak 30m", M30_NYB: "NY-uitbraak 30m", M15_SKY: "Scalper 15m", H1_BRK: "Breakout 1H" };
 const pathName = (p) => PATHS[p] || p || "—";
 const tfMin = (t) => n(t.tf) ?? ({ D1_H4: 240, H4_H1: 60, H1_M30_MINI: 30 }[t.path] || ({ H4: 240, H1: 60, M30: 30, M15: 15 }[String(t.path || "").split("_")[0]]) || 60);
 const dir = (t) => t.side === "SELL" ? -1 : 1;
@@ -1704,7 +1717,7 @@ function demoMae(list) {   // alleen voor de demo: geloofwaardige MAE/MFE uit ee
     const mae = res < 0 ? Math.max(-res, rk * (0.9 + r() * 0.15)) : rk * (0.1 + r() * 0.6), mfe = res > 0 ? res * (1.05 + r() * 0.6) : rk * (r() * 1.4); return { ...t, mae: Math.round(mae * 100) / 100, mfe: Math.round(mfe * 100) / 100 }; });
 }
 function demoData() {
-  const SRN = ["sr-omkering", "sr-vlag", "sr-retest", "sr-combi", "sr-londen", "sr-ny", "sky-scalper"], CODE = ["OMK", "VLAG", "RET", "CMB", "LON", "NYB", "SKY"], TFM = { H4: "240", H1: "60", M30: "30", M15: "15" }, RES = { T: "TP2", P: "PROTECTED", S: "SL", X: "TIME" };
+  const SRN = ["sr-omkering", "sr-vlag", "sr-retest", "sr-combi", "sr-londen", "sr-ny", "sky-scalper", "sky-breakout"], CODE = ["OMK", "VLAG", "RET", "CMB", "LON", "NYB", "SKY", "BRK"], TFM = { H4: "240", H1: "60", M30: "30", M15: "15" }, RES = { T: "TP2", P: "PROTECTED", S: "SL", X: "TIME" };
   const sr = DEMO_SR.map(([si, tf, d, e, sl, tp1, tp2, x, R, res, o, c], i) => ({ trade_id: "sr_" + i, strategy: SRN[si], path: tf + "_" + CODE[si], tf: TFM[tf], is_mini: false, side: d === 1 ? "BUY" : "SELL", status: "closed",
     entry: e, sl_initial: sl, sl_current: sl, tp1, tp2, rr: Math.round(100 * Math.abs(tp2 - e) / Math.abs(e - sl)) / 100, opened_at: new Date(o * 1000).toISOString(), closed_at: new Date(c * 1000).toISOString(), exit_price: x, result: RES[res], result_r: R,
     taken: i % 4 !== 3, emotion: i % 4 === 3 ? "Gemist" : "Volgens plan" }));
@@ -1722,12 +1735,12 @@ function demoData() {
     .sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at));
 }
 
-// ---------- Backtest-historie (4XC-candles uit MT5, strenge test, t/m 22 dec 2026) ----------
+// ---------- Backtest-historie (4XC-candles uit MT5, strenge test, t/m eind december 2026) ----------
 let BT_CACHE = null;
 function btData() {
   if (BT_CACHE) return BT_CACHE;
   if (!BT_READY && !useBtData()) { loadBtData(); return []; }
-  const SRN = ["sr-omkering", "sr-vlag", "sr-retest", "sr-combi", "sr-londen", "sr-ny", "sky-scalper"], CODE = ["OMK", "VLAG", "RET", "CMB", "LON", "NYB", "SKY"], TFM = { H4: "240", H1: "60", M30: "30", M15: "15" }, RES = { T: "TP2", P: "PROTECTED", S: "SL", X: "TIME" };
+  const SRN = ["sr-omkering", "sr-vlag", "sr-retest", "sr-combi", "sr-londen", "sr-ny", "sky-scalper", "sky-breakout"], CODE = ["OMK", "VLAG", "RET", "CMB", "LON", "NYB", "SKY", "BRK"], TFM = { H4: "240", H1: "60", M30: "30", M15: "15" }, RES = { T: "TP2", P: "PROTECTED", S: "SL", X: "TIME" };
   const sr = DEMO_SR.map(([si, tf, d, e, sl, tp1, tp2, x, R, res, o, c], i) => ({ trade_id: "sr_" + i, strategy: SRN[si], path: tf + "_" + CODE[si], tf: TFM[tf], is_mini: false, side: d === 1 ? "BUY" : "SELL", status: "closed",
     entry: e, sl_initial: sl, sl_current: sl, tp1, tp2, rr: Math.round(100 * Math.abs(tp2 - e) / Math.abs(e - sl)) / 100, opened_at: new Date(o * 1000).toISOString(), closed_at: new Date(c * 1000).toISOString(), exit_price: x, result: RES[res], result_r: R }));
   const fl = DEMO_TRADES.map(t => ({ ...t, strategy: t.strategy || (t.is_mini ? "floww-mini" : "floww-main") }));
@@ -2030,12 +2043,13 @@ function statusCard() {
   const row = ([k, t, sub], extra = "") => `<div class="strow">${ic(k)}<div class="grow"><b>${t}</b><div class="small muted" style="line-height:1.45;margin-top:1px">${sub}</div>${extra}</div></div>`;
   const kc = candleStatus();
   if (!DEMO && eacEa() && CSRC["60"] !== "ea" && Date.now() - (EAC.probeAt || 0) > 60000) eacProbe();   // nog niet zeker waar de candles vandaan komen: nu even controleren
-  const rows4 = [pm, tv, kd, kc], bad = rows4.filter(r => r[0] === "bad"), warn = rows4.filter(r => r[0] === "wait");
+  const hr = adm ? hartRij() : null, rows4 = [pm, tv, ...(hr ? [hr] : []), kd, kc], bad = rows4.filter(r => r[0] === "bad"), warn = rows4.filter(r => r[0] === "wait");
   const allOk = !bad.length && !warn.length;
   return `<div class="card"><div class="row" style="margin-bottom:6px"><h2>Status</h2><span class="badge ${allOk ? "b-buy" : bad.length ? "b-sell" : "b-tp1"}">${allOk ? "Alles werkt" : bad.length ? "Actie nodig" : "Let op"}</span></div>
     ${allOk ? "" : `<div class="warn ${bad.length ? "red" : "gold"} small" style="margin:2px 0 8px;line-height:1.5"><b>${bad.length ? "Dit moet je oplossen:" : "Dit werkt, maar niet optimaal:"}</b> ${[...bad, ...warn].map(r => `<span>${esc(String(r[1]).replace(/<[^>]+>/g, ""))}</span>`).join(" · ")}. <span>De uitleg staat hieronder bij het punt zelf.</span></div>`}
     ${row(pm, S.push === "off" ? `<button class="btn primary" data-push="on" style="min-height:38px;margin-top:8px">Aanzetten</button>` : S.push === "on" ? `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-push="test" style="min-height:36px;font-size:13px">Testmelding</button><button class="btn" data-push="off" style="min-height:36px;font-size:13px">Uitzetten</button></div>` : "")}
     ${row(tv, !adm ? "" : `<button class="btn" id="whPing" style="min-height:36px;font-size:13px;margin-top:8px" ${S.whUrl ? "" : "disabled"}>Test de verbinding</button>`)}
+    ${hr ? row(hr) : ""}
     ${row(kd)}
     ${row(kc)}
     <details class="fold" data-admin style="margin-top:6px"><summary>Webhook-URL voor TradingView</summary>
@@ -2065,6 +2079,31 @@ function webhookWarning() {
   const key = "wh:" + last.received_at; if (isDz(key)) return "";
   if (Date.now() - new Date(last.received_at).getTime() > 7 * 864e5) return "";
   return `<div class="warn red dzw" style="margin-bottom:12px">${dz(key)}<b>Laatste TradingView-alert is geweigerd</b> (${ago(new Date(last.received_at))}): ${esc(last.info || "")}. ${last.status === 403 ? "Controleer de webhook-URL in je TradingView-alerts: die moet eindigen op <b>?key=</b> plus je eigen code." : ""} <a href="#/meer/verbindingen">Webhook-URL kopiëren</a></div>`;
+}
+// ---- teken van leven: de Sky-scripts sturen vanaf versie 1.7 (Scanners) en 1.1 (Scalper) één bericht per handelsdag per chart. Blijft dat uit, dan staat het alarm in TradingView stil. ----
+const HART = [["scanners-60", "1H", ["sr-combi", "sr-vlag", "sky-breakout"]], ["scanners-240", "4H", ["sr-combi"]], ["sky-scalper", "15m", ["sky-scalper"]]];
+// hoeveel uur was goud open sinds dat moment? Weekend, feestdagen en de dagelijkse pauze tellen niet mee. Tussen twee tekens van leven zit hooguit 27 uur (4H, van vrijdag op maandag)
+function openUren(van, tot = Date.now()) { let h = 0; for (let t = van; t < tot && h < 60; t += 36e5) if (marketOpen(new Date(t))) h++; return h; }
+// leeg zolang er nog nooit een teken van leven was (oude scripts): dan valt er niets te bewaken
+function hartStand() {
+  const P = S.hart || {}, aan = (id) => S.strategies.find(x => x.id === id)?.mode !== "off"; if (!HART.some(([id]) => P[id])) return [];
+  return HART.filter(h => h[2].some(aan)).map(([id, tf, ids]) => { const at = P[id] ? Date.parse(P[id]) : null; return { id, tf, ids, at, st: at === null ? "nooit" : openUren(at) > 27 ? "stil" : "ok" }; });
+}
+const hartTfs = (l) => l.map(h => h.tf).join(", ");
+function hartRij() {   // regel in de statuskaart; null = nog geen nieuw script gezien
+  const H = hartStand(), stil = H.filter(h => h.st === "stil"), mist = H.filter(h => h.st === "nooit"); if (!H.length) return null;
+  if (stil.length) return ["bad", "Alarm in TradingView staat stil", `<b>${hartTfs(stil)}</b> · <span>Laatste teken van leven</span> ${ago(new Date(Math.min(...stil.map(h => h.at))))}. <span>Open TradingView, ga naar Alerts en zet hem weer aan. Staat hij er niet meer, maak hem dan opnieuw. Op de meeste abonnementen stopt een alarm na hooguit 2 maanden vanzelf.</span>`];
+  if (mist.length) return ["wait", "Nog niet elk alarm gezien", `<b>${hartTfs(mist)}</b> · <span>Hier kwam nog geen bericht vandaan. Zet het script ook op die chart en maak daar een alert. Na de eerste gesloten candle verandert dit vanzelf.</span>`];
+  return ["ok", "Alarmen in TradingView werken", `<span>Laatste teken van leven</span>: ${H.map(h => `${h.tf} ${ago(new Date(h.at))}`).join(" · ")}`];
+}
+function hartWarning() {   // op Home: alleen als een alarm echt stilstaat
+  const stil = hartStand().filter(h => h.st === "stil"); if (!stil.length) return "";
+  const key = "hart:" + stil.map(h => h.id + h.at).join("|"); if (isDz(key)) return "";
+  const nm = [...new Set(stil.flatMap(h => h.ids))].map(id => S.strategies.find(x => x.id === id)).filter(x => x && x.mode !== "off").map(x => esc(x.name)).join(", ");
+  return `<div class="warn red dzw" style="margin-bottom:12px">${dz(key)}<b>Alarm in TradingView staat stil:</b> <b>${hartTfs(stil)}</b>. <span>Je krijgt nu geen signalen van</span> ${nm}. <span>Zet het alarm in TradingView weer aan, of maak het opnieuw.</span> <a href="#/meer/verbindingen">Bekijk de status</a></div>`;
+}
+function hartScan(id) {   // onder Koppelen bij een scanner
+  return hartStand().filter(h => h.ids.includes(id)).map(h => `<div class="warn ${h.st === "ok" ? "green" : h.st === "stil" ? "red" : "gold"} small" style="margin-top:12px"><b>${h.tf}</b> · ${h.st === "ok" ? `<span>Alarm werkt. Laatste teken van leven</span> ${ago(new Date(h.at))}.` : h.st === "stil" ? `<span>Alarm staat stil. Laatste teken van leven</span> ${ago(new Date(h.at))}. <span>Maak het in TradingView opnieuw.</span>` : "<span>Nog geen alarm gezien op deze chart.</span>"}</div>`).join("");
 }
 // ---------- bibliotheek (ebooks, privé in Supabase Storage) ----------
 async function loadLibrary() {
@@ -3188,7 +3227,7 @@ document.addEventListener("visibilitychange", () => {
   if (away < 15 * 6e4) { el.className = "hide"; return; }   // korter dan een kwartier weg (bijv. even naar MT5): meteen verder, zonder animatie
   rsmPlay();
 });
-const stratCode = (id) => ({ "floww-main": "MAIN", "floww-mini": "MINI", "sr-omkering": "OMK", "sr-vlag": "SPRINT", "sr-retest": "RET", "sr-combi": "REBND", "floww-mini-v2": "PULSE", "sr-londen": "LON", "sr-ny": "NYB", "sky-scalper": "SCALP", eigen: "EIGEN" }[id] || String(stratById(id).name || id).slice(0, 5).toUpperCase());
+const stratCode = (id) => ({ "floww-main": "MAIN", "floww-mini": "MINI", "sr-omkering": "OMK", "sr-vlag": "SPRINT", "sr-retest": "RET", "sr-combi": "REBND", "floww-mini-v2": "PULSE", "sr-londen": "LON", "sr-ny": "NYB", "sky-scalper": "SCALP", "sky-breakout": "BREAK", eigen: "EIGEN" }[id] || String(stratById(id).name || id).slice(0, 5).toUpperCase());
 function chartLegend() {
   const sw = (style, label) => `<span class="lg"><i style="${style}"></i>${label}</span>`;
   const strats = CH.strat === "alle" ? scanOn() : [stratById(CH.strat)];
@@ -3281,7 +3320,7 @@ const perDates = () => `<div class="perdates"><label class="f">Van<input type="d
 const perSel = () => `<select class="in" data-sel="period" aria-label="Periode">${PERIODS.map(([k, l]) => `<option value="${k}" ${S.period === k ? "selected" : ""}>${l}</option>`).join("")}</select>`;
 const inDays = (t, days) => !days || new Date(t.closed_at || t.opened_at || 0).getTime() >= Date.now() - days * 864e5;
 const srcSeg = () => `<div class="seg" role="group" aria-label="Bron" style="margin-bottom:10px"><button data-src="live" class="${S.src === "live" ? "on" : ""}">Live trades</button><button data-src="bt" class="${S.src === "bt" ? "on" : ""}">Backtest-historie</button></div>
-  ${S.src === "bt" ? `<div class="warn blue small" style="margin-bottom:12px">Backtest-historie: zo zouden de scanners gehandeld hebben op echte XAU/USD-koersen (met spread, slippage en swap), t/m 22 dec 2026. Dit zijn geen echte trades. Kleine verschillen met de TradingView Strategy Tester zijn mogelijk.</div>` : ""}`;
+  ${S.src === "bt" ? `<div class="warn blue small" style="margin-bottom:12px">Backtest-historie: zo zouden de scanners gehandeld hebben op echte XAU/USD-koersen (met spread, slippage en swap), t/m eind december 2026. Dit zijn geen echte trades. Kleine verschillen met de TradingView Strategy Tester zijn mogelijk.</div>` : ""}`;
 const periodSeg = () => `<div class="fbar" style="grid-template-columns:1fr;margin-bottom:12px">${perSel()}</div>${S.period === "eigen" ? perDates() : ""}`;
 function wlCard(list) {
   const row = (label, days) => { const L = list.filter(t => t.status === "closed" && inDays(t, days)), s = stats(L), np = netPctOf(L) ?? s.net;
@@ -3299,7 +3338,7 @@ function glossary() {
     ["Max drawdown", "De grootste daling van top tot dal, bij 1% inzet per trade. Zoveel had je achter elkaar kunnen verliezen."],
     ["Max verliesreeks", "Het grootste aantal verliezende trades op rij."],
     ["RR", "Risk/reward: hoeveel keer je risico je kunt winnen tot TP2. 1 : 2 = twee keer je risico."],
-    ["TP1 / TP2", "Take profit 1 (halverwege) en 2 (eindpunt). Sluit een candle voorbij TP1, dan gaat de SL naar TP1."],
+    ["TP1 / TP2", "Take profit 1 (halverwege) en 2 (eindpunt). Sluit een candle voorbij TP1, dan gaat de SL de winst in: bij Main, Pulse en Sprint naar TP1, bij Rebound en Breakout naar je entry plus een kwart van de weg naar TP1."],
     ["SL", "Stop loss: hier stopt de trade met verlies."],
     ["Beschermd", "De trade sloot via de opgeschoven SL op TP1: winst, maar TP2 niet gehaald."],
     ["4H / 1H / 30m / 1D", "Timeframe: één candle = 4 uur, 1 uur, 30 minuten of 1 dag."],
@@ -3354,6 +3393,8 @@ async function loadAll() {
     const on = S.ea.filter(x => x.tick_at).sort((a, b) => eaSeen(b) - eaSeen(a))[0]; if (on) setTimeout(() => brkFeed(on, true), 0); }
   const wl = await sb.from("floww_webhook_log").select("*").order("received_at", { ascending: false }).limit(12);
   S.wlog = wl.error ? [] : (wl.data || []);
+  const hp = await sb.from("floww_webhook_log").select("received_at,strategy").eq("event", "PING").not("strategy", "is", null).order("received_at", { ascending: false }).limit(200);
+  S.hart = {}; for (const x of hp.error ? [] : hp.data || []) S.hart[x.strategy] ??= x.received_at;
   S.updated = new Date(); return true;
 }
 async function saveStrategy(id, patch) {
@@ -3872,7 +3913,7 @@ function qualityOf(t) {
   if (gp !== null) { if (gp * d > 0.2) add(8, "Mee met de dagtrend van goud"); else if (gp * d < -0.4) add(-6, "Tegen de dagtrend van goud in"); }
   // risico/rendement
   const e = n(t.entry), sl = n(t.sl_initial) ?? n(t.sl_current), tp = n(t.tp2), rr = n(t.rr) ?? (e !== null && sl !== null && tp !== null && e !== sl ? Math.abs(tp - e) / Math.abs(e - sl) : null);
-  if (rr !== null) { if (rr >= 3) add(10, `RR 1:${nl(rr, 1)}: ruim`); else if (rr >= 2) add(5, `RR 1:${nl(rr, 1)}: voldoet aan de FLOWW-regel`); else add(-10, `RR 1:${nl(rr, 1)}: onder 1:2`); }
+  if (rr !== null) { if (rr >= 3) add(10, `RR 1:${nl(rr, 1)}: ruim`); else if (rr >= minRr(t) - 0.005) add(5, `RR 1:${nl(rr, 1)}: voldoet aan de FLOWW-regel`); else add(-10, `RR 1:${nl(rr, 1)}: onder ${rrTxt(minRr(t))}`); }
   // scanner
   const info = STRAT_INFO[stratOf(t)], pf = info ? Math.min(...info.bt.map(b => b.pf || 9)) : null;   // laagste tijdvak telt, net als op de server
   if (pf) { if (pf >= 1.7) add(6, `Scanner met sterke backtest (PF ${nl(pf, 2)})`); else if (pf < 1.3) add(-4, `Scanner met zwakke backtest (PF ${nl(pf, 2)})`); }
@@ -4907,6 +4948,7 @@ function viewHome() {
       <div class="gh-p" data-livesplit>${pxSplit(PX.p)}</div><div class="gh-c" data-livechg></div><button type="button" class="gh-cal" id="calBtn">${MCAL ? "✓ gelijk met MT5" : "Klopt niet met MT5? Gelijkzetten"}</button></div>
     <span class="gh-side"><button type="button" class="gh-bell" id="alarmBtn" aria-label="Prijsalarm">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'}${(S.alerts || []).filter(a => !a.triggered_at).length ? `<i>${(S.alerts || []).filter(a => !a.triggered_at).length}</i>` : ""}</button><span class="gh-go">Grafiek ›</span></span></a>
   ${activeAcc() && S.src !== "bt" ? `<a class="eqbar" href="#/account-hub" data-eqbar>${eqBar()}</a>${!activeAcc().ended && accGoal(activeAcc()) ? `<a class="goallink" href="#/account-hub" aria-label="Doel van dit account">${isFtmo() && isFunded() ? ftmoBar(activeAcc()) : edgeBar(activeAcc())}</a>` : ""}` : ""}
+  ${webhookWarning()}${hartWarning()}
   ${HOME_ON("coach") ? czLine() : ""}
   <div class="hgrid"><div class="hcol">
   ${!HOME_ON("news") ? "" : hsec("news", "Goudnieuws", (() => { const ni = newsInfo(now), tk = dayKey(now.getTime()), hm2 = (d) => new Date(d).toLocaleTimeString(LOC, { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
@@ -4918,7 +4960,6 @@ function viewHome() {
   ${!HOME_ON("scansig") || !sigOpen.length ? "" : hsec("scansig", "Scanner-signalen", `<b>${sigOpen.length} open</b> · volgens de strategie`, `<div class="card list" style="padding:4px 14px">${sigOpen.map(tradeRow).join("")}</div><p class="small muted" style="margin:-4px 2px 12px;line-height:1.5">Alle signalen die volgens de strategie nog lopen, met de oorspronkelijke SL en TP. Een vinkje betekent dat je hem genomen hebt; je eigen trade staat ook bij Actieve trades. Alleen getradede trades tellen in je saldo.</p>`)}
   ${HOME_ON("notif") ? notifBlock() : ""}
   </div><div class="hcol">
-  ${webhookWarning()}
   ${HOME_ON("week") && [6, 0, 1].includes(amsParts(now).wd) ? hsec("week", "Weekrapport", "<span>afgelopen 7 dagen</span>", weekReport(true)) : ""}
   </div></div>
 
@@ -5228,7 +5269,7 @@ function viewTrade0(id) {
     <h2 style="margin-bottom:10px">Verloop${split ? ` <span class="small muted" style="font-weight:500">van de strategie</span>` : ""}</h2>
     <div class="tl">
       <div class="t"><span class="dot on"></span><span>Entry-signaal op gesloten candle · ${dt(sig)}</span></div>
-      ${isManual(t) || n(t.tp1) !== null || t.tp1_at ? `<div class="t"><span class="dot ${(split ? sv.status === "tp1" || sv.result === "PROTECTED" : t.tp1_at || t.status === "tp1" || t.result === "PROTECTED") ? "on" : ""}"></span><span>TP1 bevestigd → SL naar TP1${t.tp1_at && !split ? " · " + dt(t.tp1_at) : ""}</span></div>` : ""}
+      ${isManual(t) || n(t.tp1) !== null || t.tp1_at ? `<div class="t"><span class="dot ${(split ? sv.status === "tp1" || sv.result === "PROTECTED" : t.tp1_at || t.status === "tp1" || t.result === "PROTECTED") ? "on" : ""}"></span><span>TP1 bevestigd → SL in de winst${t.tp1_at && !split ? " · " + dt(t.tp1_at) : ""}</span></div>` : ""}
       ${split && n(sv.sl_current) !== null && n(sv.sl_current) !== n(t.sl_initial) ? `<div class="t"><span class="dot on"></span><span>Strategie zet de SL op ${px(n(sv.sl_current))}</span></div>` : ""}
       ${(split ? [] : Array.isArray(t.sl_log) ? t.sl_log : []).map(l => l.reopen ? `<div class="t"><span class="dot on"></span><span><b>Heropend</b> ${esc(l.result_from || "")}${l.exit_from != null ? " " + px(l.exit_from) : ""} · ${dt(l.at)}</span></div>` : `<div class="t"><span class="dot on"></span><span><b>Zelf aangepast</b> ${l.sl_to !== l.sl_from ? `SL ${px(l.sl_from)} → ${px(l.sl_to)}` : ""}${l.sl_to !== l.sl_from && l.tp_to !== l.tp_from ? " · " : ""}${l.tp_to !== l.tp_from ? `TP ${l.tp_from === null ? "—" : px(l.tp_from)} → ${l.tp_to === null ? "—" : px(l.tp_to)}` : ""} · ${dt(l.at)}</span></div>`).join("")}
       <div class="t"><span class="dot ${closed ? "on" : ""}"></span><span>Exit ${closed ? "· " + esc(sv.result || "") + (split && n(sv.result_r) !== null ? " · " + fmtR(n(sv.result_r)) : "") + " · " + dt(sv.closed_at) : "(TP2, beschermd of SL)"}</span></div>
@@ -5450,7 +5491,7 @@ const MI = {"plan": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentCo
 const IC = {"coin": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5\"/></svg>", "stop": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M8 3h8l5 5v8l-5 5H8l-5-5V8z\"/><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"/></svg>", "down": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 7 9 13 13 9 21 17\"/><polyline points=\"15 17 21 17 21 11\"/></svg>", "scale": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"/><path d=\"M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0zM8 21h8\"/></svg>", "up": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 17 9 11 13 15 21 7\"/><polyline points=\"15 7 21 7 21 13\"/></svg>", "half": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 1 0 16z\" fill=\"currentColor\"/></svg>"};
 // ============ SCANNER-ILLUSTRATIES ============
 // Per scanner een kleine geanimeerde tekening van het patroon waar de scanner op let (vector, dus altijd scherp).
-function scanKind(id) { id = String(id || ""); return /retest|combi/.test(id) ? "ret" : /omker|reversal|double|hs/.test(id) ? "omk" : /vlag|flag/.test(id) ? "vlag" : /mini/.test(id) ? "mini" : /scalp/.test(id) ? "dag" : /floww/.test(id) ? "fib" : "gen"; }
+function scanKind(id) { id = String(id || ""); return /retest|combi/.test(id) ? "ret" : /omker|reversal|double|hs/.test(id) ? "omk" : /vlag|flag/.test(id) ? "vlag" : /mini/.test(id) ? "mini" : /scalp/.test(id) ? "dag" : /breakout/.test(id) ? "brk" : /floww/.test(id) ? "fib" : "gen"; }
 function scanArt(x, big) {
   const k = scanKind(x.id), c = x.color || "#8B7BFF", H = big ? 170 : 96, uid = "sa" + String(x.id).replace(/\W/g, "") + (big ? "b" : "");
   const P = {
@@ -5460,6 +5501,7 @@ function scanArt(x, big) {
     vlag: { path: "M0 160 L40 150 L80 70 L110 40 L132 56 L150 46 L172 64 L190 54 L212 70 L236 32 L280 16 L330 10 L400 4", flag: [[110, 40], [212, 70]], dot: [212, 70], lab: "Vlag → uitbraak" },
     ret: { path: "M0 150 L40 140 L70 118 L100 126 L130 100 L160 108 L190 98 L214 60 L240 44 L262 70 L280 92 L300 86 L320 62 L350 40 L400 18", neck: 96, dot: [300, 86], lab: /combi/.test(String(x.id)) ? "Impuls-uitbraak → retest" : "Uitbraak → retest" },
     dag: { path: "M0 120 L40 126 L80 112 L120 122 L150 116 L176 78 L206 88 L236 60 L262 68 L296 38 L330 46 L366 22 L400 26", neck: 108, dot: [176, 78], lab: "Moment · momentum · uitbraak" },
+    brk: { path: "M0 132 L30 104 L58 124 L88 100 L118 126 L148 102 L178 122 L206 100 L232 116 L262 66 L288 78 L320 44 L350 54 L400 20", neck: 98, dot: [246, 92], lab: "Range van 55 uur → uitbraak" },
     gen: { path: "M0 140 L60 120 L110 128 L170 84 L220 96 L280 56 L340 64 L400 30", dot: [220, 96], lab: "" } }[k];
   let extra = "";
   if (P.zone) { const [hi, , a, b] = P.zone, lo = 150, y559 = hi + (lo - hi) * a, y702 = hi + (lo - hi) * b;   // band = terugval tussen 55,9% en 70,2% van de swing
@@ -5473,7 +5515,7 @@ function scanArt(x, big) {
     ${P.lab ? `<span class="sa-lab">${P.lab}</span>` : ""}</div>`;
 }
 // Scannerkaart: echte koers in het tijdvak van de scanner, met het laatste signaal erin. In de stand Backtest: het verloop van het resultaat.
-const SC_TF = { "floww-main": ["240", "4H", 84], "floww-mini-v2": ["30", "30m", 96], "sr-combi": ["60", "1H", 96], "sr-vlag": ["60", "1H", 96], "sky-scalper": ["15", "15m", 96] };
+const SC_TF = { "floww-main": ["240", "4H", 84], "floww-mini-v2": ["30", "30m", 96], "sr-combi": ["60", "1H", 96], "sr-vlag": ["60", "1H", 96], "sky-scalper": ["15", "15m", 96], "sky-breakout": ["60", "1H", 96] };
 const SCC = { d: {}, at: {}, busy: {} };
 function scData(tf) {
   if (SCC.d[tf] && Date.now() - SCC.at[tf] < 5 * 6e4) return SCC.d[tf];
@@ -5585,7 +5627,7 @@ function viewStrategy(id) {
   const ownL = own.filter(inPer).sort((a, b) => Date.parse(b.opened_at) - Date.parse(a.opened_at));
   if (tab === "trades") body = (tl.length ? `${S.src === "live" ? `<div class="sec"><h2>Strategie</h2><span class="small muted">${tl.length} signa${tl.length === 1 ? "al" : "len"}</span></div><p class="small muted" style="margin:0 2px 8px;line-height:1.5">Hoe elk signaal volgens de regels afloopt, met de oorspronkelijke SL en TP. Ook als jij hem anders hebt beheerd of niet hebt genomen.</p>` : ""}<div class="card list" style="padding:4px 14px">${scanRows(tl.slice(0, 60))}</div>${tl.length > 60 ? `<a class="btn block" href="#/journaal" data-sfgo="${esc(id)}">Alle ${tl.length} trades in het journaal</a>` : ""}` : `<div class="empty">${S.src === "live" ? "Nog geen live trades. Ze verschijnen hier zodra de scanner een signaal stuurt." : "Geen trades."}</div>`)
     + (S.src === "live" ? `<div class="sec"><h2>Eigen trades</h2><span class="small muted">${ownL.length ? ownL.length + " genomen" : ""}</span></div>${ownL.length ? `<p class="small muted" style="margin:0 2px 8px;line-height:1.5">De signalen die je zelf hebt genomen, met jouw instap, lots en eigen SL/TP. Zo zie je het verschil tussen de strategie en hoe jij hem handelt.</p><div class="card list" style="padding:4px 14px">${scanRows(ownL.slice(0, 60))}</div>` : `<div class="empty">Je hebt nog geen signaal van deze scanner genomen. Tik bij een signaal op Getraded? om hem hier te zien.</div>`}` : "");
-  if (tab === "installeren") body = `<div class="card"><div class="stack" style="font-size:14px;line-height:1.5">${info.install.map((st2, i) => `<div class="step"><span class="stepn ${last ? "ok" : ""}">${i + 1}</span><span>${st2}</span></div>`).join("")}</div>${last ? `<div class="warn green small" style="margin-top:12px">Werkt: laatste signaal ${ago(signalTime(last))}.</div>` : ""}</div>`;
+  if (tab === "installeren") body = `<div class="card"><div class="stack" style="font-size:14px;line-height:1.5">${info.install.map((st2, i) => `<div class="step"><span class="stepn ${last ? "ok" : ""}">${i + 1}</span><span>${st2}</span></div>`).join("")}</div>${last ? `<div class="warn green small" style="margin-top:12px">Werkt: laatste signaal ${ago(signalTime(last))}.</div>` : ""}${hartScan(id)}</div>`;
   return `<div class="row shtop"><a class="back" href="#/scanners" style="margin:0">‹ Scanners</a>${srcSwitchMini()}</div>
   <div class="shero">${scanArt(x, true)}<div class="shero-t"><h1>${esc(x.name)}</h1><div class="kicker">${esc(info ? info.short : (x.description || ""))}${info ? ` · <b>${esc(info.tfs)}</b>` : ""}</div></div></div>
   <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${tab === k}" data-stab="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>
@@ -7746,7 +7788,7 @@ async function czReview(t) {
     else bad.push(`Je instap lag voorbij 78,6% (${pct(r)}): volgens de regels was de setup toen al ongeldig.`);
     const l786 = fb.lvl(0.786);
     if (sl0 !== null) { if ((l786 - sl0) * d >= 0) good.push(`Je stop stond achter de 78,6%-lijn (${px(l786)}), waar de setup ongeldig wordt. Goed geplaatst.`); else bad.push(`Je stop stond vóór de 78,6%-lijn (${px(l786)}). Een gewone terugtik in de zone kon je dan al uitstoppen.`); } }
-  if (rk && tp2 !== null && e0 !== null) { const rr = Math.abs(tp2 - e0) / rk; if (rr >= 1.95) good.push(`De verhouding risico/opbrengst tot TP2 was 1:${nl(rr, 1)}.`); else bad.push(`De verhouding risico/opbrengst tot TP2 was maar 1:${nl(rr, 1)}. Je regel is minimaal 1:2.`); }
+  if (rk && tp2 !== null && e0 !== null) { const rr = Math.abs(tp2 - e0) / rk; if (rr >= minRr(t) - 0.05) good.push(`De verhouding risico/opbrengst tot TP2 was 1:${nl(rr, 1)}.`); else bad.push(`De verhouding risico/opbrengst tot TP2 was maar 1:${nl(rr, 1)}. Je regel is minimaal ${rrTxt(minRr(t))}.`); }
   const mm = maeOf(t);
   if (mm && rk && res !== null) { const { mae, mfe } = mm, tp1 = n(t.tp1), tp1d = tp1 !== null && e0 !== null ? Math.abs(tp1 - e0) : rk;
     if (res < 0 && mfe >= tp1d * 0.95) bad.push(`De trade stond eerst +$${nl(mfe, 2)} (${R(mfe)}) in de plus en raakte TP1. Na TP1 hoort je stop naar break-even: dan was dit geen verlies geweest.`);
@@ -7827,7 +7869,7 @@ function rtStart() {
   const conn = $("#conn"); if (DEMO || !sb || !S.user) return;
   const gen = ++RT.gen; RT.state = "";   // meldingen van een oude verbinding negeren
   if (channel) sb.removeChannel(channel);
-  channel = sb.channel("floww-trades").on("postgres_changes", { event: "INSERT", schema: "public", table: "floww_webhook_log" }, async (payload) => { const w = payload.new || {}; S.wlog = [w, ...S.wlog].slice(0, 12); if (w.status !== 200) toast("TradingView-alert geweigerd: " + (w.info || "")); rerender(); }).on("postgres_changes", { event: "*", schema: "public", table: "floww_trades" }, async (payload) => {
+  channel = sb.channel("floww-trades").on("postgres_changes", { event: "INSERT", schema: "public", table: "floww_webhook_log" }, async (payload) => { const w = payload.new || {}; S.wlog = [w, ...S.wlog].slice(0, 12); if (w.event === "PING" && w.strategy) S.hart = { ...S.hart, [w.strategy]: w.received_at }; if (w.status !== 200) toast("TradingView-alert geweigerd: " + (w.info || "")); rerender(); }).on("postgres_changes", { event: "*", schema: "public", table: "floww_trades" }, async (payload) => {
     const t = payload.new || {}, prev = S.all.find(x => x.trade_id === t.trade_id)?.status, a0 = activeAcc(), mij = !a0 || !t.trade_id || !ownRow(t) || inAcc(t, a0);
     if (payload.eventType === "INSERT") setTimeout(() => computeQualities().then(rerender), 1500);
     setTimeout(czCheck, 3000);
