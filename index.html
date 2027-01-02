@@ -18,7 +18,7 @@
 <script src="lib/supabase-2.110.1.js"></script>
 <script src="coach-art.js?v=14.1" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "15.3"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "15.4"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -1019,7 +1019,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "15.3";
+const APP_VERSION = "15.4";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -2018,7 +2018,7 @@ function scanRij() {
   const s = S.scan; if (!s || !s.aan) return null;
   const alleen = s.modus === "server", van = Date.parse(s.sinds), nu = Date.now(), tijd = (v) => { const d = new Date(v), kort = nu - d < 72e6 && nu >= d; return `<span class="num">${d.toLocaleString(LOC, { timeZone: TZ, ...(kort ? {} : { weekday: "long" }), hour: "2-digit", minute: "2-digit" })}</span>`; };
   if (s.stil_at) return ["bad", "Je server zoekt niet naar signalen", `<span>${alleen ? "Je krijgt geen nieuwe signalen tot dit is opgelost." : "TradingView stuurt je signalen nog gewoon."}</span> <span>Vraag Claude om te kijken.</span>`];
-  if (s.koers_weg) return ["wait", "Je server krijgt geen koers van 4XC", `<span>Laatste koers:</span> ${tijd(s.koers_weg)}. <span>${alleen ? "Zolang dat duurt krijg je alleen heel duidelijke signalen." : "TradingView stuurt je signalen nog gewoon."}</span>`];
+  if (s.koers_weg) return ["wait", "Je server krijgt geen koers", `<span>Laatste koers:</span> ${tijd(s.koers_weg)}. <span>${alleen ? "Zolang dat duurt krijg je alleen heel duidelijke signalen." : "TradingView stuurt je signalen nog gewoon."}</span>`];
   if (nu < van) return ["ok", "Je server gaat meezoeken naar signalen", `<span>Vanaf</span> ${tijd(van)}. <span>Mist TradingView een signaal, dan krijg je het van je server.</span>`];
   const klaar = Date.parse(s.klaar) > van ? `<span>Laatst gezocht:</span> ${tijd(s.klaar)}. ` : "", R = s.rows.filter(x => Date.parse(x.candle) >= van), n = R.length, g = R.filter(x => x.stand === "gelijk").length, m = R.filter(x => x.stand === "gemist").length;
   if (alleen) return ["ok", "Signalen komen van je eigen server", klaar || "<span>Nog geen signalen.</span>"];
