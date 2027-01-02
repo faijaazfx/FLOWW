@@ -23,4 +23,4 @@ jobs:
         run: |
           python3 -m http.server 8767 &
           sleep 2
-          node tests/smoke.mjs
+          bash tests/alles.sh

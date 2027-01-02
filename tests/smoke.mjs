@@ -6,24 +6,31 @@ const BASE = process.env.BASE || "http://localhost:8767/index.html";
 const ROUTES = ["home", "journaal", "stats", "tools", "doelen", "coach", "scanners", "strategie/floww-main", "strategie/sr-combi", "strategie/sr-retest", "strategie/sky-scalper", "eigen-trade/%2Bdemo_open", "widgets", "grafiek", "nieuws", "sterkte", "sentiment", "sessies", "accounts", "account-hub", "compound", "groeiplan", "wind", "simulatie", "tradecoach", "dagplan", "meldingen", "meer/app", "analyse", "eigen-trade", "meer", "privacy", "bibliotheek", "week", "rapporten", "dag", "rapport"];
 const browser = await chromium.launch();
 let fails = 0;
-for (const lang of ["nl", "en"]) {
+// Sneller: knip op met TAAL=nl|en en DEEL=schermen|app|standen|aanval en draai de delen naast elkaar (tests/alles.sh). Zonder keuze draait alles.
+const DELEN = ["schermen", "app", "standen", "aanval"], deel = (d) => !process.env.DEEL || process.env.DEEL.split(",").includes(d);
+if (process.env.DEEL && !process.env.DEEL.split(",").every((d) => DELEN.includes(d))) { console.log("onbekend DEEL: " + process.env.DEEL); process.exit(1); }
+for (const lang of (process.env.TAAL || "nl,en").split(",")) {
   const ctx = await browser.newContext({ ...devices["iPhone 13"] });
+  // adressenslot (Content-Security-Policy): blokkeert de browser iets dat de app zelf nodig heeft, dan is dat een fout
+  const slot = new Set(); await ctx.exposeBinding("__slot", (_, m) => { slot.add(m); });
+  await ctx.addInitScript(() => document.addEventListener("securitypolicyviolation", (e) => window.__slot(`${e.effectiveDirective} ${e.blockedURI}`)));
   await ctx.addInitScript((l) => { try { sessionStorage.setItem("floww-splash", "1"); localStorage.setItem("floww-lang", l); } catch {} }, lang);
   const page = await ctx.newPage(), errs = [];
   page.on("pageerror", (e) => errs.push(e.message));
   page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|net::|ERR_|favicon|twelvedata|binance|supabase/i.test(m.text())) errs.push("console: " + m.text()); });
   await page.goto(BASE + "?demo=1#/home", { waitUntil: "load" });
   await page.waitForTimeout(2500);
-  for (const r of ROUTES) {
+  const fail = (m) => { fails++; console.log(`✗ [${lang}] ${m}`); };
+  if (deel("schermen")) for (const r of ROUTES) {
     errs.length = 0;
     await page.evaluate((h) => { location.hash = "#/" + h; }, r);
     await page.waitForTimeout(r === "grafiek" ? 1500 : 500);
     const empty = await page.evaluate(() => (document.querySelector("#view")?.innerText || "").trim().length < 20);
     if (errs.length || empty) { fails++; console.log(`✗ [${lang}] #/${r}: ${empty ? "lege pagina " : ""}${errs.join(" | ")}`); } else console.log(`✓ [${lang}] #/${r}`);
   }
+  if (deel("app")) {
   // ---- vaste scannerlijst: verwijderde scanners en oude namen mogen nergens meer opduiken, ook niet als ze in de database staan ----
   const NAMES = ["FLOWW Main", "FLOWW Pulse", "Sky Rebound", "Sky Sprint", "Sky Scalper"], OLD = /SR (Vlag|Flag|Combinat)|Mini v2|FLOWW Dag|FLOWW Mini|floww-dag|\bundefined\b|\bNaN\b|[+−-]\d[\d.,]*R\b/;
-  const fail = (m) => { fails++; console.log(`✗ [${lang}] ${m}`); };
   await page.evaluate(() => { for (const [id, name] of [["floww-dag", "FLOWW Dag"], ["sr-ny", "SR NY-uitbraak"], ["floww-mini", "FLOWW Mini"]]) S.strategies.push({ id, name, color: "#38BDF8", mode: "manual", sort: 9 });
     const a = S.accounts.find((x) => x.id === "eigen-broker"); S.ea = [{ id: "e1", account_id: a.id, mode: "confirm", strats: {}, max_dev: 3, max_risk: 50, bid: PX.p, ask: PX.p, last_seen: new Date().toISOString() }]; });
   const def = await page.evaluate(() => ({ namen: DEFAULT_STRATS.map((x) => x.name), kleur: new Set(DEFAULT_STRATS.map((x) => x.color)).size, info: DEFAULT_STRATS.filter((x) => !STRAT_INFO[x.id]?.bt?.length || !STRAT_INFO[x.id].install?.length).map((x) => x.id), pad: [...new Set(btData().map((t) => t.path))].filter((p) => !PATHS[p]), bt: DEFAULT_STRATS.filter((x) => STRAT_INFO[x.id].bt.reduce((n, b) => n + b.n, 0) !== btData().filter((t) => stratOf(t) === x.id).length).map((x) => x.id) }));
@@ -148,9 +155,10 @@ for (const lang of ["nl", "en"]) {
     box.remove(); return o; }); if (wg.length) fail("widgets: " + wg.slice(0, 12).join("; ") + (wg.length > 12 ? ` (+${wg.length - 12})` : ""));
   const lagen = await page.evaluate(() => { S.src = "live"; const d = document.createElement("div"); d.innerHTML = lagenSheet() + chartLegend(); return d.innerText || d.textContent; }); if (OLD.test(lagen)) fail("grafieklagen: " + lagen.match(OLD)[0]);
   console.log(`✓ [${lang}] scannerlijst en namen gecontroleerd (${views.length} schermen)`);
-  // ---- één account tegelijk: in de FTMO-stand niets van je eigen broker, in de broker-stand niets van FTMO ----
-  const st = await ctx.newPage(), e2 = []; st.on("pageerror", (e) => e2.push(e.message)); st.on("dialog", (d) => d.accept()); await st.goto(BASE + "?demo=1#/home", { waitUntil: "load" }); await st.waitForTimeout(1500);
+  }
   const BAD = { prop: "\\bEA\\b|\\bVPS\\b|4XC|eigen broker|je broker|own broker|your broker", broker: "FTMO|challenge|dagverlies|daglimiet|max\\.? ?verlies\\b|max loss|daily loss|funded|prop ?firm|dagbudget|beste[- ]dag|best day|verliesgrens|loss limit|verificatie|verification|uitbetaling|payout" }, STAND = ["home", "trades", "journaal", "scanners", "strategie/sr-combi", "strategie/sky-scalper", "grafiek", "nieuws", "stats", "analyse", "week", "rapporten", "doelen", "groeiplan", "coach", "tradecoach", "simulatie", "tools", "account-hub", "meer", "meer/app", "meldingen", "widgets", "dagplan", "eigen-trade"];
+  // ---- één account tegelijk: in de FTMO-stand niets van je eigen broker, in de broker-stand niets van FTMO ----
+  if (deel("standen")) { const st = await ctx.newPage(), e2 = []; st.on("pageerror", (e) => e2.push(e.message)); st.on("dialog", (d) => d.accept()); await st.goto(BASE + "?demo=1#/home", { waitUntil: "load" }); await st.waitForTimeout(1500);
   for (const kind of ["prop", "broker"]) { await st.evaluate(async (k) => { await pickAccount(S.accounts.find((a) => (a.kind === "prop") === (k === "prop")).id); drawer(true); }, kind); await st.waitForTimeout(450);
     const look = (re) => st.evaluate((re) => { document.querySelectorAll("#view details").forEach((d) => { d.open = true; }); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), r = new RegExp(re, "i"), o = []; let n; while ((n = w.nextNode())) { const e = n.parentElement; if (!e || e.closest("script,style,#wgStage,.hide,[hidden],#toast,#sheet") || !e.offsetParent && getComputedStyle(e).position !== "fixed") continue; if (r.test(n.nodeValue)) o.push(n.nodeValue.trim().slice(0, 70)); } return [...new Set(o)]; }, re);
     let hit = await look(BAD[kind]); if (hit.length) fail(`stand ${kind}, menu: ${hit.slice(0, 3).join(" | ")}`); await st.evaluate(() => drawer(false)); await st.waitForTimeout(300);
@@ -167,11 +175,11 @@ for (const lang of ["nl", "en"]) {
       // doel gehaald: nieuwe fase wordt een schoon account, het oude blijft bewaard
       Object.assign(a, { phase: "challenge", target_pct: 10 }); S.trades = [t(1, 9, 400), t(2, 6, 350), t(3, 3, 300)]; ok(phaseState(a)?.k === "klaar", "doel gehaald niet gezien"); const n0 = S.accounts.length; await startPhase(a, "funded"); await w(100); const b = activeAcc(); ok(S.accounts.length === n0 + 1 && b.phase === "funded" && a.ended === "gehaald" && accState(b).bal === b.size && !S.trades.some(ownRow), "nieuwe fase: " + JSON.stringify([S.accounts.length, b.phase, a.ended]));
     } finally { marketOpen = M0; } return o; }); if (ac.length) fail("per account: " + ac.join("; ")); if (e2.length) fail("per account: " + e2[0]);
-  console.log(`✓ [${lang}] beide standen gecontroleerd (${STAND.length} schermen per stand)`); await st.close();
+  console.log(`✓ [${lang}] beide standen gecontroleerd (${STAND.length} schermen per stand)`); await st.close(); }
   // ---- hulpprogramma's van buiten (Excel-export, tekst uit een foto lezen): laden ze nog, mét controlecode? Alleen op GitHub, want daarvoor is internet nodig ----
-  if (lang === "nl" && process.env.CI) { const r = await page.evaluate(async () => { const o = []; for (const [naam, f] of [["Excel", loadXlsx], ["tekstherkenning", loadTess]]) { let e = null; for (let i = 0; i < 3; i++) { try { await f(); e = null; break; } catch (x) { e = x; await new Promise((ok) => setTimeout(ok, 2500)); } } if (e) o.push(naam + ": " + e.message); } return o; }); if (r.length) fail("hulpprogramma's: " + r.join("; ")); else console.log("✓ hulpprogramma's laden met de juiste controlecode"); }
+  if (lang === "nl" && deel("app") && process.env.CI) { const r = await page.evaluate(async () => { const o = []; for (const [naam, f] of [["Excel", loadXlsx], ["tekstherkenning", loadTess]]) { let e = null; for (let i = 0; i < 3; i++) { try { await f(); e = null; break; } catch (x) { e = x; await new Promise((ok) => setTimeout(ok, 2500)); } } if (e) o.push(naam + ": " + e.message); } return o; }); if (r.length) fail("hulpprogramma's: " + r.join("; ")); else console.log("✓ hulpprogramma's laden met de juiste controlecode"); }
   // ---- aanvalstest: HTML in namen, notities, nieuws en meldingen mag nergens code worden ----
-  if (lang === "nl") { const at = await ctx.newPage(); at.on("dialog", (d) => d.dismiss()); await at.goto(BASE + "?demo=1#/home", { waitUntil: "load" }); await at.waitForTimeout(1500); let n = 0; const leak = new Set();
+  if (lang === "nl" && deel("aanval")) { const at = await ctx.newPage(); at.on("dialog", (d) => d.dismiss()); await at.goto(BASE + "?demo=1#/home", { waitUntil: "load" }); await at.waitForTimeout(1500); let n = 0; const leak = new Set();
     await at.evaluate(() => { const P = (w) => `"><img src="x" onerror="window.__x=1" data-xss="${w}">'\``, iso = (m) => new Date(Date.now() - m * 6e4).toISOString();
       S.accounts.forEach((a) => { a.name += P("accountnaam"); }); S.strategies.forEach((x) => { x.name += P("scannernaam"); x.description = P("scanneruitleg"); }); S.settings.profile_name = "x" + P("profielnaam");
       S.all.slice(0, 80).forEach((t) => { t.notes = P("notitie"); t.emotion = "rustig" + P("emotie"); t.review = P("review"); t.tags = [P("label")]; t.ticket = P("ticket"); });
@@ -181,6 +189,12 @@ for (const lang of ["nl", "en"]) {
       for (const h of [...STAND, "accounts", "meer/account", "meer/verbindingen", "ea/eigen-broker", "privacy", "trade/1", "dag/1"]) { await at.evaluate((h) => { const t = S.trades.find((x) => x.notes), day = String(t?.closed_at || "").slice(0, 10); location.hash = "#/" + (h === "trade/1" ? "trade/" + encodeURIComponent(t?.trade_id) : h === "dag/1" ? "dag/" + day : h); }, h); await at.waitForTimeout(170); n++;
         (await at.evaluate(() => [...[...document.querySelectorAll("[data-xss]")].map((e) => e.dataset.xss), ...[...document.querySelectorAll('a[href^="javascript:" i]:not(.back)')].map(() => "link"), ...(window.__x ? ["code uitgevoerd"] : [])])).forEach((x) => leak.add(`${x} op #/${h}`)); } }
     if (leak.size) fail("aanvalstest: " + [...leak].slice(0, 8).join("; ")); else console.log(`✓ [${lang}] aanvalstest: ${n} schermen, nergens code uit tekst`); await at.close(); }
+  if (slot.size) fail("adressenslot blokkeert: " + [...slot].join("; "));
+  // en het slot moet echt dicht zijn: een vreemde server is niet bereikbaar, en in een andere site blijft de app leeg
+  const dicht = await page.evaluate(async () => { const v = []; document.addEventListener("securitypolicyviolation", (e) => v.push(e.effectiveDirective)); try { await fetch("https://example.com/"); } catch {} const i = new Image(); i.src = "https://example.com/x.png"; const s = document.createElement("script"); s.src = "https://example.com/x.js"; document.head.append(s); await new Promise((ok) => setTimeout(ok, 400)); return ["connect-src", "img-src", "script-src"].filter((d) => !v.some((x) => x.startsWith(d))); });
+  await ctx.route("**/vreemd.html", (r) => r.fulfill({ contentType: "text/html", body: `<iframe sandbox="allow-scripts allow-same-origin" src="index.html"></iframe>` }));
+  const fr = await ctx.newPage(); await fr.goto(new URL("vreemd.html", BASE).href); await fr.waitForTimeout(600); if (await fr.frames()[1].evaluate(() => getComputedStyle(document.documentElement).display) !== "none") fail("de app is te zien binnen een andere site"); await fr.close();
+  if (dicht.length) fail("adressenslot staat open: " + dicht); else console.log(`✓ [${lang}] adressenslot dicht`);
   await ctx.close();
 }
 await browser.close();

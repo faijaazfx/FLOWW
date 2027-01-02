@@ -2,6 +2,11 @@
 <html lang="nl" data-theme="auto">
 <head>
 <meta charset="utf-8">
+<!-- alleen deze adressen: code van buiten en het wegsturen van gegevens naar een vreemde server worden door de browser geblokkeerd -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/xlsx@0.18.5/ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://s3.tradingview.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://jeckhbbhylzbxslcnwnp.supabase.co; connect-src 'self' data: blob: https://jeckhbbhylzbxslcnwnp.supabase.co wss://jeckhbbhylzbxslcnwnp.supabase.co https://api.twelvedata.com wss://ws.twelvedata.com wss://fstream.binance.com https://fapi.binance.com https://fapi1.binance.com https://cdn.jsdelivr.net/npm/@tesseract.js-data/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/; frame-src https://*.tradingview.com https://*.tradingview-widget.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- niet tonen binnen een andere site: zo kan niemand je ongemerkt op een knop laten tikken -->
+<script>if (self !== top && !/[?&]demo/.test(location.search)) { document.documentElement.style.display = "none"; try { top.location = self.location.href; } catch (e) {} }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>FLOWW</title>
 <meta name="theme-color" content="#050615">
@@ -18,7 +23,7 @@
 <script src="lib/supabase-2.110.1.js"></script>
 <script src="coach-art.js?v=14.1" defer></script>
 <script>try { if (sessionStorage.getItem("floww-splash") !== "1" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { document.documentElement.classList.add("intro"); var _z = Math.min(innerWidth / 1290, innerHeight / 1500), _d = 860 * _z * Math.min(3, devicePixelRatio || 1) <= 1000 ? "brand/intro/1k/" : "brand/intro/"; ["ring", "inner", "gold", "bull", "bear"].forEach(function (k) { var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = _d + k + ".webp"; document.head.appendChild(l); }); } } catch (e) {}</script>
-<script>try { var _v = "15.1"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
+<script>try { var _v = "15.2"; if (localStorage.getItem("floww-lang") === "en") document.write('<script src="data-en.js?v=' + _v + '"><\/script>'); if (/[?&]demo/.test(location.search)) document.write('<script src="data-bt.js?v=' + _v + '"><\/script>'); } catch (e) {}</script>
 <style>
 :root{
   --bg:#F3F4FB; --card:#FFFFFF; --card2:#F7F7FD; --line:#E2E3F1; --line2:#ECEDF7; --ink:#12142E; --ink2:#353A5C; --mute:#6A6F90;
@@ -1019,7 +1024,7 @@ svg.cz{display:block;overflow:visible}
 
 <script>
 // ============ CONFIG ============
-const APP_VERSION = "15.1";
+const APP_VERSION = "15.2";
 const SUPABASE_URL = "https://jeckhbbhylzbxslcnwnp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nT8VAncmR7BD7_p_p_3eLw_HveSUKFx";
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -3514,7 +3519,7 @@ async function sendSlTpToMt5(changed, sl, tp) {
   setTimeout(() => toast([...new Set(msgs)].join(" · ")), 1600);
 }
 // antwoorden van floww_app_modify (SL/TP uit de app naar MT5)
-const MT5_MOD = { NO_ACCESS: "geen schrijfrechten", NO_TRADE: "trade niet gevonden", CLOSED: "trade is al gesloten", NO_TICKET: "geen MT5-ticket bekend", NO_EA: "geen EA gekoppeld",
+const MT5_MOD = { NO_ACCESS: "geen schrijfrechten", NO_TRADE: "trade niet gevonden", CLOSED: "trade is al gesloten", NO_TICKET: "geen MT5-ticket bekend", NO_EA: "geen EA gekoppeld", BAD_LEVELS: "SL en TP staan aan de verkeerde kant",
   EA_SYNC_ONLY: "de EA staat op alleen meelezen: zet hem op Bevestigen of Automatisch", OLD_EA: "update de EA naar versie 1.6" };
 
 document.addEventListener("click", (ev) => {
